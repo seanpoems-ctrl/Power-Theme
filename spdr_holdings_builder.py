@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import openpyxl          # top level on purpose: until 2026-11-29 the CI runner did not install it, the import sat inside fetch_fund and the crash was hidden
 import requests
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -56,7 +57,6 @@ def _r(v, n=2):
 
 def fetch_fund(etf: str) -> tuple[str, str | None, list[tuple[str, str, float]]] | None:
     """(etf, as_of, [(ticker, name, weight %)]) from State Street's daily file, or None when the fund isn't a SPDR / the file is unreadable."""
-    import openpyxl
     try:
         r = requests.get(URL.format(t=etf.lower()), headers=UA, timeout=30)
         if r.status_code != 200 or r.content[:2] != b"PK":
@@ -149,7 +149,7 @@ def build() -> dict | None:
 def main() -> None:
     data = build()
     if not data:
-        return
+        sys.exit(1)          # visible in the workflow as a ::warning:: (the previous file is kept)
     OUTPUT_PATH.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     logger.info("Wrote %s: %d funds, %d holdings (%.0f KB)", OUTPUT_PATH.name, len(data["etfs"]),
                 sum(len(v) for v in data["etfs"].values()), OUTPUT_PATH.stat().st_size / 1024)

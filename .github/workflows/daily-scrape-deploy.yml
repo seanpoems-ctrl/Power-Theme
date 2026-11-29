@@ -58,7 +58,7 @@ jobs:
           restore-keys: pip-scraper-
 
       - name: Install Python deps
-        run: pip install requests beautifulsoup4 yfinance lxml exchange_calendars pandas google-genai tradingview_screener python-dotenv ib_insync httpx
+        run: pip install requests beautifulsoup4 yfinance lxml exchange_calendars pandas google-genai tradingview_screener python-dotenv ib_insync httpx openpyxl
 
       - name: Check trading day (NYSE calendar)
         id: trading_day
@@ -202,7 +202,7 @@ jobs:
           timeout 600 python stage_analysis_builder.py    || echo "stage_analysis_builder.py failed (non-fatal)"
           timeout 180 python etf_stats_builder.py      || echo "etf_stats_builder.py failed (non-fatal)"
           # Full holdings of the State Street (SPDR) ETFs from the issuer's daily xlsx (Yahoo only gives the top ~10); needs thematic_data.json.
-          timeout 180 python spdr_holdings_builder.py   || echo "spdr_holdings_builder.py failed (non-fatal)"
+          timeout 180 python spdr_holdings_builder.py   || echo "::warning::spdr_holdings_builder.py failed (non-fatal) - SPDR holdings keep the previous file"
           # QQQ / QQQE contribution by theme (Invesco + Direxion holdings x industry_stocks.json returns); needs industry_stocks.json from the step above.
           timeout 120 python qqq_contribution_builder.py || echo "qqq_contribution_builder.py failed (non-fatal)"
           # Stocks -> Earnings Gaps: gap-ups >= 5% on earnings per season + Gemini catalyst summaries (needs industry_stocks.json + GEMINI_API_KEY). Incremental:
