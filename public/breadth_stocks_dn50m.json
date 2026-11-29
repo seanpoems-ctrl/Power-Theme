@@ -3,39 +3,26 @@
   "filter": "dn50m",
   "label": "Down 50%+ Monthly",
   "min_cap_b": 1.0,
-  "count": 2,
+  "count": 1,
   "stocks": [
     {
-      "ticker": "IREN",
-      "company": "IREN Limited",
-      "industry": "Data Processing Services",
-      "market_cap_b": 5.776,
-      "price": 13.61,
-      "change_pct": 5.91,
-      "dollar_volume": "$1.25B",
-      "adr_pct": 18.0,
-      "perf_1m": -51.55,
-      "perf_3m": -63.85,
-      "perf_34d": null,
-      "perf_qtd": -63.85,
-      "perf_mtd": -51.55,
-      "rs_ibd": 8
-    },
-    {
-      "ticker": "IOVA",
-      "company": "Iovance Biotherapeutics, Inc.",
-      "industry": "Biotechnology",
-      "market_cap_b": 3.294,
-      "price": 7.12,
-      "change_pct": -0.14,
-      "dollar_volume": "$69.3M",
-      "adr_pct": 10.2,
-      "perf_1m": -50.21,
-      "perf_3m": -13.17,
-      "perf_34d": null,
-      "perf_qtd": -13.17,
-      "perf_mtd": -50.21,
-      "rs_ibd": 95
+      "ticker": "EMBJ",
+      "company": "Embraer S.A.",
+      "industry": "Aerospace & Defense",
+      "market_cap_b": 13.01,
+      "price": 18.88,
+      "change_pct": 6.01,
+      "dollar_volume": "$56.3M",
+      "adr_pct": 3.5,
+      "perf_1m": -73.82,
+      "perf_3m": -73.96,
+      "perf_34d": -73.47,
+      "perf_qtd": -74.52,
+      "perf_mtd": -74.28,
+      "week52_high": 83.46,
+      "week52_low": 16.92,
+      "avg_dollar_volume": 56260509,
+      "rs_ibd": 54
     }
   ],
   "spx_benchmarks": {
@@ -46,6 +33,6 @@
     "spx_qtd": -4.81,
     "spx_mtd": -3.73
   },
-  "fetched_at_utc": "2026-11-28T04:43:06+00:00",
-  "source": "tv_fallback"
+  "fetched_at_utc": "2026-11-29T01:22:59+00:00",
+  "source": "tradingview+yfinance"
 }
