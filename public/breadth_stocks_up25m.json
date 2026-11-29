@@ -3,7 +3,7 @@
   "filter": "up25m",
   "label": "Up 25%+ Monthly",
   "min_cap_b": 1.0,
-  "count": 33,
+  "count": 31,
   "stocks": [
     {
       "ticker": "BRBR",
@@ -99,25 +99,6 @@
       "week52_low": 28.95,
       "avg_dollar_volume": 60234654,
       "rs_ibd": 82
-    },
-    {
-      "ticker": "INSM",
-      "company": "Insmed Incorporated",
-      "industry": "Pharmaceuticals: Major",
-      "market_cap_b": 37.454,
-      "price": 170.44,
-      "change_pct": 0.08,
-      "dollar_volume": "$1.59B",
-      "adr_pct": 4.4,
-      "perf_1m": 52.74,
-      "perf_3m": 39.91,
-      "perf_34d": 72.93,
-      "perf_qtd": 56.96,
-      "perf_mtd": 51.39,
-      "week52_high": 212.75,
-      "week52_low": 90.39,
-      "avg_dollar_volume": 1588061940,
-      "rs_ibd": 39
     },
     {
       "ticker": "FUN",
@@ -519,25 +500,6 @@
       "rs_ibd": 92
     },
     {
-      "ticker": "BILL",
-      "company": "BILL Holdings, Inc.",
-      "industry": "Packaged Software",
-      "market_cap_b": 5.312,
-      "price": 61.73,
-      "change_pct": 0.29,
-      "dollar_volume": "$299.8M",
-      "adr_pct": 3.4,
-      "perf_1m": 27.36,
-      "perf_3m": 25.39,
-      "perf_34d": 39.76,
-      "perf_qtd": 41.0,
-      "perf_mtd": 27.78,
-      "week52_high": 66.58,
-      "week52_low": 31.41,
-      "avg_dollar_volume": 299814274,
-      "rs_ibd": 63
-    },
-    {
       "ticker": "REPL",
       "company": "Replimune Group, Inc.",
       "industry": "Biotechnology",
@@ -641,6 +603,10 @@
     "spx_qtd": -4.81,
     "spx_mtd": -3.73
   },
-  "fetched_at_utc": "2026-11-29T03:43:26+00:00",
-  "source": "tradingview+yfinance"
+  "fetched_at_utc": "2026-11-29T08:20:49+00:00",
+  "source": "tradingview+yfinance",
+  "pending_deals_hidden": [
+    "BILL",
+    "INSM"
+  ]
 }

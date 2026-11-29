@@ -1,15 +1,24 @@
 {
- "generated_at": "2026-11-28 22:44 ET",
- "date": "2026-11-28",
- "universe_size": 1391,
+ "generated_at": "2026-11-29 03:21 ET",
+ "date": "2026-11-29",
+ "universe_size": 1382,
  "top_n": 20,
  "pending_deals_hidden": [
   "ADT",
+  "BILL",
   "BRZE",
+  "CCC",
+  "DV",
+  "HZO",
+  "INSM",
   "MKTX",
   "OPCH",
   "PTC",
-  "TECH"
+  "QGEN",
+  "SGRY",
+  "SYNA",
+  "TECH",
+  "VRNS"
  ],
  "criteria": {
   "min_dollar_volume": 40000000,
@@ -18,7 +27,7 @@
   "super_min_dollar_volume": 1000000000
  },
  "super_top_n": 10,
- "super_pool_size": 101,
+ "super_pool_size": 100,
  "leaders": {
   "1M": [
    {
@@ -47,20 +56,6 @@
     "perf": 95.0,
     "rmv": 100,
     "coil": 0,
-    "lev_etf": null
-   },
-   {
-    "ticker": "INSM",
-    "company": "Insmed Incorporated",
-    "industry": "Pharmaceuticals: Major",
-    "price": 170.44,
-    "avg_dollar_volume": 2554480067,
-    "market_cap": 37454317970.99999,
-    "extension": 12.04,
-    "adr_pct": 4.06,
-    "perf": 81.3,
-    "rmv": 35,
-    "coil": 2,
     "lev_etf": null
    },
    {
@@ -300,6 +295,20 @@
     "rmv": 29,
     "coil": 1,
     "lev_etf": null
+   },
+   {
+    "ticker": "CROX",
+    "company": "Crocs, Inc.",
+    "industry": "Apparel/Footwear",
+    "price": 162.02,
+    "avg_dollar_volume": 161841146,
+    "market_cap": 7408371247.0,
+    "extension": 5.59,
+    "adr_pct": 3.44,
+    "perf": 37.3,
+    "rmv": 7,
+    "coil": 6,
+    "lev_etf": null
    }
   ],
   "3M": [
@@ -328,20 +337,6 @@
     "adr_pct": 4.01,
     "perf": 108.0,
     "rmv": 17,
-    "coil": 1,
-    "lev_etf": null
-   },
-   {
-    "ticker": "SGRY",
-    "company": "Surgery Partners, Inc.",
-    "industry": "Hospital/Nursing Management",
-    "price": 26.75,
-    "avg_dollar_volume": 50719241,
-    "market_cap": 3501072784.0,
-    "extension": 17.38,
-    "adr_pct": 2.1,
-    "perf": 92.9,
-    "rmv": 13,
     "coil": 1,
     "lev_etf": null
    },
@@ -581,6 +576,20 @@
     "perf": 47.0,
     "rmv": 100,
     "coil": 1,
+    "lev_etf": null
+   },
+   {
+    "ticker": "REPL",
+    "company": "Replimune Group, Inc.",
+    "industry": "Biotechnology",
+    "price": 22.49,
+    "avg_dollar_volume": 43361748,
+    "market_cap": 2132061141.0,
+    "extension": 6.76,
+    "adr_pct": 5.94,
+    "perf": 46.0,
+    "rmv": 26,
+    "coil": 2,
     "lev_etf": null
    }
   ],
@@ -1153,20 +1162,20 @@
   "1M": {
    "Agricultural Commodities/Milling": 1,
    "Packaged Software": 3,
-   "Pharmaceuticals: Major": 3,
    "Beverages: Non-Alcoholic": 1,
    "Biotechnology": 4,
    "Finance/Rental/Leasing": 1,
    "Advertising/Marketing Services": 1,
+   "Pharmaceuticals: Major": 2,
    "Engineering & Construction": 1,
    "Cable/Satellite TV": 1,
    "Medical Specialties": 2,
    "Containers/Packaging": 1,
-   "Airlines": 1
+   "Airlines": 1,
+   "Apparel/Footwear": 1
   },
   "3M": {
-   "Biotechnology": 5,
-   "Hospital/Nursing Management": 1,
+   "Biotechnology": 6,
    "Packaged Software": 3,
    "Specialty Stores": 1,
    "Pharmaceuticals: Major": 3,
@@ -1199,20 +1208,6 @@
  },
  "super_leaders": {
   "1M": [
-   {
-    "ticker": "INSM",
-    "company": "Insmed Incorporated",
-    "industry": "Pharmaceuticals: Major",
-    "price": 170.44,
-    "avg_dollar_volume": 2554480067,
-    "market_cap": 37454317970.99999,
-    "extension": 12.04,
-    "adr_pct": 4.06,
-    "perf": 81.3,
-    "rmv": 35,
-    "coil": 2,
-    "lev_etf": null
-   },
    {
     "ticker": "APP",
     "company": "Applovin Corporation",
@@ -1338,6 +1333,20 @@
     "rmv": 49,
     "coil": 2,
     "lev_etf": null
+   },
+   {
+    "ticker": "MA",
+    "company": "Mastercard Incorporated",
+    "industry": "Finance/Rental/Leasing",
+    "price": 666.96,
+    "avg_dollar_volume": 1913952569,
+    "market_cap": 581039637129.0001,
+    "extension": 4.01,
+    "adr_pct": 2.17,
+    "perf": 10.1,
+    "rmv": 48,
+    "coil": 1,
+    "lev_etf": null
    }
   ],
   "3M": [
@@ -1352,20 +1361,6 @@
     "adr_pct": 7.81,
     "perf": 66.7,
     "rmv": 17,
-    "coil": 2,
-    "lev_etf": null
-   },
-   {
-    "ticker": "INSM",
-    "company": "Insmed Incorporated",
-    "industry": "Pharmaceuticals: Major",
-    "price": 170.44,
-    "avg_dollar_volume": 2554480067,
-    "market_cap": 37454317970.99999,
-    "extension": 12.04,
-    "adr_pct": 4.06,
-    "perf": 41.9,
-    "rmv": 35,
     "coil": 2,
     "lev_etf": null
    },
@@ -1480,6 +1475,20 @@
     "rmv": 35,
     "coil": 2,
     "lev_etf": null
+   },
+   {
+    "ticker": "COST",
+    "company": "Costco Wholesale Corporation",
+    "industry": "Specialty Stores",
+    "price": 1097.81,
+    "avg_dollar_volume": 2916215019,
+    "market_cap": 486471839570.0,
+    "extension": 5.56,
+    "adr_pct": 1.72,
+    "perf": 16.9,
+    "rmv": 49,
+    "coil": 2,
+    "lev_etf": null
    }
   ],
   "6M": [
@@ -1509,20 +1518,6 @@
     "perf": 81.8,
     "rmv": 80,
     "coil": 1,
-    "lev_etf": null
-   },
-   {
-    "ticker": "INSM",
-    "company": "Insmed Incorporated",
-    "industry": "Pharmaceuticals: Major",
-    "price": 170.44,
-    "avg_dollar_volume": 2554480067,
-    "market_cap": 37454317970.99999,
-    "extension": 12.04,
-    "adr_pct": 4.06,
-    "perf": 58.0,
-    "rmv": 35,
-    "coil": 2,
     "lev_etf": null
    },
    {
@@ -1621,6 +1616,20 @@
     "perf": 32.0,
     "rmv": 49,
     "coil": 1,
+    "lev_etf": null
+   },
+   {
+    "ticker": "GILD",
+    "company": "Gilead Sciences, Inc.",
+    "industry": "Biotechnology",
+    "price": 177.0,
+    "avg_dollar_volume": 1015413671,
+    "market_cap": 219539936279.0,
+    "extension": 4.15,
+    "adr_pct": 2.65,
+    "perf": 31.0,
+    "rmv": 35,
+    "coil": 2,
     "lev_etf": null
    }
   ],
@@ -1769,28 +1778,28 @@
  },
  "super_industry_counts": {
   "1M": {
-   "Pharmaceuticals: Major": 1,
    "Packaged Software": 2,
    "Movies/Entertainment": 1,
    "Home Improvement Chains": 1,
    "Restaurants": 1,
    "Biotechnology": 2,
-   "Specialty Stores": 2
+   "Specialty Stores": 2,
+   "Finance/Rental/Leasing": 1
   },
   "3M": {
    "Biotechnology": 2,
-   "Pharmaceuticals: Major": 2,
-   "Specialty Stores": 1,
+   "Specialty Stores": 2,
    "Packaged Software": 2,
    "Information Technology Services": 1,
    "Household/Personal Care": 1,
+   "Pharmaceuticals: Major": 1,
    "Movies/Entertainment": 1
   },
   "6M": {
-   "Biotechnology": 1,
+   "Biotechnology": 2,
    "Packaged Software": 2,
-   "Pharmaceuticals: Major": 3,
    "Medical Specialties": 1,
+   "Pharmaceuticals: Major": 2,
    "Information Technology Services": 1,
    "Finance/Rental/Leasing": 2
   },
