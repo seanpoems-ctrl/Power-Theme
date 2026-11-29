@@ -10,6 +10,9 @@ TradingView has no "pending acquisition" flag, so the screener builder detects t
      all moved <= POST_MAX_MOVE and the whole stretch stayed within POST_MAX_BAND.
   2. NEWS (Google News RSS): a recent headline for the company says it is "to be acquired" / "take-private" / "per
      share in cash" ... A quiet gap-up after earnings has no such headline, so it is not flagged. ALL-STOCK mergers are not flagged either.
+  1b. SECOND PATH (2026-11-29, INSM / BILL): a leak day and then the announcement split the jump, so no single day reaches 15 %.  A stock that rose
+     >= 12 % inside 15 sessions (with one >= 7 % day) and has then traded very tightly for 2+ sessions is flagged when at least two headlines report
+     a DEFINITIVE agreement to buy it (not "weighs / nears / in talks").
   3. PERSISTENCE: once flagged, a stock stays flagged (the 14-30 day windows above roll off) until it makes a >= 5 %
      one-day move - a broken deal or a rival bid - or leaves the screener. The caller carries the flag between runs.
   4. SEEDS: MANUAL_DEALS covers deals the pattern cannot see yet (announced yesterday) or news that failed to load. A
@@ -46,6 +49,18 @@ POST_MAX_BAND = 0.06     # max close / min close since the jump
 BREAK_MOVE_PCT = 5.0     # a persisted flag is dropped on a one-day move this big
 MIN_PINNED_SESSIONS = 3  # quiet sessions needed AFTER the jump before a new auto flag (ZS was flagged after 1, then kept moving)
 
+# second path: split jump (rumour day + announcement day), confirmed by definitive-agreement headlines
+RECENT_MIN_SESSIONS = 2
+TIGHT_MAX_MOVE = 0.015
+TIGHT_MAX_BAND = 0.035
+RUNUP_WINDOW = 15
+RUNUP_MIN = 0.12
+GAP_MIN = 0.07
+MIN_DEFINITIVE_HEADLINES = 2
+SETTLED_SESSIONS = 10    # ... or: this long very tight after any >= SETTLED_GAP day in the lookback (MG settled onto its offer after other moves)
+SETTLED_GAP = 0.10
+NEWS_WINDOW = "180d"     # deals stay pending for months; with 45d, ARX / BWIN / BOW / DSGR / DV had no headline left (2026-11-29)
+
 # Target-side wording only ("to acquire X" would also match the BUYER, so it is deliberately absent).
 _DEAL_RE = re.compile(
     r"to be (?:acquired|bought|purchased|taken private)|agrees? to be acquired|agreed to be acquired|"
@@ -67,7 +82,7 @@ def cash_deal_from_headlines(deal_titles: list[str], stock_titles: list[str], co
     plain = lambda t: re.sub("[‐-―]", "-", t)          # headlines often use non-breaking / en dashes ("all‑stock")
     deal_titles, stock_titles = [plain(t) for t in deal_titles], [plain(t) for t in stock_titles]
     mine = [t for t in deal_titles if w in t.lower()]
-    if not any(_DEAL_RE.search(t) for t in mine):
+    if not any(_DEAL_RE.search(t) or _as_target_re(w).search(t) for t in mine):
         return False
     everything = mine + [t for t in stock_titles if w in t.lower()]
     all_stock = sum(1 for t in everything if _STOCK_DEAL_RE.search(t)) >= 2 and not any(_CASH_TERM_RE.search(t) for t in everything)
@@ -97,14 +112,78 @@ def jump_then_pinned(closes: list[float]) -> Optional[dict]:
     return {"jump_pct": round(rets[jump_idx - 1] * 100, 1), "sessions_after": len(post) - 1}
 
 
+def run_then_pinned(closes: list[float]) -> Optional[dict]:
+    """The second price pattern: a very tight tail (>= RECENT_MIN_SESSIONS) reached by a run of >= RUNUP_MIN within RUNUP_WINDOW sessions that holds
+    at least one >= GAP_MIN day. Returns {"runup_pct", "sessions_after"} or None. Pure function (tested)."""
+    c = [float(x) for x in closes if x is not None and float(x) > 0]
+    if len(c) < 6:
+        return None
+    start = len(c) - 1                                        # first index of the tight tail
+    while start > 0 and abs(c[start] / c[start - 1] - 1) <= TIGHT_MAX_MOVE and max(c[start - 1:]) / min(c[start - 1:]) - 1 <= TIGHT_MAX_BAND:
+        start -= 1
+    sessions = len(c) - 1 - start
+    if sessions < RECENT_MIN_SESSIONS or start == 0:
+        return None
+    window = c[max(0, start - RUNUP_WINDOW):start + 1]
+    runup = c[start] / min(window) - 1
+    gap = max(window[i] / window[i - 1] - 1 for i in range(1, len(window)))
+    if runup < RUNUP_MIN or gap < GAP_MIN:
+        return None
+    return {"runup_pct": round(runup * 100, 1), "sessions_after": sessions}
+
+
+def settled_after_gap(closes: list[float]) -> Optional[dict]:
+    """The third price pattern: the last SETTLED_SESSIONS sessions are very tight and some day in the lookback gapped >= SETTLED_GAP.  Unlike the other
+    two it allows ordinary moves in between.  Pure function (tested)."""
+    c = [float(x) for x in closes if x is not None and float(x) > 0]
+    if len(c) < SETTLED_SESSIONS + 2:
+        return None
+    tail = c[-(SETTLED_SESSIONS + 1):]
+    if max(abs(tail[i] / tail[i - 1] - 1) for i in range(1, len(tail))) > TIGHT_MAX_MOVE or max(tail) / min(tail) - 1 > TIGHT_MAX_BAND:
+        return None
+    gap = max(c[i] / c[i - 1] - 1 for i in range(max(1, len(c) - JUMP_LOOKBACK), len(c)))
+    return {"gap_pct": round(gap * 100, 1), "sessions_after": SETTLED_SESSIONS} if gap >= SETTLED_GAP else None
+
+
+# Wording that only appears once a deal is agreed; headlines that hedge ("weighs", "nears", "in talks") do not count.
+_DEFINITIVE_RE = re.compile(
+    r"to be (?:acquired|bought|taken private)|agree(?:s|d)? to be (?:acquired|bought)|to take [^|]{0,40}?private\b|to go(?:ing)? private|"
+    r"definitive (?:merger )?agreement|per share in cash|in cash per share|all[- ]cash (?:deal|offer|transaction|acquisition)|"
+    r"take[- ]private (?:deal )?of|\$[\d.]+ ?(?:billion|bn|million) (?:take[- ]private|buyout)", re.IGNORECASE)
+_RUMOUR_RE = re.compile(r"\b(?:weigh(?:s|ing)?|eye(?:s|ing)?|near(?:s|ing)?|in talks|talks to|explor(?:es|ing)|consider(?:s|ing)|reportedly|sources|"
+                        r"may|might|could|rumou?r(?:s|ed)?|potential|possible|approach(?:es|ed)?|interest|closes in)\b", re.IGNORECASE)
+
+
+def _as_target_re(company_word: str) -> "re.Pattern":
+    """Headlines that name the company as the thing being bought ("Sanofi agrees to acquire Insmed ..."), never as the buyer."""
+    word = re.escape(company_word.lower())
+    return re.compile(rf"(?:agree(?:s|d)? to (?:acquire|buy)|agreement to (?:acquire|buy))\s+(?:\w+ )?{word}\b|"
+                      rf"(?:to (?:acquire|buy)|acquisition of|takeover of)\s+(?:drugmaker |fintech |insurer |rival )?{word}\b[^|]*?(?:\$[\d.]+|all[- ]cash)",
+                      re.IGNORECASE)
+
+
+def definitive_cash_deal(titles: list[str], stock_titles: list[str], company_word: str, min_count: int = MIN_DEFINITIVE_HEADLINES) -> bool:
+    """Pure (tested). At least `min_count` different headlines say the company IS being bought (as the target), and it is not clearly all-stock."""
+    plain = lambda t: re.sub("[\u2010-\u2015]", "-", t)
+    word = re.escape(company_word.lower())
+    as_target = _as_target_re(company_word)
+    named = {plain(t) for t in titles if re.search(rf"\b{word}\b", t, re.IGNORECASE)}
+    firm = [t for t in named if not _RUMOUR_RE.search(t) and (_DEFINITIVE_RE.search(t) or as_target.search(t))]
+    if len(firm) < min_count:
+        return False
+    everything = list(named) + [plain(t) for t in stock_titles if re.search(rf"\b{word}\b", t, re.IGNORECASE)]
+    all_stock = sum(1 for t in everything if _STOCK_DEAL_RE.search(t)) >= 2 and not any(_CASH_TERM_RE.search(t) for t in everything)
+    return not all_stock
+
+
 def _search_name(company: str) -> str:
     """'Silence Therapeutics Plc - ADR' -> 'Silence Therapeutics'; 'Pacira BioSciences, Inc.' -> 'Pacira BioSciences'."""
     name = (company or "").split(" - ")[0]
-    return re.sub(r"\b(?:inc|corp|corporation|co|company|ltd|plc|holdings|n\.?v|s\.?a|ag|class [a-z])\b\.?,?|\ba/s\b", "", name, flags=re.I).strip(" ,.")
+    return re.sub(r"\b(?:inc|incorporated|corp|corporation|co|company|ltd|plc|holdings|n\.?v|s\.?a|ag|class [a-z])\b\.?,?|\ba/s\b", "", name, flags=re.I).strip(" ,.")
 
 
-def has_deal_headline(company: str, timeout: int = 10) -> Optional[bool]:
-    """True/False = headline found / not found; None = could not check (network error)."""
+def has_deal_headline(company: str, timeout: int = 10, definitive: bool = False) -> Optional[bool]:
+    """True/False = headline found / not found; None = could not check (network error).  definitive=True applies the stricter second-path test."""
     try:
         import requests
         from urllib.parse import quote
@@ -113,7 +192,7 @@ def has_deal_headline(company: str, timeout: int = 10) -> Optional[bool]:
         if not name:
             return None
         def search(terms: str) -> Optional[list[str]]:
-            q = quote(f'"{name}" {terms} when:45d')
+            q = quote(f'"{name}" {terms} when:{NEWS_WINDOW}')
             r = requests.get(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en", timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
             if r.status_code != 200:
                 return None
@@ -123,12 +202,13 @@ def has_deal_headline(company: str, timeout: int = 10) -> Optional[bool]:
         if titles is None:
             return None
         first = name.split()[0].lower()
-        if not cash_deal_from_headlines(titles, [], first):
+        judge = definitive_cash_deal if definitive else cash_deal_from_headlines
+        if not judge(titles, [], first):
             return False
         stock_titles = search('"all-stock" OR "stock deal" OR "stock swap"')      # only asked when a takeover headline was found
         if stock_titles is None:
             return None
-        return cash_deal_from_headlines(titles, stock_titles, first)
+        return judge(titles, stock_titles, first)
     except Exception as e:                                    # noqa: BLE001 — best effort
         logger.warning("deal headline check failed for %s: %s", company, e)
         return None
@@ -142,7 +222,7 @@ def _candidates(stocks: list[dict], everything: bool = False) -> list[dict]:
     out = []
     for s in stocks:
         big = max(s.get("perf_1w") or 0, s.get("perf_1m") or 0, s.get("perf_3m") or 0, s.get("perf_6m") or 0)
-        if big >= 15 and abs(s.get("perf_1d") or 0) <= 2.5:
+        if big >= RUNUP_MIN * 100 and abs(s.get("perf_1d") or 0) <= 2.5:
             out.append(s)
     return out
 
@@ -228,11 +308,19 @@ def update_registry(stocks: list[dict], reg: dict, today: Optional[str] = None, 
     if cands:
         closes = _download_closes([s["ticker"] for s in cands])
         for s in cands:
-            hit = jump_then_pinned(closes.get(s["ticker"], []))
+            series = closes.get(s["ticker"], [])
+            note = None
+            hit = jump_then_pinned(series)
             if hit and hit["sessions_after"] >= MIN_PINNED_SESSIONS and has_deal_headline(s.get("company", "")) is True:
-                deals[s["ticker"]] = {
-                    "note": f"Pending cash deal (auto-detected: +{hit['jump_pct']}% jump, flat for {hit['sessions_after']} sessions, deal headline)",
-                    "since": today, "source": "auto"}
+                note = f"Pending cash deal (auto-detected: +{hit['jump_pct']}% jump, flat for {hit['sessions_after']} sessions, deal headline)"
+            else:
+                run, settled = run_then_pinned(series), settled_after_gap(series)
+                if (run or settled) and has_deal_headline(s.get("company", ""), definitive=True) is True:
+                    shape = (f"+{run['runup_pct']}% run-up, pinned for {run['sessions_after']} sessions" if run
+                             else f"+{settled['gap_pct']}% gap, flat for the last {settled['sessions_after']} sessions")
+                    note = f"Pending cash deal (auto-detected: {shape}, agreement headlines)"
+            if note:
+                deals[s["ticker"]] = {"note": note, "since": today, "source": "auto"}
                 cleared.discard(s["ticker"])
                 logger.info("Pending deal detected: %s", s["ticker"])
 

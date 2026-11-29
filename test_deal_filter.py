@@ -2,8 +2,9 @@
 import json
 
 import deal_filter
-from deal_filter import (_DEAL_RE, _candidates, _search_name, cash_deal_from_headlines, drop_pending, hide_pending_in, jump_then_pinned,
-                         load_registry, pending_deal_tickers, save_registry, update_registry)
+from deal_filter import (_DEAL_RE, _candidates, _search_name, cash_deal_from_headlines, definitive_cash_deal, drop_pending, hide_pending_in,
+                         jump_then_pinned, load_registry, pending_deal_tickers, run_then_pinned, save_registry, settled_after_gap,
+                         update_registry)
 
 
 def _base(n=30):
@@ -116,9 +117,71 @@ def test_all_stock_merger_is_not_a_pinned_cash_deal():
 def test_new_flag_needs_several_quiet_sessions(monkeypatch):
     b = _base()
     jump = b[-1] * 1.2
-    monkeypatch.setattr(deal_filter, "has_deal_headline", lambda company: True)
+    monkeypatch.setattr(deal_filter, "has_deal_headline", lambda company, definitive=False: True)
     for after, flagged in ((1, False), (3, True)):
         closes = b + [jump] + [jump * 1.001] * after
         monkeypatch.setattr(deal_filter, "_download_closes", lambda tickers, c=closes: {t: c for t in tickers})
         r = update_registry([_row("NEW", perf_1m=20)], _reg(cleared=["BRZE", "ADT"]), today="2026-11-24")
         assert ("NEW" in r["deals"]) is flagged
+
+
+# Real closes up to 2026-11-27: INSM (rumour +20.6 %, agreement +14.1 %, 2 quiet sessions) and BILL (leak +12.6 %, then 4 quiet sessions).
+INSM = [116.1, 119.49, 120.75, 118.07, 121.16, 122.88, 121.86, 119.8, 144.46, 141.33, 149.09, 170.15, 170.31, 170.44]
+BILL = [53.81, 53.74, 54.43, 54.0, 54.48, 57.63, 64.88, 66.01, 64.08, 61.44, 61.61, 61.45, 61.55, 61.73]
+
+
+def test_split_jump_deals_are_seen_by_the_second_pattern():
+    assert jump_then_pinned(INSM) is None and jump_then_pinned(BILL) is None
+    assert run_then_pinned(INSM)["sessions_after"] == 2
+    assert run_then_pinned(BILL)["sessions_after"] == 4
+
+
+def test_second_pattern_needs_a_gap_a_run_and_a_tight_tail():
+    b = _base()
+    assert run_then_pinned(b) is None                                                     # no gap day
+    assert run_then_pinned(b + [b[-1] * 1.2, b[-1] * 1.2 * 1.001]) is None                # only 1 quiet session
+    assert run_then_pinned(b + [b[-1] * 1.2, b[-1] * 1.23, b[-1] * 1.19]) is None         # still moving
+    slow = [10 * 1.03 ** i for i in range(20)]
+    assert run_then_pinned(slow + [slow[-1]] * 3) is None                                 # big run but never a 7 % day
+    assert run_then_pinned([1, 2, 3]) is None
+
+
+def test_definitive_headlines_not_rumours():
+    insm = ["INSM: Insmed agrees to be acquired by Sanofi for $175 per share in cash", "Sanofi agrees to acquire Insmed in biggest pharma deal since 2023",
+            "Sanofi weighs takeover of US drugmaker Insmed, Bloomberg News reports"]
+    assert definitive_cash_deal(insm, [], "insmed") is True
+    assert definitive_cash_deal(insm[:1], [], "insmed") is False                          # one headline is not enough
+    assert definitive_cash_deal(["TPG nears take-private deal for payments group Bill Holdings", "TPG closes in on Bill Holdings buyout - report",
+                                 "TPG Eyes Take-Private Deal for BILL Holdings Within Days"], [], "bill") is False
+    assert definitive_cash_deal(["TPG to take BILL Holdings private in $6 billion deal", "BILL Agrees to be Acquired by TPG in Partnership with Corpay"], [], "bill") is True
+    assert definitive_cash_deal(["Salesforce agrees to acquire Braze", "Salesforce to acquire Braze for $5.7 billion"], [], "salesforce") is False   # the buyer
+    assert definitive_cash_deal(["Senate defense bill questions acquisition strategy", "House Spending Bill Challenges Merger"], [], "bill") is False
+    allstock = ["Zscaler to be acquired by CrowdStrike in all-stock deal", "Zscaler agrees to be acquired in $44B stock swap"]
+    assert definitive_cash_deal(allstock, [], "zscaler") is False
+
+
+def test_registry_flags_a_split_jump_deal_only_with_agreement_headlines(monkeypatch):
+    monkeypatch.setattr(deal_filter, "_download_closes", lambda tickers: {t: INSM for t in tickers})
+    for firm, flagged in ((False, False), (True, True)):
+        monkeypatch.setattr(deal_filter, "has_deal_headline", lambda company, definitive=False, f=firm: f if definitive else True)
+        r = update_registry([_row("INSM", perf_1m=80)], _reg(cleared=["BRZE", "ADT"]), today="2026-11-29")
+        assert ("INSM" in r["deals"]) is flagged
+
+
+def test_named_as_target_wording():
+    gfr = ["Strathcona Resources Ltd. Announces Agreement to Acquire Greenfire Resources Ltd.", "Strathcona to Acquire Greenfire in all-cash transaction worth $2.0 billion"]
+    assert cash_deal_from_headlines(gfr, [], "greenfire") is True and definitive_cash_deal(gfr, [], "greenfire") is True
+    assert definitive_cash_deal(gfr, [], "strathcona") is False                           # the buyer
+    assert cash_deal_from_headlines(["Salesforce to acquire Braze"], [], "salesforce") is False
+
+
+def test_settled_after_a_gap_allows_moves_in_between():
+    b = _base()
+    gap = b[-1] * 1.18
+    wobble = [gap * 0.94, gap * 1.0, gap * 1.07]                                          # ordinary moves after the gap
+    flat = [wobble[-1] * (1.001 if i % 2 else 1.0) for i in range(11)]
+    c = b + [gap] + wobble + flat
+    assert jump_then_pinned(c) is None
+    assert settled_after_gap(c)["gap_pct"] == 18.0
+    assert settled_after_gap(c[:-6]) is None                                              # not tight for long enough
+    assert settled_after_gap(_base(40)) is None                                           # tight but never gapped

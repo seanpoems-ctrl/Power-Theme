@@ -23,6 +23,7 @@ import { fetchFinnhubQuote } from "./finnhubQuote";
 import { BREADTH_PHASES, computeBreadthCycle, breadthDivergence, useBreadthCycle, loadBreadthCycle, addConfirmedPhase, rowsFromLongHistory, loadRegimeCalendar, regimeBefore } from "./breadthCycle";
 import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
+import { loadPendingDeals, withoutDeals, dropDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
 
 // ── Language context (ZH / EN toggle) ────────────────────────────────────────
@@ -6363,7 +6364,7 @@ const NewsHubTab = ({ newsData, embedded = false }) => {
         const gapperResponse = await fetch(`${process.env.PUBLIC_URL}/gapper_data.json?v=${Date.now()}`);
         if (gapperResponse.ok) {
           const gapperData = await gapperResponse.json();
-          setGappers(gapperData);
+          setGappers(stripList(gapperData, await loadPendingDeals(), "gappers"));
         }
 
         // Load today's earnings from manifest
@@ -7882,9 +7883,8 @@ const BreadthStockScreener = ({ data, compact = false }) => {
 
   // Load screener_stocks.json — independent TradingView universe
   useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/screener_stocks.json?v=${Date.now()}`)
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d?.stocks) setRawStocks(d.stocks); })
+    Promise.all([fetch(`${process.env.PUBLIC_URL}/screener_stocks.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()])
+      .then(([d, deals]) => { if (d?.stocks) setRawStocks(d.stocks.map(s => (!s.pending_deal && isDeal(deals, s.ticker) ? { ...s, pending_deal: true } : s))); })
       .catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -9280,8 +9280,8 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
   useEffect(() => {
     const load = () => {
       setLoading(true);
-      fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
-        .then(r => r.ok ? r.json() : null)
+      withoutDeals(fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
+        .then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "gappers"))
         .then(d => { if (d) setGapperData(d); setLoading(false); })
         .catch(() => setLoading(false));
     };
@@ -11347,8 +11347,8 @@ const MomentumCockpit = () => {
   // Gapper data — poll every 5 min (matches scanner schedule)
   useEffect(() => {
     const fetchGapper = () => {
-      fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
-        .then(r => r.ok ? r.json() : null)
+      withoutDeals(fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
+        .then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "gappers"))
         .then(d => { setGapperData(d); setLoading(false); })
         .catch(() => setLoading(false));
     };
@@ -14432,24 +14432,24 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
   const [screenerStocks, setScreenerStocks] = React.useState([]);
 
   React.useEffect(() => {
-    fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
-      .then(r => r.ok ? r.json() : null)
+    withoutDeals(fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "gappers"))
       .then(d => { if (d) setGapperData(d); })
       .catch(() => {});
     fetch(process.env.PUBLIC_URL + "/etf_rs.json?v=" + Date.now())
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setEtfRsData(d); })
       .catch(() => {});
-    fetch(process.env.PUBLIC_URL + "/focus_list.json?v=" + Date.now())
-      .then(r => r.ok ? r.json() : null)
+    withoutDeals(fetch(process.env.PUBLIC_URL + "/focus_list.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : null), stripFocus)
       .then(d => { if (d) setFocusListData(d); })
       .catch(() => {});
     fetch(process.env.PUBLIC_URL + "/inverse_arsenal.json?v=" + Date.now())
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setArsenalData(d); })
       .catch(() => {});
-    fetch(process.env.PUBLIC_URL + "/screener_stocks.json?v=" + Date.now())
-      .then(r => r.ok ? r.json() : null)
+    withoutDeals(fetch(process.env.PUBLIC_URL + "/screener_stocks.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : null), stripList)
       .then(d => { if (d?.stocks) setScreenerStocks(d.stocks); })
       .catch(() => {});
   }, []);
@@ -15953,7 +15953,8 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
   const [copied, setCopied] = React.useState(false);
   const [guideOpen, setGuideOpen] = React.useState(false);
   React.useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/pullback_watchlist.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => { if (d?.rows) setFile(d); }).catch(() => {});
+    withoutDeals(fetch(`${process.env.PUBLIC_URL}/pullback_watchlist.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "rows"))
+      .then(d => { if (d?.rows) setFile(d); }).catch(() => {});
   }, []);
   const set = (k, v) => setCrit(c => ({ ...c, [k]: v }));
   const num = (k, v) => set(k, Number.isFinite(v) ? v : 0);
@@ -16116,7 +16117,7 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
 // here in the browser, so the gap file only stores what is specific to the gap. 6M / 1Y / YTD are left out on purpose.
 let _earnGapsP = null;
 const loadEarningsGaps = () => {
-  if (!_earnGapsP) _earnGapsP = fetch(`${process.env.PUBLIC_URL}/earnings_gaps.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => d?.seasons ? d : null).catch(() => null);
+  if (!_earnGapsP) _earnGapsP = withoutDeals(fetch(`${process.env.PUBLIC_URL}/earnings_gaps.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => d?.seasons ? d : null), stripEarningsGaps).catch(() => null);
   return _earnGapsP;
 };
 const EARN_GAP_DEFAULTS = { gap: 5, dv: 20, adr: 4 };   // = the Theme Leaderboard Highest-ADR defaults (ADR >= 4 %, $ vol >= $20M)
@@ -16557,11 +16558,11 @@ const LevEtfTag = ({ ticker, etf = null, plain = false }) => {
 let _industryStocksP = null;
 const loadIndustryStocks = () => {
   if (!_industryStocksP) {
-    _industryStocksP = fetch(`${process.env.PUBLIC_URL}/industry_stocks.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => {
+    _industryStocksP = Promise.all([fetch(`${process.env.PUBLIC_URL}/industry_stocks.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()]).then(([d, deals]) => {
       if (!d?.industries) return null;
       const byTicker = {};
       for (const [industry, rows] of Object.entries(d.industries)) for (const r of rows) byTicker[r.t] ||= { ...r, industry };
-      return { byIndustry: d.industries, byTicker };
+      return { byIndustry: dropFromGroups(d.industries, deals, r => r.t), byTicker };
     }).catch(() => null);
   }
   return _industryStocksP;
@@ -16571,7 +16572,7 @@ const loadIndustryStocks = () => {
 // line; Yahoo's stored holdings are only the top ~10. { etfs: { XHB: [{t, n, wt, p, i, d, w, m, ext, dv, adr, cap, ind}, …] } }
 let _spdrHoldingsP = null;
 const loadSpdrHoldings = () => {
-  if (!_spdrHoldingsP) _spdrHoldingsP = fetch(`${process.env.PUBLIC_URL}/spdr_holdings.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => d?.etfs || null).catch(() => null);
+  if (!_spdrHoldingsP) _spdrHoldingsP = fetch(`${process.env.PUBLIC_URL}/spdr_holdings.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(async d => d?.etfs ? dropFromGroups(d.etfs, await loadPendingDeals(), r => r.t) : null).catch(() => null);
   return _spdrHoldingsP;
 };
 
@@ -16894,14 +16895,14 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
   const [copied, setCopied]   = React.useState(null);
   React.useEffect(() => {
     const v = Date.now();
-    fetch(`${process.env.PUBLIC_URL}/leadership.json?v=${v}`).then(r => r.ok ? r.json() : null).then(d => { if (d?.leaders) setLatest(d); }).catch(() => {});
+    withoutDeals(fetch(`${process.env.PUBLIC_URL}/leadership.json?v=${v}`).then(r => r.ok ? r.json() : null), stripLeadership).then(d => { if (d?.leaders) setLatest(d); }).catch(() => {});
     fetch(`${process.env.PUBLIC_URL}/leadership_history.json?v=${v}`).then(r => r.ok ? r.json() : null).then(d => { if (d) setHistory(d); }).catch(() => {});
     fetch(`${process.env.PUBLIC_URL}/leadership_snapshots/index.json?v=${v}`).then(r => r.ok ? r.json() : null).then(d => { if (d?.dates) setDates([...d.dates].sort().reverse()); }).catch(() => {});
   }, []);
   React.useEffect(() => {
     if (!asOf) { setSnap(null); return; }
     let dead = false;
-    fetch(`${process.env.PUBLIC_URL}/leadership_snapshots/${asOf}.json`).then(r => r.ok ? r.json() : null).then(d => { if (!dead) setSnap(d); }).catch(() => {});
+    withoutDeals(fetch(`${process.env.PUBLIC_URL}/leadership_snapshots/${asOf}.json`).then(r => r.ok ? r.json() : null), stripLeadership).then(d => { if (!dead) setSnap(d); }).catch(() => {});
     return () => { dead = true; };
   }, [asOf]);
   // What the page shows: tonight's file, or a stored past day laid over its metadata.
@@ -17453,7 +17454,7 @@ const NelTable = ({ n, onRow, onMini }) => {
 // industry belongs to; contribution = weight × stock return, in points of the fund's own return (rows add up to roughly the fund's move).
 let _qqqContribP = null;
 const loadQqqContribution = () => {
-  if (!_qqqContribP) _qqqContribP = fetch(`${process.env.PUBLIC_URL}/qqq_contribution.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => d?.funds ? d : null).catch(() => null);
+  if (!_qqqContribP) _qqqContribP = withoutDeals(fetch(`${process.env.PUBLIC_URL}/qqq_contribution.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => d?.funds ? d : null), stripQqqMovers).catch(() => null);
   return _qqqContribP;
 };
 const QQQ_CONTRIB_WINDOWS = [["p1w", "1W", 2], ["p1m", "1M", 3], ["p3m", "3M", 4], ["pytd", "YTD", 5]];
@@ -18016,8 +18017,8 @@ const UniverseTab = ({ etfHoldings = {}, screenerMap = {}, etfRsData = null, onM
   const [showNew, setShowNew] = useState(false); // only new ETF entrants
 
   useEffect(() => {
-    fetch(process.env.PUBLIC_URL + "/universe.json?v=" + Date.now())
-      .then(r => r.ok ? r.json() : null)
+    withoutDeals(fetch(process.env.PUBLIC_URL + "/universe.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : null), stripList)
       .then(d => { if (d) setUData(d); setLoading(false); })
       .catch(() => setLoading(false));
   }, []);
@@ -18645,7 +18646,7 @@ export default function App() {
             for (const sub of (theme.subthemes || []))
               for (const stock of (sub.stocks || []))
                 if (stock.perf_1d == null) stock.perf_1d = stock.change_pct ?? null;
-          setData(json);
+          setData(stripThematic(json, await loadPendingDeals()));
         }
       } catch (err) { console.error("[ThematicScanner] fetch failed:", err); }
       setLoading(false);

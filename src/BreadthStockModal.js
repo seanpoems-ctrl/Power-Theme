@@ -12,6 +12,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PhoneViewportGuard } from "./phoneViewport";
 import { Check, Clipboard, ClipboardCheck, Copy, ExternalLink, Layers, LayoutList, Loader2, X } from "lucide-react";
+import { dropDeals, loadPendingDeals } from "./pendingDeals";
 import { adrDollarVol, fmtAdrDollarVol } from "./adrDollarVol";
 
 // ---------------------------------------------------------------------------
@@ -1219,7 +1220,7 @@ const BreadthStockModal = memo(function BreadthStockModal({ filter, filterLabel,
           : `HTTP ${res.status}`
       );
       const data = await res.json();
-      const raw = data.filters?.[filter] ?? [];
+      const raw = dropDeals(data.filters?.[filter] ?? [], await loadPendingDeals(), r => r.t);   // old snapshots too
       const approxMc = Array.isArray(data.approx) && data.approx.includes("mc");
       setArchiveRawCount(raw.length);
       setStocks(raw.map((st) => normalizeHistoricalStock(st, approxMc)));
@@ -1248,7 +1249,7 @@ const BreadthStockModal = memo(function BreadthStockModal({ filter, filterLabel,
           }
           setSpxData(data.spx_benchmarks ?? null);
         } else {
-          setStocks(liveStocks);
+          setStocks(dropDeals(liveStocks, await loadPendingDeals()));
           setSpxData(data.spx_benchmarks ?? null);
         }
       } else {

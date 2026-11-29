@@ -197,7 +197,7 @@ jobs:
           # Pullback Watchlist (Martin Luk method): reads focus_list.json, screener_stocks.json and leadership.json, so it runs after all three.
           timeout 300 python pullback_builder.py          || echo "pullback_builder.py failed (non-fatal)"
           # Industry Matrix "Intra" column: cap-weighted open->close per industry (needs stock_db.json + one TradingView call).
-          timeout 120 python industry_intraday_builder.py || echo "industry_intraday_builder.py failed (non-fatal)"
+          timeout 480 python industry_intraday_builder.py || echo "industry_intraday_builder.py failed (non-fatal)"
           # Breadth tab Stage Analysis: Weinstein stages for ~2,800 stocks from 3y of Yahoo daily closes (~2 min).
           timeout 600 python stage_analysis_builder.py    || echo "stage_analysis_builder.py failed (non-fatal)"
           timeout 180 python etf_stats_builder.py      || echo "etf_stats_builder.py failed (non-fatal)"

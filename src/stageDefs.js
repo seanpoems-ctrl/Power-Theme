@@ -1,4 +1,5 @@
 // Shared definitions + loaders for the Weinstein Stage Analysis feature (card in StageAnalysis.js, table in StageMovers.js, brief in App.js).
+import { dropDeals, isDeal, loadPendingDeals } from "./pendingDeals";
 
 // Stage colours follow the reference layout (grey / blue / amber / pink). S1 is deliberately neutral — it is the "base" stage — so it is always
 // identified by its label and legend, never by colour alone.
@@ -21,8 +22,13 @@ export const loadStageAnalysis = () => {
 let _stocksP = null;
 export const loadStageStocks = () => {
   if (!_stocksP) {
-    _stocksP = fetch(`${process.env.PUBLIC_URL}/stage_stocks.json?v=${Date.now()}`).then(r => (r.ok ? r.json() : null))
-      .then(d => (d?.stocks ? { asOf: d.as_of, rows: d.stocks.map(([t, n, sec, st, w, pv, px, d30, vx, dv, d10, bw, bvx, adr]) => ({ t, n, sec, st, w, pv, px, d30, vx, dv, d10, bw: bw ?? 0, bvx, adr: adr ?? null, adrDv: adr != null && dv != null ? adr * dv : null })) } : null))
+    _stocksP = Promise.all([fetch(`${process.env.PUBLIC_URL}/stage_stocks.json?v=${Date.now()}`).then(r => (r.ok ? r.json() : null)), loadPendingDeals()])
+      .then(([d, deals]) => {
+        if (!d?.stocks) return null;
+        const hidden = new Set(d.pending_deals_hidden || []);            // removed by the builder, plus any registered since
+        for (const row of d.stocks) if (isDeal(deals, row[0])) hidden.add(row[0]);
+        return { asOf: d.as_of, pending_deals_hidden: [...hidden].sort(), rows: dropDeals(d.stocks, deals, row => row[0]).map(([t, n, sec, st, w, pv, px, d30, vx, dv, d10, bw, bvx, adr]) => ({ t, n, sec, st, w, pv, px, d30, vx, dv, d10, bw: bw ?? 0, bvx, adr: adr ?? null, adrDv: adr != null && dv != null ? adr * dv : null })) };
+      })
       .catch(() => null);
   }
   return _stocksP;

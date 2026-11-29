@@ -121,6 +121,19 @@ def build() -> dict | None:
             "_lookup": {"generated_at": stamp, "date": now.strftime("%Y-%m-%d"), "s": lookup}}
 
 
+def check_deals(industries: dict) -> None:
+    """Pending-cash-deal detection over EVERY stock in the industry file (the other builders only see their own pools), so a small takeover target is
+    registered too.  Updates public/pending_deals.json; the page does the hiding.  Best effort: it runs after the files are written and never raises."""
+    try:
+        from deal_filter import hide_pending_in
+        rows = {r["t"]: {"ticker": r["t"], "company": r.get("n") or r["t"], "perf_1d": r.get("d"), "perf_1w": r.get("w"), "perf_1m": r.get("m"),
+                         "perf_3m": r.get("m3"), "perf_6m": r.get("m6")} for group in industries.values() for r in group}
+        _, hidden = hide_pending_in(list(rows.values()), widen=True)
+        logger.info("Pending cash deals among %d stocks: %d", len(rows), len(hidden))
+    except Exception as e:                                   # noqa: BLE001
+        logger.warning("pending-deal check failed (non-fatal): %s", e)
+
+
 def main() -> None:
     import sys
     lookup_only = "--lookup-only" in sys.argv      # refresh just stock_lookup.json (leaves the nightly industry files alone)
@@ -144,6 +157,7 @@ def main() -> None:
     top = sorted(payload["values"].items(), key=lambda kv: -kv[1]["intra"])
     print("best :", [(k, v["intra"], v["n"]) for k, v in top[:4]])
     print("worst:", [(k, v["intra"], v["n"]) for k, v in top[-4:]])
+    check_deals(stocks_payload["industries"])
 
 
 if __name__ == "__main__":
