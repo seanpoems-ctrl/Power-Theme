@@ -3,8 +3,13 @@ import sys; sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Window
 """
 breadth_stocks_builder.py — Pre-generate stock lists for all breadth filters.
 
-Fetches Finviz screener for each filter, computes 14-day ADR% via yfinance,
-and writes one JSON file per filter to public/breadth_stocks_{filter}.json.
+The stock universe comes from TradingView (one screener call); every period is then computed from Yahoo daily bars with the scanners' own definitions —
+today's change (4% lists), quarter-to-date (25% quarter), month-to-date (25% / 50% month), 34 trading days (13% lists) — and the lists keep only stocks with
+price >= $5, market cap >= $1B, 20-day average dollar volume >= $50M and 14-day ADR >= 3%.  One JSON file per filter: public/breadth_stocks_{filter}.json.
+
+(Until 2026-11-29 the lists came from Finviz's screener, with a TradingView fallback.  Finviz's re-platformed screener ignores 9 of the 10 filters used here,
+so every list was running on the fallback, which substituted trailing 1-month / 3-month returns for month-to-date, quarter-to-date and 34 days: e.g. on
+2026-11-27 "Up 13% in 34 days" showed 146 stocks while 36 qualifying ones were missing.)
 
 Run:
     python breadth_stocks_builder.py
@@ -26,10 +31,8 @@ from pathlib import Path
 from time import monotonic
 from typing import Any
 
-import httpx
 import pandas as pd
 import yfinance as yf
-from bs4 import BeautifulSoup
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
@@ -39,21 +42,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 PUBLIC_DIR = Path(__file__).parent / "public"
-
-_BASE = "sh_avgvol_o100,sh_price_o5,cap_midover"
-
-FILTER_MAP: dict[str, tuple[str, bool]] = {
-    "up4":     (f"/screener.ashx?v=110&f={_BASE},ta_change_u4&o=-change",    False),
-    "dn4":     (f"/screener.ashx?v=110&f={_BASE},ta_change_d-4&o=change",    True),
-    "up25q":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_q25o&o=-perf13w",  False),
-    "dn25q":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_q-25u&o=perf13w",  True),
-    "up25m":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_m25o&o=-perf4w",   False),
-    "dn25m":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_m-25u&o=perf4w",   True),
-    "up50m":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_m50o&o=-perf4w",   False),
-    "dn50m":   (f"/screener.ashx?v=110&f={_BASE},ta_perf_m-50u&o=perf4w",   True),
-    "up13_34": (f"/screener.ashx?v=110&f={_BASE},ta_perf34d_13o&o=-perf",   False),
-    "dn13_34": (f"/screener.ashx?v=110&f={_BASE},ta_perf34d_-13u&o=perf",   True),
-}
 
 FILTER_LABELS: dict[str, str] = {
     "up4":     "Up 4%+ Today",
@@ -69,11 +57,11 @@ FILTER_LABELS: dict[str, str] = {
 }
 
 # ---------------------------------------------------------------------------
-# TradingView fallback — used when Finviz is rate-limited / returns too few stocks
+# TradingView APPROXIMATION — only used when Yahoo price history can't be read for most of the universe
 # ---------------------------------------------------------------------------
 
-# Minimum stocks a Finviz filter must return before we switch to the TV fallback.
-FINVIZ_FALLBACK_THRESHOLD = 5
+# Share of the candidate universe that must have computed returns before the exact lists are trusted.
+MIN_METRIC_COVERAGE = 0.70
 
 # Maps filter_key → (tv_field, threshold, direction)
 # "up"   = tv_field >= threshold
@@ -104,9 +92,9 @@ TV_FALLBACK_SORT: dict[str, tuple[str, bool]] = {
     "dn13_34": ("Perf.1M", True),
 }
 
-FINVIZ_BASE = "https://finviz.com"
-MAX_PAGES = 25
 MIN_CAP_B = 1.0
+MIN_PRICE = 5.0
+POOL_MIN_DOLLAR_VOL = 30_000_000    # loose TradingView pre-filter (10d average); the exact $50M rule uses the 20-day average from Yahoo bars
 MIN_DOLLAR_VOL = 50_000_000   # $50M average daily dollar volume
 MIN_ADR_PCT    = 3.0          # 3% average daily range
 YFINANCE_BATCH = 200
@@ -125,10 +113,7 @@ SORT_FIELD_MAP: dict[str, str] = {
     "dn13_34": "perf_34d",
 }
 
-# Server-side threshold: drop stocks where the yfinance-computed perf field
-# doesn't actually meet the scanner's stated minimum.  Finviz's own filters
-# can return borderline stocks that are slightly below the threshold once
-# yfinance recalculates using exact calendar periods.
+# Each scanner's rule: the computed field must reach the threshold (stocks whose value can't be computed are left out).
 # Positive value → field must be >= threshold; negative → must be <= threshold.
 PERF_THRESHOLD_MAP: dict[str, tuple[str, float]] = {
     "up4":      ("change_pct", 4),
@@ -143,64 +128,9 @@ PERF_THRESHOLD_MAP: dict[str, tuple[str, float]] = {
     "dn13_34":  ("perf_34d",  -13),
 }
 
-BROWSER_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Cache-Control": "no-cache",
-    "Referer": "https://finviz.com/",
-}
-
 # ---------------------------------------------------------------------------
 # Parsing helpers
 # ---------------------------------------------------------------------------
-
-def _parse_cap_b(raw: str) -> float | None:
-    s = raw.strip().replace(",", "")
-    if not s or s == "-":
-        return None
-    try:
-        if s.endswith("T"): return float(s[:-1]) * 1000
-        if s.endswith("B"): return float(s[:-1])
-        if s.endswith("M"): return float(s[:-1]) / 1000
-        if s.endswith("K"): return float(s[:-1]) / 1_000_000
-        return float(s) / 1e9
-    except ValueError:
-        return None
-
-
-def _parse_pct(raw: str) -> float | None:
-    t = raw.strip().lstrip("+").replace("%", "")
-    if not t or t == "-":
-        return None
-    try:
-        return float(t)
-    except ValueError:
-        return None
-
-
-def _parse_price(raw: str) -> float | None:
-    t = raw.strip().replace(",", "")
-    if not t or t == "-":
-        return None
-    try:
-        return float(t)
-    except ValueError:
-        return None
-
-
-def _parse_vol(raw: str) -> int | None:
-    t = raw.strip().replace(",", "")
-    if not t or t == "-":
-        return None
-    try:
-        return int(float(t))
-    except ValueError:
-        return None
-
 
 def _fmt_dollar_vol(price: float, vol: int) -> str:
     dv = price * vol
@@ -208,33 +138,6 @@ def _fmt_dollar_vol(price: float, vol: int) -> str:
     if dv >= 1e6: return f"${dv/1e6:.1f}M"
     if dv >= 1e3: return f"${dv/1e3:.0f}K"
     return f"${dv:.0f}"
-
-
-def _parse_rows(html: str) -> list[dict]:
-    """Parse Finviz v=111 overview screener HTML into raw row dicts."""
-    soup = BeautifulSoup(html, "html.parser")
-    rows = []
-    for tr in soup.find_all("tr"):
-        # Use recursive=False to avoid nested-table column shift
-        tds = tr.find_all("td", recursive=False)
-        if len(tds) < 11:
-            continue
-        link = tds[1].find("a", href=lambda h: h and "quote?t=" in h)
-        if not link:
-            continue
-        sym = link["href"].split("t=")[-1].split("&")[0].strip().upper()
-        if not sym or not (1 <= len(sym) <= 8):
-            continue
-        rows.append({
-            "ticker":   sym,
-            "company":  tds[2].get_text(strip=True),
-            "industry": tds[4].get_text(strip=True),
-            "cap_raw":  tds[6].get_text(strip=True),
-            "price_raw":tds[8].get_text(strip=True),
-            "chg_raw":  tds[9].get_text(strip=True),
-            "vol_raw":  tds[10].get_text(strip=True),
-        })
-    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -461,157 +364,68 @@ def _fetch_spx_benchmarks() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Finviz fetcher (async with 429 backoff)
+# Exact scanner lists (TradingView universe + Yahoo daily bars)
 # ---------------------------------------------------------------------------
 
-async def _fetch_page(client: httpx.AsyncClient, path: str, retries: int = 3) -> str:
-    url = f"{FINVIZ_BASE}{path}"
-    for attempt in range(retries):
-        try:
-            r = await client.get(url)
-            if r.status_code == 429:
-                wait = 2.0 * (attempt + 1)
-                logger.warning("429 on %s — sleeping %.0fs", url, wait)
-                await asyncio.sleep(wait)
-                continue
-            r.raise_for_status()
-            return r.text
-        except Exception as exc:
-            if attempt < retries - 1:
-                await asyncio.sleep(1.5 * (attempt + 1))
-            else:
-                raise RuntimeError(f"Fetch failed after {retries} tries: {exc}")
-    return ""
+def _candidate_pool(df: "pd.DataFrame") -> "pd.DataFrame":
+    """Liquid common stocks / ADRs from the TradingView frame that could pass any list: price, market cap and a loose dollar-volume floor."""
+    d = df.dropna(subset=["name", "close", "change", "market_cap_basic", "average_volume_10d_calc"])
+    d = d[(d["close"] >= MIN_PRICE) & (d["market_cap_basic"] >= MIN_CAP_B * 1e9) & (d["close"] * d["average_volume_10d_calc"] >= POOL_MIN_DOLLAR_VOL)]
+    return d.drop_duplicates(subset=["name"])
 
 
-async def _fetch_filter(filter_key: str, rs_lookup: dict[str, int] | None = None) -> dict[str, Any]:
-    path, sort_asc = FILTER_MAP[filter_key]
-    label = FILTER_LABELS[filter_key]
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+def _pool_metrics(pool: "pd.DataFrame") -> dict[str, dict]:
+    """yfinance metrics keyed by the TradingView ticker (Yahoo spells class shares with a dash: BRK.B -> BRK-B)."""
+    names = [str(n) for n in pool["name"]]
+    to_yahoo = {n: n.replace(".", "-") for n in names}
+    got = _compute_yf_metrics(list(to_yahoo.values()))
+    return {n: got.get(y, {}) for n, y in to_yahoo.items()}
 
-    qualifying: list[dict] = []
-    seen: set[str] = set()
 
-    async with httpx.AsyncClient(
-        timeout=30.0, headers=BROWSER_HEADERS, follow_redirects=True
-    ) as client:
-        for page in range(MAX_PAGES):
-            page_path = f"{path}&r={1 + page * 20}"
-            try:
-                html = await _fetch_page(client, page_path)
-            except Exception as exc:
-                logger.warning("[%s] page %d failed: %s", filter_key, page + 1, exc)
-                break
-
-            raw = _parse_rows(html)
-            if not raw:
-                break
-
-            for row in raw:
-                tkr = row["ticker"]
-                if tkr in seen:
-                    continue
-                seen.add(tkr)
-
-                cap_b = _parse_cap_b(row["cap_raw"])
-                if cap_b is not None and cap_b < MIN_CAP_B:
-                    continue
-
-                price = _parse_price(row["price_raw"])
-                chg   = _parse_pct(row["chg_raw"])
-                vol   = _parse_vol(row["vol_raw"])
-
-                qualifying.append({
-                    "ticker":      tkr,
-                    "company":     row["company"],
-                    "industry":    row["industry"] or None,
-                    "market_cap_b": round(cap_b, 3) if cap_b is not None else None,
-                    "price":       price,
-                    "change_pct":  chg,
-                    "dollar_volume": _fmt_dollar_vol(price, vol) if price and vol else "—",
-                    "adr_pct":     None,
-                })
-
-            await asyncio.sleep(0.3)
-            if len(raw) < 20:
-                break
-
-    logger.info("[%s] fetched %d stocks before liquidity filter", filter_key, len(qualifying))
-
-    # Enrich with ADR% + performance metrics (sync in thread to avoid blocking event loop)
-    if qualifying:
-        tickers = [s["ticker"] for s in qualifying]
-        metrics = await asyncio.to_thread(_compute_yf_metrics, tickers)
-        for s in qualifying:
-            m = metrics.get(s["ticker"], {})
-            s["adr_pct"]    = m.get("adr_pct")
-            s["perf_1m"]    = m.get("perf_1m")
-            s["perf_3m"]    = m.get("perf_3m")
-            s["perf_34d"]   = m.get("perf_34d")
-            s["perf_qtd"]   = m.get("perf_qtd")
-            s["perf_mtd"]   = m.get("perf_mtd")
-            s["week52_high"]       = m.get("week52_high")
-            s["week52_low"]        = m.get("week52_low")
-            s["avg_dollar_volume"] = m.get("avg_dollar_volume")
-
-    # Liquidity filter: $50M avg daily dollar volume AND ADR >= 3%
-    def _parse_dv(v: str) -> float:
-        if not v or v == "—": return 0.0
-        v = str(v).replace("$", "").strip()
-        mult = {"K": 1e3, "M": 1e6, "B": 1e9}.get(v[-1].upper(), 1)
-        try: return float(v[:-1]) * mult if v[-1].upper() in "KMB" else float(v)
-        except: return 0.0
-
-    before = len(qualifying)
-    qualifying = [
-        s for s in qualifying
-        if _parse_dv(s.get("dollar_volume", "")) >= MIN_DOLLAR_VOL
-        and (s.get("adr_pct") or 0) >= MIN_ADR_PCT
-    ]
-    logger.info("[%s] %d → %d stocks after liquidity filter ($%.0fM, ADR>=%.1f%%)",
-                filter_key, before, len(qualifying), MIN_DOLLAR_VOL/1e6, MIN_ADR_PCT)
-
-    # Period-threshold filter: enforce the scanner's stated minimum using the
-    # yfinance-computed field.  Stocks where the field is None (yfinance failed)
-    # are kept so we don't silently discard data; only confirmed failures are dropped.
-    if filter_key in PERF_THRESHOLD_MAP:
-        perf_field, perf_min = PERF_THRESHOLD_MAP[filter_key]
-        before = len(qualifying)
-        if perf_min >= 0:
-            qualifying = [
-                s for s in qualifying
-                if s.get(perf_field) is None or s[perf_field] >= perf_min
-            ]
-        else:
-            qualifying = [
-                s for s in qualifying
-                if s.get(perf_field) is None or s[perf_field] <= perf_min
-            ]
-        logger.info("[%s] %d → %d stocks after period threshold (%s %s %.0f%%)",
-                    filter_key, before, len(qualifying), perf_field,
-                    ">=" if perf_min >= 0 else "<=", perf_min)
-
-    # Apply IBD RS from pre-built TradingView universe lookup
-    if rs_lookup:
-        for s in qualifying:
-            s["rs_ibd"] = rs_lookup.get(s["ticker"])
-
-    # Re-sort by the canonical field for this filter (nulls last)
+def _exact_filter(filter_key: str, pool: "pd.DataFrame", metrics: dict[str, dict], rs_lookup: dict[str, int], spx: dict) -> dict[str, Any]:
+    field, threshold = PERF_THRESHOLD_MAP[filter_key]
+    stocks: list[dict] = []
+    for _, row in pool.iterrows():
+        tkr = str(row["name"])
+        m = metrics.get(tkr) or {}
+        value = float(row["change"]) if field == "change_pct" else m.get(field)
+        adr, adv = m.get("adr_pct"), m.get("avg_dollar_volume")
+        if value is None or adr is None or adv is None or adr < MIN_ADR_PCT or adv < MIN_DOLLAR_VOL:
+            continue
+        if (value < threshold) if threshold > 0 else (value > threshold):
+            continue
+        price = round(float(row["close"]), 2)
+        stocks.append({
+            "ticker":            tkr,
+            "company":           str(row.get("description") or ""),
+            "industry":          str(row.get("industry") or row.get("sector") or "") or None,
+            "market_cap_b":      round(float(row["market_cap_basic"]) / 1e9, 3),
+            "price":             price,
+            "change_pct":        round(float(row["change"]), 2),
+            "dollar_volume":     _fmt_dollar_vol(1.0, int(adv)),          # 20-day average dollar volume
+            "adr_pct":           adr,
+            "perf_1m":           m.get("perf_1m"),
+            "perf_3m":           m.get("perf_3m"),
+            "perf_34d":          m.get("perf_34d"),
+            "perf_qtd":          m.get("perf_qtd"),
+            "perf_mtd":          m.get("perf_mtd"),
+            "week52_high":       m.get("week52_high"),
+            "week52_low":        m.get("week52_low"),
+            "avg_dollar_volume": adv,
+            "rs_ibd":            rs_lookup.get(tkr),
+        })
     sort_field = SORT_FIELD_MAP.get(filter_key, "change_pct")
-    qualifying.sort(
-        key=lambda s: (s.get(sort_field) is None, s.get(sort_field) or 0.0),
-        reverse=not sort_asc,
-    )
-
+    stocks.sort(key=lambda x: (x.get(sort_field) is None, x.get(sort_field) or 0.0), reverse=threshold > 0)
     return {
         "ok": True,
         "filter": filter_key,
-        "label": label,
+        "label": FILTER_LABELS[filter_key],
         "min_cap_b": MIN_CAP_B,
-        "count": len(qualifying),
-        "stocks": qualifying,
-        "spx_benchmarks": _fetch_spx_benchmarks(),
-        "fetched_at_utc": now,
+        "count": len(stocks),
+        "stocks": stocks,
+        "spx_benchmarks": spx,
+        "fetched_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "source": "tradingview+yfinance",
     }
 
 
@@ -711,6 +525,7 @@ def _build_tv_scanners_sync() -> tuple[dict, dict, dict, "pd.DataFrame | None"]:
                 tv_col("close") >= 2,
                 tv_col("average_volume_10d_calc") >= 50_000,
                 tv_col("type").isin(["stock", "dr"]),
+                tv_col("typespecs").has_none_of(["preferred"]),
                 tv_col("exchange").isin(["NYSE", "NASDAQ", "AMEX", "NYSE ARCA"]),
             )
             .limit(10_000)
@@ -856,7 +671,7 @@ def _tv_fallback_filter(
     rs_lookup: dict[str, int],
 ) -> dict[str, Any]:
     """
-    Build a Finviz-equivalent filter result using the TradingView screener
+    APPROXIMATE filter result from the TradingView screener
     DataFrame already fetched by _build_tv_scanners_sync().
 
     Populates all fields that TV data provides:
@@ -868,7 +683,7 @@ def _tv_fallback_filter(
       perf_34d                                   — None (no exact TV field)
       rs_ibd                                     — from rs_lookup
 
-    Called automatically when Finviz returns < FINVIZ_FALLBACK_THRESHOLD stocks.
+    Only used when Yahoo price history covers less than MIN_METRIC_COVERAGE of the candidates (the exact lists need it).
     The result dict contains "source": "tv_fallback" for transparency.
     """
     now   = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -1062,7 +877,7 @@ async def main() -> None:
         date_et = datetime.now().strftime("%Y-%m-%d")
 
     # ── TradingView: build IBD RS universe + ATR Ext + >50 DMA ─────────────
-    # Runs FIRST so rs_lookup is available for all Finviz filter enrichments.
+    # Runs FIRST: its frame is also the stock universe for the scanner lists, and rs_lookup enriches them.
     logger.info("=== Building TradingView RS universe / ATR Ext / >50 DMA ===")
     t0 = monotonic()
     rs_lookup: dict[str, int] = {}
@@ -1080,43 +895,41 @@ async def main() -> None:
                 monotonic() - t0, len(rs_lookup),
                 len(tv_df_for_fallback) if tv_df_for_fallback is not None else "N/A")
 
-    for filter_key in FILTER_MAP:
-        logger.info("=== Processing filter: %s ===", filter_key)
+    # Exact lists: one price download shared by all ten filters
+    pool = metrics = None
+    spx: dict = {}
+    if tv_df_for_fallback is not None:
+        t0 = monotonic()
+        pool = _candidate_pool(tv_df_for_fallback)
+        logger.info("=== Exact scanner lists: %d candidate stocks ===", len(pool))
+        metrics = await asyncio.to_thread(_pool_metrics, pool)
+        covered = sum(1 for m in metrics.values() if m.get("perf_34d") is not None) / max(1, len(pool))
+        logger.info("Price history computed for %.0f%% of the candidates (%.1fs)", covered * 100, monotonic() - t0)
+        if covered < MIN_METRIC_COVERAGE:
+            logger.error("Only %.0f%% price coverage (< %.0f%%) - using the TradingView approximation instead", covered * 100, MIN_METRIC_COVERAGE * 100)
+            metrics = None
+        spx = _fetch_spx_benchmarks()
+
+    for filter_key in FILTER_LABELS:
         t0 = monotonic()
         try:
-            data = await _fetch_filter(filter_key, rs_lookup)
+            if metrics is not None:
+                data = _exact_filter(filter_key, pool, metrics, rs_lookup, spx)
+            elif tv_df_for_fallback is not None:
+                data = _tv_fallback_filter(filter_key, tv_df_for_fallback, rs_lookup)
+            else:
+                raise RuntimeError("no TradingView universe")
         except Exception as exc:
             logger.error("[%s] failed: %s", filter_key, exc)
             errors.append(filter_key)
-            data = {
-                "ok": False, "filter": filter_key,
-                "label": FILTER_LABELS[filter_key],
-                "stocks": [], "count": 0,
-                "fetched_at_utc": datetime.now(timezone.utc).isoformat(),
-            }
-
-        # ── Auto-fallback: if Finviz returned too few stocks, use TradingView ──
-        if data["count"] < FINVIZ_FALLBACK_THRESHOLD and tv_df_for_fallback is not None:
-            logger.warning(
-                "[%s] Finviz returned only %d stocks (threshold: %d) — activating TradingView fallback",
-                filter_key, data["count"], FINVIZ_FALLBACK_THRESHOLD,
-            )
-            try:
-                data = _tv_fallback_filter(filter_key, tv_df_for_fallback, rs_lookup)
-            except Exception as exc:
-                logger.error("[%s] TV fallback also failed: %s", filter_key, exc)
-                # Keep the (empty) Finviz result rather than crashing the whole run
+            # keep yesterday's file rather than publishing an empty list
+            continue
 
         data = _hide_pending_deals(data)
         all_data[filter_key] = data
         out = PUBLIC_DIR / f"breadth_stocks_{filter_key}.json"
         out.write_text(json.dumps(data, indent=2), encoding="utf-8")
-        logger.info("[%s] wrote %s (%d stocks, source=%s, %.1fs)",
-                    filter_key, out.name, data["count"],
-                    data.get("source", "finviz"), monotonic() - t0)
-
-        # polite delay between filters
-        await asyncio.sleep(1.0)
+        logger.info("[%s] wrote %s (%d stocks, source=%s, %.1fs)", filter_key, out.name, data["count"], data.get("source"), monotonic() - t0)
 
     for key, data in [("atr_ext", atr_data), ("above50dma", dma_data)]:
         data = _hide_pending_deals(data)

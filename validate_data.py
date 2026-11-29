@@ -19,8 +19,8 @@ PUBLIC_DIR = Path(__file__).parent / "public"
 # Minimum stocks each filter must have for the data to be considered valid.
 # These are conservative floors — on a normal trading day counts are much higher.
 MIN_COUNTS: dict[str, int] = {
-    "up4":        10,
-    "dn4":        10,
+    "up4":         1,   # quiet / half sessions are real: 2026-11-27 had exactly 1 stock down 4% (checked against every liquid stock)
+    "dn4":         0,
     "up25q":       5,
     "dn25q":       5,
     "up25m":       3,
@@ -72,8 +72,8 @@ def main() -> None:
             print(f"  OK  {fkey:12s}: {count:4d} stocks{src_tag}")
             if source == "tv_fallback":
                 warnings.append(
-                    f"{fkey}: used TradingView fallback ({count} stocks) — "
-                    "Finviz may be rate-limiting this runner"
+                    f"{fkey}: used the TradingView APPROXIMATION ({count} stocks) — "
+                    "Yahoo price history could not be read for most of the universe"
                 )
 
     # ── Thematic data completeness ───────────────────────────────────────────
@@ -110,8 +110,8 @@ def main() -> None:
         for f in failures:
             print(f"  ✗  {f}")
         print(
-            "\nPossible causes: Finviz rate-limiting + TradingView fallback also failed, "
-            "or yfinance outage. Check breadth_stocks_builder.py logs above."
+            "\nPossible causes: TradingView screener or Yahoo price download failed. "
+            "Check breadth_stocks_builder.py logs above."
         )
         sys.exit(1)
     else:
