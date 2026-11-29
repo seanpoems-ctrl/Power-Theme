@@ -6,7 +6,6 @@ Create a `.env` file in the project root (gitignored):
 
 ```
 GEMINI_API_KEY=your_key_here
-REACT_APP_GEMINI_KEY=your_key_here
 IBKR_HOST=127.0.0.1
 IBKR_PORT=4002
 ```
@@ -14,7 +13,7 @@ IBKR_PORT=4002
 > **IBKR vars** are only needed for local live testing against TWS/IB Gateway.
 > GitHub Actions always runs `ibkr_themes.py` in fallback mode (empty secrets → no TWS connection attempted).
 
-> **REACT_APP_GEMINI_KEY** is the same key as GEMINI_API_KEY — React requires the `REACT_APP_` prefix to expose it in the browser bundle. Note: this key will be visible in the built JS bundle, which is acceptable for a personal dashboard.
+> **The page needs no Gemini key.** Its AI features call the Cloudflare Worker, which holds the key (`cloudflare-worker/README.md`, "Gemini relay"); the page only needs `REACT_APP_TV_PROXY_URL`. Never put an API key in a `REACT_APP_` variable: it is compiled into the public JavaScript. `GEMINI_API_KEY` is for the Python scripts only.
 
 ---
 

@@ -3,3 +3,23 @@ main = "worker.js"
 compatibility_date = "2025-01-01"
 
 # Free tier is plenty for this — trade-review chart lookups, not live streaming.
+
+# ── Gemini relay (POST /gemini/generate). The key itself is a secret, never in this file:  wrangler secret put GEMINI_API_KEY
+[vars]
+# Web pages allowed to use the relay (comma separated, scheme + host + port, no path).
+ALLOWED_ORIGINS = "https://seanpoems-ctrl.github.io,http://localhost:3000,http://localhost:3002"
+
+# Rate limits (counted per Cloudflare location, so they are a brake rather than an exact cap).
+[[ratelimits]]
+name = "GEMINI_PER_IP"
+namespace_id = "7001"
+[ratelimits.simple]
+limit = 12
+period = 60
+
+[[ratelimits]]
+name = "GEMINI_TOTAL"
+namespace_id = "7002"
+[ratelimits.simple]
+limit = 30
+period = 60

@@ -13,12 +13,12 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { BarChart3, Check, Clipboard, Copy, Download, ExternalLink, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
 import BreadthStockModal from "./BreadthStockModal";
+import { GEMINI_ENABLED, geminiFetch } from "./gemini";
 
 // ---------------------------------------------------------------------------
 // Gemini config
 // ---------------------------------------------------------------------------
 
-const GEMINI_KEY      = process.env.REACT_APP_GEMINI_KEY || "";
 const GEMINI_CACHE_NS = "sbmm_gemini_v9";
 
 // ---------------------------------------------------------------------------
@@ -281,7 +281,7 @@ Stockbee's colour thresholds for notable readings:
 `.trim();
 
 async function callGemini(rows) {
-  if (!GEMINI_KEY) return null;
+  if (!GEMINI_ENABLED) return null;
   // Send last 20 rows, most-recent first, trimmed to essential fields
   const snapshot = rows.slice(0, 20).map(r => ({
     date:        r.date,
@@ -318,7 +318,6 @@ Each bullet: bold ALL-CAPS label + em-dash + 2 concise sentences with specific n
 **MONTH** — (up50M froth level, % above 50dma zone, T2108 reading; what it means for swing traders)
 **REGIME** — (one-word regime label + the next leading signal to watch for)`;
 
-  const url  = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`;
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: {
@@ -327,7 +326,7 @@ Each bullet: bold ALL-CAPS label + em-dash + 2 concise sentences with specific n
       thinkingConfig: { thinkingBudget: 0 },   // inside generationConfig — disables thinking chain
     },
   };
-  const res  = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res  = await geminiFetch(body);
   const json = await res.json();
 
   // Surface API-level errors so they appear in the UI instead of silently showing "Awaiting data…"
@@ -380,7 +379,7 @@ const LABEL_COLOR = {
  * Priority order for the analysis text:
  *   1. data.gemini_analysis — pre-computed by breadth_monitor.py at scrape time (preferred)
  *   2. localStorage cache   — from a previous browser-side call
- *   3. Live Gemini call     — fallback if both above are absent and GEMINI_KEY is set
+ *   3. Live Gemini call     — fallback if both above are absent and GEMINI_ENABLED is set
  *
  * This means on most loads the text appears instantly from the JSON with no API call.
  * The "↻ refresh" button forces a fresh live call regardless.
@@ -404,7 +403,7 @@ const GeminiBreadthRead = memo(function GeminiBreadthRead({ rows, precomputedAna
       } catch { /* ignore */ }
     }
     // 3. Live Gemini call (fallback / forced refresh)
-    if (!GEMINI_KEY || !rows?.length) return;
+    if (!GEMINI_ENABLED || !rows?.length) return;
     setLoading(true);
     setError(null);
     try {
@@ -422,8 +421,8 @@ const GeminiBreadthRead = memo(function GeminiBreadthRead({ rows, precomputedAna
 
   useEffect(() => { void run(false); }, [run]);
 
-  // Show even without GEMINI_KEY if pre-computed text is available
-  if (!precomputedAnalysis && !GEMINI_KEY) return null;
+  // Show even without GEMINI_ENABLED if pre-computed text is available
+  if (!precomputedAnalysis && !GEMINI_ENABLED) return null;
 
   const bullets = parseBullets(text);
 

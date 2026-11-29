@@ -26,6 +26,13 @@
  * ONLY that one path is relayed (nothing else on finviz.com, no other host), nothing is cached, and if the Worker has a RELAY_KEY secret set
  * (`wrangler secret put RELAY_KEY`) the caller must send it in an `x-relay-key` header. scraper.py asks this relay first when TV_PROXY_URL is set.
  *
+ * GEMINI RELAY (added 2026-11-29): the page used to call Google's Gemini API itself, which compiled the API key into the public site's JavaScript.
+ * It now posts here and this Worker adds the key, which exists only as the Worker secret GEMINI_API_KEY (`wrangler secret put GEMINI_API_KEY`):
+ *   POST /gemini/generate   { contents, generationConfig?, tools? }   ->  Google's answer for gemini-2.5-flash, unchanged
+ * Limits, because anything a public page can call, others can try to call: only the origins in ALLOWED_ORIGINS (wrangler.toml), one text-only turn of
+ * bounded size, a fixed model, capped output and thinking tokens, Google Search as the only tool, and per-address + overall rate limits.  An Origin
+ * header can be forged outside a browser, so these narrow misuse but cannot stop a determined caller: keep a usage limit on the key at Google too.
+ *
  * BLANK LATEST DAILY CANDLE (patched 2026-10-13): for some tickers Yahoo returns
  * the newest daily row with null open/high/low/close for hours after the close
  * (the session isn't consolidated yet — seen on ABCL and LITE for Oct 12 while MSTR
@@ -48,9 +55,10 @@ const TV_RESOLUTION_TO_YAHOO_INTERVAL = {
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/gemini/generate") return handleGemini(request, env);      // has its own, stricter CORS
     if (request.method === "OPTIONS") return withCors(new Response(null, { status: 204 }));
 
-    const url = new URL(request.url);
     if (url.pathname === "/finviz/screener/stocks") return handleFinvizScreener(request, url, env);
     if (url.pathname !== "/bars") return withCors(json({ error: "not found" }, 404));
 
@@ -139,6 +147,73 @@ export default {
     return withCors(response);
   },
 };
+
+// ── Gemini relay ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+const GEMINI_MAX_CHARS = 150000;      // the largest page prompt (market write-up with its data) is far below this
+const GEMINI_MAX_OUTPUT = 16384;
+const GEMINI_MAX_THINKING = 2048;
+
+const clamp = (v, lo, hi, fallback) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback);
+
+// Rebuilds the request from the few fields the page uses; everything else a caller sends is dropped. Returns { body } or { error }.
+function cleanGeminiRequest(input) {
+  const contents = input?.contents;
+  if (!Array.isArray(contents) || contents.length !== 1) return { error: "contents must be one turn" };
+  const parts = contents[0]?.parts;
+  if (!Array.isArray(parts) || !parts.length || parts.length > 4 || !parts.every(p => typeof p?.text === "string" && Object.keys(p).length === 1)) {
+    return { error: "only text parts are accepted" };
+  }
+  if (parts.reduce((n, p) => n + p.text.length, 0) > GEMINI_MAX_CHARS) return { error: "prompt too long" };
+  const g = input.generationConfig || {};
+  const generationConfig = {
+    maxOutputTokens: clamp(g.maxOutputTokens, 1, GEMINI_MAX_OUTPUT, GEMINI_MAX_OUTPUT),
+    thinkingConfig: { thinkingBudget: clamp(g.thinkingConfig?.thinkingBudget, 0, GEMINI_MAX_THINKING, 1024) },
+  };
+  if (Number.isFinite(g.temperature)) generationConfig.temperature = clamp(g.temperature, 0, 1, 0.3);
+  const body = { contents: [{ parts: parts.map(p => ({ text: p.text })) }], generationConfig };
+  if (input.tools !== undefined) {
+    if (JSON.stringify(input.tools) !== JSON.stringify([{ google_search: {} }])) return { error: "only the google_search tool is accepted" };
+    body.tools = [{ google_search: {} }];
+  }
+  return { body };
+}
+
+async function handleGemini(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+  const cors = allowed.includes(origin)
+    ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" }
+    : {};
+  const reply = (body, status) => new Response(body, { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
+  const fail = (message, status) => reply(JSON.stringify({ error: { message, code: status } }), status);     // same shape as Google's errors
+
+  if (!allowed.includes(origin)) return fail("origin not allowed", 403);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "POST") return fail("POST only", 405);
+  if (!env.GEMINI_API_KEY) return fail("Gemini relay is not configured (the Worker has no GEMINI_API_KEY secret)", 503);
+
+  const who = request.headers.get("CF-Connecting-IP") || "unknown";
+  for (const [limiter, key] of [[env.GEMINI_PER_IP, who], [env.GEMINI_TOTAL, "all"]]) {
+    if (limiter && !(await limiter.limit({ key })).success) return fail("too many AI requests, try again in a minute", 429);
+  }
+
+  const text = await request.text();
+  if (text.length > GEMINI_MAX_CHARS * 2) return fail("request too large", 413);
+  let input;
+  try { input = JSON.parse(text); } catch { return fail("body must be JSON", 400); }
+  const { body, error } = cleanGeminiRequest(input);
+  if (error) return fail(error, 400);
+
+  let res;
+  try {
+    res = await fetch(GEMINI_URL, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(body) });
+  } catch {
+    return fail("could not reach Gemini", 502);
+  }
+  const answer = await res.text();
+  return reply(answer.split(env.GEMINI_API_KEY).join("[redacted]"), res.status);
+}
 
 // Finviz screener relay: one allow-listed path, GET only, same query string, HTML passed through with Finviz's own status code (scraper.py decides what a
 // 403 / 404 means). `x-finviz-relay: 1` marks a response that really came through the relay (vs a generic 404 from a Worker without this route).

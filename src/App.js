@@ -24,6 +24,7 @@ import { BREADTH_PHASES, computeBreadthCycle, breadthDivergence, useBreadthCycle
 import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
 import { loadPendingDeals, withoutDeals, dropDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
+import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
 
 // ── Language context (ZH / EN toggle) ────────────────────────────────────────
@@ -2416,7 +2417,6 @@ const EarningsStrip = ({ earningsData, gapperTickers = new Set(), onTickerClick,
 
 const JOURNAL_KEY     = "power_theme_journal";
 const NOTEBOOK_KEY     = "power_theme_journal_notebook";
-const JOURNAL_AI_KEY  = process.env.REACT_APP_GEMINI_KEY || "";
 
 const EMPTY_TRADE = {
   id: "", date: "", entry_time: "", exit_date: "", exit_time: "", ticker: "", theme: "", setup: "", side: "long", entry_price: "", exit_price: "",
@@ -5285,7 +5285,7 @@ const TradeJournalTab = ({ data, categoryThemeMap = {}, etfRsData = null }) => {
 
   // ── Gemini analysis ──────────────────────────────────────────────────────────
   const runAI = async () => {
-    if (!JOURNAL_AI_KEY) { setAiResult("Set REACT_APP_GEMINI_KEY to enable AI analysis."); return; }
+    if (!GEMINI_ENABLED) { setAiResult(GEMINI_SETUP_HINT); return; }
     setAiLoading(true);
     try {
       const last20 = trades.slice(0, 20).map(t => ({
@@ -5976,7 +5976,7 @@ const TradeJournalTab = ({ data, categoryThemeMap = {}, etfRsData = null }) => {
             className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg hover:bg-emerald-500/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             {aiLoading ? <><RefreshCw size={10} className="animate-spin"/> Analysing…</> : "Analyse Journal"}
           </button>
-          {!JOURNAL_AI_KEY && <span className="text-[11px] text-zinc-600">Set REACT_APP_GEMINI_KEY to enable</span>}
+          {!GEMINI_ENABLED && <span className="text-[11px] text-zinc-600">{GEMINI_SETUP_HINT}</span>}
         </div>
         {aiResult
           ? <pre className="text-[12px] text-zinc-200 leading-relaxed whitespace-pre-wrap font-sans">{aiResult}</pre>
@@ -6106,10 +6106,7 @@ const ImpactBars = ({ impact }) => {
   );
 };
 
-const EARNINGS_GEMINI_KEY = process.env.REACT_APP_GEMINI_KEY || "";
-
 async function fetchEarningsAnalysis(ticker, company, eps_estimate, eps_act, eps_surp_pct, rev_est, rev_act, rev_surp_pct, mkt_cap, techData) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${EARNINGS_GEMINI_KEY}`;
   const fmtV = v => v != null ? v : "N/A";
   const fmtPct = v => v != null ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : "N/A";
 
@@ -6164,7 +6161,7 @@ verdict 必須是以下其中之一："beat"、"neutral"、"miss"`;
     tools: [{ google_search: {} }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 4000, thinkingConfig: { thinkingBudget: 0 } },
   };
-  const res  = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res  = await geminiFetch(body);
   if (!res.ok) throw new Error(`Gemini API error ${res.status}`);
   const json = await res.json();
   // Concatenate all text parts (search grounding may split into multiple parts)
@@ -6211,8 +6208,8 @@ const EarningsAnalysisDrawer = ({ stock, onClose, themeName }) => {
   const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
-    if (!EARNINGS_GEMINI_KEY) {
-      setError("Set REACT_APP_GEMINI_KEY to enable AI analysis.");
+    if (!GEMINI_ENABLED) {
+      setError(GEMINI_SETUP_HINT);
       setLoading(false);
       return;
     }
@@ -7545,7 +7542,6 @@ const CalendarTab = ({ econData, earningsData, thematicData, categoryThemeMap = 
 
 // ── Market Breadth Tab ────────────────────────────────────────────────────────
 
-const MARKET_SITUATION_GEMINI_KEY  = process.env.REACT_APP_GEMINI_KEY    || "";
 const MARKET_SITUATION_FINNHUB_KEY = process.env.REACT_APP_FINNHUB_KEY   || "";
 const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v15"; // v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
                                                                      // (v6 note, 2026-09-22: invalidate briefs
@@ -7593,15 +7589,14 @@ async function fetchMajorMarketNews() {
 // (429 rate-limit, 5xx, network blips, or empty responses) so the AI panels don't
 // silently fail on a single hiccup. Returns cleaned text, or null after all retries.
 async function geminiGenerateText(prompt, { retries = 2 } = {}) {
-  if (!MARKET_SITUATION_GEMINI_KEY) return null;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${MARKET_SITUATION_GEMINI_KEY}`;
+  if (!GEMINI_ENABLED) return null;
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8192, thinkingConfig: { thinkingBudget: 2048 } },
   };
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const res = await geminiFetch(body);
       if (res.ok) {
         const json = await res.json();
         const parts = json?.candidates?.[0]?.content?.parts || [];
@@ -7715,7 +7710,7 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
   useEffect(() => { getCot(); }, [getCot]);
 
   const doFetch = useCallback(async () => {
-    if (!MARKET_SITUATION_GEMINI_KEY || !mc) return;
+    if (!GEMINI_ENABLED || !mc) return;
     setLoading(true); setFailed(false);
 
     // Parallel: fetch news + compute market move trigger from today's SPY/QQQ change
@@ -7791,7 +7786,7 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
     // Wait for breadth data (breadth_monitor.json) before generating, otherwise
     // up4/dn4/up25Q come through as null and Gemini reports them "unavailable".
     if (!bmLatest?.worden_universe) return;
-    if (MARKET_SITUATION_GEMINI_KEY) doFetch();
+    if (GEMINI_ENABLED) doFetch();
   }, [mc?.signal, bmLatest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!mc) return null;
@@ -7826,15 +7821,15 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
         </div>
         <button
           onClick={doFetch}
-          disabled={loading || !MARKET_SITUATION_GEMINI_KEY}
+          disabled={loading || !GEMINI_ENABLED}
           className="flex items-center gap-1 text-[11px] text-zinc-500 hover:text-zinc-300 disabled:opacity-30 transition-colors"
         >
           <RefreshCw size={10} className={loading ? "animate-spin" : ""}/>
           {loading ? "Thinking…" : "refresh"}
         </button>
       </div>
-      {!MARKET_SITUATION_GEMINI_KEY && (
-        <p className="text-[12px] text-zinc-600 italic">Set REACT_APP_GEMINI_KEY to enable</p>
+      {!GEMINI_ENABLED && (
+        <p className="text-[12px] text-zinc-600 italic">{GEMINI_SETUP_HINT}</p>
       )}
       {loading && !text && (
         <div className="space-y-2 py-1">
@@ -7850,12 +7845,12 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
           ))}
         </div>
       )}
-      {!loading && !text && failed && MARKET_SITUATION_GEMINI_KEY && (
+      {!loading && !text && failed && GEMINI_ENABLED && (
         <button onClick={doFetch} className="text-[12px] text-amber-400/90 hover:text-amber-300 italic">
           ⚠ Couldn't generate (Gemini busy) — tap to retry
         </button>
       )}
-      {!loading && !text && !failed && MARKET_SITUATION_GEMINI_KEY && (
+      {!loading && !text && !failed && GEMINI_ENABLED && (
         <p className="text-[12px] text-zinc-600 italic">Awaiting data…</p>
       )}
       <BreadthBriefStrip cycle={cycle} signal={mc.signal} onOpen={onOpenBreadthCycle} />
@@ -9850,7 +9845,6 @@ const THEME_ETF_MAP = ETF_MAP_JSON;
 
 // ── Finnhub Catalyst Feed ──
 const FINNHUB_KEY  = process.env.REACT_APP_FINNHUB_KEY || "";
-const GEMINI_KEY   = process.env.REACT_APP_GEMINI_KEY  || "";
 
 // Opinion sources — articles from these are filtered out of Catalysts
 const OPINION_SOURCES = new Set([
@@ -10464,7 +10458,7 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
   };
 
   const fetchResearch = async (ticker, company) => {
-    if (!GEMINI_KEY) { setResearchError(true); return; }
+    if (!GEMINI_ENABLED) { setResearchError(true); return; }
 
     // Check in-session cache first (free)
     if (researchCache.current[ticker]) {
@@ -10520,19 +10514,10 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
 
 8. **Analyst price targets or valuation commentary** – include any analyst reports, price targets, or buy/sell ratings. If none exist say "No analyst coverage found." – Format for easy review. Use tables where possible. Respond in clear, concise style for use in trading decisions.`;
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              thinkingConfig: { thinkingBudget: 1024 }
-            }
-          }),
-        }
-      );
+      const res = await geminiFetch({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { thinkingConfig: { thinkingBudget: 1024 } },
+      });
       if (!res.ok) throw new Error(res.status);
       const json = await res.json();
       // Extract text — skip thinking parts (role="model", thought=true)
@@ -10930,7 +10915,7 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
               )}
               {researchError && (
                 <p className="text-[12px] text-red-500/70 py-4 text-center">
-                  {GEMINI_KEY ? "Gemini request failed — try again" : "No Gemini API key configured"}
+                  {GEMINI_ENABLED ? "Gemini request failed — try again" : GEMINI_SETUP_HINT}
                 </p>
               )}
               {!researchLoading && !researchError && !research && (
@@ -12106,7 +12091,7 @@ const EtfRotationBrief = ({ etfRsData }) => {
 
   const doFetch = useCallback(() => {
     const payload = buildPayload();
-    if (!MARKET_SITUATION_GEMINI_KEY || !payload) return;
+    if (!GEMINI_ENABLED || !payload) return;
     setLoading(true); setFailed(false);
     fetchEtfBrief(payload)
       .then(t => {
@@ -12121,7 +12106,7 @@ const EtfRotationBrief = ({ etfRsData }) => {
     if (!etfRsData?.etfs?.length) return;
     const cached = (() => { try { const r = JSON.parse(localStorage.getItem(ETF_BRIEF_CACHE_KEY)); return r?.date === todayKey ? r.text : null; } catch { return null; } })();
     if (cached) { setText(cached); return; }
-    if (MARKET_SITUATION_GEMINI_KEY) doFetch();
+    if (GEMINI_ENABLED) doFetch();
   }, [etfRsData?.etfs?.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!etfRsData) return null;
@@ -12135,25 +12120,25 @@ const EtfRotationBrief = ({ etfRsData }) => {
           <span className="text-[12px] font-bold text-zinc-200 uppercase tracking-wider">Morning ETF Rotation Brief</span>
           <span className="text-[10px] text-zinc-600 font-mono">Gemini 2.5 Flash · daily</span>
         </div>
-        <button onClick={doFetch} disabled={loading || !MARKET_SITUATION_GEMINI_KEY}
+        <button onClick={doFetch} disabled={loading || !GEMINI_ENABLED}
           className="flex items-center gap-1 text-[11px] text-zinc-500 hover:text-zinc-300 disabled:opacity-30 transition-colors">
           <RefreshCw size={10} className={loading ? "animate-spin" : ""}/>
           {loading ? "Thinking…" : "refresh"}
         </button>
       </div>
-      {!MARKET_SITUATION_GEMINI_KEY && <p className="text-[12px] text-zinc-600 italic">Set REACT_APP_GEMINI_KEY to enable</p>}
+      {!GEMINI_ENABLED && <p className="text-[12px] text-zinc-600 italic">{GEMINI_SETUP_HINT}</p>}
       {loading && !text && (
         <div className="space-y-2 py-1">{[80, 92, 70].map(w => <div key={w} className="h-2.5 bg-zinc-800 rounded animate-pulse" style={{ width: `${w}%` }}/>)}</div>
       )}
       {paragraphs.length > 0 && (
         <div className="space-y-3">{paragraphs.map((p, i) => <p key={i} className="text-[13px] text-zinc-200 leading-relaxed">{p}</p>)}</div>
       )}
-      {!loading && !text && failed && MARKET_SITUATION_GEMINI_KEY && (
+      {!loading && !text && failed && GEMINI_ENABLED && (
         <button onClick={doFetch} className="text-[12px] text-amber-400/90 hover:text-amber-300 italic">
           ⚠ Couldn't generate the brief (Gemini busy) — tap to retry
         </button>
       )}
-      {!loading && !text && !failed && MARKET_SITUATION_GEMINI_KEY && <p className="text-[12px] text-zinc-600 italic">Awaiting ETF data…</p>}
+      {!loading && !text && !failed && GEMINI_ENABLED && <p className="text-[12px] text-zinc-600 italic">Awaiting ETF data…</p>}
     </div>
   );
 };

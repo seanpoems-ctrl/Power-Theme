@@ -167,8 +167,20 @@ jobs:
         env:
           CI: false
           REACT_APP_FINNHUB_KEY: ${{ secrets.FINNHUB_API_KEY }}
-          REACT_APP_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
           REACT_APP_TV_PROXY_URL: ${{ secrets.TV_PROXY_URL }}
+
+      # The Gemini key lives only in the Cloudflare Worker (src/gemini.js). 2026-11-29: it had been compiled into the public site's JavaScript.
+      - name: Block the deploy if an API key is in the site
+        if: steps.trading_day.outputs.is_trading_day == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          # the key itself (any format), then the shapes of Google keys: old "AIza..." and new "AQ...."
+          if { [ -n "$GEMINI_API_KEY" ] && grep -rqF -- "$GEMINI_API_KEY" build/; } \
+             || grep -rqE 'AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{30,}' build/; then
+            echo "::error::The built site contains a Google API key - not deploying. Page code must call the Cloudflare relay (src/gemini.js)."
+            exit 1
+          fi
 
       # 2026-09-23: this workflow's own build step was missing
       # REACT_APP_TV_PROXY_URL entirely (deploy.yml had it, this one didn't) —
