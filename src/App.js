@@ -7546,7 +7546,7 @@ const CalendarTab = ({ econData, earningsData, thematicData, categoryThemeMap = 
 
 const MARKET_SITUATION_GEMINI_KEY  = process.env.REACT_APP_GEMINI_KEY    || "";
 const MARKET_SITUATION_FINNHUB_KEY = process.env.REACT_APP_FINNHUB_KEY   || "";
-const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v14"; // v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
+const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v15"; // v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
                                                                      // (v6 note, 2026-09-22: invalidate briefs
                                                                      // cached before the extra manual re-scrapes
                                                                      // (today's SPX/NDX/DJI fix) — v5 briefs cite
@@ -8580,7 +8580,8 @@ const MarketBreadthTab = ({ data, internalsData, econData, fineThemeRankings = [
       color: mc.signal === "green" ? "text-emerald-400" : mc.signal === "yellow" ? "text-amber-400" : mc.signal === "orange" ? "text-orange-400" : mc.signal === "red" ? "text-red-400" : "text-zinc-400",
     },
     {
-      label: "S&P stocks above 50 Day Average",
+      // s50 = every NASDAQ + NYSE stock; the fallbacks are S&P 500 figures, so the label follows the source.
+      label: s50?.above_pct != null ? "Stocks above 50 Day Average" : "S&P stocks above 50 Day Average",
       value: s50?.above_pct != null ? `${s50.above_pct.toFixed(1)}%`
            : mc.breadth_50d  != null ? `${mc.breadth_50d.toFixed(1)}%`
            : internalsData?.s5fi_50d != null ? `${internalsData.s5fi_50d.toFixed(1)}%` : "—",
@@ -8739,7 +8740,7 @@ const MarketBreadthTab = ({ data, internalsData, econData, fineThemeRankings = [
           <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-xl overflow-hidden mb-5">
             {/* Title header */}
             <div className="px-4 py-2 border-b border-zinc-800/60 flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-zinc-300">Market Breadth — NYSE / S&P 500</span>
+              <span className="text-[11px] font-semibold text-zinc-300">Market Breadth — NASDAQ + NYSE</span>
               {data?.last_updated && <span className="text-[11px] text-zinc-600">{data.last_updated}</span>}
             </div>
 
@@ -15747,7 +15748,9 @@ const FocusScanTable = ({ scan, title = null, scanLabels = {}, marks = null, onM
         )}
       </div>
       {enriched.length === 0 ? (
-        <p className="text-xs text-zinc-600 italic px-3 py-4">No matches right now.</p>
+        scan.error ? (
+          <p className="text-xs text-amber-400 px-3 py-4">Finviz could not be read on this scan, so this is not “no matches”. It is retried at the next run. <span className="text-amber-400/60">({scan.error})</span></p>
+        ) : <p className="text-xs text-zinc-600 italic px-3 py-4">No matches right now.</p>
       ) : (
         <div className="overflow-x-auto overflow-y-auto max-h-[420px]">
           <table className="w-full text-xs border-collapse">

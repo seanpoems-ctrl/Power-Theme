@@ -1751,71 +1751,64 @@ def _extend_rs_universe_midsmall(rs_universe: dict[str, float]) -> dict[str, flo
         return rs_universe
 
 
-def _fetch_finviz_market_breadth() -> tuple[dict | None, dict | None, dict | None, dict | None]:
-    """Fetch full-market Adv/Dec, NH/NL, SMA50, SMA200 counts from Finviz screener.
+MIN_BREADTH_UNIVERSE = 3000   # NASDAQ + NYSE hold ~5,300 stocks / ADRs
 
-    Uses NYSE+NASD+AMEX universe (~11000 stocks) via Finviz filter codes.
-    Returns (adv_dec, new_hl, sma50_counts, sma200_counts).
-    """
-    import re as _re
-    import time as _time
 
-    # Match Finviz's breadth widget universe: NYSE + NASDAQ common stocks only
-    # (excludes AMEX, OTC, ETFs — reduces universe from ~11k to ~5.5k, matching
-    #  the Advancing/Declining numbers shown on Finviz's market overview page)
-    BASE = "exch_nasd,exch_nyse"
+def _breadth_from_rows(df) -> tuple[dict | None, dict | None, dict | None, dict | None]:
+    """Pure (tested).  One row per stock: close, change, high, low, SMA50, SMA200, price_52_week_high, price_52_week_low.
+    Returns (adv_dec, new_hl, sma50_counts, sma200_counts) in the shape the dashboard reads."""
+    import pandas as pd
 
-    def _get_count(filt: str) -> int | None:
-        try:
-            combined = f"{BASE},{filt}" if filt else BASE
-            r = _finviz_screener_get(f"v=111&f={combined}")
-            m = _re.search(r"(\d[\d,]+)\s+Total", r.text)
-            return int(m.group(1).replace(",", "")) if m else None
-        except Exception as e:
-            logger.warning(f"  Finviz breadth count failed ({filt}): {e}")
+    total = len(df)
+    if not total:
+        return None, None, None, None
+    n = df[["close", "change", "high", "low", "SMA50", "SMA200", "price_52_week_high", "price_52_week_low"]].apply(pd.to_numeric, errors="coerce")
+
+    def _pct(part: int, whole: int) -> float | None:
+        return round(part / whole * 100, 1) if whole else None
+
+    adv, dec = int((n["change"] > 0).sum()), int((n["change"] < 0).sum())
+    adv_dec = {"advancing": adv, "declining": dec, "total": total, "adv_pct": _pct(adv, total), "dec_pct": _pct(dec, total)}
+
+    # TradingView's 52-week high / low include today, so "today touched it" = a new high / low today.
+    nh, nlo = int((n["high"] >= n["price_52_week_high"]).sum()), int((n["low"] <= n["price_52_week_low"]).sum())
+    new_hl = {"new_high": nh, "new_low": nlo, "total": nh + nlo, "nh_pct": _pct(nh, nh + nlo), "nl_pct": _pct(nlo, nh + nlo)}
+
+    def _vs_sma(column: str) -> dict | None:
+        have = n[n["close"].notna() & n[column].notna()]          # recent listings have no 200-day average yet: not counted either way
+        count = len(have)
+        if not count:
             return None
+        above = int((have["close"] > have[column]).sum())
+        return {"above": above, "below": count - above, "total": count, "above_pct": _pct(above, count), "below_pct": _pct(count - above, count)}
 
+    return adv_dec, new_hl, _vs_sma("SMA50"), _vs_sma("SMA200")
+
+
+def _fetch_market_breadth() -> tuple[dict | None, dict | None, dict | None, dict | None]:
+    """Full-market Adv/Dec, NH/NL, above-SMA50 and above-SMA200 counts: every NASDAQ + NYSE common stock and ADR (no preferreds, funds or OTC),
+    one TradingView screener call.  Replaced the Finviz screener counts 2026-11-29: Finviz's new site read only the LAST exchange of
+    "exch_nasd,exch_nyse", so from 2026-10-18 every figure silently covered NYSE only."""
     try:
-        total    = _get_count("") or 0;                  _time.sleep(1.0)
-        adv      = _get_count("ta_change_u");             _time.sleep(1.0)
-        dec      = _get_count("ta_change_d");             _time.sleep(1.0)
-        nh       = _get_count("ta_highlow52w_nh");        _time.sleep(1.0)
-        nl       = _get_count("ta_highlow52w_nl");        _time.sleep(1.0)
-        above50  = _get_count("ta_sma50_pa");             _time.sleep(1.0)
-        above200 = _get_count("ta_sma200_pa")
+        from tradingview_screener import Query, col as tv_col  # type: ignore
 
-        if not total:
+        q = (Query().set_markets("america")
+             .select("name", "close", "change", "high", "low", "SMA50", "SMA200", "price_52_week_high", "price_52_week_low")
+             .where(tv_col("type").isin(["stock", "dr"]), tv_col("typespecs").has_none_of(["preferred"]),
+                    tv_col("exchange").isin(["NASDAQ", "NYSE"]))
+             .limit(10000))
+        q.query.pop("filter2", None)
+        matched, df = q.get_scanner_data()
+        # A partial answer must not pass as "the market": ~5,000+ stocks are expected and the page must hold every match.
+        if len(df) < MIN_BREADTH_UNIVERSE or len(df) < matched:
+            logger.warning(f"  Market breadth skipped: got {len(df)} of {matched} stocks")
             return None, None, None, None
-
-        adv_dec = {
-            "advancing": adv, "declining": dec, "total": total,
-            "adv_pct": round(adv / total * 100, 1) if adv is not None else None,
-            "dec_pct": round(dec / total * 100, 1) if dec is not None else None,
-        } if adv is not None and dec is not None else None
-
-        nh_nl_total = (nh or 0) + (nl or 0)
-        new_hl = {
-            "new_high": nh, "new_low": nl, "total": nh_nl_total,
-            "nh_pct": round(nh / nh_nl_total * 100, 1) if nh_nl_total > 0 and nh is not None else None,
-            "nl_pct": round(nl / nh_nl_total * 100, 1) if nh_nl_total > 0 and nl is not None else None,
-        } if nh is not None and nl is not None else None
-
-        sma50_counts = {
-            "above": above50, "below": total - above50 if above50 is not None else None, "total": total,
-            "above_pct": round(above50 / total * 100, 1) if above50 is not None else None,
-            "below_pct": round((total - above50) / total * 100, 1) if above50 is not None else None,
-        } if above50 is not None else None
-
-        sma200_counts = {
-            "above": above200, "below": total - above200 if above200 is not None else None, "total": total,
-            "above_pct": round(above200 / total * 100, 1) if above200 is not None else None,
-            "below_pct": round((total - above200) / total * 100, 1) if above200 is not None else None,
-        } if above200 is not None else None
-
-        logger.info(f"  Finviz market breadth: Adv/Dec={adv}/{dec} | NH/NL={nh}/{nl} | SMA50 above={above50} | SMA200 above={above200} | total={total}")
+        adv_dec, new_hl, sma50_counts, sma200_counts = _breadth_from_rows(df)
+        logger.info(f"  Market breadth: Adv/Dec={adv_dec['advancing']}/{adv_dec['declining']} | NH/NL={new_hl['new_high']}/{new_hl['new_low']} "
+                    f"| SMA50 above={sma50_counts and sma50_counts['above_pct']}% | SMA200 above={sma200_counts and sma200_counts['above_pct']}% | total={len(df)}")
         return adv_dec, new_hl, sma50_counts, sma200_counts
     except Exception as e:
-        logger.warning(f"  Finviz market breadth failed: {e}")
+        logger.warning(f"  Market breadth failed: {e}")
         return None, None, None, None
 
 
@@ -2258,8 +2251,8 @@ def build_data() -> dict:
         logger.warning(f"  market_internals failed (non-fatal): {_mi_err}")
         market_internals_data = None
 
-    logger.info("  Fetching full-market breadth from Finviz screener...")
-    finviz_adv_dec, finviz_new_hl, finviz_sma50, finviz_sma200 = _fetch_finviz_market_breadth()
+    logger.info("  Fetching full-market breadth from TradingView...")
+    market_adv_dec, market_new_hl, market_sma50, market_sma200 = _fetch_market_breadth()
 
     all_stocks_flat = []
     for th in output_themes + heatmap_themes:
@@ -2340,10 +2333,10 @@ def build_data() -> dict:
         **cash_indices,
         "breadth_50d": sp500_breadth,
         "breadth_200d": sp500_breadth_200,
-        "adv_dec": finviz_adv_dec,
-        "new_hl": finviz_new_hl,
-        "sma50_counts": finviz_sma50,
-        "sma200_counts": finviz_sma200,
+        "adv_dec": market_adv_dec,
+        "new_hl": market_new_hl,
+        "sma50_counts": market_sma50,
+        "sma200_counts": market_sma200,
         **macro_assets,
     }
     logger.info(

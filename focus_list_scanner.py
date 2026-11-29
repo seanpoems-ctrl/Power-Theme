@@ -29,6 +29,8 @@ from pathlib import Path
 import pandas as pd
 from tradingview_screener import Query, col
 
+from finviz_screener import screener_tickers
+
 ROOT = Path(__file__).parent
 # Tightness filter applied on top of every scan. Two Jeff Sun variants:
 #   ema5        - Mar 2024 daily "Watchlist Scan": price within +/-5% of the 5-day EMA
@@ -188,12 +190,8 @@ FINVIZ_SCANS = {
         "filters": "cap_smallover,sh_avgvol_o1000,sh_curvol_o1000,sh_insttrans_pos,sh_price_o1,ta_alltime_b70h,ta_highlow50d_a15h,ta_highlow52w_b30h,ta_perf_ytddown,ta_sma200_-20to20-a,ta_volatility_wo4",
     },
 }
-FINVIZ_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml",
-    "Accept-Language": "en-US,en;q=0.9",
-}
-FINVIZ_MAX_PAGES = 15
+# Finviz scans that could not be read on this run: key -> reason (written to focus_list.json so the page can say so).
+SCAN_ERRORS: dict[str, str] = {}
 
 # Explicit logical display order for the final printout / frontend tab
 LOGICAL_ORDER = [
@@ -288,42 +286,9 @@ def run_momentum(key: str, info: dict) -> tuple[str, pd.DataFrame]:
     return key, pd.DataFrame()
 
 
-def fetch_finviz_tickers(filters: str) -> list[str]:
-    """Tickers matching a Finviz screener filter string (free site, 20 rows/page)."""
-    import re
-    import time
-    import requests
-    from bs4 import BeautifulSoup
-    tickers: list[str] = []
-    for page in range(FINVIZ_MAX_PAGES):
-        url = f"https://finviz.com/screener.ashx?v=111&ft=4&f={filters}&r={page * 20 + 1}"
-        r = requests.get(url, headers=FINVIZ_HEADERS, timeout=20)
-        r.raise_for_status()
-        found = []
-        for t in BeautifulSoup(r.text, "html.parser").find_all("table"):
-            rows = t.find_all("tr")
-            if len(rows) < 2:
-                continue
-            header = [c.get_text(strip=True) for c in rows[0].find_all(["td", "th"])]
-            if "No." not in header or "Ticker" not in header:
-                continue
-            for row in rows[1:]:
-                tds = row.find_all("td")
-                link = tds[1].find("a", href=True) if len(tds) > 1 else None
-                m = re.search(r"[?&]t=([A-Za-z0-9.\-]+)", link["href"]) if link else None
-                if m:
-                    found.append(m.group(1).upper())
-        found = [t for t in dict.fromkeys(found) if t not in tickers]  # Finviz repeats the table
-        tickers.extend(found)
-        if len(found) < 20:
-            break
-        time.sleep(1.0 if os.environ.get("CI") else 1.5)
-    return tickers
-
-
 def run_finviz(key: str, info: dict) -> tuple[str, pd.DataFrame]:
     try:
-        finviz_tickers = fetch_finviz_tickers(info['filters'])
+        finviz_tickers = screener_tickers(info['filters'], pause=1.0 if os.environ.get("CI") else 1.5)
         logger.info("%s: Finviz returned %d tickers.", key, len(finviz_tickers))
         if not finviz_tickers:
             return key, pd.DataFrame()
@@ -342,6 +307,9 @@ def run_finviz(key: str, info: dict) -> tuple[str, pd.DataFrame]:
         return key, df
     except Exception as e:
         logger.error("Error in Finviz scan %s: %s", key, e)
+        SCAN_ERRORS[key] = str(e)[:200]
+        if os.environ.get("CI"):
+            print(f"::warning::Focus List scan {key} was not refreshed: {SCAN_ERRORS[key]}", flush=True)
         return key, pd.DataFrame()
 
 
@@ -543,6 +511,8 @@ def write_json(master_all_scans: pd.DataFrame, scan_result: pd.DataFrame | None 
             entry["mcap_group"] = momentum_scans[key]["mcap_group"]
             entry["timeframe"]  = momentum_scans[key]["timeframe"]
         entry["stocks"] = stock_rows(group_df, meta["perf_col"])
+        if key in SCAN_ERRORS:
+            entry["error"] = SCAN_ERRORS[key]
         scans.append(entry)
 
     scan_result_entry = None

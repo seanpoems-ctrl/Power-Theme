@@ -84,12 +84,15 @@ jobs:
 
       - name: Install deps
         if: steps.trading_day.outputs.should_run == 'true'
-        run: pip install tradingview_screener pandas python-dotenv
+        run: pip install tradingview_screener pandas python-dotenv requests beautifulsoup4
 
       - name: Run Focus List scanner (retry on failure)
         if: steps.trading_day.outputs.should_run == 'true'
         env:
           CI: true
+          # The three Finviz scans ask the Cloudflare Worker relay first (finviz_screener.py); GitHub runners are sometimes refused by Finviz.
+          TV_PROXY_URL: ${{ secrets.TV_PROXY_URL }}
+          FINVIZ_RELAY_KEY: ${{ secrets.FINVIZ_RELAY_KEY }}
         run: |
           for attempt in 1 2 3; do
             echo "=== Focus List scan attempt $attempt / 3 ==="
