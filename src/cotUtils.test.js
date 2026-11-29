@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { buildSeries, rangeAt, cotIndex, crowdedFlag, summarize, fmtNet, fmtChg, fmtDate, addDays, niceMax, buildCotBrief, idxTone, basisLabel, idxToneNeutral, groupsFor } from "./cotUtils";
+import { buildSeries, rangeAt, cotIndex, crowdedFlag, summarize, fmtNet, fmtChg, fmtDate, addDays, niceMax, buildCotBrief, idxTone, basisLabel, idxToneNeutral, groupsFor, extremeSentence } from "./cotUtils";
 
 test("fmtNet puts negatives in parentheses", () => {
   expect(fmtNet(56150)).toBe("56,150");
@@ -95,6 +95,26 @@ maybe("buildCotBrief produces a compact, serialisable brief", () => {
   expect(b.longs.every(s => s.ls.idx3 >= 90)).toBe(true);
   expect(b.shorts.every(s => s.ls.idx3 <= 10)).toBe(true);
   expect(JSON.stringify(b.prompt).length).toBeLessThan(6000);
+});
+
+test("extreme sentences name the right group and never mistake the side", () => {
+  const m = (tff, net, idx3, flag) => ({ name: "X", symbol: "X", tff, flag, ls: { net, idx3 } });
+  const zn = extremeSentence(m(true, 3270834, 100, "long"));
+  expect(zn).toBe("X (X): asset managers are net long 3,270,834, 3Y index 100 - CROWDED LONG (liquidation risk).");
+  expect(zn).not.toMatch(/large specs/i);
+  expect(extremeSentence(m(false, -262984, 3, "short"))).toMatch(/large specs are net short 262,984.*CROWDED SHORT/);
+  expect(extremeSentence(m(false, 63136, 9, "short"))).toMatch(/net long 63,136.*still net long.*not a large short/);
+  expect(extremeSentence(m(false, -10, 95, "long"))).toMatch(/still net short.*not a large long/);
+});
+
+maybe("every extreme in the brief is stated once, with Treasuries under asset managers", () => {
+  const d = JSON.parse(fs.readFileSync(dataFile, "utf8"));
+  const b = buildCotBrief(d, "2026-10-02");
+  expect(b.prompt.positioning_extremes).toHaveLength(b.longs.length + b.shorts.length);
+  for (const t of b.prompt.positioning_extremes) {
+    if (/\((ZT|ZN|UB)\):/.test(t)) expect(t).toMatch(/asset managers are/);
+    else expect(t).toMatch(/large specs are/);
+  }
 });
 
 test("basisLabel describes the size of the leveraged-fund position, never a direction call", () => {

@@ -170,6 +170,23 @@ const daysBetween = (a, b) => {
 };
 
 /**
+ * One finished sentence for a market whose primary group is at a 3Y extreme: the right trader group (asset managers for Treasuries, never "large
+ * specs") and the side spelled out, so the write-up cannot mix them up. "Crowded" keeps the dashboard's meaning (index >= 90 / <= 10); when the
+ * side does not match it (e.g. a small long at the bottom of its range) the sentence says so.
+ */
+export function extremeSentence(s) {
+  const who = s.tff ? "asset managers" : "large specs";
+  const long = s.ls.net >= 0;
+  const head = `${s.name} (${s.symbol}): ${who} are net ${long ? "long" : "short"} ${Math.abs(Math.round(s.ls.net)).toLocaleString("en-US")}, 3Y index ${Math.round(s.ls.idx3)}`;
+  if (s.flag === "long") {
+    return long ? `${head} - CROWDED LONG (liquidation risk).`
+      : `${head} - top of its 3Y range but still net short: a covered short, not a large long.`;
+  }
+  return long ? `${head} - bottom of its 3Y range but still net long: a cut-back long, not a large short.`
+    : `${head} - CROWDED SHORT (squeeze fuel).`;
+}
+
+/**
  * Condense cot_data.json into what the Market Situation brief needs:
  * `prompt` goes to Gemini; `key` / `longs` / `shorts` drive the on-screen strip.
  */
@@ -179,8 +196,6 @@ export function buildCotBrief(data, todayIso = new Date().toISOString().slice(0,
   const key = BRIEF_SYMBOLS.map(sym => sums.find(s => s.symbol === sym)).filter(Boolean);
   const longs = sums.filter(s => s.flag === "long").sort((a, b) => b.ls.idx3 - a.ls.idx3);
   const shorts = sums.filter(s => s.flag === "short").sort((a, b) => a.ls.idx3 - b.ls.idx3);
-  const group = (s) => (s.tff ? "asset managers" : "large specs");
-  const tag = (s) => `${s.name} (${s.symbol}) ${group(s)} idx ${r(s.ls.idx3)}`;
   const basisTag = (s) => {
     const side = s.c.net < 0 ? "net short" : "net long";
     // Spell out the meaning so the model can't invert it: a SMALL short = basis trade being cut back, a LARGE short = big trade that can unwind.
@@ -226,8 +241,7 @@ export function buildCotBrief(data, todayIso = new Date().toISOString().slice(0,
               "idx = position of the current net within its 3-year (or 1-year) low-to-high range, 0 = most net short, 100 = most net long. " +
               `Crowded long = primary-group 3Y idx >= ${CROWDED_HI}; crowded short <= ${CROWDED_LO} (primary group = Large Specs, or Asset Managers for Treasuries).`,
       key_markets: key.map(keyRow),
-      crowded_long_all_markets: longs.map(tag),
-      crowded_short_all_markets: shorts.map(tag),
+      positioning_extremes: [...longs, ...shorts].map(extremeSentence),
       treasury_basis_trade_extremes: sums.filter(s => s.basisLabel).map(basisTag),
     },
   };

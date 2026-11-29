@@ -25,6 +25,7 @@ import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
 import { loadPendingDeals, withoutDeals, dropDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
+import { pickMarketNews } from "./marketNews";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
 
 // ── Language context (ZH / EN toggle) ────────────────────────────────────────
@@ -7543,32 +7544,12 @@ const CalendarTab = ({ econData, earningsData, thematicData, categoryThemeMap = 
 // ── Market Breadth Tab ────────────────────────────────────────────────────────
 
 const MARKET_SITUATION_FINNHUB_KEY = process.env.REACT_APP_FINNHUB_KEY   || "";
-const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v15"; // v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
+const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v16"; // v16 2026-11-29: US-market headlines only; COT extremes as finished sentences (Treasuries were called "large specs"); v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
                                                                      // (v6 note, 2026-09-22: invalidate briefs
                                                                      // cached before the extra manual re-scrapes
                                                                      // (today's SPX/NDX/DJI fix) — v5 briefs cite
                                                                      // stale SPY/QQQ vs SMA50/200 that no longer
                                                                      // match the on-screen tiles)
-
-// Tier 1+2+3 macro keywords — all three tiers, no daily noise
-const MAJOR_NEWS_RE = new RegExp(
-  // Tier 1: Fed / monetary policy
-  "FOMC|Federal Reserve|Fed\\s+(Chair|rate|cut|hike|pivot|pause|holds|raises|signals|minutes)|" +
-  "rate cut|rate hike|interest rate|monetary policy|Jerome Powell|Janet Yellen|" +
-  // Tier 1: Major economic data
-  "\\bCPI\\b|core CPI|\\bPCE\\b|core PCE|nonfarm payroll|jobs report|\\bNFP\\b|unemployment rate|" +
-  "\\bGDP\\b|gross domestic product|credit downgrade|credit rating|bank failure|bank run|" +
-  "systemic risk|debt ceiling|government shutdown|" +
-  // Tier 2: Secondary economic data (include when they print hot/cold)
-  "initial jobless claims|ISM manufacturing|ISM services|services PMI|manufacturing PMI|" +
-  "producer price|\\bPPI\\b|retail sales|\\bJOLTS\\b|job openings|" +
-  "consumer confidence|Michigan sentiment|consumer sentiment|" +
-  // Tier 3: Geopolitical / trade shocks
-  "tariff|trade war|trade deal|trade agreement|export controls|semiconductor ban|" +
-  "Taiwan Strait|China.{0,15}Taiwan|\\bOPEC\\b|oil production|oil shock|" +
-  "sanctions|recession|geopolitical|nuclear|war escalation",
-  "i"
-);
 
 async function fetchMajorMarketNews() {
   if (!MARKET_SITUATION_FINNHUB_KEY) return [];
@@ -7576,12 +7557,7 @@ async function fetchMajorMarketNews() {
     const res = await fetch(`https://finnhub.io/api/v1/news?category=general&token=${MARKET_SITUATION_FINNHUB_KEY}`);
     if (!res.ok) return [];
     const articles = await res.json();
-    if (!Array.isArray(articles)) return [];
-    const cutoff = Date.now() / 1000 - 48 * 3600; // last 48 hours
-    return articles
-      .filter(a => a.datetime > cutoff && MAJOR_NEWS_RE.test(a.headline || ""))
-      .slice(0, 6)
-      .map(a => a.headline);
+    return pickMarketNews(articles);          // US-market stories only (src/marketNews.js)
   } catch { return []; }
 }
 
@@ -7624,8 +7600,9 @@ async function fetchMarketSituation(payload, newsItems = [], marketMove = null, 
     const qqq  = `QQQ ${marketMove.qqq_pct >= 0 ? "+" : ""}${marketMove.qqq_pct.toFixed(1)}%`;
     para4Instruction =
       `Paragraph 4 (Market Event): The indices ${dir} sharply today (${spy}, ${qqq}). ` +
-      `Using the major headlines below, explain what drove this move, which sectors were most impacted, ` +
-      `and whether the tactical stance from paragraph 3 should change. Be concrete and cite the specific headlines.\n`;
+      `Check the major headlines below for a cause. Name a headline as a driver ONLY if it plausibly moved US stocks during that session (some were published ` +
+      `after the close and cannot have); if none clearly does, say plainly that the headlines do not explain the move - never force a connection. ` +
+      `Then say which sectors were most affected according to the data, and whether the tactical stance from paragraph 3 should change.\n`;
   } else if (hasMove && marketMove.direction === 'drop') {
     const spy  = `SPY ${marketMove.spy_pct.toFixed(1)}%`;
     const qqq  = `QQQ ${marketMove.qqq_pct.toFixed(1)}%`;
@@ -7655,11 +7632,13 @@ async function fetchMarketSituation(payload, newsItems = [], marketMove = null, 
 
   // COT is always the last paragraph, so the 3 core paragraphs and the optional event paragraph keep their numbers.
   const cotInstruction = hasCot
-    ? `Paragraph ${needsExtra ? 5 : 4} (Futures Positioning / COT): Using the CFTC COT data below (Legacy report; Large Specs = hedge funds/CTAs; ` +
-      `positions are as of the report date and up to a week old, so treat them as context, not a timing signal), describe where speculators are crowded ` +
-      `across stock-index, volatility, crypto, metals, energy and Treasury futures. Lead with any market at an extreme (3Y index >= 90 = crowded long, i.e. liquidation risk; ` +
-      `<= 10 = crowded short, i.e. squeeze fuel), mention hedger (Commercials) positioning only where notable, and say whether positioning confirms or contradicts ` +
-      `the tactical stance from paragraph 3. If nothing is at an extreme, say so in one sentence instead of padding. Only use numbers from the data. Keep the paragraph to about 5 sentences — extremes first, no market-by-market tour of mid-range readings. ` +
+    ? `Paragraph ${needsExtra ? 5 : 4} (Futures Positioning / COT): Using the CFTC COT data below (positions are as of the report date and up to a week old, so treat them as context, not a timing signal), ` +
+      `start with the markets in positioning_extremes. Each entry there is a finished statement: keep its trader group, its net long / net short side and its meaning exactly as written. ` +
+      `If positioning_extremes is empty, say in one sentence that nothing is at an extreme instead of padding. ` +
+      `TRADER GROUPS: stock-index, volatility, crypto, metals and energy markets report LARGE SPECS (hedge funds / CTAs; large_specs_* fields). The Treasury markets (ZT, ZN, UB) have NO large specs figure: ` +
+      `they report ASSET MANAGERS and LEVERAGED FUNDS. Never write "large specs" about a Treasury market, and never give one figure to two groups in the same sentence. ` +
+      `Mention hedger (Commercials) positioning only where notable, and say whether positioning confirms or contradicts the tactical stance from paragraph 3. ` +
+      `Only use numbers from the data. Keep the paragraph to about 5 sentences — extremes first, no market-by-market tour of mid-range readings. ` +
       `Always state whether a position is net long or net short (use the *_side field) — a high index with a negative net is a short that has shrunk, not a long. ` +
       `TREASURIES (ZT, ZN, UB) come from the TFF report: asset_managers_* is real-money directional duration positioning — use it for Treasury crowding ` +
       `(net long = positioned for lower yields) and call it crowded long/short only when its idx is extreme. leveraged_funds_* are mostly hedged cash-futures basis-trade shorts: ` +
