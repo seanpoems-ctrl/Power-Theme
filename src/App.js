@@ -7848,7 +7848,16 @@ const fmtExtension = v => v != null ? `${v > 0 ? "+" : ""}${v.toFixed(1)}x` : "�
 const EXTENSION_TIP = "ATR% multiple from the 50-MA: (% above 50-MA) ÷ ATR%. 4x+ stretched, 7x+ overextended (Jeff Sun)";
 
 // ── Hot-Money Stock Screener (independent universe) ──────────────────────────
-const BreadthStockScreener = ({ data, compact = false }) => {
+// variant "ipo" = Stocks → IPOs (public/ipo_screener.json, ipo_screener_builder.py): the same table and filters for shares listed in the last
+// 3 years, plus "Listed" and "Since listing" columns, age buttons and a button that adds spin-offs / other new listings.
+const IPO_AGES = [1, 2, 3];
+const readLs = (key, fallback) => { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } };
+const writeLs = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage unavailable */ } };
+const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
+  const ipo = variant === "ipo";
+  const [maxAge, setMaxAge] = useState(() => (IPO_AGES.includes(readLs("ipo_age_v1", 3)) ? readLs("ipo_age_v1", 3) : 3));
+  const [withNew, setWithNew] = useState(() => readLs("ipo_include_new_v1", false) === true);
+  const [loaded, setLoaded] = useState(false);
   const [sortCol, setSortCol] = useState("adr_dvol");
   const [sortDir, setSortDir] = useState("desc");
   const [search,  setSearch]  = useState("");
@@ -7857,18 +7866,26 @@ const BreadthStockScreener = ({ data, compact = false }) => {
 
   // Load screener_stocks.json — independent TradingView universe
   useEffect(() => {
-    Promise.all([fetch(`${process.env.PUBLIC_URL}/screener_stocks.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()])
+    Promise.all([fetch(`${process.env.PUBLIC_URL}/${ipo ? "ipo_screener" : "screener_stocks"}.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()])
       .then(([d, deals]) => { if (d?.stocks) setRawStocks(d.stocks.map(s => (!s.pending_deal && isDeal(deals, s.ticker) ? { ...s, pending_deal: true } : s))); })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded(true));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Stocks pinned under a pending cash takeover (BRZE/Salesforce, ADT/Thrive...) are flagged `pending_deal` by
   // screener_builder.py / deal_filter.py. They top every momentum sort on the deal-day jump but can't trade, so they are
   // hidden unless the header toggle is on.
   const [showDeals, setShowDeals] = useState(false);
-  const dealCount = useMemo(() => rawStocks.filter(s => s.price > 0 && s.pending_deal).length, [rawStocks]);
-  const stocks = useMemo(() => rawStocks.filter(s => s.price > 0 && (showDeals || !s.pending_deal)), [rawStocks, showDeals]);
-  const nelF = useNelFilter("screener_nel_v1");
+  // IPO page only: the listing-age and listing-type buttons narrow the list before everything else.
+  const inScope = useMemo(() => {
+    if (!ipo) return rawStocks;
+    const d = new Date(); d.setFullYear(d.getFullYear() - maxAge);
+    const since = d.toISOString().slice(0, 10);
+    return rawStocks.filter(s => (withNew || s.listing_type === "ipo") && s.listed >= since);
+  }, [rawStocks, ipo, maxAge, withNew]);
+  const dealCount = useMemo(() => inScope.filter(s => s.price > 0 && s.pending_deal).length, [inScope]);
+  const stocks = useMemo(() => inScope.filter(s => s.price > 0 && (showDeals || !s.pending_deal)), [inScope, showDeals]);
+  const nelF = useNelFilter(ipo ? "ipo_nel_v1" : "screener_nel_v1");
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
@@ -7918,14 +7935,18 @@ const BreadthStockScreener = ({ data, compact = false }) => {
   };
 
   // Column widths as % — must sum to 100 (# col is separate at 3%)
-  const COL_WIDTHS = ["9%","9%","7%","7%","7%","8%","7%","5.5%","5.5%","5.5%","5.5%","5.5%","6%","8.5%"];
+  const COL_WIDTHS = ipo
+    ? ["9%","8%","7%","6.5%","5.5%","5.5%","7%","6.5%","5%","5%","5%","5%","5%","5%","5.5%","6.5%"]
+    : ["9%","9%","7%","7%","7%","8%","7%","5.5%","5.5%","5.5%","5.5%","5.5%","6%","8.5%"];
   const COLS = [
     { col: "ticker",        label: "Sym"                                                                     },
     { col: "industry",      label: "Industry",  label2: "Theme",    leftAlign: true                         },
+    ...(ipo ? [{ col: "listed", label: "Listed", tooltip: "First listing date and age. Click for newest first." }] : []),
     { col: "adr_dvol",      label: "ADR×",      label2: "Avg$Vol",  tooltip: "ADR% × Avg Daily $Vol"        },
     { col: "pct_52w_range", label: "52W%",                          tooltip: "Price position in 52W range"  },
     { col: "adr_pct",       label: "ADR%"                                                                    },
     { col: "extension",     label: "Extension",                     tooltip: EXTENSION_TIP },
+    ...(ipo ? [{ col: "perf_since_listing", label: "Since", label2: "listing", tooltip: "Change since the first day's opening price (split-adjusted) - not the IPO offer price" }] : []),
     { col: "perf_intraday", label: "Intra",                         tooltip: "% change from today's open"   },
     { col: "perf_1d",       label: "1D%"                                                                     },
     { col: "perf_1w",       label: "1W%"                                                                     },
@@ -7936,16 +7957,34 @@ const BreadthStockScreener = ({ data, compact = false }) => {
     { col: "rs_52w",        label: "RS%",        label2: "25-day"                                           },
   ];
 
-  if (!rawStocks.length) return null;
+  if (!rawStocks.length) {
+    return ipo ? <p className="text-sm text-zinc-600 italic py-8 text-center">{loaded ? "No IPO data yet — run python ipo_screener_builder.py." : "Loading IPOs…"}</p> : null;
+  }
+  const fmtListed = iso => {
+    const days = Math.max(0, Math.round((Date.now() - new Date(`${iso}T00:00:00Z`).getTime()) / 86400000));
+    return { date: new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+             age: days < 365 ? `${Math.max(1, Math.round(days / 30.4))} mo` : `${(days / 365.25).toFixed(1)} yr` };
+  };
 
   return (
     <div className={`p-4 bg-zinc-900/60 rounded-xl border border-zinc-800/60 w-full min-w-0 ${compact ? "mb-4" : "max-w-[1560px] mx-auto mb-8"}`}>
       {/* Header */}
       <div className="flex items-center gap-3 mb-3 flex-wrap">
         <h3 className="text-[12px] font-bold text-zinc-300 uppercase tracking-widest">
-          📊 Stock Screener · {sorted.length} stocks
+          {ipo ? "🚀 IPOs" : "📊 Stock Screener"} · {sorted.length} stocks
         </h3>
-        <span className="text-[11px] text-zinc-600">ADR% × Avg $Vol ↓ · click headers to sort</span>
+        <span className="text-[11px] text-zinc-600">{ipo ? "Cap > $1B · vol > 500K · > $5" : "ADR% × Avg $Vol ↓ · click headers to sort"}</span>
+        {ipo && (
+          <div className="flex items-center gap-1">
+            {IPO_AGES.map(n => (
+              <button key={n} onClick={() => { setMaxAge(n); writeLs("ipo_age_v1", n); }} title={`Listed within the last ${n} year${n > 1 ? "s" : ""}`}
+                className={`text-[10px] font-semibold px-2 py-1 rounded border transition-colors ${maxAge === n ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"}`}>≤ {n}Y</button>
+            ))}
+            <button onClick={() => { setWithNew(v => { writeLs("ipo_include_new_v1", !v); return !v; }); }}
+              title="Also list shares with no IPO date: spin-offs, demergers, direct and other new listings (marked NEW)"
+              className={`text-[10px] font-medium px-2 py-1 rounded border transition-colors ${withNew ? "bg-violet-500/20 border-violet-500/40 text-violet-300" : "border-zinc-700 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"}`}>+ Spin-offs</button>
+          </div>
+        )}
         <div className="ml-auto relative">
           <input
             value={search}
@@ -7965,14 +8004,15 @@ const BreadthStockScreener = ({ data, compact = false }) => {
           </button>
         )}
         {sorted.length > 0 && (
-          <button onClick={() => setMiniChartsFor({ title: "Stock Screener", tickers: sorted.map(s => ({ ticker: s.ticker, category: s.industry })) })}
+          <button onClick={() => setMiniChartsFor({ title: ipo ? "IPOs" : "Stock Screener", tickers: sorted.map(s => ({ ticker: s.ticker, category: s.industry })) })}
             className="text-[10px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">
             ▦ Mini Charts
           </button>
         )}
       </div>
 
-      <div className={`overflow-y-auto ${compact ? "max-h-[320px]" : "max-h-[480px]"}`} style={{ scrollbarGutter: "stable" }}>
+      {sorted.length === 0 && <p className="text-xs text-zinc-600 italic py-3">No stocks match these filters.</p>}
+      <div className={`overflow-y-auto ${compact ? "max-h-[320px]" : ipo ? "max-h-[70vh]" : "max-h-[480px]"}`} style={{ scrollbarGutter: "stable" }}>
         <table className="text-left" style={{ tableLayout: "fixed", width: "100%" }}>
           <colgroup>
             <col style={{ width: "3%" }} />
@@ -8038,6 +8078,10 @@ const BreadthStockScreener = ({ data, compact = false }) => {
                         <span title={s.deal_note || "Pending cash takeover — price is pinned to the offer"}
                           className="text-[9px] font-mono font-semibold px-1 py-0.5 rounded bg-amber-900/50 text-amber-300">DEAL</span>
                       )}
+                      {ipo && s.listing_type !== "ipo" && (
+                        <span title="No IPO date: spin-off, demerger, direct or other new listing" className="text-[9px] font-mono font-semibold px-1 py-0.5 rounded bg-violet-900/50 text-violet-300">NEW</span>
+                      )}
+                      {ipo && !(s.ss_etfs || []).length && <LevEtfTag ticker={s.ticker} />}
                       {(s.ss_etfs || []).map(etf => {
                         const name = etf.ticker || etf;
                         const isBull = /[LU]$/.test(name);
@@ -8055,6 +8099,12 @@ const BreadthStockScreener = ({ data, compact = false }) => {
                     <div className="text-[12px] font-mono text-zinc-300 truncate leading-tight">{s.industry || "—"}</div>
                     {s.theme && <div className="text-zinc-600 text-[10px] truncate leading-tight">{s.theme}</div>}
                   </td>
+                  {ipo && (
+                    <td className="px-2 py-1.5 text-center font-mono leading-tight">
+                      <div className="text-[11px] text-zinc-300 whitespace-nowrap">{fmtListed(s.listed).date}</div>
+                      <div className="text-[10px] text-zinc-600">{fmtListed(s.listed).age}</div>
+                    </td>
+                  )}
                   {/* ADR × Avg$Vol */}
                   <td className="px-2 py-1.5 text-center text-[12px] font-mono font-semibold text-zinc-300">
                     {fmtDvol(s.adr_dvol)}
@@ -8071,6 +8121,7 @@ const BreadthStockScreener = ({ data, compact = false }) => {
                   <td className={`px-2 py-1.5 text-center text-[12px] font-mono ${extensionCls(s.extension)}`}>
                     {fmtExtension(s.extension)}
                   </td>
+                  {ipo && <td className={`px-2 py-1.5 text-center text-[12px] font-mono ${perfCol(s.perf_since_listing)}`}>{fmtPerf(s.perf_since_listing)}</td>}
                   {/* Intraday 1D 1W 1M 3M 6M 1YR */}
                   {[s.perf_intraday, p1d, s.perf_1w, s.perf_1m, s.perf_3m, s.perf_6m, s.perf_1y ?? s.perf_12m].map((v, pi) => (
                     <td key={pi} className={`px-2 py-1.5 text-center text-[12px] font-mono ${perfCol(v)}`}>
@@ -15089,6 +15140,9 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
       {/* ── EARNINGS GAPS (mode "earningsGap") — stocks that gapped up >= 5 % on earnings, per season, with a catalyst summary ── */}
       {mode === "earningsGap" && <EarningsGapScreen onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Earnings Gaps", tickers })} />}
 
+      {/* ── IPOs (mode "ipo") — shares listed in the last 3 years, in the Stock Screener's table ── */}
+      {mode === "ipo" && <BreadthStockScreener variant="ipo" />}
+
       {/* ── UNIVERSE (mode "adrUniverse" — not to be confused with mode "universe" = Group ETF) ── */}
       {mode === "adrUniverse" && <UniverseScreen stocks={screenerStocks} tickerThemeMap={tickerThemeMap}
         onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Universe", tickers })} />}
@@ -18945,6 +18999,7 @@ const appScreenerMap = useMemo(() => {
                 { label: "Super Liquid Leaders", tab: "watchlist", mode: "leadership", view: "super" },
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
                 { label: "Gap-Ups", tab: "watchlist", mode: "earningsGap" },
+                { label: "IPOs", tab: "watchlist", mode: "ipo" },
               ] },
               { key: "themes", label: "Themes", items: [
                 { label: "Theme Tracker", tab: "watchlist", mode: "etf" },

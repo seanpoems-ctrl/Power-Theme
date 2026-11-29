@@ -132,6 +132,107 @@ SINGLE_STOCK_ETFS: dict[str, list[str]] = {
 ALL_SS_ETF_TICKERS: set[str] = {t for v in SINGLE_STOCK_ETFS.values() for t in v}
 
 
+def stock_row(row) -> dict | None:
+    """One table row from a TradingView result row (FIELDS).  Shared with ipo_screener_builder.py so both tables compute the same numbers."""
+    ticker = str(row.get("name", "")).strip()
+    if not ticker:
+        return None
+
+    price    = row.get("close")
+    avg_vol  = row.get("average_volume_10d_calc")
+    atr      = row.get("ATR")
+    hi52     = row.get("price_52_week_high")
+    lo52     = row.get("price_52_week_low")
+
+    if price is None or avg_vol is None:
+        return None
+
+    # ADR% from ATR: (ATR / close) * 100
+    try:
+        adr_pct = round(float(atr) / float(price) * 100, 2) if atr and price and math.isfinite(float(atr)) else None
+    except (TypeError, ValueError):
+        adr_pct = None
+
+    # Extension (Jeff Sun): ATR% multiple from the 50-MA = (% above 50-MA) / ATR%.
+    # +4x is stretched, +7x+ is the usual overextension / take-profit zone; negative = below the 50-MA.
+    try:
+        sma50 = float(row.get("SMA50"))
+        extension = (round(((float(price) / sma50) - 1) / (float(atr) / float(price)), 2)
+                     if sma50 > 0 and float(atr) > 0 and math.isfinite(sma50) and math.isfinite(float(atr)) else None)
+    except (TypeError, ValueError):
+        extension = None
+
+    # Avg dollar volume
+    try:
+        avg_dv = float(price) * float(avg_vol)
+        if not math.isfinite(avg_dv):
+            avg_dv = 0.0
+    except (TypeError, ValueError):
+        avg_dv = 0.0
+
+    # ADR × AvgDolVol  (ADR as the raw number e.g. 10.4, NOT as decimal 0.104)
+    # Formula: ADR % × Avg$Vol  e.g. ASTS: 10.4 × $3.22B = $33.5B
+    try:
+        adr_dvol = round(adr_pct * avg_dv) if adr_pct is not None else 0
+    except (TypeError, ValueError):
+        adr_dvol = 0
+
+    # % of 52W Range
+    pct_52w = None
+    if hi52 and lo52 and price:
+        rng = float(hi52) - float(lo52)
+        if rng > 0:
+            pct_52w = round(min(100, max(0, (float(price) - float(lo52)) / rng * 100)), 1)
+
+    # % Intraday — today's close vs today's own open (distinct from perf_1d,
+    # which is close vs *prior day's* close and absorbs any overnight gap)
+    open_px = row.get("open")
+    try:
+        perf_intraday = round((float(price) / float(open_px) - 1) * 100, 2) if open_px and price and math.isfinite(float(open_px)) else None
+    except (TypeError, ValueError):
+        perf_intraday = None
+
+    # Relative volume
+    rvol = row.get("Relative.Volume")
+
+    # Attach list of SS-ETFs for this ticker (populated later)
+    ss_etfs = SINGLE_STOCK_ETFS.get(ticker, [])
+
+    return {
+        "ticker":              ticker,
+        "company":             str(row.get("description", "")),
+        "sector":              str(row.get("sector", "")) or None,
+        "industry":            str(row.get("industry", "")) or None,
+        "price":               _f(price),
+        "change_pct":          _f(row.get("change")),
+        "avg_volume":          _i(avg_vol),
+        "avg_dollar_volume":   _i(avg_dv),
+        "market_cap_b":        _f(row.get("market_cap_basic") / 1e9 if row.get("market_cap_basic") else None),
+        "adr_pct":             adr_pct,
+        "adr_dvol":            adr_dvol,
+        "extension":           extension,
+        "week52_high":         _f(hi52),
+        "week52_low":          _f(lo52),
+        "pct_52w_range":       pct_52w,
+        "perf_intraday":       perf_intraday,
+        "perf_1d":             _f(row.get("change")),
+        "perf_1w":             _f(row.get("Perf.W")),
+        "perf_1m":             _f(row.get("Perf.1M")),
+        "perf_3m":             _f(row.get("Perf.3M")),
+        "perf_6m":             _f(row.get("Perf.6M")),
+        "perf_ytd":            _f(row.get("Perf.YTD")),
+        "perf_1y":             _f(row.get("Perf.Y")),
+        "rvol":                _f(rvol),
+        "ss_etfs":             ss_etfs,   # single-stock ETF tickers (enriched below)
+    }
+
+
+def composite(s: dict) -> float:
+    """RS composite: 20% 1W + 30% 1M + 30% 3M + 20% 6M (same as the thematic scraper)."""
+    return (0.20 * (s.get("perf_1w") or 0) + 0.30 * (s.get("perf_1m") or 0)
+            + 0.30 * (s.get("perf_3m") or 0) + 0.20 * (s.get("perf_6m") or 0))
+
+
 def build_screener() -> list[dict]:
     try:
         from tradingview_screener import Query, col
@@ -170,111 +271,10 @@ def build_screener() -> list[dict]:
     df = df.assign(_dv=df["close"].astype(float) * df["average_volume_10d_calc"].astype(float))
     df = df.dropna(subset=["_dv"]).sort_values("_dv", ascending=False).head(TOP_N)
 
-    stocks = []
-    for _, row in df.iterrows():
-        ticker = str(row.get("name", "")).strip()
-        if not ticker:
-            continue
-
-        price    = row.get("close")
-        avg_vol  = row.get("average_volume_10d_calc")
-        atr      = row.get("ATR")
-        hi52     = row.get("price_52_week_high")
-        lo52     = row.get("price_52_week_low")
-
-        if price is None or avg_vol is None:
-            continue
-
-        # ADR% from ATR: (ATR / close) * 100
-        try:
-            adr_pct = round(float(atr) / float(price) * 100, 2) if atr and price and math.isfinite(float(atr)) else None
-        except (TypeError, ValueError):
-            adr_pct = None
-
-        # Extension (Jeff Sun): ATR% multiple from the 50-MA = (% above 50-MA) / ATR%.
-        # +4x is stretched, +7x+ is the usual overextension / take-profit zone; negative = below the 50-MA.
-        try:
-            sma50 = float(row.get("SMA50"))
-            extension = (round(((float(price) / sma50) - 1) / (float(atr) / float(price)), 2)
-                         if sma50 > 0 and float(atr) > 0 and math.isfinite(sma50) and math.isfinite(float(atr)) else None)
-        except (TypeError, ValueError):
-            extension = None
-
-        # Avg dollar volume
-        try:
-            avg_dv = float(price) * float(avg_vol)
-            if not math.isfinite(avg_dv):
-                avg_dv = 0.0
-        except (TypeError, ValueError):
-            avg_dv = 0.0
-
-        # ADR × AvgDolVol  (ADR as the raw number e.g. 10.4, NOT as decimal 0.104)
-        # Formula: ADR % × Avg$Vol  e.g. ASTS: 10.4 × $3.22B = $33.5B
-        try:
-            adr_dvol = round(adr_pct * avg_dv) if adr_pct is not None else 0
-        except (TypeError, ValueError):
-            adr_dvol = 0
-
-        # % of 52W Range
-        pct_52w = None
-        if hi52 and lo52 and price:
-            rng = float(hi52) - float(lo52)
-            if rng > 0:
-                pct_52w = round(min(100, max(0, (float(price) - float(lo52)) / rng * 100)), 1)
-
-        # % Intraday — today's close vs today's own open (distinct from perf_1d,
-        # which is close vs *prior day's* close and absorbs any overnight gap)
-        open_px = row.get("open")
-        try:
-            perf_intraday = round((float(price) / float(open_px) - 1) * 100, 2) if open_px and price and math.isfinite(float(open_px)) else None
-        except (TypeError, ValueError):
-            perf_intraday = None
-
-        # Relative volume
-        rvol = row.get("Relative.Volume")
-
-        # Attach list of SS-ETFs for this ticker (populated later)
-        ss_etfs = SINGLE_STOCK_ETFS.get(ticker, [])
-
-        stocks.append({
-            "ticker":              ticker,
-            "company":             str(row.get("description", "")),
-            "sector":              str(row.get("sector", "")) or None,
-            "industry":            str(row.get("industry", "")) or None,
-            "price":               _f(price),
-            "change_pct":          _f(row.get("change")),
-            "avg_volume":          _i(avg_vol),
-            "avg_dollar_volume":   _i(avg_dv),
-            "market_cap_b":        _f(row.get("market_cap_basic") / 1e9 if row.get("market_cap_basic") else None),
-            "adr_pct":             adr_pct,
-            "adr_dvol":            adr_dvol,
-            "extension":           extension,
-            "week52_high":         _f(hi52),
-            "week52_low":          _f(lo52),
-            "pct_52w_range":       pct_52w,
-            "perf_intraday":       perf_intraday,
-            "perf_1d":             _f(row.get("change")),
-            "perf_1w":             _f(row.get("Perf.W")),
-            "perf_1m":             _f(row.get("Perf.1M")),
-            "perf_3m":             _f(row.get("Perf.3M")),
-            "perf_6m":             _f(row.get("Perf.6M")),
-            "perf_ytd":            _f(row.get("Perf.YTD")),
-            "perf_1y":             _f(row.get("Perf.Y")),
-            "rvol":                _f(rvol),
-            "ss_etfs":             ss_etfs,   # single-stock ETF tickers (enriched below)
-        })
+    stocks = [r for r in (stock_row(row) for _, row in df.iterrows()) if r]
 
     # ── RS Score — IBD-style percentile rank (1–99) within this universe ──────
-    # Composite: 20% 1W + 30% 1M + 30% 3M + 20% 6M  (same as thematic scraper)
-    def _composite(s):
-        w1w, w1m, w3m, w6m = 0.20, 0.30, 0.30, 0.20
-        v1w  = s.get("perf_1w")  or 0
-        v1m  = s.get("perf_1m")  or 0
-        v3m  = s.get("perf_3m")  or 0
-        v6m  = s.get("perf_6m")  or 0
-        return w1w * v1w + w1m * v1m + w3m * v3m + w6m * v6m
-
-    scores = [(i, _composite(s)) for i, s in enumerate(stocks)]
+    scores = [(i, composite(s)) for i, s in enumerate(stocks)]
     scores.sort(key=lambda x: x[1])
     n = len(scores)
     for rank, (i, _) in enumerate(scores):
