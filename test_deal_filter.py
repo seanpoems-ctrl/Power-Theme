@@ -1,8 +1,9 @@
 """Tests for deal_filter.py (pending cash-takeover detection). Run: python -m pytest test_deal_filter.py"""
 import json
 
-from deal_filter import (_DEAL_RE, _candidates, _search_name, drop_pending, hide_pending_in, jump_then_pinned, load_registry, pending_deal_tickers,
-                         save_registry, update_registry)
+import deal_filter
+from deal_filter import (_DEAL_RE, _candidates, _search_name, cash_deal_from_headlines, drop_pending, hide_pending_in, jump_then_pinned,
+                         load_registry, pending_deal_tickers, save_registry, update_registry)
 
 
 def _base(n=30):
@@ -99,3 +100,25 @@ def test_prefilter_uses_3m_and_6m_not_just_1m():
     rows = [_row("PTC", perf_1m=-0.3, perf_3m=30), _row("FLAT", perf_3m=5), _row("MOVING", perf_3m=40, perf_1d=6)]
     assert [r["ticker"] for r in _candidates(rows)] == ["PTC"]
     assert len(_candidates(rows, everything=True)) == 3
+
+
+def test_all_stock_merger_is_not_a_pinned_cash_deal():
+    deal = ["Jay Chaudhry's Zscaler To Be Acquired In Blockbuster $43.9 Billion Deal", "Zscaler withdrew guidance after agreeing to be acquired"]
+    stock = ["CrowdStrike to acquire Zscaler in $43.9 billion all-stock deal", "CrowdStrike to Buy Zscaler in $44 Billion Stock Swap"]
+    assert cash_deal_from_headlines(deal, stock, "zscaler") is False
+    assert cash_deal_from_headlines(deal, [], "zscaler") is True                      # nothing says all-stock yet
+    assert cash_deal_from_headlines(deal, ["CrowdStrike to acquire Zscaler in all‑stock deal", "Zscaler all–stock merger"], "zscaler") is False
+    assert cash_deal_from_headlines(deal, stock[:1], "zscaler") is True               # one stray headline is not enough
+    assert cash_deal_from_headlines(deal, stock + ["Zscaler holders get $50 cash per share"], "zscaler") is True
+    assert cash_deal_from_headlines(["Salesforce to acquire Braze"], [], "braze") is False
+
+
+def test_new_flag_needs_several_quiet_sessions(monkeypatch):
+    b = _base()
+    jump = b[-1] * 1.2
+    monkeypatch.setattr(deal_filter, "has_deal_headline", lambda company: True)
+    for after, flagged in ((1, False), (3, True)):
+        closes = b + [jump] + [jump * 1.001] * after
+        monkeypatch.setattr(deal_filter, "_download_closes", lambda tickers, c=closes: {t: c for t in tickers})
+        r = update_registry([_row("NEW", perf_1m=20)], _reg(cleared=["BRZE", "ADT"]), today="2026-11-24")
+        assert ("NEW" in r["deals"]) is flagged

@@ -6,10 +6,10 @@ sit within ~1 % of the offer until it closes. They top every momentum sort (1M +
 
 TradingView has no "pending acquisition" flag, so the screener builder detects them itself:
 
-  1. PATTERN (daily bars, Yahoo): the latest close-to-close jump of >= 15 % inside the last 30 sessions, after which
-     every session moved <= 1.5 % and the whole stretch stayed within a 3 % band.
+  1. PATTERN (daily bars, Yahoo): the latest close-to-close jump of >= 15 % inside the lookback, after which at least MIN_PINNED_SESSIONS sessions
+     all moved <= POST_MAX_MOVE and the whole stretch stayed within POST_MAX_BAND.
   2. NEWS (Google News RSS): a recent headline for the company says it is "to be acquired" / "take-private" / "per
-     share in cash" ... A quiet gap-up after earnings has no such headline, so it is not flagged.
+     share in cash" ... A quiet gap-up after earnings has no such headline, so it is not flagged. ALL-STOCK mergers are not flagged either.
   3. PERSISTENCE: once flagged, a stock stays flagged (the 14-30 day windows above roll off) until it makes a >= 5 %
      one-day move - a broken deal or a rival bid - or leaves the screener. The caller carries the flag between runs.
   4. SEEDS: MANUAL_DEALS covers deals the pattern cannot see yet (announced yesterday) or news that failed to load. A
@@ -44,6 +44,7 @@ JUMP_LOOKBACK = 120      # sessions to look back for it (deals stay pending for 
 POST_MAX_MOVE = 0.025    # largest daily move allowed after the jump (spreads move on regulatory news)
 POST_MAX_BAND = 0.06     # max close / min close since the jump
 BREAK_MOVE_PCT = 5.0     # a persisted flag is dropped on a one-day move this big
+MIN_PINNED_SESSIONS = 3  # quiet sessions needed AFTER the jump before a new auto flag (ZS was flagged after 1, then kept moving)
 
 # Target-side wording only ("to acquire X" would also match the BUYER, so it is deliberately absent).
 _DEAL_RE = re.compile(
@@ -52,6 +53,25 @@ _DEAL_RE = re.compile(
     r"buyout|definitive (?:merger )?agreement to be|to be acquired by|take-?over bid|tender offer",
     re.IGNORECASE,
 )
+
+# An ALL-STOCK merger is not a pinned cash takeover: the target keeps moving with the buyer's shares and stays tradeable (CrowdStrike / Zscaler,
+# announced 2026-11-23). Such a stock must not be hidden.
+_STOCK_DEAL_RE = re.compile(r"all[- ]stock|stock[- ]swap|stock[- ]for[- ]stock|\bstock deal\b|share[- ]exchange|in an? stock (?:transaction|deal)", re.IGNORECASE)
+_CASH_TERM_RE = re.compile(r"per share in cash|in cash per share|cash per share|all[- ]cash|in cash\b|cash[- ]and[- ]stock|cash deal", re.IGNORECASE)
+
+
+def cash_deal_from_headlines(deal_titles: list[str], stock_titles: list[str], company_word: str) -> bool:
+    """Pure (tested). `deal_titles`: results of the takeover search; `stock_titles`: results of the all-stock search. True when a target-side takeover
+    headline names the company AND the deal is not clearly all-stock (two or more all-stock headlines and no cash terms anywhere)."""
+    w = company_word.lower()
+    plain = lambda t: re.sub("[‐-―]", "-", t)          # headlines often use non-breaking / en dashes ("all‑stock")
+    deal_titles, stock_titles = [plain(t) for t in deal_titles], [plain(t) for t in stock_titles]
+    mine = [t for t in deal_titles if w in t.lower()]
+    if not any(_DEAL_RE.search(t) for t in mine):
+        return False
+    everything = mine + [t for t in stock_titles if w in t.lower()]
+    all_stock = sum(1 for t in everything if _STOCK_DEAL_RE.search(t)) >= 2 and not any(_CASH_TERM_RE.search(t) for t in everything)
+    return not all_stock
 
 
 def jump_then_pinned(closes: list[float]) -> Optional[dict]:
@@ -92,14 +112,23 @@ def has_deal_headline(company: str, timeout: int = 10) -> Optional[bool]:
         name = _search_name(company)
         if not name:
             return None
-        q = quote(f'"{name}" acquired OR "take private" OR "per share" when:45d')
-        url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
-        r = requests.get(url, timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
-        if r.status_code != 200:
+        def search(terms: str) -> Optional[list[str]]:
+            q = quote(f'"{name}" {terms} when:45d')
+            r = requests.get(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en", timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code != 200:
+                return None
+            return [(it.findtext("title") or "") for it in ET.fromstring(r.content).iter("item")][:25]
+
+        titles = search('acquired OR "take private" OR "per share"')
+        if titles is None:
             return None
-        titles = [(it.findtext("title") or "") for it in ET.fromstring(r.content).iter("item")][:25]
         first = name.split()[0].lower()
-        return any(_DEAL_RE.search(t) and first in t.lower() for t in titles)
+        if not cash_deal_from_headlines(titles, [], first):
+            return False
+        stock_titles = search('"all-stock" OR "stock deal" OR "stock swap"')      # only asked when a takeover headline was found
+        if stock_titles is None:
+            return None
+        return cash_deal_from_headlines(titles, stock_titles, first)
     except Exception as e:                                    # noqa: BLE001 — best effort
         logger.warning("deal headline check failed for %s: %s", company, e)
         return None
@@ -200,7 +229,7 @@ def update_registry(stocks: list[dict], reg: dict, today: Optional[str] = None, 
         closes = _download_closes([s["ticker"] for s in cands])
         for s in cands:
             hit = jump_then_pinned(closes.get(s["ticker"], []))
-            if hit and has_deal_headline(s.get("company", "")) is True:
+            if hit and hit["sessions_after"] >= MIN_PINNED_SESSIONS and has_deal_headline(s.get("company", "")) is True:
                 deals[s["ticker"]] = {
                     "note": f"Pending cash deal (auto-detected: +{hit['jump_pct']}% jump, flat for {hit['sessions_after']} sessions, deal headline)",
                     "since": today, "source": "auto"}
