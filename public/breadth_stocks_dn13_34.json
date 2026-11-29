@@ -101,6 +101,25 @@
       "rs_ibd": 10
     },
     {
+      "ticker": "SNDK",
+      "company": "Sandisk Corporation",
+      "industry": "Computer Peripherals",
+      "market_cap_b": 97.167,
+      "price": 85.36,
+      "change_pct": 15.96,
+      "dollar_volume": "$10.06B",
+      "adr_pct": 9.7,
+      "perf_1m": -40.11,
+      "perf_3m": -49.42,
+      "perf_34d": -55.69,
+      "perf_qtd": -57.76,
+      "perf_mtd": -34.38,
+      "week52_high": 294.3,
+      "week52_low": 23.46,
+      "avg_dollar_volume": 10055360469,
+      "rs_ibd": 99
+    },
+    {
       "ticker": "GDS",
       "company": "GDS Holdings Limited",
       "industry": "Data Processing Services",
@@ -118,25 +137,6 @@
       "week52_low": 12.02,
       "avg_dollar_volume": 61251951,
       "rs_ibd": 7
-    },
-    {
-      "ticker": "SNDK",
-      "company": "Sandisk Corporation",
-      "industry": "Computer Peripherals",
-      "market_cap_b": 97.167,
-      "price": 85.36,
-      "change_pct": 15.96,
-      "dollar_volume": "$10.01B",
-      "adr_pct": 10.1,
-      "perf_1m": -48.66,
-      "perf_3m": -56.41,
-      "perf_34d": -54.09,
-      "perf_qtd": -61.8,
-      "perf_mtd": -40.67,
-      "week52_high": 294.3,
-      "week52_low": 23.46,
-      "avg_dollar_volume": 10010585109,
-      "rs_ibd": 99
     },
     {
       "ticker": "IOVA",
@@ -2609,25 +2609,6 @@
       "rs_ibd": 95
     },
     {
-      "ticker": "AG",
-      "company": "First Majestic Silver Corp.",
-      "industry": "Precious Metals",
-      "market_cap_b": 6.079,
-      "price": 12.33,
-      "change_pct": 9.8,
-      "dollar_volume": "$189.0M",
-      "adr_pct": 5.4,
-      "perf_1m": -19.49,
-      "perf_3m": -40.06,
-      "perf_34d": -27.35,
-      "perf_qtd": -30.11,
-      "perf_mtd": -13.45,
-      "week52_high": 31.95,
-      "week52_low": 10.06,
-      "avg_dollar_volume": 189035359,
-      "rs_ibd": 70
-    },
-    {
       "ticker": "RMBS",
       "company": "Rambus, Inc.",
       "industry": "Semiconductors",
@@ -2645,6 +2626,25 @@
       "week52_low": 62.26,
       "avg_dollar_volume": 111629454,
       "rs_ibd": 67
+    },
+    {
+      "ticker": "AG",
+      "company": "First Majestic Silver Corp.",
+      "industry": "Precious Metals",
+      "market_cap_b": 6.079,
+      "price": 12.33,
+      "change_pct": 9.8,
+      "dollar_volume": "$189.0M",
+      "adr_pct": 5.4,
+      "perf_1m": -19.49,
+      "perf_3m": -40.06,
+      "perf_34d": -27.35,
+      "perf_qtd": -30.11,
+      "perf_mtd": -13.45,
+      "week52_high": 31.95,
+      "week52_low": 10.06,
+      "avg_dollar_volume": 189035359,
+      "rs_ibd": 70
     },
     {
       "ticker": "NVTS",
@@ -5562,6 +5562,6 @@
     "spx_qtd": -4.81,
     "spx_mtd": -3.73
   },
-  "fetched_at_utc": "2026-11-29T01:23:00+00:00",
+  "fetched_at_utc": "2026-11-29T03:43:26+00:00",
   "source": "tradingview+yfinance"
 }
