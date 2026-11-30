@@ -29,10 +29,9 @@ MIN_COUNTS: dict[str, int] = {
     "dn50m":       0,   # 0 is valid in bull markets — stocks down 50%+ monthly are genuinely rare
     "up13_34":     5,
     "dn13_34":     5,
-    "atr_ext":     5,   # 10x-ATR-extended stocks are rare: the daily count has sat at 8-14 for weeks
-                        # (median 9, never below 8 in the last 30 days), so a floor of 10 failed on
-                        # most days and left a red "exit code 1" on every run. 5 still catches a
-                        # truly empty or broken pull.
+    "atr_ext":     1,   # 10x-ATR-extended stocks are rare and thin out after a pullback: 7 → 5 → 4 over
+                        # 27-30 Nov 2026, so a floor of 5 raised a false warning (10 did the same earlier).
+                        # 1 still catches an empty list; a failed pull is caught by ok=False.
     "above50dma":  1,   # ≥50% above the 50-day MA is an extreme threshold — the recent
                         # archive shows 4-6 stocks on every normal day, never near 10
 }
