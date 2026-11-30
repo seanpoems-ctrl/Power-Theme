@@ -3046,6 +3046,19 @@ def fetch_etf_holdings(etf_ticker: str, _max_attempts: int = 3) -> list:
                 return []
 
 
+def keep_previous_holdings(holdings: dict, previous: dict) -> tuple[dict, list[str]]:
+    """An ETF Yahoo returned nothing for keeps the stocks (ticker / name / weight) of the previous file, so a rate-limited run does not blank
+    its popup; the prices and returns are filled in fresh afterwards like any other.  ETFs that had none before stay empty.  Pure (tested).
+    Returns (holdings, ETFs kept)."""
+    out, kept = dict(holdings), []
+    for etf, rows in holdings.items():
+        old = [r for r in (previous.get(etf) or []) if r.get("ticker")]
+        if not rows and old:
+            out[etf] = [{"ticker": r["ticker"], "name": r.get("name"), "weight": r.get("weight")} for r in old]
+            kept.append(etf)
+    return out, sorted(kept)
+
+
 # ETF holdings are published with the fund's own local tickers. Anything you can't trade from a US brokerage is noise
 # on this dashboard, so holdings are narrowed to US-tradable names before enrichment:
 #   1. local lines that have an NYSE/Nasdaq-listed equivalent are renamed to it (B3 prefs -> ADRs, TSXV/NEO -> Nasdaq);
@@ -3521,6 +3534,24 @@ def main():
         (logger.error if n_fetched < n_attempted * 0.5 else logger.info)(
             f"ETF holdings: {n_fetched}/{n_attempted} fetched successfully (non-override)"
         )
+    # Yahoo sometimes refuses a whole stretch of these requests (2026-11-26 and 11-30: 21 ETFs, AIQ ... CHIQ, came back empty).  ETFs that had
+    # holdings in the previous file are asked once more after a pause; any still empty keep the previous list.
+    try:
+        previous = json.loads(Path("public/thematic_data.json").read_text(encoding="utf-8")).get("etf_holdings", {})
+    except Exception:       # noqa: BLE001
+        previous = {}
+    lost = [e for e in unique_etfs if not etf_holdings.get(e) and previous.get(e)]
+    if lost:
+        logger.warning(f"ETF holdings: {len(lost)} ETFs that had holdings came back empty - asking again after a pause: {lost[:25]}")
+        time.sleep(60 if CI else 5)
+        for etf in lost:
+            etf_holdings[etf] = fetch_etf_holdings(etf)
+            _sleep()
+        etf_holdings, kept = keep_previous_holdings(etf_holdings, previous)
+        if kept:
+            logger.warning(f"ETF holdings: kept the previous list for {len(kept)} ETFs: {kept}")
+            if CI:
+                print(f"::warning::Yahoo returned no holdings for {len(kept)} ETFs; their previous lists are kept: {', '.join(kept[:25])}", flush=True)
     etf_holdings = enrich_etf_holdings(etf_holdings)   # add price/perf/RS
     output["etf_holdings"] = etf_holdings
 
