@@ -34,7 +34,7 @@ def fetch_in_rounds(symbols: list, fetch_batch: Callable[[list], dict], batch: i
                 got.update(fetch_batch(part))
             except Exception as exc:        # noqa: BLE001
                 log.warning("download batch failed: %s", exc)
-            log.info("prices %d / %d (pass %d)", len(got), len(symbols), number + 1)
+            log.info("received %d / %d (pass %d)", len(got), len(symbols), number + 1)
         todo = [s for s in todo if s not in got]
     if todo:
         log.warning("%d of %d symbols still missing after %d passes, e.g. %s", len(todo), len(symbols), len(waits) + 1, todo[:8])
