@@ -53,3 +53,17 @@ def test_gap_events_of_stocks_without_prices_are_kept():
     kept["q3"][0]["cat"] = "changed"
     assert prev["seasons"][0]["events"][0]["cat"] == "kept text"                        # a copy
     assert gaps.carried_events({}, {"q3": []}, {"AAPL"}) == {}
+
+
+def test_a_backlog_of_summaries_is_spread_over_runs_newest_first(monkeypatch):
+    monkeypatch.setattr(gaps, "MAX_AI_PER_RUN", 3)
+    monkeypatch.setattr(gaps, "headlines", lambda *a: [])
+    monkeypatch.setattr(gaps.time, "sleep", lambda s: None)
+    monkeypatch.setattr(gaps, "gemini_summaries", lambda batch, heads: {gaps.ekey(e): "written" for e in batch})
+    ev = [{"k": "o", "t": f"T{i}", "d": f"2026-11-{10 + i:02d}", "ed": f"2026-11-{10 + i:02d}", "g": 6.0, "cat": "numbers", "src": "data"} for i in range(5)]
+    ev.append({"k": "o", "t": "NEW", "d": "2026-10-09", "ed": "2026-10-09", "g": 6.0})     # oldest, never had any text
+    gaps.add_catalysts(ev, True)
+    assert [e["t"] for e in ev if e["src"] == "ai"] == ["T2", "T3", "T4"]
+    assert ev[0]["cat"] == "numbers" and ev[-1]["src"] == "data" and ev[-1]["cat"]
+    gaps.add_catalysts(ev, True)                                                          # the next night takes the next ones
+    assert sum(e["src"] == "ai" for e in ev) == 6

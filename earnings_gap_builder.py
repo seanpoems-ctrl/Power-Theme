@@ -52,6 +52,7 @@ MIN_DV = 20e6            # ... and avg $ volume >= $20M
 N_SEASONS = 4
 FREEZE_AFTER_DAYS = 10
 BATCH_AI = 10
+MAX_AI_PER_RUN = 250     # catching up after an outage is spread over several nights: the step is killed at 15 minutes and would then write nothing
 UA = {"User-Agent": "Mozilla/5.0"}
 GEMINI_MODEL = "gemini-2.5-flash"
 # (first month, first day, label of the quarter whose results are reported)
@@ -271,6 +272,13 @@ def add_catalysts(events: list[dict], use_ai: bool) -> None:
     need = [e for e in events if not e.get("cat") or (e.get("src") != "ai" and use_ai)]
     if not need:
         return
+    if use_ai and len(need) > MAX_AI_PER_RUN:       # newest gap days first; the others keep (or get) their data-only line until a later run
+        need = sorted(need, key=lambda e: e["d"], reverse=True)
+        for e in need[MAX_AI_PER_RUN:]:
+            if not e.get("cat"):
+                e["cat"], e["src"] = fallback(e), "data"
+        logger.info("%d more summaries wait for a later run", len(need) - MAX_AI_PER_RUN)
+        need = need[:MAX_AI_PER_RUN]
     logger.info("catalyst summaries needed: %d (AI %s)", len(need), "on" if use_ai else "off")
     heads: dict[str, list[str]] = {}
     if use_ai:

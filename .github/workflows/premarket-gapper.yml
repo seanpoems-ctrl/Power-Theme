@@ -91,7 +91,7 @@ jobs:
 
       - name: Install Python deps
         if: steps.trading_day.outputs.is_trading_day == 'true'
-        run: pip install requests beautifulsoup4 tradingview-screener google-genai exchange-calendars python-dotenv yfinance
+        run: pip install requests beautifulsoup4 tradingview-screener google-genai==2.34.0 exchange-calendars python-dotenv yfinance
 
       - name: Run gapper scanner (retry on failure)
         if: steps.trading_day.outputs.is_trading_day == 'true'

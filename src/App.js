@@ -10173,26 +10173,71 @@ const FILING_LABEL = {
   "10-Q/A": "Quarterly Report (Amended)",
 };
 
-// ── Merged Search + Ticker Lookup ──
-const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtfMap = {} }) => {
+// Gemini research text per ticker, kept 24 h (memory + localStorage) - shared by the search box and the chart's ticker card.
+const RESEARCH_CACHE_KEY = "researchCache_v1";
+const RESEARCH_TTL_MS    = 24 * 60 * 60 * 1000;
+const _researchCache = {};
+try {
+  const stored = JSON.parse(localStorage.getItem(RESEARCH_CACHE_KEY) || "{}");
+  const now = Date.now();
+  for (const [k, v] of Object.entries(stored)) if (now - (v.ts || 0) < RESEARCH_TTL_MS) _researchCache[k] = v.text;
+} catch { /* storage unavailable */ }
+
+// public/stock_db.json (every US ticker: company, sector, industry, theme) and prices.json, each fetched once.
+let _stockDbP = null;
+const loadStockDb = () => (_stockDbP ||= fetch(`${process.env.PUBLIC_URL}/stock_db.json?v=${Date.now()}`).then(r => r.json())
+  .catch(() => fetch(`${process.env.PUBLIC_URL}/all_tickers.json?v=${Date.now()}`).then(r => r.json()))   // fallback to all_tickers.json
+  .catch(() => { _stockDbP = null; return []; }));
+let _priceCacheP = null;
+const loadPriceCache = () => (_priceCacheP ||= fetch(`${process.env.PUBLIC_URL}/prices.json?v=${Date.now()}`).then(r => r.json()).catch(() => { _priceCacheP = null; return {}; }));
+
+// Scanner stocks (current theme scan) with their theme / sub-theme placements, keyed by ticker.
+const buildScanIndex = data => {
+  const map = {};
+  for (const t of data?.themes || []) {
+    const norm = normalizeTheme(t);
+    norm.subthemes.forEach(sub => {
+      sub.stocks.forEach(s => {
+        if (!map[s.ticker]) map[s.ticker] = { ticker: s.ticker, company: s.company, sector: s.sector || "", industry: s.industry || "", price: s.price ?? null, change_pct: s.change_pct ?? s.perf_1d ?? null, appearances: [] };
+        map[s.ticker].appearances.push({ theme: norm.name, subtheme: sub.name });
+      });
+    });
+  }
+  return map;
+};
+
+// What the info card knows about one ticker: the scan record, else stock_db, plus every theme / sub-theme placement. null = unknown ticker.
+const tickerInfo = (ticker, data, index, allTickers) => {
+  const db = ticker ? allTickers.find(t => t.ticker === ticker) : null;
+  const base = index[ticker] || (db ? {
+    ticker: db.ticker,
+    company: db.company,
+    sector: db.sector || "",
+    industry: db.industry || "",
+    appearances: db.theme ? [{ theme: db.theme, subtheme: db.subtheme || "" }] : [],
+    inScanner: false,
+  } : null);
+  if (!base) return null;
+  const existingKeys = new Set(base.appearances.map(a => `${a.theme}||${a.subtheme}`));
+  // Extra appearances from scraper-generated ticker_extra_subthemes (backend source of truth)
+  const scraperExtras = ((data?.ticker_extra_subthemes || {})[base.ticker] || [])
+    .filter(a => !existingKeys.has(`${a.theme}||${a.subtheme}`));
+  scraperExtras.forEach(a => existingKeys.add(`${a.theme}||${a.subtheme}`));
+  // Legacy frontend overrides (for themes not yet in scraper data)
+  const extraThemes = TICKER_EXTRA_THEMES[base.ticker] || [];
+  const extraAppearances = extraThemes
+    .map(t => typeof t === "string" ? { theme: t, subtheme: "" } : t)
+    .filter(a => !existingKeys.has(`${a.theme}||${a.subtheme}`));
+  return { ...base, appearances: [...base.appearances, ...scraperExtras, ...extraAppearances] };
+};
+
+// ── The ticker info card: price, peers, leveraged ETFs and the Info / Catalysts / Research / Filings tabs.  Used by the search box and by a click on a chart's ticker.
+// `info` comes from tickerInfo(); onPick = show another ticker; onOpenEtf = a Theme ETF chip; headerExtra = buttons beside the price.
+const TickerInfoCard = ({ info: fullResult, data, allTickers, categoryThemeMap = {}, categoryEtfMap = {}, onPick, onOpenEtf, headerExtra = null, id = undefined, className = "", style = undefined, hidden = false, onTab = null }) => {
   const lang = useLang();
-  const [open, setOpen] = useState(false);
-  // SEARCH_ETF_MODAL: a Theme ETF chip opens the dashboard's ETF holdings popup (same table as Group ETF, with Mini Charts / enlarged charts) instead of TradingView
-  const searchScreenerMap = React.useContext(ScreenerCtx) || {};
-  const [etfModal, setEtfModal] = useState(null);       // { etf, theme, holdings }
-  const [searchMiniFor, setSearchMiniFor] = useState(null);   // { title, tickers }
-  const [allTickers, setAllTickers] = useState([]);
   const [livePrice, setLivePrice] = useState(null); // { price, change_pct } for non-scanner stocks
   const [livePriceLoading, setLivePriceLoading] = useState(false);
-  const [priceCache, setPriceCache] = useState({});
-  useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/prices.json?v=${Date.now()}`)
-      .then(r => r.json())
-      .then(setPriceCache)
-      .catch(() => {});
-  }, []);
   const [tickerHover, setTickerHover] = useState(null); // { ticker, rect } for TVPopup
-  const [selectedTheme, setSelectedTheme] = useState(null); // theme name to expand stock list
   const [activeTab, setActiveTab]     = useState("info");
   const [news, setNews]               = useState([]);
   const [newsLoading, setNewsLoading]       = useState(false);
@@ -10202,136 +10247,17 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
   const [researchError, setResearchError]   = useState(false);
   const [filings, setFilings]               = useState(null);
   const [filingsLoading, setFilingsLoading] = useState(false);
-  const [filingsError, setFilingsError]     = useState(false);
-  const researchCache = useRef({});   // in-session cache
-  const RESEARCH_CACHE_KEY = "researchCache_v1";
-  const RESEARCH_TTL_MS    = 24 * 60 * 60 * 1000; // 24 hours
-
-  // Load localStorage cache into memory on mount
-  useRef((() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(RESEARCH_CACHE_KEY) || "{}");
-      const now = Date.now();
-      // Prune expired entries
-      for (const [k, v] of Object.entries(stored)) {
-        if (now - (v.ts || 0) < RESEARCH_TTL_MS) researchCache.current[k] = v.text;
-      }
-    } catch {}
-  })());
+  const [filingsError, setFilingsError]     = useState(false);   // eslint-disable-line no-unused-vars
   const [selectedSubTheme, setSelectedSubTheme] = useState(null); // subtheme name to expand stock list
-  const [searchHistory, setSearchHistory] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('searchHistory') || '[]'); } catch { return []; }
-  });
+  useEffect(() => { if (hidden) { setTickerHover(null); setSelectedSubTheme(null); } }, [hidden]);
+  useEffect(() => { onTab?.(activeTab); }, [activeTab]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const saveToHistory = (term) => {
-    if (!term.trim()) return;
-    const next = [term, ...searchHistory.filter(h => h !== term)].slice(0, 8);
-    setSearchHistory(next);
-    localStorage.setItem('searchHistory', JSON.stringify(next));
-  };
-
-  useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/stock_db.json?v=${Date.now()}`)
-      .then(r => r.json())
-      .then(setAllTickers)
-      .catch(() => {
-        // fallback to all_tickers.json
-        fetch(`${process.env.PUBLIC_URL}/all_tickers.json?v=${Date.now()}`)
-          .then(r => r.json())
-          .then(setAllTickers)
-          .catch(() => {});
-      });
-  }, []);
-
-  // Scanner index — stocks in current scan with theme/subtheme info
-  const index = useMemo(() => {
-    if (!data) return {};
-    const map = {};
-    data.themes.forEach(t => {
-      const norm = normalizeTheme(t);
-      norm.subthemes.forEach(sub => {
-        sub.stocks.forEach(s => {
-          if (!map[s.ticker]) map[s.ticker] = { ticker: s.ticker, company: s.company, sector: s.sector || "", industry: s.industry || "", price: s.price ?? null, change_pct: s.change_pct ?? s.perf_1d ?? null, appearances: [] };
-          map[s.ticker].appearances.push({ theme: norm.name, subtheme: sub.name });
-        });
-      });
-    });
-    return map;
+  // Subtheme name → stocks (from scanner data)
+  const subThemeStocksMap = useMemo(() => {
+    const m = {};
+    for (const t of data?.themes || []) normalizeTheme(t).subthemes.forEach(sub => { m[sub.name] = sub.stocks; });
+    return m;
   }, [data]);
-
-  const q = search.trim();
-  const upper = q.toUpperCase();
-  const lower = q.toLowerCase();
-
-  // Exact match for detail panel
-  const result = upper.length >= 1 ? (index[upper] || null) : null;
-
-  // Suggestions: search all US tickers + scanner stocks
-  const suggestions = useMemo(() => {
-    if (q.length < 1) return [];
-    const seen = new Set();
-    // Buckets: ticker-prefix > company-starts-with > company-contains
-    const bucketTicker = [], bucketStarts = [], bucketContains = [];
-    // Scanner stocks first (have theme info)
-    for (const s of Object.values(index)) {
-      seen.add(s.ticker);
-      const item = { ...s, inScanner: true };
-      if (s.ticker.startsWith(upper)) bucketTicker.push(item);
-      else if (s.company?.toLowerCase().startsWith(lower)) bucketStarts.push(item);
-      else if (s.company?.toLowerCase().includes(lower)) bucketContains.push(item);
-    }
-    // Then all tickers — iterate fully so ranked sort works
-    for (const s of allTickers) {
-      if (seen.has(s.ticker)) continue;
-      const item = { ticker: s.ticker, company: s.company, appearances: [], inScanner: false };
-      if (s.ticker.startsWith(upper)) bucketTicker.push(item);
-      else if (s.company?.toLowerCase().startsWith(lower)) bucketStarts.push(item);
-      else if (s.company?.toLowerCase().includes(lower)) bucketContains.push(item);
-    }
-    return [...bucketTicker, ...bucketStarts, ...bucketContains].slice(0, 8);
-  }, [index, allTickers, upper, lower, q]);
-
-  // Map theme name → all stocks, and subtheme name → stocks (from scanner data)
-  const [themeStocksMap, subThemeStocksMap] = useMemo(() => {
-    if (!data) return [{}, {}];
-    const tMap = {}, sMap = {};
-    data.themes.forEach(t => {
-      const norm = normalizeTheme(t);
-      const stocks = [];
-      norm.subthemes.forEach(sub => {
-        sub.stocks.forEach(s => stocks.push(s));
-        sMap[sub.name] = sub.stocks;
-      });
-      tMap[norm.name] = stocks;
-    });
-    return [tMap, sMap];
-  }, [data]);
-
-  // Also check stock_db for exact match if not in scanner
-  const allTickerMatch = upper.length >= 1 ? allTickers.find(t => t.ticker === upper) : null;
-  const fullResult = (() => {
-    const base = result || (allTickerMatch ? {
-      ticker: allTickerMatch.ticker,
-      company: allTickerMatch.company,
-      sector: allTickerMatch.sector || "",
-      industry: allTickerMatch.industry || "",
-      appearances: allTickerMatch.theme ? [{ theme: allTickerMatch.theme, subtheme: allTickerMatch.subtheme || "" }] : [],
-      inScanner: false,
-    } : null);
-    if (!base) return null;
-    const existingKeys = new Set(base.appearances.map(a => `${a.theme}||${a.subtheme}`));
-    // Extra appearances from scraper-generated ticker_extra_subthemes (backend source of truth)
-    const scraperExtras = ((data?.ticker_extra_subthemes || {})[base.ticker] || [])
-      .filter(a => !existingKeys.has(`${a.theme}||${a.subtheme}`));
-    scraperExtras.forEach(a => existingKeys.add(`${a.theme}||${a.subtheme}`));
-    // Legacy frontend overrides (for themes not yet in scraper data)
-    const extraThemes = TICKER_EXTRA_THEMES[base.ticker] || [];
-    const extraAppearances = extraThemes
-      .map(t => typeof t === "string" ? { theme: t, subtheme: "" } : t)
-      .filter(a => !existingKeys.has(`${a.theme}||${a.subtheme}`));
-    const merged = [...base.appearances, ...scraperExtras, ...extraAppearances];
-    return { ...base, appearances: merged };
-  })();
 
   // Fetch live price from Finnhub. Polls every 30s.
   // (Previously tried a dev-only localhost:5001 helper, then Yahoo Finance
@@ -10360,6 +10286,8 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
     return () => { cancelled = true; clearInterval(interval); };
   }, [fullResult?.ticker]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const [priceCache, setPriceCache] = useState({});
+  useEffect(() => { let dead = false; loadPriceCache().then(p => { if (!dead) setPriceCache(p || {}); }); return () => { dead = true; }; }, []);
   const cachedPrice = fullResult ? priceCache[fullResult.ticker] : null;
   const displayPrice = livePrice || (fullResult?.price != null ? { price: fullResult.price, change_pct: fullResult.change_pct } : null) || cachedPrice;
 
@@ -10368,7 +10296,7 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
     setActiveTab("info");
     setNews([]);
     setNewsError(false);
-    const cached = fullResult?.ticker ? researchCache.current[fullResult.ticker] : null;
+    const cached = fullResult?.ticker ? _researchCache[fullResult.ticker] : null;
     setResearch(cached || null);
     setResearchError(false);
     setFilings(null);
@@ -10491,8 +10419,8 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
     if (!GEMINI_ENABLED) { setResearchError(true); return; }
 
     // Check in-session cache first (free)
-    if (researchCache.current[ticker]) {
-      setResearch(researchCache.current[ticker]);
+    if (_researchCache[ticker]) {
+      setResearch(_researchCache[ticker]);
       return;
     }
 
@@ -10555,7 +10483,7 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
       const text = parts.filter(p => !p.thought).map(p => p.text || "").join("") || "";
 
       // Save to in-session cache
-      researchCache.current[ticker] = text;
+      _researchCache[ticker] = text;
 
       // Persist to localStorage with timestamp (24h TTL)
       try {
@@ -10619,6 +10547,424 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
     }
   };
 
+  return (
+    <>
+      <div id={id} style={style} className={`bg-zinc-900 border border-zinc-700/60 rounded-lg shadow-2xl p-3 space-y-2 transition-all duration-200 ${activeTab === "research" ? "w-[700px]" : "w-72"} ${className}`}>
+        <div className="flex items-baseline gap-2 flex-wrap">
+          <span
+            className="text-sm font-bold text-zinc-100 cursor-pointer hover:text-blue-400 transition-colors"
+            onClick={e => { const panel = e.currentTarget.closest('[class*="shadow-2xl"]') || e.currentTarget; const rect = panel.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === fullResult.ticker ? null : { ticker: fullResult.ticker, rect }); }}
+          >{fullResult.ticker}</span>
+          {livePriceLoading && !displayPrice && (
+            <span className="text-[13px] text-zinc-600 animate-pulse">{lang === 'zh' ? '載入中…' : 'Loading...'}</span>
+          )}
+          {displayPrice?.price != null && (
+            <span className="flex items-baseline gap-1.5">
+              <span className="text-sm font-semibold text-zinc-200">${displayPrice.price.toFixed(2)}</span>
+              {displayPrice.change_pct != null && (
+                <span className={`text-[13px] font-medium ${displayPrice.change_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  {displayPrice.change_pct >= 0 ? '+' : ''}{displayPrice.change_pct.toFixed(2)}%
+                </span>
+              )}
+            </span>
+          )}
+          {headerExtra}
+          {fullResult.company && (
+            <div className="flex flex-col gap-0.5 w-full">
+              <span className="text-[12px] text-zinc-500 truncate">{fullResult.company}</span>
+              {(() => {
+                const subtheme = fullResult.appearances?.[0]?.subtheme;
+                if (!subtheme) return null;
+                const peers = (subThemeStocksMap[subtheme] || [])
+                  .map(s => s.ticker)
+                  .filter(t => t !== fullResult.ticker)
+                  .slice(0, 4);
+                if (peers.length === 0) return null;
+                return (
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] text-zinc-600 uppercase tracking-wide font-semibold">Peers</span>
+                    {peers.map(p => (
+                      <button key={p}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => onPick(p)}
+                        className="text-[10px] font-mono font-semibold text-blue-400/80 hover:text-blue-300 transition-colors"
+                      >{p}</button>
+                    ))}
+                  </div>
+                );
+              })()}
+              {/* Leveraged single-stock ETFs — long (green) / short (red) */}
+              {(() => {
+                const letf = LEVERAGED_ETF_MAP[fullResult.ticker];
+                if (!letf || (letf.long.length === 0 && letf.short.length === 0)) return null;
+                return (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[10px] text-zinc-600 uppercase tracking-wide font-semibold">LETF</span>
+                    {letf.long.map(t => (
+                      <a key={t}
+                        href={`https://www.tradingview.com/chart/?symbol=${t}`}
+                        target="_blank" rel="noreferrer"
+                        onMouseDown={e => e.preventDefault()}
+                        className="text-[10px] font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                      >{t}</a>
+                    ))}
+                    {letf.short.map(t => (
+                      <a key={t}
+                        href={`https://www.tradingview.com/chart/?symbol=${t}`}
+                        target="_blank" rel="noreferrer"
+                        onMouseDown={e => e.preventDefault()}
+                        className="text-[10px] font-mono font-semibold text-red-400 hover:text-red-300 transition-colors"
+                      >{t}</a>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+        </div>
+
+        {/* Tab bar */}
+        <div className="flex border-b border-zinc-800 -mx-3 px-3">
+          {[{ key: "info", label: "Info" }, { key: "news", label: "Catalysts" }, { key: "research", label: "Research" }, { key: "filings", label: "Filings" }].map(tab => (
+            <button
+              key={tab.key}
+              onMouseDown={e => e.preventDefault()}
+              onClick={() => {
+                setActiveTab(tab.key);
+                if (tab.key === "news" && news.length === 0 && !newsLoading) fetchNews(fullResult.ticker);
+                if (tab.key === "research" && !research && !researchLoading) fetchResearch(fullResult.ticker, fullResult.company);
+                if (tab.key === "filings" && !filings && !filingsLoading) fetchFilings(fullResult.ticker);
+              }}
+              className={`text-[12px] px-3 py-1.5 border-b-2 transition-colors ${activeTab === tab.key ? "border-blue-500 text-blue-400" : "border-transparent text-zinc-500 hover:text-zinc-300"}`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Info tab */}
+        {activeTab === "info" && (
+          <div className="space-y-1.5">
+            {[{ label: "Sector", value: fullResult.sector }, { label: "Industry", value: fullResult.industry }].map(({ label, value }) => value ? (
+              <div key={label} className="flex gap-2 text-[13px]">
+                <span className="text-zinc-500 w-16 flex-shrink-0">{label}</span>
+                <span className="text-zinc-200">{value}</span>
+              </div>
+            ) : null)}
+            {(fullResult.appearances.length > 0 || categoryThemeMap[fullResult.ticker]) && (
+              <div className="mt-2 pt-2 border-t border-zinc-800 space-y-1.5">
+                {/* Single "Theme" row — display only, not expandable.
+                    Theme Leaderboard's ETF-based mapping (categoryThemeMap)
+                    wins when available — same standardization already used in
+                    Calendar/Watchlist, and covers far more tickers than the
+                    scanner's own appearances (only the 5 nightly-drilled themes). */}
+                <div className="flex gap-2 text-[13px] items-start">
+                  <span className="text-zinc-500 w-16 flex-shrink-0">Theme</span>
+                  <div className="flex flex-wrap gap-x-2 gap-y-1">
+                    {categoryThemeMap[fullResult.ticker]
+                      ? <span className="text-blue-300 font-medium">{categoryThemeMap[fullResult.ticker]}</span>
+                      : fullResult.appearances.map((a, i) => (
+                          <span key={i} className="text-blue-300 font-medium">{a.theme}</span>
+                        ))}
+                  </div>
+                </div>
+                {/* Sub-theme for scanner stocks — suppressed when Theme was
+                    overridden by categoryThemeMap, since the sub-theme still
+                    belongs to the scanner's original (possibly different)
+                    theme and would pair confusingly with the displayed one. */}
+                {!categoryThemeMap[fullResult.ticker] && fullResult.appearances.some(a => a.subtheme) && (
+                  <div className="flex gap-2 text-[13px] items-start">
+                    <span className="text-zinc-500 w-16 flex-shrink-0">Sub-Theme</span>
+                    <div className="flex flex-wrap gap-x-2 gap-y-1">
+                      {fullResult.appearances.filter(a => a.subtheme).map((a, i) => {
+                        const isOpen = selectedSubTheme === a.subtheme;
+                        return (
+                          <button key={i}
+                            className="text-violet-300 font-medium hover:text-violet-200 flex items-center gap-0.5 text-left"
+                            onMouseDown={e => e.preventDefault()}
+                            onClick={() => setSelectedSubTheme(isOpen ? null : a.subtheme)}
+                          >
+                            {a.subtheme}
+                            <span className="text-zinc-500 text-[11px] ml-0.5">{isOpen ? '▲' : '▼'}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                {/* Theme ETF — replaces Sub-Theme once Theme has been
+                    overridden by categoryThemeMap: names the specific
+                    tracked ETF(s) within that category that actually hold
+                    this stock, rather than showing a stale sub-theme tied
+                    to the scanner's original (overridden) placement. */}
+                {categoryThemeMap[fullResult.ticker] && (categoryEtfMap[fullResult.ticker] || []).length > 0 && (
+                  <div className="flex gap-2 text-[13px] items-start">
+                    <span className="text-zinc-500 w-16 flex-shrink-0">Theme ETF</span>
+                    <div className="flex flex-wrap gap-x-2 gap-y-1">
+                      {categoryEtfMap[fullResult.ticker].map(etf => (
+                        <button key={etf} type="button"
+                          title={`${etf} top holdings (up to 10 by weight), with Mini Charts`}
+                          onMouseDown={e => e.preventDefault()}
+                          onClick={() => onOpenEtf({ etf, theme: categoryThemeMap[fullResult.ticker] || etf, holdings: data?.etf_holdings?.[etf] ?? [] })}
+                          className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20"
+                        >
+                          {etf}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {/* Expanded stock list for selected subtheme */}
+                {selectedSubTheme && (() => {
+                  const scannerStocks = subThemeStocksMap[selectedSubTheme] || [];
+                  // Also find tickers that have this subtheme as an extra (from ticker_extra_subthemes)
+                  const extraTickers = data?.ticker_extra_subthemes
+                    ? Object.entries(data.ticker_extra_subthemes)
+                        .filter(([, extras]) => extras.some(e => e.subtheme === selectedSubTheme))
+                        .map(([t]) => t)
+                    : [];
+                  const extraStocks = extraTickers.map(t => allTickers.find(s => s.ticker === t)).filter(Boolean);
+                  const primaryStocks = allTickers.filter(s => s.subtheme === selectedSubTheme);
+                  const combined = [...new Map([...primaryStocks, ...extraStocks].map(s => [s.ticker, s])).values()];
+                  const stocks = scannerStocks.length > 0 ? scannerStocks : combined.slice(0, 50);
+                  if (stocks.length === 0) return null;
+                  return (
+                    <div className="mt-1 border border-zinc-700/50 rounded-md overflow-hidden">
+                      <div className="overflow-y-auto" style={{ maxHeight: '200px' }}>
+                        {[...stocks].sort((a, b) => (b.rs_52w || 0) - (a.rs_52w || 0) || a.ticker.localeCompare(b.ticker)).map(s => (
+                          <button key={s.ticker}
+                            className="w-full flex items-center gap-2 px-2 py-1 hover:bg-zinc-800 text-left border-b border-zinc-800 last:border-0"
+                            onMouseDown={e => { e.preventDefault(); setSelectedSubTheme(null); onPick(s.ticker); }}
+                          >
+                            <span
+                              className="text-[12px] font-bold text-zinc-200 w-12 flex-shrink-0 hover:text-blue-400 cursor-pointer"
+                              onClick={e => { e.stopPropagation(); const panelEl = e.currentTarget.closest('[class*="shadow-2xl"]'); const panelLeft = panelEl ? panelEl.getBoundingClientRect().left : null; const sr = e.currentTarget.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === s.ticker ? null : { ticker: s.ticker, rect: { ...sr, panelLeft } }); }}
+                            >{s.ticker}</span>
+                            <span className="text-[11px] text-zinc-500 truncate flex-1">{s.company}</span>
+                            {s.change_pct != null && (
+                              <span className={`text-[11px] font-medium flex-shrink-0 ${s.change_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                                {s.change_pct >= 0 ? '+' : ''}{s.change_pct.toFixed(1)}%
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* News / Catalysts tab */}
+        {activeTab === "news" && (
+          <div>
+            {newsLoading && (
+              <p className="text-[12px] text-zinc-600 animate-pulse py-3 text-center">
+                Loading catalysts…
+              </p>
+            )}
+            {newsError && (
+              <p className="text-[12px] text-red-500/70 py-3 text-center">
+                Failed to load — check API key
+              </p>
+            )}
+            {!newsLoading && !newsError && news.length === 0 && (
+              <p className="text-[12px] text-zinc-600 py-3 text-center">
+                No catalyst news in the last 6 months.
+              </p>
+            )}
+            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+              {news.map((item, i) => {
+                const date = item.datetime
+                  ? new Date(item.datetime * 1000).toLocaleDateString("en-US", {
+                      month: "short", day: "numeric", year: "numeric",
+                    })
+                  : null;
+                return (
+                  <a
+                    key={i}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block group"
+                    onMouseDown={e => e.preventDefault()}
+                  >
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${item.catalyst.color}`}>
+                        {item.catalyst.label}
+                      </span>
+                      {item.sentiment && (
+                        <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${item.sentiment === "good" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" : item.sentiment === "bad" ? "text-red-400 bg-red-500/10 border-red-500/30" : "text-zinc-400 bg-zinc-700/20 border-zinc-600/30"}`}>
+                          {item.sentiment}
+                        </span>
+                      )}
+                      {date && (
+                        <span className="text-[11px] text-zinc-600">{date}</span>
+                      )}
+                    </div>
+                    <p className="text-[12px] text-zinc-300 group-hover:text-blue-400 leading-snug transition-colors">
+                      {item.headline}
+                    </p>
+                    {item.source && (
+                      <p className="text-[11px] text-zinc-700 mt-0.5">{item.source}</p>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Research tab */}
+        {activeTab === "research" && (
+          <div className="max-h-[520px] overflow-y-auto pr-1">
+            {researchLoading && (
+              <p className="text-[12px] text-zinc-600 animate-pulse py-4 text-center">Analyzing {fullResult.ticker} with Gemini…</p>
+            )}
+            {researchError && (
+              <p className="text-[12px] text-red-500/70 py-4 text-center">
+                {GEMINI_ENABLED ? "Gemini request failed — try again" : GEMINI_SETUP_HINT}
+              </p>
+            )}
+            {!researchLoading && !researchError && !research && (
+              <p className="text-[12px] text-zinc-600 py-4 text-center">Click Research to load analysis.</p>
+            )}
+            {research && <ResearchContent text={research} />}
+          </div>
+        )}
+
+        {/* Filings tab — inline list for known tickers, direct links fallback */}
+        {activeTab === "filings" && (
+          <div className="max-h-[480px] overflow-y-auto">
+            {filingsLoading && (
+              <p className="text-[12px] text-zinc-600 animate-pulse py-4 text-center">Loading SEC EDGAR filings…</p>
+            )}
+            {!filingsLoading && filings && filings.list.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between px-2 py-1.5 border-b border-zinc-800">
+                  <span className="text-[11px] text-zinc-600">{filings.list.length} recent filings</span>
+                  <a
+                    href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${filings.cik}&type=&dateb=&owner=include&count=40`}
+                    target="_blank" rel="noopener noreferrer"
+                    onMouseDown={e => e.preventDefault()}
+                    className="text-[11px] text-blue-400 hover:text-blue-300"
+                  >All on EDGAR ↗</a>
+                </div>
+                <div className="space-y-0">
+                  {filings.list.map((f, i) => (
+                    <a
+                      key={i}
+                      href={f.url}
+                      target="_blank" rel="noopener noreferrer"
+                      onMouseDown={e => e.preventDefault()}
+                      className="flex items-center gap-2 py-1.5 px-2 hover:bg-zinc-800/60 group transition-colors"
+                    >
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border flex-shrink-0 w-[52px] text-center ${FILING_STYLE[f.form] || "text-zinc-400 bg-zinc-700/30 border-zinc-600/40"}`}>
+                        {f.form}
+                      </span>
+                      <span className="text-[12px] text-zinc-300 group-hover:text-blue-400 transition-colors flex-1">
+                        {FILING_LABEL[f.form] || f.form}
+                      </span>
+                      <span className="text-[11px] text-zinc-500 flex-shrink-0 tabular-nums">{f.date}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {/* Fallback: unknown ticker or fetch failed — show type-filtered EDGAR links */}
+            {!filingsLoading && !filings && (
+              <div className="p-3 space-y-1.5">
+                <p className="text-[11px] text-zinc-500 mb-3">Opens SEC EDGAR in a new tab.</p>
+                {[
+                  { form: "8-K",  label: "Current Reports",   desc: "Material events & earnings" },
+                  { form: "10-K", label: "Annual Reports",    desc: "Full-year 10-K" },
+                  { form: "10-Q", label: "Quarterly Reports", desc: "Q1–Q3 10-Q" },
+                  { form: "",     label: "All Filings",       desc: "Complete filing history" },
+                ].map(({ form, label, desc }) => (
+                  <a
+                    key={form || "all"}
+                    href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(fullResult.ticker)}&type=${encodeURIComponent(form)}&dateb=&owner=include&count=40`}
+                    target="_blank" rel="noopener noreferrer"
+                    onMouseDown={e => e.preventDefault()}
+                    className="flex items-center justify-between w-full px-3 py-2 rounded-lg border border-zinc-700/60 hover:border-zinc-600 hover:bg-zinc-800/50 transition-colors group"
+                  >
+                    <div className="flex items-center gap-2">
+                      {form && <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border flex-shrink-0 ${FILING_STYLE[form] || "text-zinc-400 bg-zinc-700/30 border-zinc-600/40"}`}>{form}</span>}
+                      <span className="text-[12px] text-zinc-300 group-hover:text-blue-400 transition-colors">{label}</span>
+                      <span className="text-[11px] text-zinc-600">{desc}</span>
+                    </div>
+                    <ExternalLink size={11} className="text-zinc-600 group-hover:text-blue-400 transition-colors flex-shrink-0" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      {tickerHover && <TVPopup ticker={tickerHover.ticker} anchorRect={tickerHover.rect} onClose={() => setTickerHover(null)}/>}
+    </>
+  );
+};
+
+// ── Merged Search + Ticker Lookup ──
+const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtfMap = {} }) => {
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  // SEARCH_ETF_MODAL: a Theme ETF chip opens the dashboard's ETF holdings popup (same table as Group ETF, with Mini Charts / enlarged charts) instead of TradingView
+  const searchScreenerMap = React.useContext(ScreenerCtx) || {};
+  const [etfModal, setEtfModal] = useState(null);       // { etf, theme, holdings }
+  const [searchMiniFor, setSearchMiniFor] = useState(null);   // { title, tickers }
+  const [allTickers, setAllTickers] = useState([]);
+
+  const [searchHistory, setSearchHistory] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('searchHistory') || '[]'); } catch { return []; }
+  });
+
+  const saveToHistory = (term) => {
+    if (!term.trim()) return;
+    const next = [term, ...searchHistory.filter(h => h !== term)].slice(0, 8);
+    setSearchHistory(next);
+    localStorage.setItem('searchHistory', JSON.stringify(next));
+  };
+
+  useEffect(() => { let dead = false; loadStockDb().then(d => { if (!dead) setAllTickers(d); }); return () => { dead = true; }; }, []);
+
+  // Scanner index — stocks in current scan with theme/subtheme info
+  const index = useMemo(() => buildScanIndex(data), [data]);
+
+  const q = search.trim();
+  const upper = q.toUpperCase();
+  const lower = q.toLowerCase();
+
+  // Suggestions: search all US tickers + scanner stocks
+  const suggestions = useMemo(() => {
+    if (q.length < 1) return [];
+    const seen = new Set();
+    // Buckets: ticker-prefix > company-starts-with > company-contains
+    const bucketTicker = [], bucketStarts = [], bucketContains = [];
+    // Scanner stocks first (have theme info)
+    for (const s of Object.values(index)) {
+      seen.add(s.ticker);
+      const item = { ...s, inScanner: true };
+      if (s.ticker.startsWith(upper)) bucketTicker.push(item);
+      else if (s.company?.toLowerCase().startsWith(lower)) bucketStarts.push(item);
+      else if (s.company?.toLowerCase().includes(lower)) bucketContains.push(item);
+    }
+    // Then all tickers — iterate fully so ranked sort works
+    for (const s of allTickers) {
+      if (seen.has(s.ticker)) continue;
+      const item = { ticker: s.ticker, company: s.company, appearances: [], inScanner: false };
+      if (s.ticker.startsWith(upper)) bucketTicker.push(item);
+      else if (s.company?.toLowerCase().startsWith(lower)) bucketStarts.push(item);
+      else if (s.company?.toLowerCase().includes(lower)) bucketContains.push(item);
+    }
+    return [...bucketTicker, ...bucketStarts, ...bucketContains].slice(0, 8);
+  }, [index, allTickers, upper, lower, q]);
+
+  const fullResult = tickerInfo(upper, data, index, allTickers);
+
   const showSuggestions = open && q.length >= 1 && !fullResult && suggestions.length > 0;
   const noMatch = open && q.length >= 2 && !fullResult && suggestions.length === 0;
 
@@ -10631,7 +10977,7 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
         onChange={e => { setSearch(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onKeyDown={e => { if (e.key === 'Enter' && search.trim()) saveToHistory(search.trim()); }}
-        onBlur={() => { if (search.trim()) saveToHistory(search.trim()); setTimeout(() => { setOpen(false); setSelectedTheme(null); setSelectedSubTheme(null); setTickerHover(null); }, 150); }}
+        onBlur={() => { if (search.trim()) saveToHistory(search.trim()); setTimeout(() => setOpen(false), 150); }}
         placeholder="Search ticker or company…"
         className="w-52 pl-7 pr-7 py-1.5 text-[13px] bg-zinc-800/60 border border-zinc-700/50 rounded-md text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50"
       />
@@ -10669,360 +11015,9 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
       )}
 
       {/* Detail panel for exact match */}
-      {open && fullResult && (
-        <div id="search-result-panel" className={`absolute top-full right-0 mt-1.5 bg-zinc-900 border border-zinc-700/60 rounded-lg shadow-2xl z-50 p-3 space-y-2 transition-all duration-200 ${activeTab === "research" ? "w-[700px]" : "w-72"}`}>
-          <div className="flex items-baseline gap-2 flex-wrap">
-            <span
-              className="text-sm font-bold text-zinc-100 cursor-pointer hover:text-blue-400 transition-colors"
-              onClick={e => { const panel = e.currentTarget.closest('[class*="shadow-2xl"]') || e.currentTarget; const rect = panel.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === fullResult.ticker ? null : { ticker: fullResult.ticker, rect }); }}
-            >{fullResult.ticker}</span>
-            {livePriceLoading && !displayPrice && (
-              <span className="text-[13px] text-zinc-600 animate-pulse">{lang === 'zh' ? '載入中…' : 'Loading...'}</span>
-            )}
-            {displayPrice?.price != null && (
-              <span className="flex items-baseline gap-1.5">
-                <span className="text-sm font-semibold text-zinc-200">${displayPrice.price.toFixed(2)}</span>
-                {displayPrice.change_pct != null && (
-                  <span className={`text-[13px] font-medium ${displayPrice.change_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                    {displayPrice.change_pct >= 0 ? '+' : ''}{displayPrice.change_pct.toFixed(2)}%
-                  </span>
-                )}
-              </span>
-            )}
-            {fullResult.company && (
-              <div className="flex flex-col gap-0.5 w-full">
-                <span className="text-[12px] text-zinc-500 truncate">{fullResult.company}</span>
-                {(() => {
-                  const subtheme = fullResult.appearances?.[0]?.subtheme;
-                  if (!subtheme) return null;
-                  const peers = (subThemeStocksMap[subtheme] || [])
-                    .map(s => s.ticker)
-                    .filter(t => t !== fullResult.ticker)
-                    .slice(0, 4);
-                  if (peers.length === 0) return null;
-                  return (
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-zinc-600 uppercase tracking-wide font-semibold">Peers</span>
-                      {peers.map(p => (
-                        <button key={p}
-                          onMouseDown={e => e.preventDefault()}
-                          onClick={() => { setSearch(p); }}
-                          className="text-[10px] font-mono font-semibold text-blue-400/80 hover:text-blue-300 transition-colors"
-                        >{p}</button>
-                      ))}
-                    </div>
-                  );
-                })()}
-                {/* Leveraged single-stock ETFs — long (green) / short (red) */}
-                {(() => {
-                  const letf = LEVERAGED_ETF_MAP[fullResult.ticker];
-                  if (!letf || (letf.long.length === 0 && letf.short.length === 0)) return null;
-                  return (
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] text-zinc-600 uppercase tracking-wide font-semibold">LETF</span>
-                      {letf.long.map(t => (
-                        <a key={t}
-                          href={`https://www.tradingview.com/chart/?symbol=${t}`}
-                          target="_blank" rel="noreferrer"
-                          onMouseDown={e => e.preventDefault()}
-                          className="text-[10px] font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
-                        >{t}</a>
-                      ))}
-                      {letf.short.map(t => (
-                        <a key={t}
-                          href={`https://www.tradingview.com/chart/?symbol=${t}`}
-                          target="_blank" rel="noreferrer"
-                          onMouseDown={e => e.preventDefault()}
-                          className="text-[10px] font-mono font-semibold text-red-400 hover:text-red-300 transition-colors"
-                        >{t}</a>
-                      ))}
-                    </div>
-                  );
-                })()}
-              </div>
-            )}
-          </div>
-
-          {/* Tab bar */}
-          <div className="flex border-b border-zinc-800 -mx-3 px-3">
-            {[{ key: "info", label: "Info" }, { key: "news", label: "Catalysts" }, { key: "research", label: "Research" }, { key: "filings", label: "Filings" }].map(tab => (
-              <button
-                key={tab.key}
-                onMouseDown={e => e.preventDefault()}
-                onClick={() => {
-                  setActiveTab(tab.key);
-                  if (tab.key === "news" && news.length === 0 && !newsLoading) fetchNews(fullResult.ticker);
-                  if (tab.key === "research" && !research && !researchLoading) fetchResearch(fullResult.ticker, fullResult.company);
-                  if (tab.key === "filings" && !filings && !filingsLoading) fetchFilings(fullResult.ticker);
-                }}
-                className={`text-[12px] px-3 py-1.5 border-b-2 transition-colors ${activeTab === tab.key ? "border-blue-500 text-blue-400" : "border-transparent text-zinc-500 hover:text-zinc-300"}`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Info tab */}
-          {activeTab === "info" && (
-            <div className="space-y-1.5">
-              {[{ label: "Sector", value: fullResult.sector }, { label: "Industry", value: fullResult.industry }].map(({ label, value }) => value ? (
-                <div key={label} className="flex gap-2 text-[13px]">
-                  <span className="text-zinc-500 w-16 flex-shrink-0">{label}</span>
-                  <span className="text-zinc-200">{value}</span>
-                </div>
-              ) : null)}
-              {(fullResult.appearances.length > 0 || categoryThemeMap[fullResult.ticker]) && (
-                <div className="mt-2 pt-2 border-t border-zinc-800 space-y-1.5">
-                  {/* Single "Theme" row — display only, not expandable.
-                      Theme Leaderboard's ETF-based mapping (categoryThemeMap)
-                      wins when available — same standardization already used in
-                      Calendar/Watchlist, and covers far more tickers than the
-                      scanner's own appearances (only the 5 nightly-drilled themes). */}
-                  <div className="flex gap-2 text-[13px] items-start">
-                    <span className="text-zinc-500 w-16 flex-shrink-0">Theme</span>
-                    <div className="flex flex-wrap gap-x-2 gap-y-1">
-                      {categoryThemeMap[fullResult.ticker]
-                        ? <span className="text-blue-300 font-medium">{categoryThemeMap[fullResult.ticker]}</span>
-                        : fullResult.appearances.map((a, i) => (
-                            <span key={i} className="text-blue-300 font-medium">{a.theme}</span>
-                          ))}
-                    </div>
-                  </div>
-                  {/* Sub-theme for scanner stocks — suppressed when Theme was
-                      overridden by categoryThemeMap, since the sub-theme still
-                      belongs to the scanner's original (possibly different)
-                      theme and would pair confusingly with the displayed one. */}
-                  {!categoryThemeMap[fullResult.ticker] && fullResult.appearances.some(a => a.subtheme) && (
-                    <div className="flex gap-2 text-[13px] items-start">
-                      <span className="text-zinc-500 w-16 flex-shrink-0">Sub-Theme</span>
-                      <div className="flex flex-wrap gap-x-2 gap-y-1">
-                        {fullResult.appearances.filter(a => a.subtheme).map((a, i) => {
-                          const isOpen = selectedSubTheme === a.subtheme;
-                          return (
-                            <button key={i}
-                              className="text-violet-300 font-medium hover:text-violet-200 flex items-center gap-0.5 text-left"
-                              onMouseDown={e => e.preventDefault()}
-                              onClick={() => setSelectedSubTheme(isOpen ? null : a.subtheme)}
-                            >
-                              {a.subtheme}
-                              <span className="text-zinc-500 text-[11px] ml-0.5">{isOpen ? '▲' : '▼'}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                  {/* Theme ETF — replaces Sub-Theme once Theme has been
-                      overridden by categoryThemeMap: names the specific
-                      tracked ETF(s) within that category that actually hold
-                      this stock, rather than showing a stale sub-theme tied
-                      to the scanner's original (overridden) placement. */}
-                  {categoryThemeMap[fullResult.ticker] && (categoryEtfMap[fullResult.ticker] || []).length > 0 && (
-                    <div className="flex gap-2 text-[13px] items-start">
-                      <span className="text-zinc-500 w-16 flex-shrink-0">Theme ETF</span>
-                      <div className="flex flex-wrap gap-x-2 gap-y-1">
-                        {categoryEtfMap[fullResult.ticker].map(etf => (
-                          <button key={etf} type="button"
-                            title={`${etf} top holdings (up to 10 by weight), with Mini Charts`}
-                            onMouseDown={e => e.preventDefault()}
-                            onClick={() => { setEtfModal({ etf, theme: categoryThemeMap[fullResult.ticker] || etf, holdings: data?.etf_holdings?.[etf] ?? [] }); setOpen(false); }}
-                            className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20"
-                          >
-                            {etf}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {/* Expanded stock list for selected subtheme */}
-                  {selectedSubTheme && (() => {
-                    const scannerStocks = subThemeStocksMap[selectedSubTheme] || [];
-                    // Also find tickers that have this subtheme as an extra (from ticker_extra_subthemes)
-                    const extraTickers = data?.ticker_extra_subthemes
-                      ? Object.entries(data.ticker_extra_subthemes)
-                          .filter(([, extras]) => extras.some(e => e.subtheme === selectedSubTheme))
-                          .map(([t]) => t)
-                      : [];
-                    const extraStocks = extraTickers.map(t => allTickers.find(s => s.ticker === t)).filter(Boolean);
-                    const primaryStocks = allTickers.filter(s => s.subtheme === selectedSubTheme);
-                    const combined = [...new Map([...primaryStocks, ...extraStocks].map(s => [s.ticker, s])).values()];
-                    const stocks = scannerStocks.length > 0 ? scannerStocks : combined.slice(0, 50);
-                    if (stocks.length === 0) return null;
-                    return (
-                      <div className="mt-1 border border-zinc-700/50 rounded-md overflow-hidden">
-                        <div className="overflow-y-auto" style={{ maxHeight: '200px' }}>
-                          {[...stocks].sort((a, b) => (b.rs_52w || 0) - (a.rs_52w || 0) || a.ticker.localeCompare(b.ticker)).map(s => (
-                            <button key={s.ticker}
-                              className="w-full flex items-center gap-2 px-2 py-1 hover:bg-zinc-800 text-left border-b border-zinc-800 last:border-0"
-                              onMouseDown={e => { e.preventDefault(); setSearch(s.ticker); setSelectedSubTheme(null); }}
-                            >
-                              <span
-                                className="text-[12px] font-bold text-zinc-200 w-12 flex-shrink-0 hover:text-blue-400 cursor-pointer"
-                                onClick={e => { e.stopPropagation(); const panelEl = document.getElementById('search-result-panel'); const panelLeft = panelEl ? panelEl.getBoundingClientRect().left : null; const sr = e.currentTarget.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === s.ticker ? null : { ticker: s.ticker, rect: { ...sr, panelLeft } }); }}
-                              >{s.ticker}</span>
-                              <span className="text-[11px] text-zinc-500 truncate flex-1">{s.company}</span>
-                              {s.change_pct != null && (
-                                <span className={`text-[11px] font-medium flex-shrink-0 ${s.change_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                                  {s.change_pct >= 0 ? '+' : ''}{s.change_pct.toFixed(1)}%
-                                </span>
-                              )}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* News / Catalysts tab */}
-          {activeTab === "news" && (
-            <div>
-              {newsLoading && (
-                <p className="text-[12px] text-zinc-600 animate-pulse py-3 text-center">
-                  Loading catalysts…
-                </p>
-              )}
-              {newsError && (
-                <p className="text-[12px] text-red-500/70 py-3 text-center">
-                  Failed to load — check API key
-                </p>
-              )}
-              {!newsLoading && !newsError && news.length === 0 && (
-                <p className="text-[12px] text-zinc-600 py-3 text-center">
-                  No catalyst news in the last 6 months.
-                </p>
-              )}
-              <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
-                {news.map((item, i) => {
-                  const date = item.datetime
-                    ? new Date(item.datetime * 1000).toLocaleDateString("en-US", {
-                        month: "short", day: "numeric", year: "numeric",
-                      })
-                    : null;
-                  return (
-                    <a
-                      key={i}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block group"
-                      onMouseDown={e => e.preventDefault()}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${item.catalyst.color}`}>
-                          {item.catalyst.label}
-                        </span>
-                        {item.sentiment && (
-                          <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${item.sentiment === "good" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" : item.sentiment === "bad" ? "text-red-400 bg-red-500/10 border-red-500/30" : "text-zinc-400 bg-zinc-700/20 border-zinc-600/30"}`}>
-                            {item.sentiment}
-                          </span>
-                        )}
-                        {date && (
-                          <span className="text-[11px] text-zinc-600">{date}</span>
-                        )}
-                      </div>
-                      <p className="text-[12px] text-zinc-300 group-hover:text-blue-400 leading-snug transition-colors">
-                        {item.headline}
-                      </p>
-                      {item.source && (
-                        <p className="text-[11px] text-zinc-700 mt-0.5">{item.source}</p>
-                      )}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Research tab */}
-          {activeTab === "research" && (
-            <div className="max-h-[520px] overflow-y-auto pr-1">
-              {researchLoading && (
-                <p className="text-[12px] text-zinc-600 animate-pulse py-4 text-center">Analyzing {fullResult.ticker} with Gemini…</p>
-              )}
-              {researchError && (
-                <p className="text-[12px] text-red-500/70 py-4 text-center">
-                  {GEMINI_ENABLED ? "Gemini request failed — try again" : GEMINI_SETUP_HINT}
-                </p>
-              )}
-              {!researchLoading && !researchError && !research && (
-                <p className="text-[12px] text-zinc-600 py-4 text-center">Click Research to load analysis.</p>
-              )}
-              {research && <ResearchContent text={research} />}
-            </div>
-          )}
-
-          {/* Filings tab — inline list for known tickers, direct links fallback */}
-          {activeTab === "filings" && (
-            <div className="max-h-[480px] overflow-y-auto">
-              {filingsLoading && (
-                <p className="text-[12px] text-zinc-600 animate-pulse py-4 text-center">Loading SEC EDGAR filings…</p>
-              )}
-              {!filingsLoading && filings && filings.list.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-zinc-800">
-                    <span className="text-[11px] text-zinc-600">{filings.list.length} recent filings</span>
-                    <a
-                      href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${filings.cik}&type=&dateb=&owner=include&count=40`}
-                      target="_blank" rel="noopener noreferrer"
-                      onMouseDown={e => e.preventDefault()}
-                      className="text-[11px] text-blue-400 hover:text-blue-300"
-                    >All on EDGAR ↗</a>
-                  </div>
-                  <div className="space-y-0">
-                    {filings.list.map((f, i) => (
-                      <a
-                        key={i}
-                        href={f.url}
-                        target="_blank" rel="noopener noreferrer"
-                        onMouseDown={e => e.preventDefault()}
-                        className="flex items-center gap-2 py-1.5 px-2 hover:bg-zinc-800/60 group transition-colors"
-                      >
-                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border flex-shrink-0 w-[52px] text-center ${FILING_STYLE[f.form] || "text-zinc-400 bg-zinc-700/30 border-zinc-600/40"}`}>
-                          {f.form}
-                        </span>
-                        <span className="text-[12px] text-zinc-300 group-hover:text-blue-400 transition-colors flex-1">
-                          {FILING_LABEL[f.form] || f.form}
-                        </span>
-                        <span className="text-[11px] text-zinc-500 flex-shrink-0 tabular-nums">{f.date}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {/* Fallback: unknown ticker or fetch failed — show type-filtered EDGAR links */}
-              {!filingsLoading && !filings && (
-                <div className="p-3 space-y-1.5">
-                  <p className="text-[11px] text-zinc-500 mb-3">Opens SEC EDGAR in a new tab.</p>
-                  {[
-                    { form: "8-K",  label: "Current Reports",   desc: "Material events & earnings" },
-                    { form: "10-K", label: "Annual Reports",    desc: "Full-year 10-K" },
-                    { form: "10-Q", label: "Quarterly Reports", desc: "Q1–Q3 10-Q" },
-                    { form: "",     label: "All Filings",       desc: "Complete filing history" },
-                  ].map(({ form, label, desc }) => (
-                    <a
-                      key={form || "all"}
-                      href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(fullResult.ticker)}&type=${encodeURIComponent(form)}&dateb=&owner=include&count=40`}
-                      target="_blank" rel="noopener noreferrer"
-                      onMouseDown={e => e.preventDefault()}
-                      className="flex items-center justify-between w-full px-3 py-2 rounded-lg border border-zinc-700/60 hover:border-zinc-600 hover:bg-zinc-800/50 transition-colors group"
-                    >
-                      <div className="flex items-center gap-2">
-                        {form && <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border flex-shrink-0 ${FILING_STYLE[form] || "text-zinc-400 bg-zinc-700/30 border-zinc-600/40"}`}>{form}</span>}
-                        <span className="text-[12px] text-zinc-300 group-hover:text-blue-400 transition-colors">{label}</span>
-                        <span className="text-[11px] text-zinc-600">{desc}</span>
-                      </div>
-                      <ExternalLink size={11} className="text-zinc-600 group-hover:text-blue-400 transition-colors flex-shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+      {fullResult && (
+        <TickerInfoCard key={fullResult.ticker} id="search-result-panel" className={`absolute top-full right-0 mt-1.5 z-50 ${open ? "" : "hidden"}`} hidden={!open} info={fullResult} data={data}
+          allTickers={allTickers} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap} onPick={setSearch} onOpenEtf={m => { setEtfModal(m); setOpen(false); }} />
       )}
 
       {open && noMatch && (
@@ -11030,7 +11025,6 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
           <p className="text-[13px] text-zinc-500">"{q}" not found in scanner data</p>
         </div>
       )}
-      {tickerHover && <TVPopup ticker={tickerHover.ticker} anchorRect={tickerHover.rect} onClose={() => setTickerHover(null)}/>}
       {(etfModal || searchMiniFor) && createPortal(<>
         {etfModal && (
           <EtfHoldingsModal etf={etfModal.etf} theme={etfModal.theme} holdings={etfModal.holdings} screenerMap={searchScreenerMap}
@@ -11042,6 +11036,78 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
   );
 };
 
+
+// ── Ticker card popup (click the ticker on any chart) ──
+// openInfo(ticker, element) is provided by App. The popup sits on top of whatever is open (chart grid, enlarged chart, stock panel): while it
+// shows, Esc closes only the popup and the arrow keys don't page the chart underneath.
+const TickerInfoCtx = React.createContext(null);
+// True when the ticker popup's layer is open and `el` is not part of it - the modal that owns `el` then leaves the keyboard alone.
+const coveredByInfoLayer = el => { const top = document.querySelector("[data-info-layer]"); return !!top && !top.contains(el); };
+
+const TickerInfoPopup = ({ ticker, rect, data, categoryThemeMap, categoryEtfMap, onPick, onClose }) => {
+  const openStock = useOpenStock();
+  const screenerMap = React.useContext(ScreenerCtx);
+  const [allTickers, setAllTickers] = useState(null);
+  const [ind, setInd] = useState(null);
+  const [etfModal, setEtfModal] = useState(null);     // a Theme ETF chip was clicked
+  const [miniFor, setMiniFor] = useState(null);
+  const [wide, setWide] = useState(false);            // the Research tab is 700px wide
+  useEffect(() => { let dead = false; loadStockDb().then(d => { if (!dead) setAllTickers(d); }); return () => { dead = true; }; }, []);
+  useEffect(() => { let dead = false; loadIndustryStocks().then(f => { if (!dead) setInd(f?.byTicker || {}); }); return () => { dead = true; }; }, []);
+  const index = useMemo(() => buildScanIndex(data), [data]);
+  const info = useMemo(() => {
+    const sc = screenerMap?.[ticker], row = ind?.[ticker];
+    const known = tickerInfo(ticker, data, index, allTickers || []) || { ticker, company: "", sector: "", industry: "", appearances: [] };
+    return { ...known, company: known.company || sc?.company || row?.n || "", industry: known.industry || sc?.industry || row?.industry || "",
+      price: known.price ?? sc?.price ?? row?.p ?? null, change_pct: known.price != null ? known.change_pct : (sc?.change_pct ?? row?.d ?? null) };
+  }, [ticker, data, index, allTickers, screenerMap, ind]);
+
+  // Capture phase + stopPropagation: the modals underneath never see these keys. With the ETF's own Mini Charts open, that grid handles them itself.
+  useEffect(() => {
+    const h = e => {
+      if (miniFor || !["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.stopPropagation();
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", h, true);
+    return () => window.removeEventListener("keydown", h, true);
+  }, [miniFor, onClose]);
+
+  if (etfModal) {
+    return (
+      <div data-info-layer className="relative z-[80]">
+        <StockPanelCtx.Provider value={t => { onClose(); openStock(t); }}>
+          <EtfHoldingsModal etf={etfModal.etf} theme={etfModal.theme} holdings={etfModal.holdings} screenerMap={screenerMap || {}}
+            onClose={miniFor ? () => {} : onClose} onMiniCharts={(tickers, title) => setMiniFor({ title: title || `${etfModal.theme} (${etfModal.etf})`, tickers })} />
+        </StockPanelCtx.Provider>
+        {miniFor && <MiniChartGridModal title={miniFor.title} tickers={miniFor.tickers} onClose={() => setMiniFor(null)} />}
+      </div>
+    );
+  }
+
+  // Beside the clicked ticker (CSS px = visual px ÷ the body zoom), kept inside the window; centred on phones.
+  const phone = _isPhone();
+  const zoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
+  const vw = window.innerWidth / zoom, vh = window.innerHeight / zoom;
+  const width = Math.min(wide ? 700 : 288, vw - 16);
+  const left = Math.max(8, Math.min(rect.left / zoom, vw - width - 8));
+  const top = Math.max(8, Math.min(rect.bottom / zoom + 6, vh - 360));
+  return (
+    <div data-info-layer className={`fixed inset-0 z-[90] ${phone ? "flex items-center justify-center p-2" : ""}`} style={{ backgroundColor: "rgba(0,0,0,0.25)" }} onClick={onClose}>
+      {phone && <PhoneViewportGuard />}
+      <div onClick={e => e.stopPropagation()} role="dialog" aria-label={`${ticker} info`}
+        className={phone ? "max-w-full max-h-full overflow-y-auto" : "absolute"}
+        style={phone ? undefined : { left, top, width }}>
+        <TickerInfoCard info={info} data={data} allTickers={allTickers || []} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap}
+          onPick={onPick} onOpenEtf={setEtfModal} onTab={t => setWide(t === "research")} className="overflow-y-auto max-w-full" style={phone ? undefined : { maxHeight: vh - top - 8 }}
+          headerExtra={<span className="ml-auto flex items-center gap-2 self-center">
+            <a href={`https://www.tradingview.com/chart/?symbol=${ticker}`} target="_blank" rel="noreferrer" className="text-[11px] text-blue-400 hover:text-blue-300 whitespace-nowrap">TradingView ↗</a>
+            <button onClick={onClose} title="Close (Esc)" className="text-zinc-500 hover:text-zinc-200"><X size={14} /></button>
+          </span>} />
+      </div>
+    </div>
+  );
+};
 
 // ── Snapshot Markdown Table ────────────────────────────────────────────────────
 
@@ -13781,6 +13847,7 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
   const lastTapRef = useRef(0);
   const touchedRef = useRef(false);   // true once the user has scrolled / zoomed / dragged this chart — only then are older bars fetched (grid cards stay light)
   const screenerMap = React.useContext(ScreenerCtx);
+  const openInfo = React.useContext(TickerInfoCtx);
   const screenerRef = useRef(screenerMap);
   screenerRef.current = screenerMap;
   const [stats, setStats] = useState(null);   // enlarged-chart stats overlay (daily bars only)
@@ -13892,6 +13959,7 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
           return {
             o: b.open, h: b.high, l: b.low, c: b.close, vol: b.volume, rvol: rvol[i], time: b.time,
             chg: prevClose ? ((b.close - prevClose) / prevClose) * 100 : null,
+            pts: prevClose ? b.close - prevClose : null,
           };
         };
         setLegend(legendFor(data.length - 1));
@@ -14010,6 +14078,8 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
   }, [ticker, timeframe, status]);
 
   const fmtPx = v => v == null ? "—" : v.toFixed(v >= 1000 ? 0 : 2);
+  // Points follow the price's own precision; a move too small to show at 2 decimals never reads "-0.00" beside a "+" percentage.
+  const fmtPts = v => { const t = v.toFixed(Math.abs(legend.c) >= 1000 ? 0 : 2); return Number(t) === 0 ? t.replace("-", "") : t; };
 
   return (
     <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg overflow-hidden">
@@ -14026,28 +14096,33 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
           {/* Ticker first on EVERY mini chart: TICKER, then the name (company / fund) when there is one, then the group / industry (right-aligned and small beside a name,
               or straight after the ticker when it is the only descriptor). Long text truncates, the ticker never does. */}
           <a href={`https://www.tradingview.com/chart/?symbol=${ticker}`} target="_blank" rel="noreferrer"
-            title={onTickerClick ? `Show the stocks in ${ticker} (Ctrl/⌘-click: TradingView)` : undefined}
-            onClick={onTickerClick ? e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); onTickerClick(ticker); } : undefined}
-            className={`text-[15px] font-mono font-bold text-cyan-400 hover:text-cyan-300 flex-shrink-0 ${onTickerClick ? "underline decoration-dotted decoration-cyan-600 underline-offset-4 cursor-pointer" : ""}`}>{ticker}</a>
+            title={onTickerClick ? `Show the stocks in ${ticker} (Ctrl/⌘-click: TradingView)` : openInfo ? `${ticker} info (Ctrl/⌘-click: TradingView)` : undefined}
+            onClick={e => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey || !(onTickerClick || openInfo)) return;
+              e.preventDefault(); e.stopPropagation();
+              if (onTickerClick) onTickerClick(ticker); else openInfo(ticker, e.currentTarget.getBoundingClientRect());
+            }}
+            className={`text-[15px] font-mono font-bold text-cyan-400 hover:text-cyan-300 flex-shrink-0 ${onTickerClick || openInfo ? "underline decoration-dotted decoration-cyan-600 underline-offset-4 cursor-pointer" : ""}`}>{ticker}</a>
           {(name || companyName) && <span className="text-[15px] text-zinc-200 font-sans font-semibold truncate min-w-0" title={name || companyName}>{name || companyName}</span>}
           {category && ((name || companyName)
             ? <span className="text-[12px] text-zinc-500 font-sans font-normal truncate min-w-0 ml-auto pl-1" title={category}>{category}</span>
             : <span className="text-[15px] text-zinc-500 font-sans font-normal truncate min-w-0" title={category}>{category}</span>)}
         </div>
-        <div className={`flex flex-wrap items-baseline gap-x-1.5 text-[13px] font-mono leading-[18px] min-h-[18px] ${onToggle ? "pl-[30px]" : ""}`}>
+        {/* Grid cards (the ones that can expand) are narrow: tighter gaps and no indent keep line 2 on one line with the point change in it. */}
+        <div className={`flex flex-wrap items-baseline ${onExpand ? "gap-x-1" : "gap-x-1.5"} text-[13px] font-mono leading-[18px] min-h-[18px] ${onToggle && !onExpand ? "pl-[30px]" : ""}`}>
           {legend && status === "ready" && (<>
             <span className="text-zinc-500">O</span><span className="text-zinc-300">{fmtPx(legend.o)}</span>
             <span className="text-zinc-500">H</span><span className="text-zinc-300">{fmtPx(legend.h)}</span>
             <span className="text-zinc-500">L</span><span className="text-zinc-300">{fmtPx(legend.l)}</span>
             <span className="text-zinc-500">C</span><span className="text-zinc-300">{fmtPx(legend.c)}</span>
             {legend.chg != null && (
-              <span className={legend.chg >= 0 ? "text-emerald-400" : "text-red-400"}>
-                {legend.chg >= 0 ? "+" : ""}{legend.chg.toFixed(2)}%
+              <span className={legend.chg >= 0 ? "text-emerald-400" : "text-red-400"} title="Change from the previous bar's close: in price points, then in percent">
+                {legend.chg >= 0 ? "+" : ""}{fmtPts(legend.pts)} {legend.chg >= 0 ? "+" : ""}{legend.chg.toFixed(2)}%
               </span>
             )}
             {legend.rvol != null && (
-              <span title="Relative volume: this bar's volume ÷ the previous 50-bar average" className={legend.rvol >= 1.5 ? "text-amber-300" : "text-zinc-400"}>
-                <span className="text-zinc-500">RVOL </span>{legend.rvol.toFixed(2)}x
+              <span title="Relative volume: this bar's volume as a percentage of the previous 50-bar average (100% = average)" className={legend.rvol >= 1.5 ? "text-amber-300" : "text-zinc-400"}>
+                <span className="text-zinc-500">RVOL </span>{Math.round(legend.rvol * 100)}%
               </span>
             )}
           </>)}
@@ -14146,6 +14221,7 @@ const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsDa
   const [etfFor, setEtfFor] = React.useState(null);          // an ETF chart's ticker was clicked: { ticker, name } -> EtfStocksModal
   usePhoneViewport();
   const scrollRef = React.useRef(null);
+  const rootRef = React.useRef(null);
   const [timeframe, setTimeframe] = React.useState("D");
   // Index into `items` of the currently-enlarged chart, or
   // null when showing the grid. Kept as a global index (not page-relative)
@@ -14159,7 +14235,7 @@ const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsDa
 
   React.useEffect(() => {
     const handler = e => {
-      if (etfFor) return;                                      // the ETF stocks popup on top owns the keyboard
+      if (etfFor || coveredByInfoLayer(rootRef.current)) return;   // a popup on top owns the keyboard
       if (e.key === "Escape") {
         // First Escape backs out of the enlarged chart to the grid; only a
         // second Escape (grid already showing) closes the whole modal.
@@ -14185,7 +14261,7 @@ const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsDa
   const allOn = allTickers.length > 0 && selList.length === allTickers.length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-8 px-4 pb-8"
+    <div ref={rootRef} className="fixed inset-0 z-50 flex items-start justify-center pt-8 px-4 pb-8"
       style={{ backgroundColor: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }} onClick={onClose}>
       <div className="bg-zinc-950 border border-zinc-700 rounded-xl shadow-2xl w-full max-w-[1400px] flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 flex-shrink-0 flex-wrap gap-2">
@@ -16668,7 +16744,7 @@ const StockPanel = ({ ticker, onClose, screenerMap, themeData, categoryThemeMap 
     return { rec, where: [...where] };
   }, [themeData, ticker]);
   React.useEffect(() => {
-    const h = e => { if (e.key === "Escape") onClose(); };
+    const h = e => { if (e.key === "Escape" && !coveredByInfoLayer(null)) onClose(); };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [onClose]);
@@ -18585,6 +18661,9 @@ export default function App() {
   const [fetchedAt, setFetchedAt] = useState(null);
   const nextFetchAt = useRef(null);
   const [panelTicker, setPanelTicker] = useState(null);   // stock panel (click any ticker)
+  const [tickerCard, setTickerCard] = useState(null);     // { ticker, rect } - info card opened from a chart's ticker
+  const openTickerCard = useCallback((ticker, rect) => setTickerCard({ ticker, rect }), []);
+  const closeTickerCard = useCallback(() => setTickerCard(null), []);
   const lastGeneratedAt = useRef(null);
   const [macroHover, setMacroHover] = useState(null);
   const [ibkrData, setIbkrData] = useState(null);
@@ -18880,6 +18959,7 @@ const appScreenerMap = useMemo(() => {
   return (
     <LangCtx.Provider value={lang}>
     <StockPanelCtx.Provider value={setPanelTicker}>
+    <TickerInfoCtx.Provider value={openTickerCard}>
     <ScreenerCtx.Provider value={appScreenerMap}>
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <GlobalAlertBanner />
@@ -19164,8 +19244,11 @@ const appScreenerMap = useMemo(() => {
       {showCalcModal && <CalcModal onClose={() => setShowCalcModal(false)} ibkrThemesData={ibkrData} thematicData={data} vix={data?.vix} />}
       {macroHover && <TVPopup ticker={macroHover.ticker} anchorRect={macroHover.rect} chartUrl={macroHover.chartUrl} onClose={() => setMacroHover(null)}/>}
       {panelTicker && <StockPanel ticker={panelTicker} onClose={() => setPanelTicker(null)} screenerMap={appScreenerMap} themeData={data} categoryThemeMap={categoryThemeMap} />}
+      {tickerCard && <TickerInfoPopup key={tickerCard.ticker} ticker={tickerCard.ticker} rect={tickerCard.rect} data={data} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap}
+        onPick={t => setTickerCard(c => c && { ...c, ticker: t })} onClose={closeTickerCard} />}
     </div>
     </ScreenerCtx.Provider>
+    </TickerInfoCtx.Provider>
     </StockPanelCtx.Provider>
     </LangCtx.Provider>
   );

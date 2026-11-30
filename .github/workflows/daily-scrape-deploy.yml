@@ -58,7 +58,7 @@ jobs:
           restore-keys: pip-scraper-
 
       - name: Install Python deps
-        run: pip install requests beautifulsoup4 yfinance lxml exchange_calendars pandas google-genai tradingview_screener python-dotenv ib_insync httpx openpyxl
+        run: pip install requests beautifulsoup4 yfinance lxml exchange_calendars pandas google-genai==2.34.0 tradingview_screener python-dotenv ib_insync httpx openpyxl
 
       - name: Check trading day (NYSE calendar)
         id: trading_day

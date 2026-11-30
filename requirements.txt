@@ -5,7 +5,8 @@ yfinance
 lxml
 exchange_calendars
 pandas
-google-genai
+# Pinned 2026-11-30: 3.x (released 11-06) rejects the thinking settings our AI jobs send ("Thinking is not enabled for api version v1").
+google-genai==2.34.0
 httpx
 tradingview_screener
 python-dotenv
