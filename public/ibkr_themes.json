@@ -1,6 +1,33 @@
 {
-  "generated_at": "2026-11-30T09:03:33.594474+00:00",
+  "generated_at": "2026-11-30T23:12:56.699286+00:00",
   "data_source": "fallback",
-  "power_themes": [],
+  "power_themes": [
+    {
+      "name": "Other",
+      "theme_rs": 86.0,
+      "perf_1d": 60.77,
+      "leaders": [
+        {
+          "ticker": "SMMT",
+          "price": 20.41,
+          "rs_52w": 86,
+          "adr_pct": 8.57,
+          "vol_surge": 9.61,
+          "mkt_cap": 16323181444,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Other",
+          "secondary_themes": [],
+          "setup_label": "Base"
+        }
+      ]
+    }
+  ],
   "account_equity": null
 }
