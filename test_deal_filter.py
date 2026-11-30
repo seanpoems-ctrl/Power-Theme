@@ -61,6 +61,14 @@ def test_big_move_clears_a_flag_and_it_is_not_reseeded():
     assert "BRZE" not in r2["deals"]
 
 
+def test_a_hand_added_deal_survives_its_own_announcement_jump():
+    reg = {"deals": {"LIND": {"note": "n", "since": "2026-11-30", "source": "manual"}}, "cleared": ["BRZE", "ADT"]}
+    for day in ("2026-11-30", "2026-12-01", "2026-12-04"):
+        assert "LIND" in update_registry([_row("LIND", perf_1d=24.0)], reg, today=day)["deals"]
+    later = update_registry([_row("LIND", perf_1d=-9.0)], reg, today="2026-12-05")      # after the grace days a big move is a broken deal again
+    assert "LIND" not in later["deals"] and "LIND" in later["cleared"]
+
+
 def test_flag_persists_and_survives_absence_from_universe():
     r = update_registry([_row("OTHER")], _reg(deals=["ZZZ", "BRZE", "ADT"]), today="2026-11-05")
     assert "ZZZ" in r["deals"]

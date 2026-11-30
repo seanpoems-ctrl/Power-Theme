@@ -40,6 +40,7 @@ logger = logging.getLogger(__name__)
 MANUAL_DEALS: dict[str, str] = {
     "BRZE": "Salesforce, $47.50 cash per share (announced 2026-10-20)",
     "ADT":  "Thrive Holdings, $10.00 cash per share (announced 2026-10-29)",
+    "LIND": "Advance, $41.00 cash per share (announced 2026-11-30)",
 }
 
 JUMP_MIN = 0.15          # day-over-day gain that marks the announcement
@@ -48,6 +49,7 @@ POST_MAX_MOVE = 0.025    # largest daily move allowed after the jump (spreads mo
 POST_MAX_BAND = 0.06     # max close / min close since the jump
 BREAK_MOVE_PCT = 5.0     # a persisted flag is dropped on a one-day move this big
 MIN_PINNED_SESSIONS = 3  # quiet sessions needed AFTER the jump before a new auto flag (ZS was flagged after 1, then kept moving)
+BREAK_GRACE_DAYS = 4     # a hand-added deal can be this new and still show its own announcement jump, which is not a break (LIND, added on the day)
 
 # second path: split jump (rumour day + announcement day), confirmed by definitive-agreement headlines
 RECENT_MIN_SESSIONS = 2
@@ -293,6 +295,10 @@ def update_registry(stocks: list[dict], reg: dict, today: Optional[str] = None, 
     # simply not in THIS universe keeps its flag (another builder's pool may be wider).
     for t in list(deals):
         row = by_t.get(t)
+        info = deals[t] or {}
+        age = date.fromisoformat(today).toordinal() - date.fromisoformat(info.get("since", "2000-01-01")).toordinal()
+        if info.get("source") == "manual" and age <= BREAK_GRACE_DAYS:
+            continue
         if row is not None and abs(row.get("perf_1d") or 0) >= BREAK_MOVE_PCT:
             del deals[t]
             cleared.add(t)
