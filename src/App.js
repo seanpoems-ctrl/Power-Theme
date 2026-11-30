@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, useId } from "react";
-import { createPortal } from "react-dom";
 import ETF_MAP_JSON from "./etf_map.json";
 import BreadthRegime, { REGIMES } from "./BreadthRegime";
 import { futuresInfo, futuresMultiplier } from "./futuresMultipliers";
@@ -453,23 +452,35 @@ const MATRIX_METRICS = [
 // Industry Matrix → click a GROUP name (e.g. "Artificial Intelligence"): one popup for the whole group with two buttons, like the Theme Leaderboard rows —
 // "Highest-ADR Stocks" (the same panel: the group's industry stocks + its ETFs' holdings, ADR / $ Vol cut-offs) and "All Industries · n" (every stock of the
 // group's industries, optionally narrowed to one sub-industry). Data: industry_stocks.json (every stock ≥ $500M per industry).
-const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etfHoldings = {}, onClose, onMiniCharts = null }) => {
-  const [view, setViewState] = React.useState(() => { try { return localStorage.getItem("matrix_group_view_v1") === "all" ? "all" : "adr"; } catch { return "adr"; } });
+// Also opened from the ticker card (CardListLayer): fixedView "all" | "adr" shows that list alone (no buttons, remembered choice untouched), `tickers` lists
+// exactly those stocks, `kind` labels the title, and includeEtf starts the Highest-ADR panel with the theme's ETF holdings included.
+const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etfHoldings = {}, onClose, onMiniCharts = null, fixedView = null, tickers = null, kind = null, includeEtf = false }) => {
+  const [savedView, setViewState] = React.useState(() => { try { return localStorage.getItem("matrix_group_view_v1") === "all" ? "all" : "adr"; } catch { return "adr"; } });
+  const view = fixedView || savedView;
   const setView = v => { setViewState(v); try { localStorage.setItem("matrix_group_view_v1", v); } catch { /* ignore */ } };
   const [file, setFile] = React.useState(null);
   const [sub, setSub] = React.useState(null);           // null = every industry of the group
   React.useEffect(() => { let dead = false; loadIndustryStocks().then(x => { if (!dead) setFile(x); }); return () => { dead = true; }; }, []);
   React.useEffect(() => { const h = e => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [onClose]);
-  const names = React.useMemo(() => group.industries.map(i => i.name), [group]);
+  // An explicit ticker list is read from the industry file's groups, so stocks left out as pending deals stay out.
+  const picked = React.useMemo(() => {
+    if (!tickers || !file?.byIndustry) return null;
+    const want = new Set(tickers), by = {};
+    for (const [ind, list] of Object.entries(file.byIndustry)) for (const r of list) if (want.has(r.t)) (by[ind] ||= []).push(r);
+    return by;
+  }, [tickers, file]);
+  const names = React.useMemo(() => tickers ? Object.keys(picked || {}) : group.industries.map(i => i.name), [group, tickers, picked]);
   const all = React.useMemo(() => {
-    if (!file?.byIndustry) return [];
+    const source = tickers ? picked : file?.byIndustry;
+    if (!source) return [];
     const out = [];
-    for (const ind of names) for (const r of file.byIndustry[ind] || []) {
+    for (const ind of names) for (const r of source[ind] || []) {
       if (UNIVERSE_EXCLUDE?.has?.(r.t)) continue;
       out.push({ ticker: r.t, name: r.n, industry: ind, adr: r.adr, dv: r.dv, cap: r.cap, intra: r.i, d1: r.d, w1: r.w, m1: r.m, m3: r.m3, m6: r.m6, ytd: r.ytd, y1: r.y, ext: r.ext, adrDv: adrDollarVol(r.adr, r.dv) });
     }
     return out;
-  }, [file, names]);
+  }, [file, names, tickers, picked]);
+  const oneIndustry = !tickers && names.length === 1;     // the Industry column would repeat one name: show the company instead
   const counts = React.useMemo(() => { const c = {}; for (const r of all) c[r.industry] = (c[r.industry] || 0) + 1; return c; }, [all]);
   const [nelAll, setNelAllState] = React.useState(() => { try { return localStorage.getItem("theme_adr_nel_v1") === "1"; } catch { return false; } });   // same switch as the Highest-ADR panel
   const setNelAll = v => { setNelAllState(v); try { localStorage.setItem("theme_adr_nel_v1", v ? "1" : "0"); } catch { /* ignore */ } };
@@ -488,18 +499,19 @@ const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etf
       <div className="bg-zinc-900 border border-zinc-700/60 rounded-2xl shadow-2xl w-full max-w-[1180px] max-h-[88%] flex flex-col" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-2 flex-wrap px-4 py-3 border-b border-zinc-800">
           <span className="text-sm font-semibold text-zinc-100">{group.theme}</span>
-          <span className="text-xs text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{names.length} {names.length === 1 ? "industry" : "industries"}</span>
-          <div className="flex items-center gap-2 ml-3">{tab("adr", "Highest-ADR Stocks")}{tab("all", `All Industries · ${all.length}`)}</div>
+          {kind && <span className="text-xs text-blue-300 bg-blue-500/15 px-1.5 py-0.5 rounded">{kind}</span>}
+          {(!fixedView || (fixedView === "all" && !oneIndustry)) && <span className="text-xs text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{names.length} {names.length === 1 ? "industry" : "industries"}</span>}
+          {!fixedView && <div className="flex items-center gap-2 ml-3">{tab("adr", "Highest-ADR Stocks")}{tab("all", `All Industries · ${all.length}`)}</div>}
           <button onClick={onClose} className="ml-auto text-zinc-500 hover:text-zinc-200 transition-colors p-1"><X size={16} /></button>
         </div>
         <div className="overflow-y-auto overflow-x-auto flex-1 px-4 pb-4">
           {view === "adr" ? (
-            <ThemeHighAdrStocks theme={group.theme} industryRankings={industryRankings} etfTickers={etfTickers} etfHoldings={etfHoldings} onMiniCharts={onMiniCharts} />
+            <ThemeHighAdrStocks theme={group.theme} industryRankings={industryRankings} etfTickers={etfTickers} etfHoldings={etfHoldings} onMiniCharts={onMiniCharts} includeEtf={includeEtf} />
           ) : !file ? <div className="text-[11px] text-zinc-600 py-4">Loading…</div> : (
             <div className="pt-3">
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                <button onClick={() => setSub(null)} className={`text-[10px] px-2 py-0.5 rounded border transition-colors ${sub == null ? "bg-zinc-700 border-zinc-600 text-zinc-100" : "border-zinc-700 text-zinc-400 hover:text-zinc-200"}`}>All</button>
-                {names.map(n => (
+                {!oneIndustry && <button onClick={() => setSub(null)} className={`text-[10px] px-2 py-0.5 rounded border transition-colors ${sub == null ? "bg-zinc-700 border-zinc-600 text-zinc-100" : "border-zinc-700 text-zinc-400 hover:text-zinc-200"}`}>All</button>}
+                {!oneIndustry && names.map(n => (
                   <button key={n} onClick={() => setSub(sub === n ? null : n)} title={`${counts[n] || 0} stocks`}
                     className={`text-[10px] px-2 py-0.5 rounded border transition-colors whitespace-nowrap ${sub === n ? "bg-zinc-700 border-zinc-600 text-zinc-100" : "border-zinc-700 text-zinc-400 hover:text-zinc-200"}`}>{n}<span className="ml-1 font-mono opacity-60">{counts[n] || 0}</span></button>
                 ))}
@@ -515,7 +527,7 @@ const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etf
                 <table className="w-full text-xs border-collapse">
                   <thead className="sticky top-0 bg-zinc-900"><tr className="text-zinc-600 text-[9px] uppercase tracking-wide">
                     <SortTh sort={sort} col="ticker" label="Ticker" textual align="left" className="px-2 py-1" />
-                    <SortTh sort={sort} col="industry" label="Industry" textual align="left" className="px-2 py-1" />
+                    <SortTh sort={sort} col={oneIndustry ? "name" : "industry"} label={oneIndustry ? "Company" : "Industry"} textual align="left" className="px-2 py-1" />
                     <SortTh sort={sort} col="adrDv" label={ADR_DVOL_LABEL} title={ADR_DVOL_TIP} className="px-2 py-1" />
                     <SortTh sort={sort} col="adr" label="ADR%" className="px-2 py-1" />
                     <SortTh sort={sort} col="dv" label="$ Vol" className="px-2 py-1" />
@@ -534,7 +546,7 @@ const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etf
                     {sort.rows.map(r => (
                       <tr key={r.ticker} className="hover:bg-zinc-800/30 border-t border-zinc-900">
                         <td className="px-2 py-1 whitespace-nowrap"><StockCell ticker={r.ticker} /></td>
-                        <td className="px-2 py-1 text-zinc-500 truncate max-w-[180px]" title={r.name}>{r.industry}</td>
+                        <td className="px-2 py-1 text-zinc-500 truncate max-w-[180px]" title={r.name}>{oneIndustry ? r.name : r.industry}</td>
                         <td className="px-2 py-1 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
                         <td className="px-2 py-1 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
                         <td className="px-2 py-1 text-right font-mono text-zinc-300">{money(r.dv)}</td>
@@ -10209,7 +10221,7 @@ const buildScanIndex = data => {
 // What the info card knows about one ticker: the scan record, else stock_db, plus every theme / sub-theme placement. null = unknown ticker.
 const tickerInfo = (ticker, data, index, allTickers) => {
   const db = ticker ? allTickers.find(t => t.ticker === ticker) : null;
-  const base = index[ticker] || (db ? {
+  const base = index[ticker] ? { ...index[ticker], sector: db?.sector || index[ticker].sector, industry: db?.industry || index[ticker].industry } : (db ? {
     ticker: db.ticker,
     company: db.company,
     sector: db.sector || "",
@@ -10231,9 +10243,13 @@ const tickerInfo = (ticker, data, index, allTickers) => {
   return { ...base, appearances: [...base.appearances, ...scraperExtras, ...extraAppearances] };
 };
 
+// A value on the ticker card that opens a list.
+const CARD_LINK = "text-left underline decoration-dotted decoration-zinc-600 underline-offset-4 hover:text-blue-200 hover:decoration-blue-300";
+
 // ── The ticker info card: price, peers, leveraged ETFs and the Info / Catalysts / Research / Filings tabs.  Used by the search box and by a click on a chart's ticker.
-// `info` comes from tickerInfo(); onPick = show another ticker; onOpenEtf = a Theme ETF chip; headerExtra = buttons beside the price.
-const TickerInfoCard = ({ info: fullResult, data, allTickers, categoryThemeMap = {}, categoryEtfMap = {}, onPick, onOpenEtf, headerExtra = null, id = undefined, className = "", style = undefined, hidden = false, onTab = null }) => {
+// `info` comes from tickerInfo(); onPick = show another ticker; headerExtra = buttons beside the price.
+// onOpenList = Sector / Industry / Theme / Theme ETF was clicked (shown by CardListLayer).
+const TickerInfoCard = ({ info: fullResult, data, allTickers, categoryThemeMap = {}, categoryEtfMap = {}, onPick, onOpenList, headerExtra = null, id = undefined, className = "", style = undefined, hidden = false, onTab = null }) => {
   const lang = useLang();
   const [livePrice, setLivePrice] = useState(null); // { price, change_pct } for non-scanner stocks
   const [livePriceLoading, setLivePriceLoading] = useState(false);
@@ -10645,10 +10661,13 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
         {/* Info tab */}
         {activeTab === "info" && (
           <div className="space-y-1.5">
-            {[{ label: "Sector", value: fullResult.sector }, { label: "Industry", value: fullResult.industry }].map(({ label, value }) => value ? (
+              {[{ label: "Sector", key: "sector", value: fullResult.sector }, { label: "Industry", key: "industry", value: fullResult.industry }].map(({ label, key, value }) => value ? (
               <div key={label} className="flex gap-2 text-[13px]">
                 <span className="text-zinc-500 w-16 flex-shrink-0">{label}</span>
-                <span className="text-zinc-200">{value}</span>
+                {/* clickable only when the name is one the lists use (stock_db) */}
+                {allTickers.some(t => t[key] === value)
+                  ? <button type="button" title={`List the stocks in ${value}`} onMouseDown={e => e.preventDefault()} onClick={() => onOpenList({ kind: key, name: value })} className={`text-zinc-200 ${CARD_LINK}`}>{value}</button>
+                  : <span className="text-zinc-200">{value}</span>}
               </div>
             ) : null)}
             {(fullResult.appearances.length > 0 || categoryThemeMap[fullResult.ticker]) && (
@@ -10661,11 +10680,10 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
                 <div className="flex gap-2 text-[13px] items-start">
                   <span className="text-zinc-500 w-16 flex-shrink-0">Theme</span>
                   <div className="flex flex-wrap gap-x-2 gap-y-1">
-                    {categoryThemeMap[fullResult.ticker]
-                      ? <span className="text-blue-300 font-medium">{categoryThemeMap[fullResult.ticker]}</span>
-                      : fullResult.appearances.map((a, i) => (
-                          <span key={i} className="text-blue-300 font-medium">{a.theme}</span>
-                        ))}
+                      {(categoryThemeMap[fullResult.ticker] ? [categoryThemeMap[fullResult.ticker]] : [...new Set(fullResult.appearances.map(a => a.theme))]).map(name => name && name !== "Other"
+                      ? <button key={name} type="button" title={`List the stocks in ${name}`} onMouseDown={e => e.preventDefault()} onClick={() => onOpenList({ kind: "theme", name })}
+                          className={`text-blue-300 font-medium ${CARD_LINK}`}>{name}</button>
+                      : <span key={name} className="text-blue-300 font-medium">{name}</span>)}
                   </div>
                 </div>
                 {/* Sub-theme for scanner stocks — suppressed when Theme was
@@ -10705,7 +10723,7 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
                         <button key={etf} type="button"
                           title={`${etf} top holdings (up to 10 by weight), with Mini Charts`}
                           onMouseDown={e => e.preventDefault()}
-                          onClick={() => onOpenEtf({ etf, theme: categoryThemeMap[fullResult.ticker] || etf, holdings: data?.etf_holdings?.[etf] ?? [] })}
+                          onClick={() => onOpenList({ kind: "etf", name: etf, etf, theme: categoryThemeMap[fullResult.ticker] || etf, holdings: data?.etf_holdings?.[etf] ?? [] })}
                           className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20"
                         >
                           {etf}
@@ -10909,13 +10927,9 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
 };
 
 // ── Merged Search + Ticker Lookup ──
-const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtfMap = {} }) => {
+const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtfMap = {}, onOpenList }) => {
   const lang = useLang();
   const [open, setOpen] = useState(false);
-  // SEARCH_ETF_MODAL: a Theme ETF chip opens the dashboard's ETF holdings popup (same table as Group ETF, with Mini Charts / enlarged charts) instead of TradingView
-  const searchScreenerMap = React.useContext(ScreenerCtx) || {};
-  const [etfModal, setEtfModal] = useState(null);       // { etf, theme, holdings }
-  const [searchMiniFor, setSearchMiniFor] = useState(null);   // { title, tickers }
   const [allTickers, setAllTickers] = useState([]);
 
   const [searchHistory, setSearchHistory] = useState(() => {
@@ -11017,7 +11031,7 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
       {/* Detail panel for exact match */}
       {fullResult && (
         <TickerInfoCard key={fullResult.ticker} id="search-result-panel" className={`absolute top-full right-0 mt-1.5 z-50 ${open ? "" : "hidden"}`} hidden={!open} info={fullResult} data={data}
-          allTickers={allTickers} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap} onPick={setSearch} onOpenEtf={m => { setEtfModal(m); setOpen(false); }} />
+          allTickers={allTickers} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap} onPick={setSearch} onOpenList={spec => { onOpenList(spec); setOpen(false); }} />
       )}
 
       {open && noMatch && (
@@ -11025,32 +11039,89 @@ const SearchBar = ({ data, search, setSearch, categoryThemeMap = {}, categoryEtf
           <p className="text-[13px] text-zinc-500">"{q}" not found in scanner data</p>
         </div>
       )}
-      {(etfModal || searchMiniFor) && createPortal(<>
-        {etfModal && (
-          <EtfHoldingsModal etf={etfModal.etf} theme={etfModal.theme} holdings={etfModal.holdings} screenerMap={searchScreenerMap}
-            onClose={() => setEtfModal(null)} onMiniCharts={(tickers, title) => setSearchMiniFor({ title: title || `${etfModal.theme} (${etfModal.etf})`, tickers })} />
-        )}
-        {searchMiniFor && <MiniChartGridModal title={searchMiniFor.title} tickers={searchMiniFor.tickers} onClose={() => setSearchMiniFor(null)} />}
-      </>, document.body)}
     </div>
   );
 };
 
 
-// ── Ticker card popup (click the ticker on any chart) ──
-// openInfo(ticker, element) is provided by App. The popup sits on top of whatever is open (chart grid, enlarged chart, stock panel): while it
-// shows, Esc closes only the popup and the arrow keys don't page the chart underneath.
+// ── Ticker card popup (click the ticker on any chart) and the lists the card opens ──
+// openInfo(ticker, element) is provided by App.
 const TickerInfoCtx = React.createContext(null);
-// True when the ticker popup's layer is open and `el` is not part of it - the modal that owns `el` then leaves the keyboard alone.
-const coveredByInfoLayer = el => { const top = document.querySelector("[data-info-layer]"); return !!top && !top.contains(el); };
 
-const TickerInfoPopup = ({ ticker, rect, data, categoryThemeMap, categoryEtfMap, onPick, onClose }) => {
-  const openStock = useOpenStock();
+// Layers above the chart modals, by data-layer: lists from the card (80, 80.01, ...) < stock panel (85) < ticker card (90). Only the highest one reacts to
+// Esc / arrow keys; every other modal checks coveredByLayer() and leaves the keyboard alone.
+const topLayer = () => [...document.querySelectorAll("[data-layer]")].sort((a, b) => Number(b.dataset.layer) - Number(a.dataset.layer))[0] || null;
+const coveredByLayer = el => { const top = topLayer(); return !!top && !top.contains(el); };
+// Capture phase: while `ref` is the top layer, Esc runs onEscape and nothing underneath sees Esc or the arrows.
+const useLayerKeys = (ref, onEscape, active = true) => {
+  useEffect(() => {
+    if (!active) return undefined;
+    const h = e => {
+      if (!["Escape", "ArrowLeft", "ArrowRight"].includes(e.key) || topLayer() !== ref.current) return;
+      e.stopImmediatePropagation();
+      if (e.key === "Escape") onEscape();
+    };
+    window.addEventListener("keydown", h, true);
+    return () => window.removeEventListener("keydown", h, true);
+  }, [ref, onEscape, active]);
+};
+
+// What Sector / Industry / Theme / Theme ETF on the card open. spec = { kind: "sector" | "industry" | "theme" | "etf", name, (etf: theme, holdings) }.
+const CardListLayer = ({ spec, depth = 0, data, etfRsData, onClose }) => {
+  const ref = useRef(null);
+  const screenerMap = React.useContext(ScreenerCtx);
+  const [mini, setMini] = useState(null);             // a Mini Charts grid opened from the list
+  const [db, setDb] = useState(null);
+  const [file, setFile] = useState(null);
+  useEffect(() => { let dead = false; loadStockDb().then(d => { if (!dead) setDb(d); }); loadIndustryStocks().then(f => { if (!dead) setFile(f); }); return () => { dead = true; }; }, []);
+  useLayerKeys(ref, onClose, !mini);
+  const close = mini ? () => {} : onClose;            // with the grid open, Esc belongs to the grid
+  const openMini = (tickers, title) => setMini({ tickers, title: title || spec.name });
+
+  const list = useMemo(() => {
+    const { kind, name } = spec;
+    if (kind === "industry") return { group: { theme: name, industries: [{ name }] }, kind: "Industry", fixedView: "all" };
+    if (kind === "sector") {
+      if (!db || !file?.byIndustry) return null;
+      const sectorOf = Object.fromEntries(db.map(t => [t.ticker, t.sector]));
+      // an industry belongs to the sector most of its stocks carry
+      const industries = Object.entries(file.byIndustry).filter(([, rows]) => {
+        const n = {};
+        for (const r of rows) { const sec = sectorOf[r.t]; if (sec) n[sec] = (n[sec] || 0) + 1; }
+        return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] === name;
+      }).sort((a, b) => b[1].length - a[1].length).map(([industry]) => ({ name: industry }));
+      return { group: { theme: name, industries }, kind: "Sector", fixedView: "all" };
+    }
+    if (kind === "theme") {
+      const industries = (data?.industry_rankings || []).filter(i => i.fine_theme === name);
+      const etfTickers = (etfRsData?.etfs || []).filter(e => !e.benchmark && (e.fine_theme || e.category) === name).map(e => e.ticker);
+      // A Theme Leaderboard theme: its Highest-ADR list, including what its ETFs hold (the card's theme comes from those holdings).
+      if (industries.length || etfTickers.length) return { group: { theme: name, industries }, kind: "Theme", fixedView: "adr", includeEtf: true, etfTickers };
+      // Any other theme name (e.g. a scan-only theme): the stocks tagged with it.
+      if (!db) return null;
+      const tagged = db.filter(t => t.theme === name).map(t => t.ticker);
+      const scanned = (data?.themes || []).filter(t => t.name === name).flatMap(t => normalizeTheme(t).subthemes.flatMap(x => x.stocks.map(st => st.ticker)));
+      return { group: { theme: name, industries: [] }, kind: "Theme", fixedView: "all", tickers: [...new Set([...tagged, ...scanned])] };
+    }
+    return null;
+  }, [spec, db, file, data, etfRsData]);
+
+  return (
+    <div ref={ref} data-layer={80 + depth / 100} className="relative z-[80]">
+      {spec.kind === "etf"
+        ? <EtfHoldingsModal etf={spec.etf} theme={spec.theme} holdings={spec.holdings} screenerMap={screenerMap || {}} onClose={close}
+            onMiniCharts={(tickers, title) => openMini(tickers, title || `${spec.theme} (${spec.etf})`)} />
+        : list && <IndustryGroupModal {...list} industryRankings={data?.industry_rankings || []} etfHoldings={data?.etf_holdings || {}} onClose={close} onMiniCharts={openMini} />}
+      {mini && <MiniChartGridModal title={mini.title} tickers={mini.tickers} onClose={() => setMini(null)} />}
+    </div>
+  );
+};
+
+const TickerInfoPopup = ({ ticker, rect, data, categoryThemeMap, categoryEtfMap, onPick, onOpenList, onClose }) => {
+  const ref = useRef(null);
   const screenerMap = React.useContext(ScreenerCtx);
   const [allTickers, setAllTickers] = useState(null);
   const [ind, setInd] = useState(null);
-  const [etfModal, setEtfModal] = useState(null);     // a Theme ETF chip was clicked
-  const [miniFor, setMiniFor] = useState(null);
   const [wide, setWide] = useState(false);            // the Research tab is 700px wide
   useEffect(() => { let dead = false; loadStockDb().then(d => { if (!dead) setAllTickers(d); }); return () => { dead = true; }; }, []);
   useEffect(() => { let dead = false; loadIndustryStocks().then(f => { if (!dead) setInd(f?.byTicker || {}); }); return () => { dead = true; }; }, []);
@@ -11058,32 +11129,10 @@ const TickerInfoPopup = ({ ticker, rect, data, categoryThemeMap, categoryEtfMap,
   const info = useMemo(() => {
     const sc = screenerMap?.[ticker], row = ind?.[ticker];
     const known = tickerInfo(ticker, data, index, allTickers || []) || { ticker, company: "", sector: "", industry: "", appearances: [] };
-    return { ...known, company: known.company || sc?.company || row?.n || "", industry: known.industry || sc?.industry || row?.industry || "",
+    return { ...known, company: known.company || sc?.company || row?.n || "", industry: known.industry || row?.industry || sc?.industry || "",
       price: known.price ?? sc?.price ?? row?.p ?? null, change_pct: known.price != null ? known.change_pct : (sc?.change_pct ?? row?.d ?? null) };
   }, [ticker, data, index, allTickers, screenerMap, ind]);
-
-  // Capture phase + stopPropagation: the modals underneath never see these keys. With the ETF's own Mini Charts open, that grid handles them itself.
-  useEffect(() => {
-    const h = e => {
-      if (miniFor || !["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
-      e.stopPropagation();
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", h, true);
-    return () => window.removeEventListener("keydown", h, true);
-  }, [miniFor, onClose]);
-
-  if (etfModal) {
-    return (
-      <div data-info-layer className="relative z-[80]">
-        <StockPanelCtx.Provider value={t => { onClose(); openStock(t); }}>
-          <EtfHoldingsModal etf={etfModal.etf} theme={etfModal.theme} holdings={etfModal.holdings} screenerMap={screenerMap || {}}
-            onClose={miniFor ? () => {} : onClose} onMiniCharts={(tickers, title) => setMiniFor({ title: title || `${etfModal.theme} (${etfModal.etf})`, tickers })} />
-        </StockPanelCtx.Provider>
-        {miniFor && <MiniChartGridModal title={miniFor.title} tickers={miniFor.tickers} onClose={() => setMiniFor(null)} />}
-      </div>
-    );
-  }
+  useLayerKeys(ref, onClose);
 
   // Beside the clicked ticker (CSS px = visual px ÷ the body zoom), kept inside the window; centred on phones.
   const phone = _isPhone();
@@ -11093,13 +11142,13 @@ const TickerInfoPopup = ({ ticker, rect, data, categoryThemeMap, categoryEtfMap,
   const left = Math.max(8, Math.min(rect.left / zoom, vw - width - 8));
   const top = Math.max(8, Math.min(rect.bottom / zoom + 6, vh - 360));
   return (
-    <div data-info-layer className={`fixed inset-0 z-[90] ${phone ? "flex items-center justify-center p-2" : ""}`} style={{ backgroundColor: "rgba(0,0,0,0.25)" }} onClick={onClose}>
+    <div ref={ref} data-layer="90" className={`fixed inset-0 z-[90] ${phone ? "flex items-center justify-center p-2" : ""}`} style={{ backgroundColor: "rgba(0,0,0,0.25)" }} onClick={onClose}>
       {phone && <PhoneViewportGuard />}
       <div onClick={e => e.stopPropagation()} role="dialog" aria-label={`${ticker} info`}
         className={phone ? "max-w-full max-h-full overflow-y-auto" : "absolute"}
         style={phone ? undefined : { left, top, width }}>
         <TickerInfoCard info={info} data={data} allTickers={allTickers || []} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap}
-          onPick={onPick} onOpenEtf={setEtfModal} onTab={t => setWide(t === "research")} className="overflow-y-auto max-w-full" style={phone ? undefined : { maxHeight: vh - top - 8 }}
+          onPick={onPick} onOpenList={onOpenList} onTab={t => setWide(t === "research")} className="overflow-y-auto max-w-full" style={phone ? undefined : { maxHeight: vh - top - 8 }}
           headerExtra={<span className="ml-auto flex items-center gap-2 self-center">
             <a href={`https://www.tradingview.com/chart/?symbol=${ticker}`} target="_blank" rel="noreferrer" className="text-[11px] text-blue-400 hover:text-blue-300 whitespace-nowrap">TradingView ↗</a>
             <button onClick={onClose} title="Close (Esc)" className="text-zinc-500 hover:text-zinc-200"><X size={14} /></button>
@@ -12347,7 +12396,7 @@ const EtfCandidatesPanel = () => {
 // grouped through each industry's fine_theme, ranked by ADR. Cut-offs are editable and remembered (localStorage theme_adr_filters_v1).
 // `onlyEtf` = ETF mode (ticker click on an ETF mini chart): only that fund's holdings (SPDR: every holding; other funds: the stored top ~10), its own
 // remembered cut-offs (default 0 / 0 so nothing is hidden — an insurance ETF's top ten can all be low-ADR), same columns / NEL / Mini Charts.
-const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etfHoldings = {}, onMiniCharts = null, onlyEtf = null }) => {
+const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etfHoldings = {}, onMiniCharts = null, onlyEtf = null, includeEtf = false }) => {
   const [file, setFile] = React.useState(null);
   const filterKey = onlyEtf ? "etf_adr_filters_v1" : "theme_adr_filters_v1";
   const [f, setF] = React.useState(() => {
@@ -12361,8 +12410,8 @@ const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etf
   const nelMax = React.useMemo(() => { try { const v = JSON.parse(localStorage.getItem(LEADERSHIP_LS_KEY) || "null"); if (v && Number.isFinite(v.maxExt)) return v.maxExt; } catch { /* ignore */ } return LEADERSHIP_DEFAULTS.maxExt; }, []);
   // "+ ETF holdings": also list stocks the theme's ETFs hold whose OWN industry belongs to another theme (e.g. XHB's MOD / JCI / WSM under Real Estate & REITs,
   // or CRWD / ZS under Cybersecurity). Off by default: every stock is listed under the theme of its own industry and the In ETFs column names the ETFs holding it.
-  const [etfOther, setEtfOtherState] = React.useState(() => { try { return localStorage.getItem("theme_adr_etf_other_v1") === "1"; } catch { return false; } });
-  const setEtfOther = v => { setEtfOtherState(v); try { localStorage.setItem("theme_adr_etf_other_v1", v ? "1" : "0"); } catch { /* ignore */ } };
+  const [etfOther, setEtfOtherState] = React.useState(() => { if (includeEtf) return true; try { return localStorage.getItem("theme_adr_etf_other_v1") === "1"; } catch { return false; } });
+  const setEtfOther = v => { setEtfOtherState(v); if (includeEtf) return; try { localStorage.setItem("theme_adr_etf_other_v1", v ? "1" : "0"); } catch { /* ignore */ } };
   React.useEffect(() => { let dead = false; loadIndustryStocks().then(x => { if (!dead) setFile(x); }); loadSpdrHoldings().then(x => { if (!dead) setSpdr(x); }); return () => { dead = true; }; }, []);
   const setFilter = (k, v) => setF(prev => {
     const n = { ...prev, [k]: v };
@@ -14235,7 +14284,7 @@ const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsDa
 
   React.useEffect(() => {
     const handler = e => {
-      if (etfFor || coveredByInfoLayer(rootRef.current)) return;   // a popup on top owns the keyboard
+      if (etfFor || coveredByLayer(rootRef.current)) return;   // a popup on top owns the keyboard
       if (e.key === "Escape") {
         // First Escape backs out of the enlarged chart to the grid; only a
         // second Escape (grid already showing) closes the whole modal.
@@ -16743,11 +16792,8 @@ const StockPanel = ({ ticker, onClose, screenerMap, themeData, categoryThemeMap 
       if (st.ticker === ticker) { rec ||= st; where.add(`${t.name} › ${sub.name}`); }
     return { rec, where: [...where] };
   }, [themeData, ticker]);
-  React.useEffect(() => {
-    const h = e => { if (e.key === "Escape" && !coveredByInfoLayer(null)) onClose(); };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [onClose]);
+  const layerRef = React.useRef(null);
+  useLayerKeys(layerRef, onClose);
   const rec = th.rec;
   const indPerf = { perf_1d: ind?.d, perf_1w: ind?.w, perf_1m: ind?.m, perf_3m: ind?.m3, perf_6m: ind?.m6, perf_1y: ind?.y };
   const price = sc?.price ?? rec?.price ?? lead?.price ?? ind?.p ?? null;
@@ -16769,7 +16815,7 @@ const StockPanel = ({ ticker, onClose, screenerMap, themeData, categoryThemeMap 
   const dvol = sc?.avg_dollar_volume ?? rec?.dollar_volume ?? lead?.avg_dollar_volume ?? ind?.dv ?? null;
   const cap = sc?.market_cap_b ?? rec?.mkt_cap_b ?? (lead?.market_cap != null ? lead.market_cap / 1e9 : (ind?.cap != null ? ind.cap / 1e9 : (look?.[0] ?? null)));
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(3px)" }} onClick={onClose}>
+    <div ref={layerRef} data-layer="85" className="fixed inset-0 z-[85] flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(3px)" }} onClick={onClose}>
       <aside className="w-full max-w-[520px] max-h-[92vh] bg-zinc-900 border border-zinc-700 rounded-xl shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 z-10 bg-zinc-900 border-b border-zinc-800 px-4 py-3 rounded-t-xl">
           <div className="flex items-start gap-2">
@@ -18664,6 +18710,14 @@ export default function App() {
   const [tickerCard, setTickerCard] = useState(null);     // { ticker, rect } - info card opened from a chart's ticker
   const openTickerCard = useCallback((ticker, rect) => setTickerCard({ ticker, rect }), []);
   const closeTickerCard = useCallback(() => setTickerCard(null), []);
+  const [cardLists, setCardLists] = useState([]);         // lists opened from the card (sector / industry / theme / ETF), the last one on top
+  // The list replaces the card and the stock panel it may have been opened over (a ticker clicked inside the list opens the panel above it). Lists
+  // stack: one opened from a chart inside another list leaves that list underneath.
+  const openCardList = useCallback(spec => {
+    setTickerCard(null); setPanelTicker(null);
+    setCardLists(all => { const top = all[all.length - 1]; return top && top.kind === spec.kind && top.name === spec.name ? all : [...all, spec]; });
+  }, []);
+  const closeCardList = useCallback(() => setCardLists(all => all.slice(0, -1)), []);
   const lastGeneratedAt = useRef(null);
   const [macroHover, setMacroHover] = useState(null);
   const [ibkrData, setIbkrData] = useState(null);
@@ -19131,7 +19185,7 @@ const appScreenerMap = useMemo(() => {
                     ))}
                   </div>
                   <div className="flex items-center gap-2">
-                    <SearchBar data={data} search={search} setSearch={setSearch} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap}/>
+                    <SearchBar data={data} search={search} setSearch={setSearch} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap} onOpenList={openCardList}/>
                     <button onClick={toggleLang} title={lang === 'zh' ? "Switch to English" : "切換至中文 (Switch to Chinese)"} className="px-2.5 py-1 text-[12px] font-bold rounded-md border bg-zinc-800/60 border-zinc-700/50 text-zinc-400 hover:text-zinc-200 transition-colors whitespace-nowrap">
                       {lang === 'zh' ? 'EN' : '中'}
                     </button>
@@ -19245,7 +19299,8 @@ const appScreenerMap = useMemo(() => {
       {macroHover && <TVPopup ticker={macroHover.ticker} anchorRect={macroHover.rect} chartUrl={macroHover.chartUrl} onClose={() => setMacroHover(null)}/>}
       {panelTicker && <StockPanel ticker={panelTicker} onClose={() => setPanelTicker(null)} screenerMap={appScreenerMap} themeData={data} categoryThemeMap={categoryThemeMap} />}
       {tickerCard && <TickerInfoPopup key={tickerCard.ticker} ticker={tickerCard.ticker} rect={tickerCard.rect} data={data} categoryThemeMap={categoryThemeMap} categoryEtfMap={categoryEtfMap}
-        onPick={t => setTickerCard(c => c && { ...c, ticker: t })} onClose={closeTickerCard} />}
+        onPick={t => setTickerCard(c => c && { ...c, ticker: t })} onOpenList={openCardList} onClose={closeTickerCard} />}
+      {cardLists.map((spec, i) => <CardListLayer key={`${i}:${spec.kind}:${spec.name}`} spec={spec} depth={i} data={data} etfRsData={appEtfRsData} onClose={closeCardList} />)}
     </div>
     </ScreenerCtx.Provider>
     </TickerInfoCtx.Provider>
