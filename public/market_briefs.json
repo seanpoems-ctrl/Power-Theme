@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-11-30 15:46 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Risk-On / Growth Optimism",
+    "spy_price": 734.74,
+    "spy_change_pct": 0.88,
+    "vix": 22.05,
+    "hy_oas": 3.68,
+    "yield_curve": 0.25,
+    "credit_status": "Yellow Flag",
+    "s5fi": 59.6,
+    "mmth": 57.4,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "New reports of significant advancements in AI chip manufacturing efficiency are driving increased analyst price targets and volume today."
+        },
+        {
+          "ticker": "TSLA",
+          "company": "Tesla, Inc.",
+          "reason": "Tesla's announcement of a new software update for full self-driving capabilities, with expanded beta access, is fueling a fresh wave of investor excitement."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "AMC",
+          "company": "AMC Entertainment Holdings, Inc.",
+          "reason": "Today's price action is a continuation of retail-driven meme stock volatility, lacking any fresh fundamental news or significant institutional catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-11-30 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1380,23 +1418,5 @@
         }
       ]
     }
-  },
-  {
-    "generated_at": "2026-11-09 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "",
-    "spy_price": 735.29,
-    "spy_change_pct": 0.31,
-    "vix": 23.63,
-    "hy_oas": 3.48,
-    "yield_curve": 0.35,
-    "credit_status": "Complacent",
-    "s5fi": 56.9,
-    "mmth": 57.2,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
   }
 ]

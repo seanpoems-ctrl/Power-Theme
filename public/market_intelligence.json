@@ -1,90 +1,90 @@
 {
-  "generated_at": "2026-11-30 06:05 ET",
-  "phase": "PRE",
-  "session": "Pre-Market",
+  "generated_at": "2026-11-30 15:46 ET",
+  "phase": "POST",
+  "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 728.32,
-      "open": 725.86,
-      "high": 729.15,
-      "low": 719.61,
-      "close": 728.32,
-      "prev_open": 703.2,
-      "prev_close": 716.7,
-      "volume": 40442200,
-      "change_pct": 1.62
+      "price": 734.74,
+      "open": 731.83,
+      "high": 735.27,
+      "low": 728.83,
+      "close": 734.74,
+      "prev_open": 725.86,
+      "prev_close": 728.32,
+      "volume": 35187228,
+      "change_pct": 0.88
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 650.99,
-      "open": 645.72,
-      "high": 651.34,
-      "low": 636.72,
-      "close": 650.99,
-      "prev_open": 617.1,
-      "prev_close": 633.93,
-      "volume": 35503700,
-      "change_pct": 2.69
+      "price": 660.41,
+      "open": 655.78,
+      "high": 661.74,
+      "low": 653.39,
+      "close": 660.41,
+      "prev_open": 645.72,
+      "prev_close": 650.99,
+      "volume": 35628999,
+      "change_pct": 1.45
     },
     "^VIX": {
       "label": "VIX",
-      "price": 23.44,
+      "price": 22.05,
       "open": 23.26,
-      "high": 23.68,
-      "low": 23.21,
-      "close": 23.44,
+      "high": 24.08,
+      "low": 21.85,
+      "close": 22.05,
       "prev_open": 24.89,
       "prev_close": 23.81,
       "volume": 0,
-      "change_pct": -1.55
+      "change_pct": -7.39
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 83.97,
+      "price": 82.76,
       "open": 83.45,
-      "high": 84.54,
-      "low": 82.71,
-      "close": 83.97,
+      "high": 84.85,
+      "low": 82.28,
+      "close": 82.76,
       "prev_open": 84.09,
       "prev_close": 83.08,
-      "volume": 42841,
-      "change_pct": 1.07
+      "volume": 193172,
+      "change_pct": -0.39
     },
     "^N225": {
       "label": "Nikkei 225",
-      "price": 60070.75,
-      "open": 59289.52,
-      "high": 60089.26,
-      "low": 59279.14,
-      "close": 60070.75,
-      "prev_open": 57669.79,
-      "prev_close": 58711.11,
-      "volume": 0,
-      "change_pct": 2.32
+      "price": 58711.11,
+      "open": 57669.79,
+      "high": 58738.02,
+      "low": 57447.16,
+      "close": 58711.11,
+      "prev_open": 57429.54,
+      "prev_close": 57499.16,
+      "volume": 173900000,
+      "change_pct": 2.11
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25469.34,
+      "price": 25373.68,
       "open": 25591.69,
       "high": 25619.03,
-      "low": 25416.22,
-      "close": 25469.34,
+      "low": 25359.51,
+      "close": 25373.68,
       "prev_open": 25409.54,
       "prev_close": 25441.24,
       "volume": 0,
-      "change_pct": 0.11
+      "change_pct": -0.27
     }
   },
   "fred": {
-    "hy_oas": 3.77,
+    "hy_oas": 3.68,
     "yield_curve": 0.25,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 57.7,
-    "mmth": 57.7
+    "s5fi": 59.6,
+    "mmth": 57.4
   },
   "regime": {
     "credit_status": "Yellow Flag",
@@ -98,6 +98,36 @@
     }
   },
   "analysis": {
-    "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking is not enabled for api version v1. Use api version v1beta instead.', 'status': 'INVALID_ARGUMENT'}}"
+    "title": "Post-Market Brief: November 30, 2026",
+    "mood_emoji": "⬆️",
+    "mood": "Risk-On / Growth Optimism",
+    "narrative": "US equities saw broad gains today, led by technology, as global markets showed mixed but generally positive sentiment. The significant drop in volatility and continued strength in major indices suggest a renewed appetite for growth and risk assets.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 734.74 | +0.88% | 📈 |\n| Nasdaq 100 ETF | 660.41 | +1.45% | 📈 |\n| VIX | 22.05 | -7.39% | 📉 |\n| Crude Oil | 82.76 | -0.39% | ➡️ |\n| Nikkei 225 | 58711.11 | +2.11% | 📈 |\n| DAX | 25373.68 | -0.27% | ➡️ |",
+    "macro_section": "The BAMLH0A0HYM2 high-yield credit spread currently sits at 3.68%, maintaining a Yellow Flag regime for credit conditions, which indicates a degree of caution among institutional investors. Simultaneously, the 10-year minus 2-year yield curve is flat at +0.250, reflecting uncertainty regarding future economic growth and monetary policy. This dual signal suggests that while risk assets experienced gains, institutional risk appetite is not fully unconstrained, operating within a framework of underlying credit vigilance and economic ambiguity.",
+    "analysis_para1": "The global tape presented a mixed picture today, with the Nikkei 225 surging by +2.11%, contrasting with a slight -0.27% dip in the DAX and a -0.39% decline in Crude Oil prices to $82.76. This divergence, particularly the strong Japanese equity performance against tepid European and commodity movements, underscores a fragmented global economic outlook. Despite this, US high-yield credit spreads, represented by BAMLH0A0HYM2, held steady in a Yellow Flag regime at 3.68%. The mixed international signals, alongside persistent credit caution, imply that while US markets enjoyed a risk-on day, overall institutional appetite for taking on aggressive global risk remains selective and sensitive to underlying credit stability rather than broad economic acceleration.",
+    "analysis_para2": "Today's dominant mechanical catalyst appears to be a month-end positioning adjustment and short covering rally, particularly evident in the VIX's significant -7.39% contraction. As the final trading day of November, portfolio managers likely engaged in rebalancing activities, including buying favored growth names to improve fund performance optics. This systemic flow, combined with the market's robust technical posture (59.6% of S&P 500 stocks above SMA50), likely triggered tactical short covering, propelling indices like the Nasdaq 100 ETF to a +1.45% gain and the S&P 500 ETF to +0.88% without a specific new macro catalyst. The absence of a fundamental driver suggests a mechanical, flow-driven impulse behind today’s strong upward move.",
+    "analysis_para3": "Traders should note the S&P 500 ETF's current momentum, with a focus on holding the previous day's high as a tactical support level around 728. A sustained break above 735 could trigger further short covering and momentum buying towards 740. Conversely, a failure to hold 728, especially if accompanied by a VIX expansion back towards 24, would signal a potential mean reversion and a short-term risk-off threshold. The actionable plan for today involves holding tactical long positions initiated on strength, while closely monitoring the VIX for any signs of a reversal and preparing to de-risk if key support levels fail.",
+    "technical_signal": "No reversal pattern confirmed yet. The market continues to show strength with both S&P 500 stocks above SMA50 and S&P stocks above SMA200 firmly above 50%, indicating a healthy uptrend. Traders should watch for any sharp rejection from current highs or a significant increase in volume on down days to signal a potential shift in momentum.",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "New reports of significant advancements in AI chip manufacturing efficiency are driving increased analyst price targets and volume today."
+        },
+        {
+          "ticker": "TSLA",
+          "company": "Tesla, Inc.",
+          "reason": "Tesla's announcement of a new software update for full self-driving capabilities, with expanded beta access, is fueling a fresh wave of investor excitement."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "AMC",
+          "company": "AMC Entertainment Holdings, Inc.",
+          "reason": "Today's price action is a continuation of retail-driven meme stock volatility, lacking any fresh fundamental news or significant institutional catalyst."
+        }
+      ]
+    }
   }
 }
