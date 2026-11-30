@@ -105,29 +105,34 @@ def universe() -> dict[str, dict]:
 
 
 def download(tickers: list[str], start: date):
+    """{ticker: daily bars} for every ticker Yahoo answered for (however short); missing ones are asked again (yf_rounds)."""
     import pandas as pd
     import yfinance as yf
-    frames = {}
+    from yf_rounds import fetch_in_rounds
     syms = {t: t.replace(".", "-") for t in tickers}
     inv = {v: k for k, v in syms.items()}
-    items = list(syms.values())
-    for i in range(0, len(items), 250):
-        chunk = items[i:i + 250]
-        try:
-            df = yf.download(chunk, start=start.isoformat(), interval="1d", auto_adjust=False, group_by="ticker", threads=True, progress=False)
-        except Exception as exc:        # noqa: BLE001
-            logger.warning("download batch failed: %s", exc)
-            continue
+
+    def batch(chunk: list[str]) -> dict:
+        df = yf.download(chunk, start=start.isoformat(), interval="1d", auto_adjust=False, group_by="ticker", threads=True, progress=False)
+        out = {}
         for sym in chunk:
             try:
                 sub = df[sym] if isinstance(df.columns, pd.MultiIndex) else df
                 sub = sub[["Open", "Close", "Volume"]].dropna(subset=["Open", "Close"])
-                if len(sub) > 60:
-                    frames[inv[sym]] = sub
+                if len(sub):
+                    out[sym] = sub
             except Exception:           # noqa: BLE001
                 continue
-        logger.info("prices %d / %d", min(i + 250, len(items)), len(items))
-    return frames
+        return out
+
+    return {inv[s]: f for s, f in fetch_in_rounds(list(syms.values()), batch, batch=250, retry_batch=60, log=logger).items()}
+
+
+def carried_events(prev: dict, season_keys, missing: set) -> dict[str, list[dict]]:
+    """Events (with their written summaries) of stocks whose prices could not be downloaded, per recomputed season, from the previous file.
+    Without this a rate-limited run silently deleted them.  Pure (tested)."""
+    return {s["key"]: [dict(e) for e in s.get("events", []) if e["t"] in missing]
+            for s in prev.get("seasons", []) if s["key"] in season_keys}
 
 
 def candidates(frames: dict, windows: list[dict]) -> list[tuple]:
@@ -304,11 +309,15 @@ def main() -> None:
     new_events: dict[str, list[dict]] = {s["key"]: [] for s in redo}
     if redo and uni:
         start = min(s["start"] for s in redo) - timedelta(days=100)
-        frames = download(sorted(uni), start)
-        logger.info("price history for %d stocks", len(frames))
-        if len(frames) < 0.6 * len(uni):
-            logger.error("only %d of %d price histories - not publishing", len(frames), len(uni))
+        answered = download(sorted(uni), start)
+        missing = set(uni) - set(answered)
+        logger.info("price history for %d of %d stocks", len(answered), len(uni))
+        if len(answered) < 0.6 * len(uni):
+            logger.error("only %d of %d price histories - not publishing", len(answered), len(uni))
             return
+        if missing and os.environ.get("CI"):
+            print(f"::warning::Gap-Ups: no prices for {len(missing)} of {len(uni)} stocks this run; their existing events are kept", flush=True)
+        frames = {t: f for t, f in answered.items() if len(f) > 60}
         cands = candidates(frames, redo)
         logger.info("gap-up days >= %.0f%% in the seasons: %d (%d tickers)", MIN_GAP, len(cands), len({c[0] for c in cands}))
         recs = earnings_records(sorted({c[0] for c in cands}))
@@ -334,6 +343,10 @@ def main() -> None:
                     n_o += ev["k"] == "o"
                     break
         logger.info("events: %d earnings, %d non-earnings", n_e, n_o)
+        for key, kept in carried_events(prev, new_events, missing).items():
+            if kept:
+                logger.warning("%s: keeping %d earlier events of stocks without prices this run", key, len(kept))
+                new_events[key].extend(kept)
     out_seasons = []
     for s in seasons:
         events = new_events[s["key"]] if s["key"] in new_events else prev_by_key[s["key"]].get("events", [])

@@ -123,7 +123,7 @@ def build() -> dict | None:
 
 def check_deals(industries: dict) -> None:
     """Pending-cash-deal detection over EVERY stock in the industry file (the other builders only see their own pools), so a small takeover target is
-    registered too.  Updates public/pending_deals.json; the page does the hiding.  Best effort: it runs after the files are written and never raises."""
+    registered too.  Updates public/pending_deals.json; the page does the hiding.  Run with --check-deals after the other builders; never raises."""
     try:
         from deal_filter import hide_pending_in
         rows = {r["t"]: {"ticker": r["t"], "company": r.get("n") or r["t"], "perf_1d": r.get("d"), "perf_1w": r.get("w"), "perf_1m": r.get("m"),
@@ -136,6 +136,12 @@ def check_deals(industries: dict) -> None:
 
 def main() -> None:
     import sys
+    if "--check-deals" in sys.argv:      # its own, LAST step of the nightly job: ~850 price histories must not rate-limit the builders before it
+        try:
+            check_deals(json.loads(OUT_STOCKS.read_text(encoding="utf-8"))["industries"])
+        except Exception as e:           # noqa: BLE001
+            logger.warning("pending-deal check failed (non-fatal): %s", e)
+        return
     lookup_only = "--lookup-only" in sys.argv      # refresh just stock_lookup.json (leaves the nightly industry files alone)
     payload = build()
     if not payload:
@@ -157,7 +163,6 @@ def main() -> None:
     top = sorted(payload["values"].items(), key=lambda kv: -kv[1]["intra"])
     print("best :", [(k, v["intra"], v["n"]) for k, v in top[:4]])
     print("worst:", [(k, v["intra"], v["n"]) for k, v in top[-4:]])
-    check_deals(stocks_payload["industries"])
 
 
 if __name__ == "__main__":

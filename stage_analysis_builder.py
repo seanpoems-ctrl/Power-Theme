@@ -34,6 +34,7 @@ Output: public/stage_analysis.json
   from the first week below it.
 """
 import json
+import os
 import logging
 import math
 import time
@@ -64,7 +65,7 @@ HISTORY_WEEKS = 104     # weeks written to the file
 CHUNK = 400
 VOL_BASE_DAYS = 30      # baseline for the breakout-volume ratio
 VOL_MAX_WEEKS = 12      # compute it only for stage changes this recent
-MIN_COVERAGE = 0.7      # refuse to publish if fewer than this share of the universe downloaded
+MIN_COVERAGE = 0.95     # refuse to publish (keep the previous files) if fewer than this share downloaded; 0.7 let a run missing every "A" and "B" through
 
 
 def universe() -> tuple[list[str], dict[str, float]]:
@@ -90,28 +91,23 @@ def universe() -> tuple[list[str], dict[str, float]]:
 
 
 def download_prices(tickers: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(daily closes, daily volumes), one column per ticker that Yahoo answered for; missing ones are asked again (yf_rounds)."""
     import yfinance as yf
-    frames, vframes = [], []
-    for i in range(0, len(tickers), CHUNK):
-        chunk = tickers[i:i + CHUNK]
-        t0 = time.time()
-        for attempt in range(3):
-            try:
-                raw = yf.download(chunk, period="3y", interval="1d", auto_adjust=True, progress=False, group_by="column", threads=True)
-                if isinstance(raw.columns, pd.MultiIndex):
-                    close, vol = raw["Close"], raw["Volume"]
-                else:
-                    close, vol = raw[["Close"]].rename(columns={"Close": chunk[0]}), raw[["Volume"]].rename(columns={"Volume": chunk[0]})
-                frames.append(close.dropna(axis=1, how="all"))
-                vframes.append(vol)
-                break
-            except Exception as exc:        # noqa: BLE001
-                logger.warning("chunk %d attempt %d failed: %s", i // CHUNK, attempt + 1, exc)
-                time.sleep(5)
-        logger.info("downloaded %d/%d (%.0fs)", min(i + CHUNK, len(tickers)), len(tickers), time.time() - t0)
-    if not frames:
+    from yf_rounds import fetch_in_rounds
+
+    def batch(chunk: list[str]) -> dict:
+        raw = yf.download(chunk, period="3y", interval="1d", auto_adjust=True, progress=False, group_by="column", threads=True)
+        if isinstance(raw.columns, pd.MultiIndex):
+            close, vol = raw["Close"], raw["Volume"]
+        else:
+            close, vol = raw[["Close"]].rename(columns={"Close": chunk[0]}), raw[["Volume"]].rename(columns={"Volume": chunk[0]})
+        return {t: (close[t], vol[t]) for t in close.columns if close[t].notna().any()}
+
+    got = fetch_in_rounds(tickers, batch, batch=CHUNK, retry_batch=100, log=logger)
+    names = [t for t in tickers if t in got]
+    if not names:
         return pd.DataFrame(), pd.DataFrame()
-    return pd.concat(frames, axis=1).sort_index(), pd.concat(vframes, axis=1).sort_index()
+    return (pd.concat({t: got[t][0] for t in names}, axis=1).sort_index(), pd.concat({t: got[t][1] for t in names}, axis=1).sort_index())
 
 
 def weekly(close: pd.DataFrame) -> pd.DataFrame:
@@ -207,7 +203,10 @@ def build() -> dict | None:
         return None
     close, volume = download_prices(tickers)
     if close.empty or close.shape[1] < MIN_COVERAGE * len(tickers):
-        logger.error("Only %d of %d tickers downloaded - refusing to publish", close.shape[1] if not close.empty else 0, len(tickers))
+        got = close.shape[1] if not close.empty else 0
+        logger.error("Only %d of %d tickers downloaded - refusing to publish", got, len(tickers))
+        if os.environ.get("CI"):
+            print(f"::warning::Stage Analysis not updated: only {got} of {len(tickers)} price histories downloaded; the previous files are kept", flush=True)
         return None
     wk = weekly(close)
     st = stages(wk)

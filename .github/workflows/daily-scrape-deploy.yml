@@ -197,7 +197,7 @@ jobs:
           # Pullback Watchlist (Martin Luk method): reads focus_list.json, screener_stocks.json and leadership.json, so it runs after all three.
           timeout 300 python pullback_builder.py          || echo "pullback_builder.py failed (non-fatal)"
           # Industry Matrix "Intra" column: cap-weighted open->close per industry (needs stock_db.json + one TradingView call).
-          timeout 480 python industry_intraday_builder.py || echo "industry_intraday_builder.py failed (non-fatal)"
+          timeout 120 python industry_intraday_builder.py || echo "industry_intraday_builder.py failed (non-fatal)"
           # Stocks -> IPOs: shares listed within 3 years, in the Stock Screener's columns (after screener_builder.py and the takeover check above).
           timeout 120 python ipo_screener_builder.py      || echo "::warning::ipo_screener_builder.py failed (non-fatal) - the IPOs page keeps the previous file"
           # Breadth tab Stage Analysis: Weinstein stages for ~2,800 stocks from 3y of Yahoo daily closes (~2 min).
@@ -212,6 +212,9 @@ jobs:
           timeout 900 python earnings_gap_builder.py || echo "earnings_gap_builder.py failed (non-fatal)"
           timeout 120 python etf_extended_hours_builder.py || echo "etf_extended_hours_builder.py failed (non-fatal)"
           timeout 120 python sector_history_builder.py    || echo "sector_history_builder.py failed (non-fatal)"
+          # LAST on purpose (2026-11-30): the takeover check downloads ~850 price histories; run earlier it helped rate-limit Yahoo and the Stage
+          # Analysis / Gap-Ups downloads after it came back incomplete.
+          timeout 480 python industry_intraday_builder.py --check-deals || echo "::warning::pending-deal check failed (non-fatal)"
 
       - name: Validate breadth data quality
         if: steps.trading_day.outputs.is_trading_day == 'true'
