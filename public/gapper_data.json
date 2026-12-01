@@ -1,86 +1,66 @@
 {
-  "scan_time": "2026-12-01 02:12 ET",
+  "scan_time": "2026-12-01 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "SMMT",
-      "price": 17.09,
-      "gap_pct": 60.77,
-      "pm_volume": 7098996,
-      "avg_vol_10d": 14918014,
-      "avg_dollar_vol": 254948859,
-      "mkt_cap": 8501490519,
-      "rvol": 6.58,
-      "adr_pct": 9.61,
-      "category": "FDA",
-      "theme": "Positive HARMONi-3 Lung Cancer Trial Data",
-      "reasoning": "SMMT surged after announcing positive HARMONi-3 lung cancer trial data for its drug, outperforming Keytruda in a late-stage study.",
-      "hypothesis": "High Risk (Volatility Trap) — Expect 2nd-half mean reversion; avoid open chase.",
-      "conviction": 38,
-      "grade": "A",
-      "finviz_theme": "Biotech - Oncology",
-      "analysis_source": "gemini+edgar",
+      "ticker": "CBRS",
+      "price": 119.87,
+      "gap_pct": 20.4,
+      "pm_volume": 1558758,
+      "avg_vol_10d": 12402869,
+      "avg_dollar_vol": 1486731907,
+      "mkt_cap": 22827898332,
+      "rvol": 0.46,
+      "adr_pct": 10.2,
+      "category": "New Contract/Partnership",
+      "theme": "Joint System Deployment",
+      "reasoning": "Cerebras began customer data center deployments for a system pairing its machines with NVIDIA, signaling real-world AI adoption.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 75,
+      "grade": "B",
+      "finviz_theme": "AI Compute",
+      "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Summit Therapeutics (SMMT) announced positive data from the **squamous portion** of its **global late-stage HARMONi-3 study** for a lung cancer drug. The trial data showed a **progression-free survival hazard ratio of 0.70**, which HC Wainwright noted was 'just inside' expectations, leading to a **stock surge of 90%** as the cancer drug reportedly **outperforms Keytruda**.",
-        "impact": "The positive late-stage trial data significantly de-risks the drug's path to potential FDA approval, opening a substantial market opportunity in lung cancer and positioning SMMT as a strong contender against established treatments like Keytruda."
+        "catalyst": "Customer data center deployments have begun for a system pairing **NVIDIA** and **Cerebras machines**. This marks a tangible rollout of their joint AI compute solution in enterprise environments.",
+        "impact": "This signals significant progress in joint solution adoption and expanded market reach for Cerebras AI compute offerings, validating their technology alongside a market leader."
       },
-      "analysis_details": "• **The Drug**\nSummit Therapeutics (SMMT) announced positive data from the **squamous portion** of its **global late-stage HARMONi-3 study**. This study pertains to a lung cancer drug, which has been observed to **outperform Keytruda**. The progression-free survival hazard ratio of **0.70** was reported, with HC Wainwright noting it came in 'just inside' expectations, despite the significant stock rally.\n\n• **The Significance**\nThe positive late-stage trial data for SMMT's lung cancer drug has driven the stock to **surge 90%**, making investors 'rich' according to headlines. This positions SMMT with approaching **FDA catalysts**, as highlighted in comparative analyses. While one analyst, HC Wainwright, expresses surprise at the rally following 'unsurprising' data, the market reaction clearly signals strong investor confidence in the drug's potential.",
+      "analysis_details": "• **Impact**\nCustomer data center deployments have begun for a **system pairing NVIDIA and Cerebras machines**. This indicates that the collaborative AI compute solution is moving from development into practical, real-world application, directly involving both **NVIDIA** and **Cerebras** technology.\n\n• **Strategic Value**\nThis deployment signals strong validation for **Cerebras's** technology by being integrated with **NVIDIA's** systems within customer data centers. The partnership enhances **Cerebras's** competitive positioning in the high-growth **AI compute** market by expanding its addressable market and demonstrating enterprise readiness for its specialized AI hardware.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Summit Therapeutics (SMMT) is Suddenly Making Investors Rich - Yahoo Finance",
+          "title": "Cerebras Shares Rise as Sales Valuation Draws Scrutiny - cwibc.co.id",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONkxWcXh2SkNaX2YxQTJId1BlaUFMbkNDbGlqQVR6ckJCZUstOUxhWlJfX3h1UDF0Um13WFQ1MTd5bGkyLU91VE90UjQ4cjJVUGpaQUl0Ulpjb3ktRmFtOXlMckprRmhYSmxodTJ2d1NtOUhwUFpSdlF4cnQtcjNaV1p5clRHaTZnTnQwQTVMOGdScHFFc2lBQlNTLTF3eFJpbjNzX3FrRWc?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JV2tCYWdnVmdTYlp2dDJHVzJDN04zeFJObDJZUmwzUFJUQm93OTNXTUxmcmNmNkhlOFNHQm9EcEFEZk1xVkx1b1FWTVdaNUtvRDNaTDlvbUY5cTNwQlJrWkVVQ2I?oc=5"
         },
         {
-          "title": "SMMT Vs. MLTX Vs. IBRX: Which Biotech Stock Has The Biggest Upside As FDA Catalysts Approach?",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/healthcare/articles/smmt-vs-mltx-vs-ibrx-034148691.html"
-        },
-        {
-          "title": "SMMT Stock Rally Surprised Us Says HC Wainwright, Sees Little Reason To Chase The Hype After Unsurprising Lung Cancer Trial Data",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/smmt-stock-rally-surprised-us-182153819.html"
-        },
-        {
-          "title": "Summit Therapeutics (SMMT) stock surges 90% as cancer drug outperforms Keytruda - Beinsure",
+          "title": "Customer data center deployments have begun for a system pairing NVIDIA and Cerebras machines. - Stock Titan",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOek5VMF9HSTdKLWpDTEhlNHgxQW9VSFo5SWVXMy0tRHF5SGxOaVpvOHVndVIzbFh4cWtBMHdtUHloV0hLUmhhQUh0Mm9neUp0SE45a0dRbU0teTlRWjAxZWM4eU5EcUNVcGticDZiQy1yYV8tNDhXMFZWVWlnLWpYbFowNzFzOHFMT2w4bGlDNU1jTnM?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTmJiT2pzSDB3V2dUM3FLejVrVURYaUpJYTlLOWxxOE1zYXZyMmxwTlFPLWloWkNyU29wSF9ON3UyRjc0M05VdzNWMGhLM0JTY01DSjdFR09QWDJITU9NNHd5bHZyb1laMVVmcHpfUjdjcGM1TGpseURYYVdSMk9XbVk5ellUR0lDbHhEdXRDVm5TaUx5bzZ3eUNJbzUtNjJ1WVZZTENOd3l1SlUw?oc=5"
         },
         {
-          "title": "Akeso shares surge to nearly 7-week high after positive lung cancer trial data",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/healthcare/articles/akeso-shares-surge-nearly-7-025134773.html"
+          "title": "Cerebras vs. AMD: Which AI Chip Stock Has the Edge Right Now? - The Globe and Mail",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOY19Vc0V2UXNfRnFxQzNxYlhxRmt5MDV3aGpoV0JzWmlqTkcxMmpPOVl5M19semkxZDRVejZoQWU1Q0J2QXJEcTJTeFZ2VGg5ZFpnZnlNbmpBUzM2NUFvLUU5Z3dfMERBLUozRi1JUmJvOFFsMTFWUXdzS1A4dGFORlNaWHZBRUtLRnhGaVlKUWY5RmNQZmoxckJLem1hNmV2UGRkdXdJR3NZbWxVNUw3Mzk5YkhJZzYxbEl6TW9ZSTYwMEFtRFNySElCMm96c2pwS21kTWpxUGtyZw?oc=5"
         }
       ],
-      "edgar_filing": {
-        "filing_date": "2026-11-30",
-        "form": "8-K",
-        "items": [
-          "8.01",
-          "9.01"
-        ],
-        "category": "Others",
-        "label": "Item 9.01",
-        "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/smmt-20261130.htm"
-      },
-      "float_shares": "152.63M",
-      "short_float": "25.52%",
-      "daily_pct": 92.0,
-      "prev_close": 20.41,
-      "industry": "Biotech - Oncology",
+      "edgar_filing": null,
+      "float_shares": "141.06M",
+      "short_float": "15.36%",
+      "daily_pct": 5.65,
+      "prev_close": 99.56,
+      "industry": "AI Compute",
       "technical_status": "Pass",
       "verification": {
-        "status": "Discrepancy",
+        "status": "Unconfirmed",
         "confidence_score": 90,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "SMMT's drug outperformed Keytruda in a late-stage lung cancer study (HARMONi-3).",
-        "discrepancy_note": "Source B (Google News, specifically IBD and Beinsure articles) explicitly confirms SMMT's cancer drug outperformed Keytruda in lung cancer trials. Source A (Finviz) mentions 'lung cancer trial data' for SMMT but the headline from HC Wainwright states it was 'Unsurprising' and advises 'Little Reason To Chase The Hype', directly contradicting the 'positive' and 'outperforming Keytruda' claim. HARMONi-3 is not mentioned in either source, though the context strongly points to it for Source B's positive claims."
+        "primary_claim": "Customer data center deployments began for a system pairing Cerebras and NVIDIA machines.",
+        "discrepancy_note": "Source A (Finviz) contains no information to confirm or deny the claim. Only one item within Source B (Google News, specifically Stock Titan) directly confirms the claim, but the requirement is for BOTH sources to confirm."
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -91,388 +71,73 @@
         "gate_adr": true
       },
       "meets_all_gates": true,
-      "tier": "T1",
-      "tier_label": "Major Catalyst"
+      "tier": "T2",
+      "tier_label": "Strong Catalyst"
     },
     {
-      "ticker": "CBIO",
-      "price": 17.01,
-      "gap_pct": 30.29,
-      "pm_volume": 462365,
-      "avg_vol_10d": 730082,
-      "avg_dollar_vol": 12418695,
-      "mkt_cap": 737846570,
-      "rvol": 16.48,
-      "adr_pct": 9.04,
-      "category": "Thematic Narratives",
-      "theme": "Upcoming Clinical Trial Results",
-      "reasoning": "CBIO surged 43% as investors anticipate first CR-001 monotherapy results due in early 2027, creating a speculative narrative.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 99,
+      "ticker": "INFQ",
+      "price": 8.42,
+      "gap_pct": 15.6,
+      "pm_volume": 1087280,
+      "avg_vol_10d": 7742359,
+      "avg_dollar_vol": 65190663,
+      "mkt_cap": 1647077720,
+      "rvol": 0.84,
+      "adr_pct": 8.83,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No specific fundamental catalyst was reported for INFQ, suggesting price movement is due to technical factors or institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
       "grade": "C",
-      "finviz_theme": "Biotech - Oncology",
+      "finviz_theme": "Others",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Crescent Biopharma (NASDAQ:CBIO) surged by **43%** today, driven by market anticipation of its **first CR-001 monotherapy results** expected in **early 2027**. This significant move signals a strong speculative interest surrounding the upcoming clinical data for its lead candidate.",
-        "impact": "The upcoming trial results for CR-001 are a binary event; positive data could lead to further significant upside, while negative data poses substantial downside risk."
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
       },
-      "analysis_details": "• **The Narrative**\nCrescent Biopharma experienced a **43% rally** as investors eagerly await the **first CR-001 monotherapy results**, which are scheduled for release in **early 2027**. This pre-results momentum indicates high expectations surrounding the drug's potential efficacy and safety. Separately, the company announced inducement awards for **eight new hires**, granting them rights to buy shares at **$12.70 each**.\n\n• **Explosiveness**\nThe current price action is driven by speculative interest ahead of a major clinical data readout, characteristic of high-risk, high-reward biotech plays. The significant price surge suggests the market is pricing in a favorable outcome for CR-001, making the stock highly sensitive to any future updates regarding the trial.",
+      "analysis_details": "• **What Happened**\nThe provided headlines from Google News on **2026-12-01** and **2026-11-30** only feature interactive stock charts for various INFQ options, including a **Dec 2026 13.500 put**, a **Dec 2026 11.000 put**, a **Dec 2026 15.500 put**, and a **Dec 2026 6.000 call**. No new fundamental company-specific news, such as earnings, contracts, or analyst actions, has been reported in the last **24 hours** for INFQ.\n\n• **Key Consideration**\nGiven the absence of specific news and the technical context showing an average daily volume of **$65M** and an ADR% of **8.8%**, any significant price movement today would likely be attributed to technical factors or institutional order flow. The appearance of multiple options chart links suggests potential increased options activity, which could precede or follow technical price movements, but does not constitute a fundamental catalyst itself. Without a clear catalyst, the move carries a higher risk of being unsustainable.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Crescent Biopharma (NASDAQ:CBIO) Surges 43% Today as Investors Await First CR-001 Monotherapy Results in Early 2027 - Kalkine",
+          "title": "INFQ Dec 2026 13.500 put (INFQ261204P00013500) interactive stock chart - Yahoo Finance Australia",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQNVVUS09zUjRxWWhEVXZwRmpqTERDd0g5R0RsdHluOG9fTUY4SDM3NnZ4QjE1S3B0NnFLeERyM080NDdVOFNaMGE0OUlTZGc1d2QtUHhvMWl0RUthSDVKM2tqMnNSWXBpbDZBb3dFLWRycmJfa1dKYWxEa2wyWWhDU3JTREEyZTA1c3JPb2FIdWIwbnFLUUpnbVl1NTBiQ3ZsMHlUUVhxbm53LTRhV256dUtKVUJ3d3F1ZXpVMmZCdTR3SzdlaFhkcHYtM3BzREpxM2xqdkxFcFM5QmhxY0M3TXVpckI?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ieUdPNHVIMEJidHJtTFlsdmNTbGZaRVJxekZfNFZnMi1GejFFOVhVczFBTmtJbVllRXRRYVNEOXBaRVZ1UkpodmxicXUwVV9YUXpraVBCMTlUQl9uX2J2c184bzIwQmpuS3V1N2xn?oc=5"
         },
         {
-          "title": "Crescent Biopharma (NASDAQ:CBIO) Stock Rallies 43% as First CR-001 Monotherapy Results Draw Near for Early 2027 - kalkine.ca",
+          "title": "INFQ Dec 2026 11.000 put (INFQ261204P00011000) interactive stock chart - Yahoo Finance UK",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSnZwaG9JTlpyeWxQY2FjTmUwaTNOZUhPeTRmM0VmX2RUT0pBSEZCYVFvVnRCT1V3MHU2SDZtMGlmUjMxQ1hjT1QtV19nZWZlZC16TkdqazFmLTJuTmxlUkxUR1JRSkkxMG54TEc3eTBKQW4wOG1LTDE0R0hMcFlwRW5tRmRiR29lVXRaYnNhZnJoR1E2MFFiaUh3T01BM3RDQUVjZ0RBV1YtVURFdDlHNExHQ1dFNWVfUm9aVE9yb3VXVG55TUR3NlQyMlZ5OHNqWmpuWVVPVTVqdw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA0dWpaODZCWGVXMGE1aVZzbi05dW5IT01HTjVXak9aMWRKYldiQnEzSUJYLVZLVzJnXzhhYkV3Q2N5Z1F4R256ejVZV0syZVUyX3c3MlNvSXhCMWtRZ2hxSjVsdXJucmJjM1hGNl9R?oc=5"
         },
         {
-          "title": "Eight new hires get the right to buy Crescent Biopharma shares for $12.70 each. - Stock Titan",
+          "title": "INFQ Dec 2026 15.500 put (INFQ261204P00015500) interactive stock chart - Yahoo Finance UK",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQldLYUd4d1lCMW82SjE0QjRYR29EZ19LNVp1SVdzUTU0Nk5yd25rWUZGRU1tVXZOSV9RSjJCSW10Qk13Zk9tdTU3TnF1eE1MUUw4aFNKQURmWWFnRDBOMUQ1NGtJUEgwWHFSMDdkUF91NjJ3WWhZMWdSSHNsOFVHaUJnczM2ZkpmZ19DcU53Z3BmZzJvVkdGY2FkbmVVWVZBUHA1OFF2dw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UM1dwLV9fWndNV1lFQ0kwVnFJZjZSRXBZUURJbTFvQ3pzR0NxaU1uS0d0QmFEYVNlUXFxVFdvOEtvdnY4X2Y3dXV1cWNvWWdYcUd6d2ZFZWstb2NjZ1NreUFuMWFlZXlWV0t2aXhn?oc=5"
         },
         {
-          "title": "Crescent Biopharma Announces Grants of Inducement Awards",
-          "source": "Finviz",
-          "url": "/news/428110/crescent-biopharma-announces-grants-of-inducement-awards"
-        },
-        {
-          "title": "A Novartis scientist and GRI Bio CEO will discuss spotting fibrosis drug effects sooner - Stock Titan",
+          "title": "INFQ Dec 2026 6.000 call (INFQ261231C00006000) interactive stock chart - Yahoo Finance UK",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVXd3SGc0SmlJRXRjVE95OHdfT3ppZXhZRDBPazJRVVpqejRkNXNoTmlJZzdTb1BkeUJORjh6MmpSdVA1dk1oVTZtazdMNVdPUnBTSkEtU051ZUtFbWpFMjhWdHhldFh6WWExNzA3d3hyTjVMRVhCZFFXTTRHQTRxc0xSNktJQ0huVTZZSEZoMDdfYUhGQnpoTElTcmwzZlktUVNRNlp5TGpubmxsX3FLWnloZzc5YzU1cGJfb0Nocw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5kUDRUQWZpaS13X3YydmxVMWgtMHhqXy1BZ01mZVd1d0g3alh1eGtvNy1QZUVLV3NhR24zM3V4OEloZXR4alA5Smo3VWt1bWRWdDNzS2luckE0UWhHNVowOFBuT0t6MFB1X0piZ0FR?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "32.37M",
-      "short_float": "18.05%",
-      "daily_pct": 45.31,
-      "prev_close": 18.97,
-      "industry": "Biotech - Oncology",
-      "technical_status": "Fail (Avg $Vol $12M < $100M)",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 70,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "CBIO surged 43%",
-        "discrepancy_note": "Finviz (Source A) does not mention the 43% surge or CR-001 results. Google News (Source B), specifically Kalkine articles, confirms the 43% surge, but it is not corroborated by the Finviz news headline provided."
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "LIND",
-      "price": 40.32,
-      "gap_pct": 24.1,
-      "pm_volume": 719560,
-      "avg_vol_10d": 2101618,
-      "avg_dollar_vol": 84737238,
-      "mkt_cap": 2663084169,
-      "rvol": 24.47,
-      "adr_pct": 5.55,
-      "category": "New Contract/Partnership",
-      "theme": "Buyout Agreement",
-      "reasoning": "Lindblad Expeditions (LIND) stock surged after announcing a definitive **$41-per-share buyout agreement** with **Advance**.",
-      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 99,
-      "grade": "C",
-      "finviz_theme": "Consumer - E-Commerce",
-      "analysis_source": "gemini+edgar",
-      "analysis_detail": {
-        "catalyst": "Lindblad Expeditions (LIND) confirmed a significant corporate transaction, with news headlines reporting the stock surged on a **$41-per-share buyout** by **Advance**. The SEC filing on **2026-11-30** details this as a **Material Contract or Agreement**.",
-        "impact": "The buyout offers a clear exit strategy for shareholders at a specific price, potentially limiting upside but providing certainty and triggering an investigation by Halper Sadeh LLC regarding fairness."
-      },
-      "analysis_details": "• **Impact**\nLindblad Expeditions (LIND) stock saw a significant surge following the announcement of a **$41-per-share buyout** by **Advance**. This definitive agreement was disclosed via an **8-K filing** on **2026-11-30**, categorized as a **Material Contract or Agreement**.\n\n• **Strategic Value**\nThe buyout provides immediate shareholder value at the agreed-upon price, as reflected in headlines questioning whether the **$41-per-share** offer represents a **fair price** for shareholders. This transaction removes LIND from public trading, fundamentally altering its investment thesis from growth to a M&A arbitrage play.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Lindblad Expeditions (LIND) Stock May Still Be A Bargain Following Buyout Deal - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNLVp2cUljZEV3U1d2ZEI4MVNUNVFaWHlvbU9mSU4wMGhFRm41Zkx4MHFuS0YyWkJlQ2c4ODJ2UVlKZkZQeklXbURtbE4tZUdIQXB0a091SlFFajNEajd1ZXJSSG9SbEpsa3BpN2s5dl9DZWVLN3JCVVVTLWpCMXpTTjZtX04taFJnMWpGX0EwVEZYNk9fRjZvOGRvODNpdHVtQVE?oc=5"
-        },
-        {
-          "title": "LIND Stock Alert: Halper Sadeh LLC is Investigating Whether Lindblad Expeditions Holdings, Inc. is Obtaining a Fair Price for its Shareholders - The Joplin Globe",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNeVd1cXRMUFdyb1dKRl9IV0tqY1h2NndQLWFUazBvX1A4RFVoRHh0aVVYZ3ktWEFONFB3WGdmV0w3S2I5Z2VoVzRXZkxsczhUT2FpdkxKNGVhemJGXzV6bmk2RFh1OGpFaHlIbS1feE1QbUVPaEI0RmpzMGxER0Z5c09OaXZEbENUSjdYci1kemFLZXhWd2ZNdm5WYlNIcFR0cWtxOGZMVVFYX1lJbkFuRjhVaTVfbDRnYUlTd1VNQjBoQ2RmUzV2ZHJ3SWNFS0FScjBuVThuUlh6Q01Fb3RFQzJFUm9UWXY0VzVCRmFvVHJwNVNIbFZQTFN0WUpzblQ4NGd0U1d3dTd1TUlSVUx5VEtYR3hwTnhPeUFMS1o0NFl2cHJTRGJuRm51V0tIb1EzWmc?oc=5"
-        },
-        {
-          "title": "Markets & Stocks - FinancialContent",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPeFJRWm1XcWdMZFRlbnpaOWw5Y3BMdXBRVUpFYjJiY0duMkswa0xYWldVczR6TVlZZXF5MFlDcXdOVDBQb0F1aVdIZXJwbU9OYkVodDBzSFQ1cTY0Rmxab3RhS3VBbENrczlrSDczUzFvcF9idF9iXzBRNnNkcDJxdTZISmZfRzdHNHJ3RWVjakd3Z3Y5NnlSbmQtSGVFZXV6ZDFteFBFUmxoWFl4enhlbkFiSENIa2QxbWpmYTQzdjRjd1g4c0ZCeUtEOHhiTF9FXzVwc2k2T25ESHF6RVBpSU1IZm5OcTdaUUZ5cnRhNktVaEo2WjcxWmo4aC01Rzc1dndRXw?oc=5"
-        },
-        {
-          "title": "??Under the Radar: Lindblad Expeditions Stock Takes Off",
-          "source": "Finviz",
-          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-30-2026/card/-under-the-radar-lindblad-expeditions-stock-takes-off-F5MCQAGg8C1tI0WAhVox?mod=wsj_FV"
-        },
-        {
-          "title": "Lindblad Expeditions stock surges on $41-per-share buyout by Advance",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/lindblad-expeditions-stock-surges-41-140009228.html"
-        }
-      ],
-      "edgar_filing": {
-        "filing_date": "2026-11-30",
-        "form": "8-K",
-        "items": [
-          "1.01",
-          "7.01",
-          "9.01"
-        ],
-        "category": "New Contract/Partnership",
-        "label": "Material Contract or Agreement",
-        "url": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926132610/tm2630824d1_8k.htm"
-      },
-      "float_shares": "49.25M",
-      "short_float": "10.28%",
-      "daily_pct": 24.84,
-      "prev_close": 40.56,
-      "industry": "Consumer - E-Commerce",
-      "technical_status": "Fail (Avg $Vol $85M < $100M)",
+      "float_shares": "189.68M",
+      "short_float": null,
+      "daily_pct": 3.26,
+      "prev_close": 7.28,
+      "industry": "Others",
+      "technical_status": "Fail (Avg $Vol $65M < $100M)",
       "verification": {
         "status": "Verified",
-        "confidence_score": 100,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "$41-per-share buyout agreement",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 4,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "NLST",
-      "price": 4.85,
-      "gap_pct": 16.47,
-      "pm_volume": 53721,
-      "avg_vol_10d": 1949084,
-      "avg_dollar_vol": 9453057,
-      "mkt_cap": 2153630872,
-      "rvol": 1.9,
-      "adr_pct": 9.9,
-      "category": "Others",
-      "theme": "Nasdaq Uplisting",
-      "reasoning": "Netlist is uplisting to Nasdaq, which improves visibility, liquidity, and eligibility for institutional investment and index inclusion.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 59,
-      "grade": "C",
-      "finviz_theme": "Semiconductors - Memory",
-      "analysis_source": "gemini+edgar",
-      "analysis_detail": {
-        "catalyst": "Netlist (NLST) announced a **Nasdaq uplisting**, making the stock look **fairly valued** following the news.",
-        "impact": "The uplisting typically enhances institutional investor appeal and can lead to increased liquidity and potential future index inclusions, broadening the investor base."
-      },
-      "analysis_details": "• **What Happened**\nNetlist (NLST) confirmed a **Nasdaq uplisting**, a significant move from its previous listing. This structural change is highlighted in the news as making the stock appear **fairly valued** after the announcement.\n\n• **Key Consideration**\nAn uplisting to a major exchange like Nasdaq typically attracts greater institutional investor interest due to increased visibility, enhanced liquidity, and potential eligibility for inclusion in various indices. This can drive broader market exposure and potentially higher valuation multiples over time.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Netlist (NLST) Stock Looks Fairly Valued After Nasdaq Uplisting News - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY0tJdHlDTG5zUklKN1oyNGZvTy1NT0NYRlc4OEtyOUpFNFBrY3huVnNGaG1EWHhqR09wRzNhNVZEQWMxNldDMjdIRng2aUFsMFZGTXlrQlpLbkJDM1Uxb0FiTG01Q2RYUXRMUEM3YzJ3UVNsclVxbUcwbk1CMUFWUjJiQXBmcXBmNjI0bUcxUDlTWG03VTRXRFNqZEQ?oc=5"
-        }
-      ],
-      "edgar_filing": {
-        "filing_date": "2026-11-30",
-        "form": "8-K",
-        "items": [
-          "5.02",
-          "8.01",
-          "9.01"
-        ],
-        "category": "Others",
-        "label": "Item 9.01",
-        "url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926132631/tm2630611d1_8k.htm"
-      },
-      "float_shares": "376.97M",
-      "short_float": "7.05%",
-      "daily_pct": 33.29,
-      "prev_close": 5.55,
-      "industry": "Semiconductors - Memory",
-      "technical_status": "Fail (Avg $Vol $9M < $100M)",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 60,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Netlist uplisted to Nasdaq on December 2nd.",
-        "discrepancy_note": "Source A (Finviz) has no information. Source B (Google News) articles [1], [2], [3], [5] mention the Nasdaq uplisting but do not specify the exact date. Article [4] specifies 'Dec. 2' as the expected trading date on Nasdaq's highest tier, but this is only one article within Source B and Source A offers no corroboration."
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "SHAZ",
-      "price": 19.2,
-      "gap_pct": 11.11,
-      "pm_volume": 366654,
-      "avg_vol_10d": 4181678,
-      "avg_dollar_vol": 80288218,
-      "mkt_cap": 831901497,
-      "rvol": 2.12,
-      "adr_pct": 15.03,
-      "category": "New Contract/Partnership",
-      "theme": "Big Contract Backlog & GPU Ramp",
-      "reasoning": "SHAZ surged **35%** after news highlighted its **big contract backlog** and **GPU ramp**, signaling strong demand for its **AI compute offerings**.",
-      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 80,
-      "grade": "C",
-      "finviz_theme": "AI Compute",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "SharonAI Holdings (NASDAQ:SHAZ) **leaped 35%** after news highlighted a **big contract backlog** and a **GPU ramp**. The headlines indicated this was a driver for the jump in **AI compute stocks**.",
-        "impact": "The significant backlog provides strong revenue visibility and suggests robust demand for SHAZ's products, while the GPU ramp indicates production scale-up to meet this demand, enhancing its competitive position in the AI compute sector."
-      },
-      "analysis_details": "• **Impact**\nSharonAI Holdings (NASDAQ:SHAZ) **leaped 35%** today, driven by news highlighting a **big contract backlog** and a **GPU ramp**. These factors were presented as key reasons for the significant jump in **AI compute stocks**, with **SHAZ** specifically mentioned for its surge while **Nebius (NASDAQ:NBIS)** also gained.\n\n• **Strategic Value**\nThe **big contract backlog** signifies strong future revenue visibility and sustained demand for **SHAZ's** offerings, particularly within the booming **AI compute** sector. The mentioned **GPU ramp** indicates the company's ability to scale production to meet this demand, strengthening its market position and potential for continued momentum within the industry.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "What a Big Contract Backlog and a GPU Ramp Mean as SharonAI Holdings (NASDAQ:SHAZ) Leaps 35% Today - kalkine.ca",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS044RS0wRExTaXpTUU5Pa2U4MGwxZVFBT0NrWDB0bU1oUWZmcm4zWUZJTF9FbEtwQ1RCeGdTMlZqV3hFR2htb1duRGtFNG0tdTZ1LVhZVFlFMDdMZ1NYczBjUEFmYy1lRjE0aDFhQ3gwbnIyMUVDMzVNcVVjTUFERl8yRm9SQXVEcGJxT1lUZ2tXWjRPcEd3ZDNRTXA3UncwUkRMbm9IUlY5Yk1IRDg1ZVJReC1MYldvLVJTWG1zOXpJMVRhTWhweThyWC00cDVpUlpmQmJENXQ0QQ?oc=5"
-        },
-        {
-          "title": "Behind the Jump in AI Compute Stocks: SharonAI (NASDAQ:SHAZ) Surges While Nebius (NASDAQ:NBIS) Gains - kalkine.ca",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZDNCc0ROTlVNQXA1azdDUkZTUzdfbG5KczhLbW92WVFSRlNhMWRMYUdCVURtQzhvUHZBTmp1VlBNTzY2Y2JFTjY1MDFjXzI4NUloaGMzalVVVlBxS1IxOUNGMkUyLTY4WVU5Y25acXE2RUQ4MG9LUHN3ajRZWjhjeTNPRXVXWDd4b051a1d4SWpLWG12dGVfZzZVQnNpenF0OXNWZ2VOQUNMeGxoMXVPcVJUT20zOFMyVFRqelNMbVg4NzNPWEFFSWln?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "33.44M",
-      "short_float": "18.76%",
-      "daily_pct": 25.12,
-      "prev_close": 21.62,
-      "industry": "AI Compute",
-      "technical_status": "Fail (Avg $Vol $80M < $100M)",
-      "verification": {
-        "status": "Discrepancy",
         "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "SHAZ surged 35%",
-        "discrepancy_note": "Source B (Google News) provides conflicting percentages for SHAZ's surge: Seeking Alpha reports '28%' (Source B[2]), while kalkine.ca reports '35%' (Source B[5]). Finviz (Source A) provides no details."
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "AGLT",
-      "price": 7.37,
-      "gap_pct": 10.83,
-      "pm_volume": 123592,
-      "avg_vol_10d": 2668484,
-      "avg_dollar_vol": 19666727,
-      "mkt_cap": 1965769807,
-      "rvol": 2.11,
-      "adr_pct": 16.23,
-      "category": "New Contract/Partnership",
-      "theme": "Digit 5 Order Backlog & Capital Raise",
-      "reasoning": "Agility Robotics surged **22%** on strong demand for **Digit 5** and a **$465 million** capital raise, indicating significant business momentum.",
-      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 80,
-      "grade": "C",
-      "finviz_theme": "AI Robotics",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Agility Robotics (AGLT) shares climbed **22%** due to strong demand and an accumulating backlog for its **Digit 5** product, coupled with a substantial **$465 million** capital raise.",
-        "impact": "This event signals robust market adoption for AGLT's core product and a strengthened financial position to support growth and fulfill orders, likely boosting investor confidence and future production capacity."
-      },
-      "analysis_details": "• **Impact**\nAgility Robotics (AGLT) shares soared **22%** today, driven by substantial demand for its **Digit 5** humanoid robot, resulting in a growing backlog of orders. This commercial traction was further bolstered by a significant **$465 million** capital raise, which will fund the company's expansion and production capabilities.\n\n• **Strategic Value**\nThe strong order flow for **Digit 5** confirms market validation for Agility Robotics' technology and product strategy, while the large capital infusion provides the necessary resources to scale operations and accelerate development. This combination of commercial success and financial strength positions AGLT favorably in the competitive AI Robotics sector, potentially leading to sustained price momentum as the company executes on its backlog.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Agility Robotics (AGLT) Shares Are Suddenly on Fire - Yahoo Finance Singapore",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcG91OV9aWkdILUVRalN6QnZQRmhaVzJMQXZ3ai1id0pONE5mSUVfMUtqOGFfUzdSV0lTNngtcVBRZ0ZaWTBvQ0xJOGt2YXAzeWF2VzYxRG1JOTVoTDY0akhNVUNuNC13a3A3SkJXMnZDZUMzSDQ0ZTlBT0NObXVFQlZLVExQTW9VT0VzNjUwOA?oc=5"
-        },
-        {
-          "title": "Agility Robotics (NASDAQ:AGLT) Surges 22% Today as Digit 5 Orders and a $465 Million Capital Raise Draw Attention - Kalkine",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVGZhbVhSNnhHdW54S28xSkN6RF90SHJOYW9XQlFCcG9MUUk0bWRvZEVhaEp6TlJ2M2c3aFluYWZSV2pqTzdwMC1TQ2lwUEF0bmNQVUwyV1VSYncwM04xZHM0TkROSlJ5dENtSV90N2FlRVZOUVQ4Y0ZaUzZzT3BndnN2WHdocktkRzQ4ZC1JeDNJS2VUczdTcXdxbXFFaWo2Mnk2bGtSQ2lDeXRxcjM4a2NGNUd6d3FUQ0tDS2dEVWxnMU96RkNlbDFsU3JhZV9CY2pKRjNoQnJfZmZLT3NwMA?oc=5"
-        },
-        {
-          "title": "Accelevation (NASDAQ:ACCV) and Agility Robotics (NASDAQ:AGLT) Extend Gains as Recent IPO Stocks Trade Higher - kalkine.ca",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZXBpMVViNGJzSkdRcGxpWjVLWGRqQnBzNzh6SjZTVk56Qld0MkFOY09ZS28yZ2hmSVJZTmNQSWJrR0ZrNjFQUU1UMmF4bld3bVp1SWVHMmZKQTIzWUduQjAtdFRNbVRiOFk0LWxJTFF3dmlsZlU1dVpMYXd1OHVrbU9SV2prb0RzdVprbVVIbTNWcjNwRmxZR2N6RWZ2WFd6VVVneGRfNGJwSkViWWhhVmdjdy1TRlBHclhCQnFISFllXzM0eGxkYnpmY0lLa3JXalFpUkJn?oc=5"
-        },
-        {
-          "title": "Digit 5 Backlog and $465 Million Raise Keep Agility Robotics (NASDAQ:AGLT) in Focus as the Stock Climbs 22% Today - kalkine.ca",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxON0JWdjFOeW1VaUoyQ1hiOHIzc2g1a24wNEFSeUxCdEtfRTJDUUJSelRSZjBmanBxUE5WZjNfdUJzQWVKdHhhVERnSkRSNlM5eUtvd0x4UTVRNU1ISUoza1ozQ0tIRl9FS0phUFBwOGw3LWx5TlZCcGhwMFVBbWxCZ3pwWmJsQlJRRWJlX0pjZWVaZlBRMkVKLXhHR0VjeDlyTk5RVGI4WUpBQkdOa29lU1pYcVk5TEN0NHlpLUphZkxwRFNLVzQzeHhPMWZZM3Nyb0pGaUtXV0ltOUk?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": null,
-      "short_float": null,
-      "daily_pct": 22.11,
-      "prev_close": 8.12,
-      "industry": "AI Robotics",
-      "technical_status": "Fail (Avg $Vol $20M < $100M)",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 100,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "$465 million capital raise",
-        "discrepancy_note": "Source A (Finviz News) contains no information regarding the claim. While some articles in Source B (Google News) confirm the $465 million capital raise, the requirement is for *both* primary sources (Finviz and Google News) to confirm it."
+        "primary_claim": "No specific fundamental catalyst was reported for INFQ",
+        "discrepancy_note": null
       },
       "gates_passed": 2,
       "gates_detail": {
@@ -487,384 +152,320 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "BNTX",
-      "price": 95.58,
-      "gap_pct": 7.82,
-      "pm_volume": 132814,
-      "avg_vol_10d": 1431497,
-      "avg_dollar_vol": 136822483,
-      "mkt_cap": 21978833535,
-      "rvol": 1.45,
-      "adr_pct": 3.31,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No specific fundamental catalyst identified; price action likely driven by technical momentum or institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 58,
-      "grade": "C",
-      "finviz_theme": "Biotech - Immunology",
+      "ticker": "AEHR",
+      "price": 52.8,
+      "gap_pct": 13.92,
+      "pm_volume": 90175,
+      "avg_vol_10d": 2482742,
+      "avg_dollar_vol": 131088778,
+      "mkt_cap": 1520038390,
+      "rvol": 0.99,
+      "adr_pct": 11.88,
+      "category": "Thematic Narratives",
+      "theme": "Advanced Wafer Testing Capabilities",
+      "reasoning": "AEHR benefits from a headline detailing a new system that efficiently checks **nine silicon wafers at once** for **optical module** production.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "Semiconductors - Packaging",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown. Recent headlines referenced **'two bits of good news'** for BioNTech but provided no specific details on the nature of this positive development.",
-        "impact": "Speculative. A significant move without a clear fundamental driver suggests technical triggers or institutional flow, carrying high volatility risk."
+        "catalyst": "A new system has emerged that can efficiently check **up to nine silicon wafers at once** during the manufacturing process. This capability is critical before these devices proceed to become **optical modules**, implying a significant improvement in throughput and quality control for semiconductor components.",
+        "impact": "This suggests a trend towards more advanced and efficient wafer testing solutions, directly aligning with AEHR's market segment and potentially driving demand for their high-speed test and burn-in equipment."
       },
-      "analysis_details": "• **What Happened**\nHeadlines indicate **\"two bits of good news\"** for BioNTech (BNTX) within the last 24 hours. However, the specific details or nature of this good news remain **unspecified** in the provided reports. Another headline highlights that BioNTech stock **\"looks pricey\"** following a **\"67% five year fall,\"** reflecting a longer-term downtrend.\n\n• **Key Consideration**\nWithout explicit, verifiable fundamental news, any recent price movement is likely driven by technical factors, market sentiment, or potential undisclosed institutional flows. This creates a highly speculative environment with elevated risk due to the absence of a clear, actionable catalyst to support sustained momentum.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
+      "analysis_details": "• **The Narrative**\nA system has been introduced capable of checking **up to nine silicon wafers at once**. This efficiency enhancement occurs at a critical stage, specifically before these devices are integrated into **optical modules**. The development points to an industry-wide focus on improving the speed and capacity of wafer-level testing.\n\n• **Explosiveness**\nThis technological advancement suggests increased demand for sophisticated test solutions that can handle higher throughput and maintain quality for advanced components like **optical modules**. For AEHR, a leader in wafer-level burn-in and test, this development underpins a strong market narrative supporting their specialized equipment and could lead to sustained momentum from customers adopting such high-efficiency processes.",
+      "peer_tickers": [
+        "COHU",
+        "ONTO",
+        "MKSI"
+      ],
+      "leverage_etfs": [
+        {
+          "ticker": "SOXL",
+          "mult": "3x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "SOXS",
+          "mult": "3x"
+        }
+      ],
       "headlines": [
         {
-          "title": "BioNTech (BNTX) Stock Looks Pricey After a 67% Five Year Fall - Yahoo Finance",
+          "title": "A system checks up to nine silicon wafers at once before devices become optical modules. - Stock Titan",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQWZMQjNQM09yLVlJcXB2Y0c4OEZTQlJIT1pySDhxNWszUG9WQzJIbzAxOF9CT2VQS3VpamZ3cVI3VElhWXplQVUwalRRQVowMkhyV0NVR1Q3eDNXVkFjT3A0VEhGdUdHdlZaQUE1NlZEbHloZThCWG1qbGh1S01fYzlITVZvaFFOOXRrTnhpOEVqcVZmNU0zeXNVdTRDdw?oc=5"
-        },
-        {
-          "title": "Two bits of good news for BioNTech - marketscreener.com",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYW5MWGJGOHczeDJMYnZZVVdHYk1tN2EzSDJWal9Wdk5tRUc4TXdMclhUT2R6YjlkeElUbFdZTlFvQUVEOW04bEltbnVCeGlWMjZoZkF1VkxzVlRUZmgwRmJZc0tSTERXd1RxTlNkX1dKMzBlRFVNVllqVzMya3B0aU1ZS3BYZW0xby1VWWl1N2Y?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPV2gxd0ZpU2JnNXI3SkoxOGhSaXFXN3RZNDBnb0l4WEprX252NTZzcDQtMEVPLUtQNnFuUmliUEFQZXk0LS1GWENQQWx5S3RTRkRCMGZIZm1zWDN6czUtYy0tSjJrdlNTYnh0QXdTeVp3VzQ5emhHUUp5M1BMTlMxVm1Bd3VReHI3bFd3QzN1ajVCOTFnNDN6bzRlR0Z4LW9xRDR2VzVBQWdFbDB4Q3NLMDlTQUtRMXBuWmFxMDVyTQ?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "246.87M",
-      "short_float": "3.93%",
-      "daily_pct": 3.43,
-      "prev_close": 91.69,
-      "industry": "Biotech - Immunology",
-      "technical_status": "Fail (ADR 3.3% < 4%)",
+      "float_shares": "31.20M",
+      "short_float": "15.90%",
+      "daily_pct": 6.31,
+      "prev_close": 46.35,
+      "industry": "Semiconductors - Packaging",
+      "technical_status": "Pass",
       "verification": {
         "status": "Discrepancy",
-        "confidence_score": 95,
+        "confidence_score": 70,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No specific fundamental catalyst identified",
-        "discrepancy_note": "The primary claim states no specific fundamental catalyst was identified. However, Source B [4] identifies a specific fundamental catalyst: 'BioNTech names GSK oncology research head Hesham Abdullah as R&D chief'. Source B [5] also implies fundamental catalysts by stating 'Two bits of good news for BioNTech'."
+        "primary_claim": "new system checks nine silicon wafers at once for optical module production",
+        "discrepancy_note": "Source A (Finviz News) explicitly states 'none' for content. Source B (Google News - Stock Titan headline) confirms 'A system checks up to nine silicon wafers at once before devices become optical modules.' Since only one source provides the specific details, it is a discrepancy."
       },
       "gates_passed": 4,
       "gates_detail": {
         "gate_rs": true,
         "gate_price": true,
         "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": false
+        "gate_mkt_cap": false,
+        "gate_adr": true
       },
       "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "WDC",
-      "price": 311.52,
-      "gap_pct": 6.64,
-      "pm_volume": 148911,
-      "avg_vol_10d": 7945057,
-      "avg_dollar_vol": 2475044157,
-      "mkt_cap": 120393588163,
-      "rvol": 1.36,
-      "adr_pct": 7.74,
-      "category": "Thematic Narratives",
-      "theme": "Semiconductor Sector Rotation",
-      "reasoning": "Western Digital (WDC) rallied **+7.15%** as bargain hunters bought **chip stocks** and **memory makers** on Cyber Monday.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 58,
-      "grade": "B",
-      "finviz_theme": "Semiconductors - Memory",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "On **November 30, 2026**, Wall Street saw bargain hunters scooping up **chip stocks** and **memory makers** like Seagate (STX) and Western Digital (WDC). This buying trend, occurring on Cyber Monday, specifically boosted WDC by **+7.15%** and STX by **+7.36%**.",
-        "impact": "This move suggests a rotation of capital into the **memory maker** segment, indicating renewed investor interest or perceived value within specific areas of the semiconductor industry."
-      },
-      "analysis_details": "• **The Narrative**\nOn **November 30, 2026**, bargain hunters initiated a significant buying spree in **chip stocks** and specifically **memory makers** during Cyber Monday. Western Digital (**WDC**) benefited directly from this trend, seeing its stock price jump **+7.15%**.\n\n• **Explosiveness**\nThe catalyst represents a sector-wide thematic uplift rather than company-specific news, making its momentum potentially sustainable if the broader narrative around **memory makers** persists. The significant **+7.15%** move for WDC, alongside **STX's +7.36%** jump, indicates strong capital flow into the sub-sector, excluding companies like Nvidia which were passed over.",
-      "peer_tickers": [
-        "STX",
-        "SMCI",
-        "NTAP"
-      ],
-      "leverage_etfs": [
-        {
-          "ticker": "SOXL",
-          "mult": "3x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "SOXS",
-          "mult": "3x"
-        }
-      ],
-      "headlines": [
-        {
-          "title": "Under a trading plan, Western Digital (WDC) legal chief Tregillis sold 728 shares at $286.38 each. - Stock Titan",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeVFWaUNxaXhCR0NaWXNqZWNKQWNocURYNHBaRFl2UW45Zm1LTmh2WjJCUmNfV0pheDlGS2J0MENRUVZva1oyZVk2UU9fNDBRcFljUUFtT0M5bVFYLWFWZjB6dGUwMm9Hb2RlUEpURWdZODk5cEtBbzd6Q25zTElrOWxzejJHWEQtc25KZGVqbTlWWS1yVzdhVGE1XzgwcVJmVjRGQmtOTldKN2ZYeUlzRVVzYw?oc=5"
-        },
-        {
-          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "372.63M",
-      "short_float": "4.89%",
-      "daily_pct": 10.11,
-      "prev_close": 321.63,
-      "industry": "Semiconductors - Memory",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Western Digital (WDC) rallied +7.15%",
-        "discrepancy_note": null
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
       "tier": "T3",
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "STX",
-      "price": 543.18,
-      "gap_pct": 6.58,
-      "pm_volume": 122247,
-      "avg_vol_10d": 4443754,
-      "avg_dollar_vol": 2413758298,
-      "mkt_cap": 129378347731,
-      "rvol": 1.07,
-      "adr_pct": 7.66,
-      "category": "Thematic Narratives",
-      "theme": "Sector Buying in Memory Makers",
-      "reasoning": "Seagate surged **+7.36%** as Wall Street bargain hunters actively shopped for memory maker chip stocks on Cyber Monday.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 57,
-      "grade": "B",
-      "finviz_theme": "Semiconductors - Memory",
+      "ticker": "BE",
+      "price": 213.74,
+      "gap_pct": 11.08,
+      "pm_volume": 916649,
+      "avg_vol_10d": 17667269,
+      "avg_dollar_vol": 3776202076,
+      "mkt_cap": 56890257294,
+      "rvol": 1.27,
+      "adr_pct": 10.01,
+      "category": "New Contract/Partnership",
+      "theme": "SpaceX AI Data Center Contract",
+      "reasoning": "Bloom Energy shares soared after Bloomberg reported SpaceX plans to use its fuel cells for a massive AI data center in Texas.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 77,
+      "grade": "A+",
+      "finviz_theme": "AI Energy",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Seagate (STX) saw its stock rise **+7.36%** on November 30, 2026, alongside Western Digital (**WDC +7.15%**), as 'bargain hunters' engaged in 'Cyber Monday shopping for chip stocks,' specifically targeting 'memory makers' after the S&P 500's strong week.",
-        "impact": "This suggests a broader sector rotation and value-driven buying into the semiconductor memory segment, indicating potential for continued momentum if the thematic buying trend persists."
+        "catalyst": "Bloom Energy saw its shares surge **over 18%** on Monday after **Bloomberg** reported that **SpaceX** plans to use its **fuel-cell systems** to power a **massive AI data center** in **Starbase, Texas**. This marks a potentially **significant commercial endorsement** for Bloom's technology.",
+        "impact": "This partnership could signal a new growth vector for Bloom in the rapidly expanding AI data center market, enhancing its competitive positioning and potentially leading to further deals."
       },
-      "analysis_details": "• **The Narrative**\nWall Street actively engaged in 'Cyber Monday shopping for chip stocks' on November 30, 2026, specifically targeting 'memory makers' such as Seagate (STX) and Western Digital (WDC). Seagate's stock saw a significant gain of **+7.36%**, with Western Digital also rising **+7.15%**, as investors bought into these companies following the S&P 500's best week since April 2025.\n\n• **Explosiveness**\nThis thematic buying represents a rotation of capital into the semiconductor memory sector, driven by 'bargain hunters.' The collective move in memory makers like STX and WDC indicates a sector-wide tailwind, suggesting that investor confidence in hard-drive demand and chip stocks, excluding Nvidia, is potentially strengthening. This broad-based buying could lead to sustained momentum for companies within this narrative.",
-      "peer_tickers": [
-        "WDC",
-        "NTAP",
-        "HPE"
-      ],
-      "leverage_etfs": [
-        {
-          "ticker": "SOXL",
-          "mult": "3x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "SOXS",
-          "mult": "3x"
-        }
-      ],
-      "headlines": [
-        {
-          "title": "Seagate (STX) Is Giving Investors Another Reason to Cheer - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWhWZF8xSEgzZG1EUk1uZWVXUW1rY09NeXJRYzlLajJFSVB2dzI1MjZNd2VQSld6aXNZQ04xS1BxZ0xfNTZXd3NDVzhnZ2R1Ynk0V2xfZ0otUUV0a1pVSUk4dGR0MGhFdzJaWnFEN1N2NmFQRC15Mkl2dmRqdlhLLXlld1g0SWJPYU9BZHhHeXdNc3VvWGNOUDd5MTVBVFVoVGp3?oc=5"
-        },
-        {
-          "title": "Seagate Stock Plunged 49%, but Hard-Drive Demand Isn't Ending Anytime Soon",
-          "source": "Finviz",
-          "url": "https://www.barrons.com/articles/seagate-stock-price-hard-drive-demand-518e468b?mod=bar_FV"
-        },
-        {
-          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "228.69M",
-      "short_float": "3.80%",
-      "daily_pct": 10.58,
-      "prev_close": 563.59,
-      "industry": "Semiconductors - Memory",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 80,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Seagate surged +7.36%",
-        "discrepancy_note": "Source B [3] states 'Seagate Technology (STX.US) Up Over 7%', which confirms a surge but does not precisely match '+7.36%'. Source A does not mention a specific percentage surge for STX."
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "SNDK",
-      "price": 90.81,
-      "gap_pct": 6.38,
-      "pm_volume": 9151232,
-      "avg_vol_10d": 115950497,
-      "avg_dollar_vol": 10529464633,
-      "mkt_cap": 102254820951,
-      "rvol": 1.22,
-      "adr_pct": 10.22,
-      "category": "Others",
-      "theme": "Sector Sympathy (Semiconductors)",
-      "reasoning": "Sandisk is moving in sympathy with the broader Chip Index, which jumped 4.7% on optimism, despite its own 38% November loss.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 57,
-      "grade": "C",
-      "finviz_theme": "Semiconductors - Memory",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "The **Chip Index jumped 4.7%** on November 30th, indicating a broad positive sentiment for semiconductor stocks. This move is noted heading into a busy stretch of earnings for the sector.",
-        "impact": "While there is no specific company news for Sandisk today, the strong sector performance suggests potential for upward momentum, though the stock recently experienced a significant **38% November loss**."
-      },
-      "analysis_details": "• **What Happened**\nThe broader **Chip Index jumped 4.7%** on **November 30**, signaling a positive trend across the semiconductor sector. This comes as Wall Street generally shows signs of bouncing back from its **worst November since 2008**. Other semiconductor peers, such as **MU**, were also noted to be up **7.39%**.\n\n• **Key Consideration**\nDespite the positive sector tailwinds, Sandisk (SNDK) faces specific company challenges, having posted a **38% loss in November** before its anticipated **UBS Talk**. This suggests that while broader market and sector sentiment might provide a lift, individual company-specific pressures or upcoming communications (like the UBS talk) could temper the upside or introduce volatility.",
-      "peer_tickers": [
-        "STX",
-        "WDC",
-        "SMCI"
-      ],
-      "leverage_etfs": [
-        {
-          "ticker": "SOXL",
-          "mult": "3x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "SOXS",
-          "mult": "3x"
-        }
-      ],
-      "headlines": [
-        {
-          "title": "Sandisk Stock $89.83: 38% November Loss Before Its UBS Talk - FinanceFeeds",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeEU5ckFtM2pvbjFtRGxtWmp3cElQNGpnR2hJOHpFQ0EwWHR0djFyNDJXYmxQYXBzTkFyTzRxSTc2cUZqbS1HU29wRXgwcFRNdE1YVXV4cDNYclFmdHdscXZHbVJOalp3cG44RUtSWnBVZ3lnZ3BXbDd2V1JEQkxlcGN1WkJMOURmYTJ3b1k3STF6LWhSZkxrR2tYZkprM1pJaDAzQ21tMHlqYnhGZGptRFNDRTdWUQ?oc=5"
-        },
-        {
-          "title": "Wall Street is bouncing back from its worst November since 2008, but AI bubble and Fed fears aren't going anywhere",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/wall-street-is-bouncing-back-from-its-worst-november-since-2008-but-ai-bubble-and-fed-fears-arent-going-anywhere-194220630.html"
-        },
-        {
-          "title": "These AI stocks have risen the most since ChatGPT's launch four years ago",
-          "source": "Finviz",
-          "url": "https://www.marketwatch.com/story/these-ai-stocks-have-risen-the-most-since-chatgpts-launch-four-years-ago-2ae0fb94?mod=mw_FV"
-        },
-        {
-          "title": "Chip Index Jumps 4.7% Heading Into a Busy Stretch of Earnings",
-          "source": "Finviz",
-          "url": "/news/427989/chip-index-jumps-47-heading-into-a-busy-stretch-of-earnings"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "1.12B",
-      "short_float": "3.75%",
-      "daily_pct": 5.24,
-      "prev_close": 89.83,
-      "industry": "Semiconductors - Memory",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "SNDK's own 38% November loss",
-        "discrepancy_note": "Source B (Google News [5]) confirms the '38% November Loss' for Sandisk. Source A (Finviz) does not mention this specific claim for Sandisk's performance."
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "SKHY",
-      "price": 126.87,
-      "gap_pct": 6.17,
-      "pm_volume": 1450581,
-      "avg_vol_10d": 24304362,
-      "avg_dollar_vol": 3083494407,
-      "mkt_cap": 583142184869,
-      "rvol": 1.02,
-      "adr_pct": 6.65,
-      "category": "Others",
-      "theme": "Corporate Action / Expansion",
-      "reasoning": "SK hynix shares jumped 7% after news of doubled buybacks and emerging plans for an Ohio factory, signaling strategic expansion.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 57,
-      "grade": "A",
-      "finviz_theme": "Semiconductors - Memory",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "SK hynix stock rose **7%** following reports that its **buybacks doubled** and an **Ohio factory plan emerged**. The news indicates significant corporate action and strategic expansion plans for the memory chip maker.",
-        "impact": "This catalyst suggests strong internal confidence and a commitment to both shareholder returns and future growth in semiconductor manufacturing capacity."
-      },
-      "analysis_details": "• **What Happened**\nSK hynix experienced a **7% jump** in its share price today after news broke that the company's **buybacks doubled**. Concurrently, an **Ohio factory plan emerged**, indicating a strategic expansion of its manufacturing capabilities in the region.\n\n• **Key Consideration**\nThe doubling of buybacks signals robust financial health and a strong commitment to shareholder value, potentially boosting investor confidence. The emerging plan for an Ohio factory points towards future capacity expansion and strategic positioning within the memory semiconductor market, vital for sustained long-term growth and competitive advantage.",
+      "analysis_details": "• **Impact**\nBloom Energy stock **leaped** and **soared over 18%** on Monday, driven by news that **SpaceX** reportedly chose **Bloom Systems** to power its **Starbase AI Campus** / **massive AI data center** in **Texas**. This comes after **Bloomberg** reported **SpaceX plans to use Bloom's fuel cells** for this significant project. Bloom Energy also has existing contracts with **Oracle** and **American Electric Power**.\n\n• **Strategic Value**\nThis reported deal with **SpaceX** for an **AI data center** represents a potentially **significant commercial endorsement** and could open new avenues for Bloom in the high-growth AI infrastructure sector. The partnership with a prominent, innovative company like **SpaceX** validates Bloom's fuel cell technology for critical, large-scale data center applications, enhancing its market credibility and offering a strong narrative for future contracts.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
-        },
-        {
-          "title": "KIDZ AI Joins Compute Express Link Consortium to Support GPU Cloud and AI Infrastructure Development",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/technology/ai/articles/kidz-ai-joins-compute-express-153503400.html"
-        },
-        {
-          "title": "Tech moves higher as Anthropic stock extends gains, Nvidia stock slips: AlphaCheck",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/tech-moves-higher-as-anthropic-extends-gains-nvdia-stock-slips-alphacheck-144523932.html"
-        },
-        {
-          "title": "SK hynix shares jump 7% as buybacks double and Ohio factory plan emerges - Proactive financial news",
+          "title": "BE Stock Leaps As SpaceX Reportedly Chooses Bloom Systems To Power Starbase AI Campus - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPR2JsbmFmT21vaVBiSFhGa29XR3NwTURwMTI4V3Z5VFMxTUExalpEZEgzbllYdTJWdjZIRUpISkNXX2M5UGVqcmIyVWM5UmFndDRaN1FKRTJKMTVYQVlwNDRaYUx6Qi1DbUZESEFHQ2M4dFVDLVBvSVFoa2l2LW5nakNBcXRvTXVta3B3dlV1Vkh2T1p1ZVpoZmtfa2YzVXZfUy1mZWkwNTk4dlJCNHNnajNiTHVEeXI3ZmFvYjJGcllYRnZSV3pydy1QTXhhMzllQm1OajJUSl9pQQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVzcxbWw5RGo4T2JpenZQdy1zeHpsdHFjWkFXN01PRHpVRU1HRXRhWUVsRVZuWDI1QWx5ajBzSVNvV1Z4bHJMX18za0JkejA0a09XLVNXQjB2R1ZTeGFuWXFzdWpXemxETjRiY3RXb1h1QTVqeGtxLVVjM3BCY2VZd2hld2tDTnZ6bmJCME5FSy1fdklTZXhEYndKUHFIUmpMQ2daYw?oc=5"
+        },
+        {
+          "title": "Bloom Energy Retail Bulls Smell More Deals After SpaceX Buzz: We Got Conviction",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-retail-bulls-smell-013400875.html"
+        },
+        {
+          "title": "Bloom Energy soars 18% as SpaceX emerges as potential major customer",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/energy/articles/bloom-energy-soars-18-spacex-213446380.html"
+        },
+        {
+          "title": "Bloom Energy Rockets On Huge SpaceX AI Data Center Order",
+          "source": "Finviz",
+          "url": "https://www.investors.com/news/bloom-energy-stock-rockets-spacex-ai-data-center-order-sp-500?mod=IBD_FV"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "6.87B",
-      "short_float": null,
-      "daily_pct": 6.66,
-      "prev_close": 127.46,
-      "industry": "Semiconductors - Memory",
+      "float_shares": "277.97M",
+      "short_float": "8.03%",
+      "daily_pct": 18.03,
+      "prev_close": 192.42,
+      "industry": "AI Energy",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "SpaceX plans to use Bloom Energy's fuel cells for a $24 Billion AI data center in Texas.",
+        "discrepancy_note": "Source B (Benzinga) mentions a '$24 Billion Texas Data Center' in its headline. Source A (Finviz) and other Google News headlines confirm SpaceX's plan to use Bloom Energy for an AI data center in Texas (e.g., 'Starbase AI Campus', 'Huge SpaceX AI Data Center Order'), but none provide a specific dollar amount for the data center, making the '$24 Billion' claim uncorroborated by the other sources provided."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    },
+    {
+      "ticker": "HUT",
+      "price": 61.95,
+      "gap_pct": 9.94,
+      "pm_volume": 165177,
+      "avg_vol_10d": 6362845,
+      "avg_dollar_vol": 394178248,
+      "mkt_cap": 6764115865,
+      "rvol": 0.84,
+      "adr_pct": 11.51,
+      "category": "New Contract/Partnership",
+      "theme": "AI Data Center Build-Out",
+      "reasoning": "Hut 8 Corp. filed an 8-K for a material contract related to its first in-house AI data center build-out targeting Q2 2027 completion.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 76,
+      "grade": "B",
+      "finviz_theme": "AI Cloud",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Hut 8 Corp. filed an **8-K SEC Form** on **2026-12-01** indicating the **Entry into a Material Contract or Agreement**. This filing is specifically tied to **Hut 8's first in-house AI data center build-out**, which is targeted for **Q2 2027 completion**.",
+        "impact": "This strategic move signals Hut 8's significant expansion into the AI infrastructure sector, potentially diversifying its revenue streams beyond traditional crypto mining and positioning it within the growing AI cloud market."
+      },
+      "analysis_details": "• **Impact**\nHut 8 Corp. officially disclosed an **8-K filing** today, detailing its **Entry into a Material Contract or Agreement**. This agreement is specifically for the company's **first in-house AI data center build-out**, a strategic initiative highlighted in recent news. The project is slated for completion in **Q2 2027**.\n\n• **Strategic Value**\nThis marks a pivotal strategic move for Hut 8, indicating a clear intent to leverage its infrastructure capabilities into the high-growth AI compute market. Diversifying into **AI data centers** positions the company to capitalize on increasing demand for AI infrastructure, potentially reducing reliance on the volatile cryptocurrency mining sector and attracting new institutional interest focused on AI themes.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "HUT: Hut 8 Corp. filed SEC Form 8-K: Entry into a Material... - Quantisnow",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVHJrZUFMNDB4YkhFcTFJX1NHUUhXMEJ5VGdSWHdTZVZQR1h4QlEtNExGX1ctR1hBWHFPdXB1cEdyMjV4SWd2aWdLUnpOcnFFckplREtyWnc4cUlTcnZlZ1hZel81ZThnbEFBX05Ja3ozTFd3aEFlNnpQVkZuYmwyVUJSUzZPOWt6azlFZTdn?oc=5"
+        },
+        {
+          "title": "Hut 8's first in-house AI data center build-out targets Q2 2027 completion - Stock Titan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVkF1WUc5enkwZTJXRnJaUnVuVFJZaUxScVJaNWRYM1ZiZGNnVVBvTUdoRXYwQkxGVGdCUXBfNXF6eVNVX3oyaUVaWURwNWhIWGJ3U0pST2o0UUhXTGdpOHQ1bzN5WUk0NWlGM3FqcVk4Q3hfejQwUzJoT3FNbVY0UkJ3emU3WEFtajdCcHJSNE5aNEdteHdwT0hYdWlfUGo0Sm1ReEozTk9NdHVyLVdQV2l6eG84RmRmRDdUcw?oc=5"
+        },
+        {
+          "title": "Pizza Hut Cofounder Dan Carney Dies, Nearly Seven Decades After First Launching the Business - Food Manufacturing",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxObkJ1dnJEQ1V5UEQ0NURLbFJ5cW41dGU0QjBSTnU0czA2bTRGa0c3QkJGUDI0dDlwN1h3Q255Y21GT2g3ckx5M0h0VXFuSy0tMlJ1cG11WjdQSHoySnJEOGIzZlRybVVVWC1ZQkFOeFNIRW5RSU1XTUtuYmlJRmctemlHcnNETjhrSUdIRW9DZUk3ZV9wNVQyMTBNSTduS0RJQ1ZhSDJHaW1NT3drc1RCOFpLa2FUbThpOFhDLTFEVC1na0dTbERjR3ZpMkJ3M3c1SDlvWDBzRnpKaWloSzU3bzU2Zm9UZ08xbW1B?oc=5"
+        },
+        {
+          "title": "Summary Notice of Pendency and Proposed Settlement of Stockholder Derivative Matters",
+          "source": "Finviz",
+          "url": "/news/428128/summary-notice-of-pendency-and-proposed-settlement-of-stockholder-derivative-matters"
+        },
+        {
+          "title": "Trump's Nvidia Connections Run Deeper Than Stock Holdings. Report Shows Financial Links His Family With The AI Giant.",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/technology/ai/articles/trumps-nvidia-connections-run-deeper-185548790.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-01",
+        "form": "8-K",
+        "items": [
+          "1.01",
+          "8.01",
+          "9.01"
+        ],
+        "category": "New Contract/Partnership",
+        "label": "Material Contract or Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm"
+      },
+      "float_shares": "109.47M",
+      "short_float": "18.95%",
+      "daily_pct": 7.42,
+      "prev_close": 56.35,
+      "industry": "AI Cloud",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 75,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Hut 8's first in-house AI data center build-out targets Q2 2027 completion.",
+        "discrepancy_note": "Source B [4] directly states 'Hut 8's first in-house AI data center build-out targets Q2 2027 completion.' Source A contains no information regarding an AI data center build-out or a Q2 2027 completion date for Hut 8. Source B [5] confirms an 8-K filing but does not include the specific completion date for the AI data center."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T2",
+      "tier_label": "Strong Catalyst"
+    },
+    {
+      "ticker": "ASST",
+      "price": 16.31,
+      "gap_pct": 9.68,
+      "pm_volume": 193182,
+      "avg_vol_10d": 7960325,
+      "avg_dollar_vol": 129832901,
+      "mkt_cap": 1893687336,
+      "rvol": 0.85,
+      "adr_pct": 10.05,
+      "category": "Others",
+      "theme": "Corporate Action & Treasury Management",
+      "reasoning": "Strive (ASST) added 48 Bitcoin to its treasury, increasing total holdings, and simultaneously announced a board restructuring.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Strive (ASST) disclosed via an 8-K filing on November 30, 2026, the purchase of **48 Bitcoin** between November 21 and November 29 at an average price of approximately **$62,257 per coin**, totaling roughly **$2.99 million**. This acquisition brought the company's total Bitcoin treasury to **43,452 BTC**. The filing also noted changes to the company's board, with the Marketing Chief giving up his seat, thus shrinking the board.",
+        "impact": "The continued strategic accumulation of Bitcoin reinforces ASST's treasury strategy, while the board change could signal operational streamlining or a shift in executive focus, providing a potential catalyst for re-evaluation by momentum investors."
+      },
+      "analysis_details": "• **What Happened**\nStrive (ASST), a bitcoin treasury company, announced the acquisition of **48 Bitcoin** over eight days, from **November 21 to November 29**, at an average cost of **$62,257 per coin**, totaling nearly **$2.99 million**. This purchase boosts ASST's total Bitcoin holdings to **43,452 BTC**. Concurrently, the company also reported that its Marketing Chief has relinquished his board seat, leading to a smaller board.\n\n• **Key Consideration**\nThe ongoing accumulation of Bitcoin signals Strive's firm commitment to its core strategy as digital asset sentiment reportedly improves. The board adjustment, while not detailed in its implications, could be interpreted by the market as a move to optimize corporate governance or reflect strategic shifts, potentially impacting investor confidence and future operational efficiency.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Is Strive (NASDAQ:ASST) Back in Focus As Digital Asset Sentiment Improves? - Kalkine Media",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeGxKZGw2U3ZuN3ZncnFqNHRPYVpRVUh3bUNoNnFpTGpVd01nNHA5UXpUQkEzZTVBUy0yY192Vms3V0o4YXhYd3lfMmlBVG5UeHpYQzVQSmtXaEp3S2lVdXVYY2VFblBiLTdaUmhONWpiR3hyZFJIbTlybmhRaVV2N0gtNGl0ci0tZEdLZnh5cDV4NjJ5YVpDcEtKUVE0czNZSWY3WWdDamRELTBxVlZqWVUyc3hTUQ?oc=5"
+        },
+        {
+          "title": "Strive (ASST) Adds 48 Bitcoin For $3 Million As Holdings Reach 43,452 BTC - Bitcoin Magazine",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBfOUhXUmt2QndXUFh1TzVKLUhjS2Q0SzlpVlZRcW9DMVBaX0UzNUhSVXhkWWRqT2xkTUdSdEJ6RFNuSkNiTFRmakxYMEk3NkRqY0dWNldsekFKQTFscUJvRFpDRXNwWEhvNmx6bU1MaGdYbjkwVnI5Z2RCaEF4YzA?oc=5"
+        },
+        {
+          "title": "Strive Adds 48 Bitcoin, Shrinks Its Board as Marketing Chief Gives Up His Seat",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/strive-adds-48-bitcoin-shrinks-150035654.html"
+        },
+        {
+          "title": "MSTR Stock Drops Ahead Of MSCI Exit, While Michael Saylors Strategy Adds Bitcoin Amid $14B Paper Loss",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/mstr-stock-drops-ahead-msci-142442125.html"
+        },
+        {
+          "title": "5 Critical Insights About the Crypto Market Before Christmas 2026",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/5-critical-insights-crypto-market-113651848.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "5.02",
+          "8.01"
+        ],
+        "category": "Others",
+        "label": "Other Material Event",
+        "url": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026076123/asst-20261130.htm"
+      },
+      "float_shares": "115.66M",
+      "short_float": "8.79%",
+      "daily_pct": -4.62,
+      "prev_close": 14.87,
+      "industry": "Fintech - Blockchain/Crypto",
       "technical_status": "Pass",
       "verification": {
         "status": "Verified",
@@ -873,7 +474,109 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "SK hynix shares jumped 7%",
+        "primary_claim": "Strive (ASST) added 48 Bitcoin to its treasury and announced a board restructuring.",
+        "discrepancy_note": null
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "MSTR",
+      "price": 86.97,
+      "gap_pct": 9.33,
+      "pm_volume": 604165,
+      "avg_vol_10d": 27952271,
+      "avg_dollar_vol": 2431009009,
+      "mkt_cap": 33598290266,
+      "rvol": 1.32,
+      "adr_pct": 7.22,
+      "category": "Others",
+      "theme": "MSCI Index Removal & Bitcoin Purchase",
+      "reasoning": "MSTR filed an 8-K disclosing an 'Other Material Event' alongside its MSCI USA Index removal and a significant Bitcoin purchase.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 57,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "MSTR filed an **8-K** on **2026-11-30** under Items **7.01** and **8.01** for an 'Other Material Event', coinciding with its removal from the **MSCI USA Index** and the purchase of **$71.5 million** of Bitcoin. The **MSCI removal** is estimated to trigger **$2.8 billion** in selling.",
+        "impact": "The index removal suggests institutional selling pressure, offset by the company's continued strategic Bitcoin accumulation and potentially a low float squeeze, introducing volatility."
+      },
+      "analysis_details": "• **What Happened**\nMSTR filed an **8-K** on **2026-11-30**, indicating an 'Other Material Event' which aligns with headlines detailing the company's removal from the **MSCI USA Index**. This index exit is projected to trigger an estimated **$2.8 billion** in selling. Concurrently, Michael Saylor's strategy saw MSTR add **$71.5 million** of Bitcoin as the price slipped, despite holdings experiencing a **$14 billion paper loss** below the **$64.3 billion** total acquisition cost.\n\n• **Key Consideration**\nThe dual news of index removal and Bitcoin acquisition creates mixed signals; the **MSCI exit** traditionally implies forced institutional selling, while the ongoing Bitcoin strategy reinforces the company's core narrative. The stock jumped **6% after hours** despite the negative index news, suggesting a complex interplay of short-covering, new buyers, and the perceived intrinsic value of its Bitcoin holdings, potentially leading to increased price volatility.",
+      "peer_tickers": [],
+      "leverage_etfs": [
+        {
+          "ticker": "MSTU",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "SMST",
+          "mult": "1x"
+        }
+      ],
+      "headlines": [
+        {
+          "title": "MSTR Stock Jumps 6% After Hours Despite MSCI Index Exit: What Comes Next for Strategy? - Coinpedia",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdFo1cXdQS2xpTkplOGZrWnhRQTl6aWR0SDloUzZrbkVkaTJLMVRzTi1jbE90T0RwRV9YNkxNN3B1MmFQTTNBTk1jOFlfWlVyQ0pBdk1EOTdDWVNIZ2RsSkw3eXR4NFNJRUdzRVJJbU82YUpSb0RGTXE4eTVNYnJWX3hKYk1vRHVrU19taDFKLUIwNmVoendzNzU0bzZaRlYwZUtWaFRnM3YwNEluaVlkZXVMYV84NldoeDBJcEJRVmZPUdIBxwFBVV95cUxORWRZUS1md1pYQU4td1BlUmpSVEpMSUVqaWx0emNjcms2WTZZRGNRSUR2MHc5SHV4clV5bkt1c3VKXzhfR1VFSWNNcF9vdEJOX1BDX3R0STJVSDlodjVqcnlCQ09yS3ExcWhQTmJYa1RKak51TUluNFk3VXVzbV94cUFOZFlkdlJDR29oYjdHM1RyY0RvTE9ndGM4bjVSenJMczFGUEhScjN5XzRISllvei03ZDZubHFwcXo5TWdQU05RcjlGMWpv?oc=5"
+        },
+        {
+          "title": "Strategy Dropped 39% in November. Can MSTR Stock Get Back to $200 in 2027? - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcUFrYkNwblpKNm5NU0gwclBEWEZFMnNrUnNKWGJRUGVPTFRtVWZfQlNObVhadzVSeVF1UmRfMDJuMkU1bTVZQVdURW1JcFYtV21vQzFiVU9OZ3prbm5XamJZaFA3SkxiWkhTdDVWeTZ1Ukx1MEk5V3JIMzRISGFCakhJbU0yQ1Q4UjZ1TzZNZHF2VlJhMTVTdjd1YzJuaUtQZUVhTkxPWld6a2dpZTJfZEhzX04?oc=5"
+        },
+        {
+          "title": "MSTR Stock Drops Ahead Of MSCI Exit, While Michael Saylors Strategy Adds Bitcoin Amid $14B Paper Loss",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/mstr-stock-drops-ahead-msci-142442125.html"
+        },
+        {
+          "title": "What happens to MSTR now MSCI has dropped Strategy? Shares fell 2.5% as index funds sold - Nacionale",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNajlRaE5kdlJaT2pqSkE0OEJJM01mZllROGUtSVFaMV9GMVh6UE1QYnZfTm9XQXY5ZDZRcUttRlE1bGNBSDJQRWh1anlhNEZrRmJRWjBBTWIwSTFPdkdUVTJhdGFVYkhQN0JJWkRjeWdRMWN6Nm9pTFduMjJZbVMzRkk4U0h6bWRBZHFWS29LbmJtekpOd2tGVkZaSllSYUhYWTl3MWdNLW9SSzFEeTFhbFd6V1VJNFp0RVE?oc=5"
+        },
+        {
+          "title": "Strategy Buys $71.5 Million Of Bitcoin As Price Slips",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-buys-71-5-million-144800097.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "8.01"
+        ],
+        "category": "Others",
+        "label": "Other Material Event",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+      },
+      "float_shares": "401.61M",
+      "short_float": "6.80%",
+      "daily_pct": -2.54,
+      "prev_close": 79.55,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 100,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "MSTR filed an 8-K disclosing an 'Other Material Event'",
         "discrepancy_note": null
       },
       "gates_passed": 5,
@@ -889,18 +592,18 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "ASX",
-      "price": 33.15,
-      "gap_pct": 5.78,
-      "pm_volume": 190848,
-      "avg_vol_10d": 13740294,
-      "avg_dollar_vol": 455490746,
-      "mkt_cap": 68705662539,
-      "rvol": 0.77,
-      "adr_pct": 6.53,
+      "ticker": "SBET",
+      "price": 5.03,
+      "gap_pct": 8.64,
+      "pm_volume": 83915,
+      "avg_vol_10d": 9267713,
+      "avg_dollar_vol": 46616596,
+      "mkt_cap": 1006312962,
+      "rvol": 0.93,
+      "adr_pct": 7.06,
       "category": "Others",
       "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found for ASX; its movement is likely due to broader market sentiment or technical flows.",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
       "conviction": 56,
       "grade": "C",
@@ -908,50 +611,245 @@
       "analysis_source": "gemini",
       "analysis_detail": {
         "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no company-specific news suggests market-wide or technical drivers. High risk of volatility."
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
       },
-      "analysis_details": "• **What Happened**\nThe provided news primarily focuses on the **ASX 200 index** performance, noting its rise as **property and energy stocks rally**. Specifically, the **ASX Midday Sector Update** highlighted that **Real Estate Stocks Rise** while Tech slides, indicating a broader market or sector-specific rotation rather than company-specific news for ASX (Australian Securities Exchange).\n\n• **Key Consideration**\nGiven the absence of any direct fundamental catalyst for the company ASX within the last 24 hours, its stock movement is likely attributable to either general market momentum, technical factors, or institutional flow. The observed sector trends like **Real Estate Stocks Rise** might indirectly influence market sentiment, but there is no specific event tied to ASX's operations or financials. This situation carries higher risk due to a lack of clear fundamental drivers.",
+      "analysis_details": "• **What Happened**\nThe provided headline mentions an **SBET Dec 2026 13.000 call** option appearing on Yahoo Finance stock charts, indicating market activity around this specific derivative contract. There is no accompanying corporate news or fundamental development reported for SBET in the last **24 hours**. The stock's relative volume (**RVOL: 0.9x**) suggests trading volume is slightly below its **20-day average** of **$47 million**, indicating a lack of widespread interest or significant institutional flow from this specific options mention.\n\n• **Key Consideration**\nWith no specific fundamental catalyst, any significant price movement in SBET would likely be technically driven or a result of retail speculation. The presence of an options contract headline without underlying news points to potential options activity influencing short-term price action, which can be volatile and unsustainable. This scenario often carries a high risk of being a short-term 'Gap and Trap' for momentum traders without clear fundamental drivers.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Evening Wrap: ASX 200 rises as property and energy stocks rally – Woodside Energy soars 4% - Market Index",
+          "title": "SBET Dec 2026 13.000 call (SBET261204C00013000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaDRGS2t1QjBrUjRUVGdyajZrMzBCNkp3SzNPTFFlUDNFUTc4RHJkTnNNeC1xOHhGSjBTTy15ZGktQ0hMQ0lGYm42ZldhLUFETGtCOXVTcTBfS0FUNlRNRWRGM29MeUhMYkhJb1dUUnVUVk5rWXVRV2ZjNVlpTktSeVZDTGxPQ0lfTWlUcUVPbG1XT2FZVmZfM21wOS14M0F5LS1CclRnS3FxTnc?oc=5"
-        },
-        {
-          "title": "ASX Midday Sector Update: Real Estate Stocks Rise, Tech Slides - www.marketscreener.com",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNanAxa2owUVRNTHd4Unl4N3hUaXF1VE9Ndy1pemo4d3NhVnktcDNfRF9pcGEyTkNzRUNLamlxSXNaNUJjSUFTV054aS0tMXItaE1TanR0T21BTU9SYk1HejVwWUdhMmtrMEhBWVZlak5pblNmOV9rbmc3Zlo1U1dBVXFIODBWbmc4ekViNnAzWl9YNmI1LWlCUzUyN2IxTWRPRjBqUlRJTUVhengyX3AzQVBySQ?oc=5"
-        },
-        {
-          "title": "Is Reece (ASX:REH) Getting Too Pricey For Its Cash Flow? - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVG53QVBPYnZFRlAySlAtcjY2NkZNclVSVFlUQXlGWTdwU2ppWnl4SXBDU09wQndNWF95Z0p5RzdGLXJBRE5iNURSWXlGUWFWUUJISGY2a0F3THBYMnBfZWs5ZXNfVFpCUjU4ZzhCQVBUSk5YX0xNRlo3bHc1NDdtRGZZSWhoS1Vwdl9rVUVDenNkd0NR?oc=5"
-        },
-        {
-          "title": "HUB24 (ASX:HUB) Shares Look 47% Overvalued On Current Estimates - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUFpcDhXb2VhRDVGRlFMb3oya3gxN1lEMTJaSl84RUNJZUxncE5mdUJuYllXWS1uNk9VTlJlWUpWeUpZeVVDRkxDZzFkOXczaFkxclc3Ny1JMjB2TmlJQ3NPSnE3Q3Q1d3lkTHlBVUZfdlM0Zk5iNmNiYkFvRUVmQ1B2SFlkeGEwbWstbVFwYlpUOWpp?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kc2xnSUpweHljcXQtanpGd2hMME1Ec0JqOHZmbzR6ZV9jbHpfWEJIM2VXZnh5LTQtaW94VU1meHFGWmZxbV9hcE50TlVkc19zTnRsVkRrQnU1R3RxLWFRTzlaejlWeUJNMnlvQktR?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "2.21B",
-      "short_float": "0.64%",
-      "daily_pct": 6.16,
-      "prev_close": 33.27,
+      "float_shares": "202.90M",
+      "short_float": "18.73%",
+      "daily_pct": -2.11,
+      "prev_close": 4.63,
       "industry": "Others",
-      "technical_status": "Pass",
+      "technical_status": "Fail (Avg $Vol $47M < $100M)",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 60,
+        "status": "Verified",
+        "confidence_score": 90,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found for ASX; its movement is likely due to broader market sentiment or technical flows.",
-        "discrepancy_note": "The primary catalyst claim asserts the *absence* of a specific fundamental catalyst and attributes movement to broader sentiment. While Google News mentions the ASX 200 rising (up 0.78% in [2], [4]) and highlights sector movements (Real Estate, Energy up, Tech slides in [3], [4]), which aligns with 'broader market sentiment or technical flows,' none of the articles explicitly confirm the *absence* of a specific overarching fundamental catalyst. Finviz has no information. Therefore, the core claim about the *lack* of an immediate fundamental catalyst for the *entire ASX* remains unconfirmed as the sources don't directly address the *absence* or *presence* of such a catalyst. The individual stock news ([1], [5]) are specific to those companies and don't speak to the overall market driver."
+        "primary_claim": "No immediate fundamental catalyst found for SBET.",
+        "discrepancy_note": null
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "PURR",
+      "price": 8.4,
+      "gap_pct": 8.53,
+      "pm_volume": 145035,
+      "avg_vol_10d": 13513363,
+      "avg_dollar_vol": 113512249,
+      "mkt_cap": 2144047492,
+      "rvol": 0.43,
+      "adr_pct": 8.05,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "251.76M",
+      "short_float": "9.61%",
+      "daily_pct": -0.77,
+      "prev_close": 7.74,
+      "industry": "—",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found",
+        "discrepancy_note": "Source B [2] reports 'Hyperliquid Strategies Inc $PURR Shares Purchased by Goldman Sachs Group Inc.', which is a clear fundamental catalyst (institutional investment), directly contradicting the claim that no immediate fundamental catalyst was found."
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "FCEL",
+      "price": 9.05,
+      "gap_pct": 8.25,
+      "pm_volume": 84110,
+      "avg_vol_10d": 5085770,
+      "avg_dollar_vol": 46026218,
+      "mkt_cap": 668417027,
+      "rvol": 0.89,
+      "adr_pct": 9.88,
+      "category": "Others",
+      "theme": "Sector Sympathy",
+      "reasoning": "FuelCell Energy is likely moving in sympathy with competitor Bloom Energy following its reported deal with SpaceX for AI campus power.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "C",
+      "finviz_theme": "Clean Energy - Hydrogen",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Competitor **Bloom Energy (BE)** reportedly secured a deal with **SpaceX** to power its **Starbase AI Campus**, causing **BE stock to leap**.",
+        "impact": "Secondary. There is no company-specific news for FCEL, suggesting its movement is correlated to broader positive sentiment for the clean energy sector from this competitor's win."
+      },
+      "analysis_details": "• **What Happened**\nNews reports indicate that **Bloom Energy (BE) stock leapt** after **SpaceX** reportedly chose **Bloom Systems** to power its **Starbase AI Campus**. This development for a direct competitor in the clean energy sector suggests a potential tailwind or increased investor interest in fuel cell technology, despite no direct contract or partnership for **FuelCell Energy (FCEL)**.\n\n• **Key Consideration**\n**FuelCell Energy (FCEL)** had a challenging November, with headlines noting the stock **tumbled 27%** during the month. While the recent news of a competitor's win might offer a temporary sector lift, **FCEL** is also scheduled to release its **Fourth Quarter and Fiscal Year 2026 Results Conference Call on December 17, 2026**, which will be the next major company-specific fundamental catalyst.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "FuelCell Energy Tumbled 27% in November. Can FCEL Stock Get Back to $20 in 2027? - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSks0Wkg5U3RyRF90SWFJNVhsYUZGWkZWSTBxYWRra09yU2xSOTl1TnBLOV9pdjczTW1IQ1BXYTEyTWdYcFJWWVFKQzYzcVRJZHp6RWlMYzJlbUZiSXpscHhVY2RqU0pYaGRVc2t3SkVDcmRnS0FpSjc4SE9HWTlRa2JRYmMyV0xfVXlLWkdWM281U05pOGVGSGJoTU5fbl9jaEFVZ254NTJCVlFyM21semEwdk5VUGVuMk9jMA?oc=5"
+        },
+        {
+          "title": "Can FuelCell Energy (NASDAQ:FCEL) Turn AI Demand Into Growth? - Kalkine Media",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUUU5WmdyMGxYMFZGS3pqM3ppMFFLcFplMjByYWN1d3dyZVdsWkgwaXFfLUhIV2ZPTGFjTm5vMHcyYzNKd0NVSHZvQmlRNmMwSnZOSEMxN3ltRVRpUnhzVF9MVjVsS21STUZsRndzdnNnOVdWQ3hqOWFaZjBFQW5PaVlCaGZWcnZobHpreHdKU01oS01fNWRLd3h2M0lQWjA?oc=5"
+        },
+        {
+          "title": "FuelCell Energy stock drops 27% in November ami... - Pluang",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOelRXaHk4eHhIZHpuOE1fVWVmOUQ0NHJLUEo5Yl9GVl9EVlBoWG9OQXpBaWNiUXlGVlg3MUtVQUpxRG9UcU5Wa0lDM3QwSUxCWjUza2ZkTDU1aHRuVjZNVUN0eXFUZ0ZreHpSU3NBU3RldXIxbWhOVVBmX1BRWkVjZnlqUU1hY3Bha1FrTmliNnU4M09U?oc=5"
+        },
+        {
+          "title": "BE Stock Leaps As SpaceX Reportedly Chooses Bloom Systems To Power Starbase AI Campus",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-leaps-spacex-reportedly-chooses-221741161.html"
+        },
+        {
+          "title": "FuelCell Energy to Release Fourth Quarter and Fiscal Year 2026 Results Conference Call on December 17, 2026",
+          "source": "Finviz",
+          "url": "/news/427790/fuelcell-energy-to-release-fourth-quarter-and-fiscal-year-2026-results-conference-call-on-december-17-2026"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "73.75M",
+      "short_float": "27.76%",
+      "daily_pct": 4.5,
+      "prev_close": 8.36,
+      "industry": "Clean Energy - Hydrogen",
+      "technical_status": "Fail (Avg $Vol $46M < $100M)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 85,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Bloom Energy has a reported deal with SpaceX for AI campus power.",
+        "discrepancy_note": "Finviz Source A[1] confirms that SpaceX reportedly chose Bloom Systems for its AI campus. However, Google News Source B makes no mention of Bloom Energy, SpaceX, or any deal between them, focusing solely on FuelCell Energy's past performance and future outlook."
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "GLXY",
+      "price": 12.87,
+      "gap_pct": 8.24,
+      "pm_volume": 102633,
+      "avg_vol_10d": 9736356,
+      "avg_dollar_vol": 125306902,
+      "mkt_cap": 4586412186,
+      "rvol": 0.94,
+      "adr_pct": 10.81,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No clear fundamental catalyst found for GLXY; the move suggests potential technical breakout or significant institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "C",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "No specific fundamental catalyst for GLXY was identified in the past **24 hours**. The headlines only referred to **interactive stock charts** for GLXY options contracts (a **Dec 2026 23.500 put** and an **Apr 2027 35.000 call**) and for Galaxy Digital Inc (0P0.HA).",
+        "impact": "The absence of company-specific news, coupled with a significant price movement (if any, implied by the need for analysis), suggests the potential for a low-float squeeze or institutional positioning, carrying a high risk of being a 'Gap and Trap' scenario."
+      },
+      "analysis_details": "• **What Happened**\nNo immediate fundamental catalyst was found within the last **24 hours** for GLXY. The news headlines consist solely of links to **interactive stock charts** for GLXY options, including a **Dec 2026 23.500 put** and an **Apr 2027 35.000 call**, and the general stock chart for **Galaxy Digital Inc (0P0.HA)**.\n\n• **Key Consideration**\nGiven the lack of specific news, any significant price action is likely driven by **technical factors** or **institutional flow**. The implied move without a discernible fundamental trigger suggests a **speculative setup**, potentially indicating a **low float squeeze** or algorithmic activity. This scenario presents a high risk for investors, with the possibility of a **'Gap and Trap'** where initial gains are quickly reversed.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "GLXY261204P00023500 Interactive Stock Chart | GLXY Dec 2026 23.500 put Stock - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAxQlBuMF9WWnlVTHJaRDR3eEozRjZRWE9QM20taklrdzBNdS1jZTdFMTZfWEM2QXlaa2tDdmR5MEVrX1BSN0h0R3lkN29kdnJxa1hrajlUY0NkWVZFZDQ0d1hR?oc=5"
+        },
+        {
+          "title": "GLXY Apr 2027 35.000 call (GLXY270416C00035000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5oV2xjSlZ1TU9hSkJROGVMUF9jSWVWbFFfRFlwdlpzUVBUeWtHQ1I3Ymw0aTBtcHk3dThKeFJGVE1xdFBuZmUzYUNZdVBSNVVHbEJsTUlteUdfS0dMRHBMOHlrV25ELWFvR3NnSFNR?oc=5"
+        },
+        {
+          "title": "Galaxy Digital Inc (0P0.HA) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Oa2pWTGdLemVGUTVOZDhwcHc5TWhPOFhoUlQ2R3FMTndhcExsS1VEUjNnMHlMZXlPYUMzMVkwMVA3TVBrT0dXbE5YSm1kcjJkcXppTDRIUlltNW9n?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "186.01M",
+      "short_float": "19.79%",
+      "daily_pct": 1.71,
+      "prev_close": 11.89,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No clear fundamental catalyst found for GLXY",
+        "discrepancy_note": ""
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -966,65 +864,60 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "CHA",
-      "price": 11.29,
-      "gap_pct": 5.32,
-      "pm_volume": 128710,
-      "avg_vol_10d": 1160684,
-      "avg_dollar_vol": 13104122,
-      "mkt_cap": 2044982906,
-      "rvol": 2.78,
-      "adr_pct": 5.47,
-      "category": "Earnings",
-      "theme": "Revenue Beat, EPS Miss",
-      "reasoning": "Chagee reported Q3 2026 revenue up 25% and positive same-store GMV, but missed EPS, leading Jefferies to lower its price target.",
-      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 82,
+      "ticker": "BTDR",
+      "price": 3.83,
+      "gap_pct": 7.89,
+      "pm_volume": 161922,
+      "avg_vol_10d": 21976478,
+      "avg_dollar_vol": 84169911,
+      "mkt_cap": 980491574,
+      "rvol": 0.78,
+      "adr_pct": 14.97,
+      "category": "Thematic Narratives",
+      "theme": "AI Cloud Backlog & Bitcoin Sentiment",
+      "reasoning": "Bitdeer shares surged following a headline highlighting a $2.9 billion AI cloud backlog and converging AI and Bitcoin sentiment.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 56,
       "grade": "C",
-      "finviz_theme": "Consumer - E-Commerce",
+      "finviz_theme": "AI Cloud",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Chagee Holdings announced **unaudited Third Quarter 2026 financial results**, reporting **revenue up 25%** year-over-year. The company noted that **same-store GMV finally turned positive**, signaling a potential operational improvement. However, **EPS missed expectations**, and **profit conversion lagged** the revenue rebound.",
-        "impact": "The mixed earnings report, characterized by revenue growth and positive same-store GMV contrasted with an EPS miss and lagging profit conversion, suggests underlying operational challenges despite top-line strength. The **Jefferies price target reduction to $14.70 from $14.90** underscores a cautious outlook."
+        "catalyst": "Headlines cited Bitdeer's **$2.9 billion AI Cloud backlog** and **record quarterly revenue** as drivers for the stock trading **16% higher**. The surge was also attributed to the convergence of **AI and Bitcoin sentiment**, leading to shares surging **15%**.",
+        "impact": "The positive thematic narrative around AI and Bitcoin mining, combined with a substantial backlog, suggests sustained investor interest, but the absence of a new, specific company announcement limits the immediate catalyst strength."
       },
-      "analysis_details": "• **The Beats (Surprise Factor)**\nChagee announced **Third Quarter 2026 unaudited financial results**, revealing **revenue was up 25%**. Notably, **Same-Store GMV finally turned positive**, marking a significant operational inflection point for the company. Despite these top-line achievements, **Chagee Holdings Q3 2026 EPS Missed** analyst expectations.\n\n• **The Growth (Momentum)**\nWhile revenue showed strong growth, headlines indicated that **profit conversion lagged the revenue rebound**. This suggests that while the company is generating increased sales, it is struggling to translate that into bottom-line profitability. Following the results, Jefferies **lowered Chagee stock price target to $14.70 from $14.90** on the 3Q26 results.",
+      "analysis_details": "• **The Narrative**\nBitdeer (BTDR) shares experienced significant upward momentum, surging **16%** according to one report, and **15%** per another, driven by a compelling narrative. Key factors highlighted include a substantial **$2.9 billion AI Cloud backlog** and the mention of **record quarterly revenue**.\n\n• **Explosiveness**\nThe convergence of positive **AI and Bitcoin sentiment** appears to be a powerful thematic driver for BTDR's stock performance. The large AI cloud backlog provides a tangible measure of future business, potentially fueling continued investor excitement around the company's dual exposure to high-growth sectors.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Jefferies lowers Chagee stock price target to $14.70 from $14.90 on 3Q26 results - Investing.com",
+          "title": "BTDR Dec 2026 5.000 call (BTDR261211C00005000) Stock Historical Prices & Data - Yahoo Finance - Yahoo! Finance Canada",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRDlleVZvSWlNcXN2aDY1Q3RnbDByNUNma2gySWQ5akRCMm9DUTZYNWR4S1E2NFJPdzNzejMzbWh1cVZpTUU0b1hqVDYxcU1RUHk3Z3ZYRnhDV2Z5bG9saE13RU92bDByLTdWN3l4UnJPZUJGeFZ0eGMtN2g2U3EyTHNtckNGMnRja3VnejI5Uk04Z0VOOUE1TlBuZ2JrN0diTjhPdUtaZVlZSWUtMTh3bUVVNUVpNHZqU0tFdkEtSEVLWUFhVWkyRlBvYjNwTzI4ZXc?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kQWNWazgtVWJEcmQ1aERudFU4VFpuOHFYZkFQODdyZmcwbDRJcjRZLVpLV2g1RTJhUHFFbmNVVGhGRnFoX0hyeGR3VUcxaWtBZVpYTlE5MjhmQVJ0Rnd6eEZBcnQ1N1hGd19uY2RvcnE?oc=5"
         },
         {
-          "title": "Chagee Holdings Q3 2026 Deep Dive: EPS Misses, Revenue Up 25% - AlphaStreet",
+          "title": "Penny Stock Bitdeer (NASDAQ:BTDR) Trades 16% Higher With a $2.9 Billion AI Cloud Backlog and Record Quarterly Revenue - kalkine.com",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRkJqbF9CeG90VF9SdjVvODNXaXUzbl9VaDJ3UjRLMy1mMHJUdnZmMm8xOFdCZGFDMUZodEF5elpFaUVpb3A0WVpOZl9ycWVBYW5LaTI0Smc3YkJyMUZPSVAwVEdmbmVkNHRlbkFIOXRrdWZDQzU5dmtyYUhEVUdiX0xCZTZZOTltdVlRcTZ0bVpFWnFrcDAw0gGXAUFVX3lxTE9GQmpsX0J4b3RUX1J2NW84M1dpdTNuX1VoMndSNEszLWYwclR2dmYybzE4V0JkYUMxRmh0QXl6WkVpRWlvcDRZWk5mX3JxZUFhbktpMjRKZzdiQnIxRk9JUDBUR2ZuZWQ0dGVuQUg5dGt1ZkNDNTl2a3JhSERVR2JfTEJlNlk5OW11WVFxNnRtWkVacWtwMDA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQlF6QTlFbEJXRjZ6WlR3ZVhESnRRVU1WZHFVYnpfZ1NkQUlPTTZqNmwtUWp1UmVEMVlYVzQ2TkQ1bHk5Y280Rzd6a3BjQmVQOFdYTDBoU05tQks5TXNVQXI3Z3dMVnFrM3RTaWZEbHA2N3pKeTNfbHlGbks5ekQ5R1NHdmtuRktUTFFmWlJnZDJZcTQzMDRTRHhXXzhwV1hzVjNWeHdWel9DQUU4dGZ6RG5MT2tFaGVBMVR6UEwxVGpOSGZuQWRKM3hxMHg1a3lzSDJ6MndBQmhJSkFNTzJrcA?oc=5"
         },
         {
-          "title": "Chagee Q3 Earnings Call Highlights - Yahoo Finance",
+          "title": "BTDR Dec 2026 10.000 call (BTDR261204C00010000) Stock Historical Prices & Data - Yahoo Finance - Yahoo! Finance Canada",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0JIOFRMTEpRejZjejBXblpfOVBHbG00MGVjZkxiSWcyR1BlTExBUmlxcjVLVTl3NW5lZVJNVjljellScEV5b1NQMTEzYlB4X0U5Nk9MeWRJV0hnNFVGYnlyYkktd3FJeXFac0c3aUY4anI3QktmNG1zQVFUbWVQMzlkN1JBNGpfXzRuME1kTDl2bnRISUZXSTEzd0wzbnFy?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBVSE9iT2pZcExXNEhMOUotc2t6RDB2UVdiVU54ZkYtekJCdXhtZWNPdEdpM2tjb1pjRUFvRFNBX2FIcG5jMS1GSFFucGNpU19wa2NiYkNoX0ZrOFNWODVoeHd5aWxMR19UY2MzdE9YTUo?oc=5"
         },
         {
-          "title": "Chagee Beats As Same-Store GMV Finally Turns Positive, But Profit Conversion Lags The Revenue Rebound",
-          "source": "Finviz",
-          "url": "/news/427987/chagee-beats-as-same-store-gmv-finally-turns-positive-but-profit-conversion-lags-the-revenue-rebound"
-        },
-        {
-          "title": "Chagee Announces Third Quarter 2026 Unaudited Financial Results",
-          "source": "Finviz",
-          "url": "/news/427708/chagee-announces-third-quarter-2026-unaudited-financial-results"
+          "title": "Bitdeer Shares Surge 15% as AI and Bitcoin Sentiment Converge - BigGo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oWGFHNHVHeWRYU0ZkTkxQNkJiazc4ZTVlajRDb0hhcUkzSnlqWXVzUmszaUdELVU3THZlb2hCTjJYM0pPVGl1NTdKS0VKcFc3MGN1R09tR0lESVE2Y2NIMnNOcFI0QUFYNXAxdXR2cXgySE9TN3c?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "120.96M",
-      "short_float": "5.74%",
-      "daily_pct": 2.15,
-      "prev_close": 10.95,
-      "industry": "Consumer - E-Commerce",
-      "technical_status": "Fail (Avg $Vol $13M < $100M)",
+      "float_shares": "158.75M",
+      "short_float": "30.02%",
+      "daily_pct": 14.52,
+      "prev_close": 3.55,
+      "industry": "AI Cloud",
+      "technical_status": "Fail (Avg $Vol $84M < $100M)",
       "verification": {
         "status": "Discrepancy",
         "confidence_score": 90,
@@ -1032,15 +925,988 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Q3 2026 revenue up 25%",
-        "discrepancy_note": "Source B (Google News via AlphaStreet) confirms 'Revenue Up 25%' for Q3 2026. Source A (Finviz) mentions a 'Revenue Rebound' but does not specify the '25%' increase in the provided snippets."
+        "primary_claim": "$2.9 billion AI cloud backlog",
+        "discrepancy_note": "Source A (Finviz News) has no mention of a $2.9 billion AI cloud backlog. Source B (Google News, specifically article [4] from kalkine.com) mentions a '$2.9 Billion AI Cloud Backlog'."
       },
-      "gates_passed": 3,
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "COIN",
+      "price": 111.7,
+      "gap_pct": 7.5,
+      "pm_volume": 140589,
+      "avg_vol_10d": 9595225,
+      "avg_dollar_vol": 1071786632,
+      "mkt_cap": 27511627240,
+      "rvol": 1.02,
+      "adr_pct": 6.28,
+      "category": "Upgrade",
+      "theme": "Jefferies Upgrade to Buy",
+      "reasoning": "Coinbase received an analyst upgrade from Jefferies to Buy from Hold, driven by signs of bottoming trading volumes.",
+      "hypothesis": "Caution (Fade Candidate) — Low institutional conviction; likely gap-fill.",
+      "conviction": 32,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Jefferies upgraded Coinbase stock to **Buy** from **Hold** and set a **12-month price target**.",
+        "impact": "This re-rating by a notable firm signals a potential positive shift in investor sentiment, driven by bottoming trading volumes, suggesting potential for upward price momentum."
+      },
+      "analysis_details": "• **The Firm & Rating**\nJefferies initiated an upgrade on Coinbase stock, moving its rating to **Buy** from **Hold**. The firm also established a **12-month price target** for the crypto exchange.\n\n• **The Thesis**\nThis upgrade by Jefferies is predicated on observed signs of **trading volumes bottoming** out for Coinbase. The re-rating implies a more favorable outlook for the company's core business performance, signaling potential for recovery and increased investor confidence.",
+      "peer_tickers": [],
+      "leverage_etfs": [
+        {
+          "ticker": "CONL",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Jefferies Upgrades Coinbase Stock to Buy from Hold and Sets 12-month Price Target - Coinpedia",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlJJVFlQNkpiaGpESWJXWll5ZGFjVHg1cXpkV3ZzSEJqQjNkSFVEQkpRU0o2Mmg5TmxhN3NpcENOb0l0ejdmT2cwSHhFR1A0cWZOS1ZWQTNhQm03TE9XTFo3dDdDbDlCYVNud3FiWHV2Q1Z2X3lNaFBoTmpUM2ZqOGpCNzByTTA4S3k0YW4wbmpteVQxWDhUV1RZLW1JTGZ6cHVjbFdtcUhhSFREaGfSAbMBQVVfeXFMTXdEdDBYZWlvcmRiVGlpVEVIa1F5X1B3VnowRDFEVVRrNDdST1owdWxxdm13MzVCQW5rSVY5bkhfSmdWRmh3X0FQUXZMNHozWmFNcWxVeHkwaUdkY2laZnZwU0hYd0xhYndVZkxWQ0d5cG45N3FlSlZSX2J6VFNicVpzUHNOY0F4QlVEejIwak1WYW9sbUdDQVJyOW53ekZjNzU1eHpUOTFCRzQ2aXlIR0N4MzA?oc=5"
+        },
+        {
+          "title": "Strategy Dropped 39% in November. Can MSTR Stock Get Back to $200 in 2027? - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcUFrYkNwblpKNm5NU0gwclBEWEZFMnNrUnNKWGJRUGVPTFRtVWZfQlNObVhadzVSeVF1UmRfMDJuMkU1bTVZQVdURW1JcFYtV21vQzFiVU9OZ3prbm5XamJZaFA3SkxiWkhTdDVWeTZ1Ukx1MEk5V3JIMzRISGFCakhJbU0yQ1Q4UjZ1TzZNZHF2VlJhMTVTdjd1YzJuaUtQZUVhTkxPWld6a2dpZTJfZEhzX04?oc=5"
+        },
+        {
+          "title": "Coinbase to Participate in the Goldman Sachs Financial Services Conference",
+          "source": "Finviz",
+          "url": "https://www.businesswire.com/news/home/20261130426611/en/"
+        },
+        {
+          "title": "Trump-backed crypto venture sees token plunge by two-thirds in weekend rout",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/article/trump-backed-crypto-venture-sees-token-plunge-by-two-thirds-in-weekend-rout-131810857.html"
+        },
+        {
+          "title": "Coinbase gets Jefferies upgrade as trading volumes show signs of bottoming",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-gets-jefferies-upgrade-trading-191400155.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "5.02"
+        ],
+        "category": "Others",
+        "label": "Leadership Change (Director/Officer)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000125/coin-20261130.htm"
+      },
+      "float_shares": "216.68M",
+      "short_float": "11.11%",
+      "daily_pct": -2.92,
+      "prev_close": 103.91,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "analyst upgrade from Jefferies to Buy from Hold",
+        "discrepancy_note": "Google News [2] confirms 'Jefferies Upgrades Coinbase Stock to Buy from Hold'. However, Finviz [5] states 'Jefferies Initiates Coverage with Buy Rating', which contradicts the 'upgrade from Hold' aspect as initiation implies no prior rating."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "BMNR",
+      "price": 14.46,
+      "gap_pct": 7.43,
+      "pm_volume": 724767,
+      "avg_vol_10d": 37706382,
+      "avg_dollar_vol": 545234284,
+      "mkt_cap": 8432030333,
+      "rvol": 0.78,
+      "adr_pct": 8.08,
+      "category": "Thematic Narratives",
+      "theme": "Crypto Holdings Update",
+      "reasoning": "BMNR announced a significant increase in **ETH holdings** and **total crypto and cash securities**, reinforcing its position in the digital asset space.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Bitmine Immersion Technologies (BMNR) filed an 8-K on **2026-11-30** disclosing that its **ETH holdings reached 6.09 million tokens**. The company also announced **Total Crypto and Total Cash & Marketable Securities Holdings of $10.9 Billion**.",
+        "impact": "This disclosure highlights BMNR's substantial exposure to and financial strength within the cryptocurrency market, directly impacting its valuation and investor perception as a key player."
+      },
+      "analysis_details": "• **The Narrative**\nBitmine Immersion Technologies (BMNR) made a significant disclosure via an **8-K filing** on **November 30, 2026**, detailing its financial position in digital assets. The company announced its **ETH holdings have reached 6.09 million tokens**. Furthermore, its combined **Total Crypto and Total Cash & Marketable Securities Holdings amount to $10.9 Billion**, underscoring its deep commitment and exposure to the cryptocurrency market.\n\n• **Explosiveness**\nThis announcement, delivered through an official **SEC 8-K filing**, provides a clear quantitative update on BMNR's core asset base, reinforcing its thematic play in the crypto sector. The substantial **$10.9 Billion** in holdings serves as a strong signal to investors valuing the company based on its digital asset portfolio and can fuel momentum as a pure-play crypto proxy. The **+8.04%** move on the news indicates a positive immediate reaction to the updated holdings.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "BMNR : 8-K : Corporate Changes & Voting Matters - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1yZEFvRU9EckhhY295VXNtb3BCdnhNVEJUNjh0ZmpSMUF0VDhaQWxGMnA1eFJwSzR0WWM1c0Q4X0FQS3Y1UmJZSUJ1c2hkZENweVhSd1VKR1lIX2Z4aUc1VjJ1QW4yMVZ6a0NYUUVablRyOWE2eTR4cWpn?oc=5"
+        },
+        {
+          "title": "Bitmine Immersion Technologies (BMNR) Announces ETH Holdings Reach 6.09 Million Tokens, and Total Crypto and Total Cash & Marketable Securities Holdings of $10.9 Billion - The Globe and Mail",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxONy02VzhQbE1XUHh1bHNpemIwMGUxY2RZWTl2bXF0Rno4ZF9vc3ZfclpUcGtPTXhFbWRrNjZpeXJLTm5ONE1fN3hvUzc5WFVxaHdNdThxYVdrTUZ3TnM1aFR5RDN2ZUNyeXVlQ3B0LXo3SkJmanFyd3Z0U2NNRXN1QUdocUlMTkZVNVNaMWQ3UXVtTXp5T3AwLVUyNk9uaGZXUjJpRk5Xb1JoZHZiZ1U3RnlObXZHSkwtSDZMYU44SDJudlBJdDRucDdJbGZ1dzdWd2c1R19mdGZJWGtFTFNGR3VHRDBpejdtbUlUZ2VndG5CMHZoS2Q0SU5fLUtFQ2ZTNU9uaUFpd2ktbVNMUUxfOWd6elZwWUhPZFdRRnJnNEdwckhmZmpFTjExcmh3c09EcWJPazNsbHdHSmJPdE9qSVRSS1BIam1VZFktVS10RzlWZDl4eDE1emE3ODI3RmpCVGYyTXo1QTdrUQ?oc=5"
+        },
+        {
+          "title": "A $36 Billion Black Hole for Crypto Firms With No Easy Way Out",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/36-billion-black-hole-crypto-164543740.html"
+        },
+        {
+          "title": "MSTR Stock Drops Ahead Of MSCI Exit, While Michael Saylors Strategy Adds Bitcoin Amid $14B Paper Loss",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/mstr-stock-drops-ahead-msci-142442125.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226054588/form8-k.htm"
+      },
+      "float_shares": "623.28M",
+      "short_float": "6.10%",
+      "daily_pct": -3.03,
+      "prev_close": 13.46,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 100,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "BMNR announced ETH Holdings Reach 6.09 Million Tokens, and Total Crypto and Total Cash & Marketable Securities Holdings of $10.9 Billion.",
+        "discrepancy_note": null
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "HOOD",
+      "price": 74.29,
+      "gap_pct": 7.19,
+      "pm_volume": 472692,
+      "avg_vol_10d": 20457172,
+      "avg_dollar_vol": 1519763308,
+      "mkt_cap": 62413045359,
+      "rvol": 0.76,
+      "adr_pct": 5.85,
+      "category": "Thematic Narratives",
+      "theme": "New Product Launch (Weekend Trading)",
+      "reasoning": "Robinhood targets a January launch for weekend stock trading, extending access to U.S. equities and ETFs.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "Fintech - Trading",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Robinhood Markets (NASDAQ: HOOD) is reportedly **targeting a January launch** for **weekend stock trading**, as reported by The Wall Street Journal. This initiative plans to **extend access to U.S. equities and ETFs** from **Friday evening through early Monday morning**.",
+        "impact": "This move aims to expand Robinhood's market footprint and user engagement by offering a novel trading window, potentially attracting a new segment of users or increasing trading activity among existing ones."
+      },
+      "analysis_details": "• **The Narrative**\nRobinhood Markets (NASDAQ: HOOD) is preparing for a **January launch** of **weekend stock trading**, a significant expansion of its service offerings. This new feature will allow users to trade **U.S. equities and ETFs** starting **Friday evening and continuing through early Monday morning**, according to The Wall Street Journal.\n\n• **Explosiveness**\nThis new product launch could enhance Robinhood's competitive positioning by offering a unique trading window, potentially driving increased trading volumes and user acquisition. The ability to trade outside of traditional market hours could appeal to a broader demographic, impacting **HOOD's top-line growth** and **user engagement metrics** in the upcoming quarters.",
+      "peer_tickers": [],
+      "leverage_etfs": [
+        {
+          "ticker": "ROBN",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "HOOZ",
+          "mult": "1x"
+        }
+      ],
+      "headlines": [
+        {
+          "title": "Robinhood targets January launch for weekend stock trading, WSJ reports",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-targets-january-launch-weekend-211709439.html"
+        },
+        {
+          "title": "Robinhood Plans January Launch of Weekend Trading in Stocks and ETFs",
+          "source": "Finviz",
+          "url": "https://www.wsj.com/finance/stocks/robinhood-plans-january-launch-of-weekend-trading-in-stocks-and-etfs-87b58e9a?mod=wsj_FV"
+        },
+        {
+          "title": "Bitcoin Is Struggling but Coinbase Has Found Other Ways to Grow",
+          "source": "Finviz",
+          "url": "https://www.barrons.com/articles/coinbase-stock-upgrade-bitcoin-b130dab2?mod=bar_FV"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "763.63M",
+      "short_float": "4.68%",
+      "daily_pct": 2.05,
+      "prev_close": 69.31,
+      "industry": "Fintech - Trading",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Robinhood targets a January launch for weekend stock trading",
+        "discrepancy_note": null
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CRCL",
+      "price": 51.8,
+      "gap_pct": 7.14,
+      "pm_volume": 251736,
+      "avg_vol_10d": 10735226,
+      "avg_dollar_vol": 556084707,
+      "mkt_cap": 12404342485,
+      "rvol": 1.05,
+      "adr_pct": 7.16,
+      "category": "Upgrade",
+      "theme": "Jefferies Initiation to Hold",
+      "reasoning": "Jefferies initiated coverage on Circle Internet Group (CRCL) with a 'Hold' rating, citing execution risks from stablecoin competition.",
+      "hypothesis": "Caution (Fade Candidate) — Low institutional conviction; likely gap-fill.",
+      "conviction": 32,
+      "grade": "C",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Jefferies has **initiated coverage** on Circle Internet Group (NYSE:CRCL), the stablecoin issuer behind **USDC**, with a **Hold rating**. The firm's analysis points to **stablecoin competition** raising **execution risks** for the company.",
+        "impact": "This analyst initiation provides some market validation but the neutral 'Hold' rating and identified risks are unlikely to generate significant positive momentum."
+      },
+      "analysis_details": "• **The Firm & Rating**\nJefferies initiated coverage on Circle Internet Group (NYSE:CRCL), the issuer of **USDC**, with a **Hold rating**. This initial rating comes as the stock **lags a rising market** and is currently trading **near its 52-week low**.\n\n• **The Thesis**\nJefferies' thesis highlights that **stablecoin competition** is a key concern, raising **execution risks** for Circle. Separately, a Circle Internet Group officer also **sold $27,023** in class A stock, adding a note of minor insider selling.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Circle Internet Group (NYSE:CRCL) Lags a Rising Market Near Its 52-Week Low as Jefferies Starts Coverage - kalkine.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPTnJEWnBPVVBCRTA0MFpDRUYydlgtSWpsQVAzRDlTQjhkS04zSENXbERmQzR2eTdqNE5tQUlsMmFWOFhFdkxnOTBqS0xHZEZzQzVkSnVVUk9kN2lsdnZ4M2c5UTBKcUdGZlNKdWlnM1BhSUxvMXMzZGxHNWxJWmhmYVpnYmh5TkFmbXBGTUFnaUM0NUdJakFTT1M5alB0ak8yN2gxcjg3YVM1NWNJYWtDZmlpeFlicHkwRHNRT0REU0c3cmdJYTJ5UlNjSzc5SWlJbWc?oc=5"
+        },
+        {
+          "title": "Circle Internet Group officer sells $27,023 in class A stock By Investing.com - Investing.com UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRVB3cktObklUbWlINWFPaUtZMDEyMkJESVFBbWR5b25tUnhGcTdyY1k0T3RoaW1fUFdncDdzMkZPSG1HaURmc2xLTkk0Q24xOS1oYjRVeFNyYlJLdEIyRVBwbnNtWFlVVGNHS19TX1dRTmxfWDh5ZzlLcHZqSndaWUN1REFUbUF3M04weUtmay1TZ3UwSkl0ZWZsTThHaGc5dDJzOE1CbmQxMlpFVDNFQ1UxRzk5RGxLTDg0?oc=5"
+        },
+        {
+          "title": "Circle given 'hold' rating by Jefferies as stablecoin competition raises execution risks",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/circle-given-hold-rating-jefferies-194300175.html"
+        },
+        {
+          "title": "A 6-Cent Move in a Stablecoin Linked to the Trump Family Is a Warning for Crypto",
+          "source": "Finviz",
+          "url": "https://www.barrons.com/articles/trump-crypto-world-liberty-financial-wlfi-stablecoin-d2943f14?mod=bar_FV"
+        },
+        {
+          "title": "Binance's Emergency Fund Is Reportedly Out Of Bitcoin",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/binances-emergency-fund-reportedly-bitcoin-144700828.html"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "194.63M",
+      "short_float": "12.27%",
+      "daily_pct": -1.91,
+      "prev_close": 48.35,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 85,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Jefferies initiated coverage on Circle Internet Group (CRCL) with a 'Hold' rating",
+        "discrepancy_note": "Source A (Finviz [1]) explicitly states 'Circle given 'hold' rating by Jefferies'. Source B (Google News) mentions Jefferies initiating coverage ([1], [4]) and a price target ([4]), but does not explicitly confirm the 'Hold' rating."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CIFR",
+      "price": 6.76,
+      "gap_pct": 6.91,
+      "pm_volume": 492255,
+      "avg_vol_10d": 46533239,
+      "avg_dollar_vol": 314564696,
+      "mkt_cap": 2884227588,
+      "rvol": 0.91,
+      "adr_pct": 12.79,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "Cipher Digital shares jumped **12.1%** without specific fundamental news, indicating a technical breakout or institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "C",
+      "finviz_theme": "Cloud Data Centers",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant price move on no specific news suggests potential technical breakout or short squeeze, carrying high risk of a gap and trap."
+      },
+      "analysis_details": "• **What Happened**\nCipher Digital (CIFR) stock **jumped 12.1% today**, according to a 24/7 Wall St. report, indicating significant market activity. Google News also noted that CIFR **\"Just Got Two Reasons to Soar,\"** though the specific reasons for this move were not detailed in the available headlines.\n\n• **Key Consideration**\nThe lack of specific fundamental news accompanying the **12.1% stock jump** suggests the move is driven primarily by technical factors or institutional flow rather than a disclosed catalyst. This presents a high-risk trading scenario, as the absence of a clear narrative increases the potential for volatility and a swift reversal if momentum wanes.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "CIFR Dec 2026 5.500 put (CIFR261204P00005500) interactive stock chart - Yahoo Finance Australia",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE53Vl91N09nT3NTQVZVTUVyM1dWcEIxRGNRVE1UX01sMUk3azBITWFteWpqRlMyUy1YVmtDVGFIT1dlckdvNTBDWXpsa3hrWE9XUFB4S29QRmhUZzVOVFliUHJicHI2c2VSdnhmd1J3?oc=5"
+        },
+        {
+          "title": "Cipher Digital (CIFR) Just Got Two Reasons to Soar - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOT3MxWHNzOTRZZjBwS243QXo3SWJkS0FaXzUza1NxcXlrUzZrWHphaGRtTnozSmVrWGYyUW5ZZ250S3NHMG95OHNFdnJGZUlLYVhPMEY3enp0UUJiSzRlaXdtV3A4SUFiZ0ZWb3Nnc1g3UU9yMWJrVDNqa1lTN3NiSFhDMA?oc=5"
+        },
+        {
+          "title": "Cipher Digital (CIFR) Stock Jumps 12.1% Today - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbkp2MnRYQWpBV094ZDJJQThYNldHZVJVM2NrR1Nza3NscV9YVVFUdVBLbGxWbVcxdnJoc1ZpMDN2SXRpV1hQQnJxaGZhVV9FTnhqSjV6Qk0xOEtDbGVZYkxCWThEbzBmOUJlQ1BwS2tBU1N6YUM3VGJNRlRhQTNiUEhXOXctRzZjd3A4aGcxdGExRmZEeUxwUGx3?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "378.81M",
+      "short_float": "22.79%",
+      "daily_pct": 11.27,
+      "prev_close": 6.32,
+      "industry": "Cloud Data Centers",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Cipher Digital shares jumped 12.1%",
+        "discrepancy_note": "Source B (Google News, snippet [1]) confirms '12.1%,' but Source A (Finviz News) has no information to confirm or deny the claim."
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "MARA",
+      "price": 6.13,
+      "gap_pct": 6.31,
+      "pm_volume": 636481,
+      "avg_vol_10d": 36773432,
+      "avg_dollar_vol": 225421138,
+      "mkt_cap": 2235334936,
+      "rvol": 0.86,
+      "adr_pct": 10.28,
+      "category": "New Contract/Partnership",
+      "theme": "Asset Acquisition Completion",
+      "reasoning": "Marathon Digital completed the acquisition of the Long Ridge Power Plant, significantly boosting its owned capacity.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 76,
+      "grade": "A+",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Marathon Digital (MARA) **closed** the **Long Ridge Power Plant deal** on **2026-11-30**, as reported in its **8-K filing**. This acquisition is stated to lift MARA's **owned capacity “over 300%”**.",
+        "impact": "The acquisition marks a significant structural change, substantially expanding MARA's self-mining infrastructure and potentially reducing operational costs, which could drive a re-rating."
+      },
+      "analysis_details": "• **Impact**\nMarathon Digital (MARA) has **completed** its acquisition of the **Long Ridge Power Plant**, a deal that has driven the stock to **rise 5%**. This strategic acquisition is set to **increase MARA's owned capacity “over 300%”**, representing a substantial expansion of its operational footprint and control over its energy supply.\n\n• **Strategic Value**\nThis completed acquisition fundamentally alters MARA's operating profile by securing a significant power source and drastically expanding its capacity. The **“over 300%”** increase in owned capacity suggests a major competitive advantage, enabling more efficient and scalable Bitcoin mining operations, potentially improving margins, and supporting long-term growth momentum.",
+      "peer_tickers": [],
+      "leverage_etfs": [
+        {
+          "ticker": "MRAL",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "MARA Rises 5% on Closing Long Ridge Power Plant Deal That Lifts Owned Capacity “Over 300%” - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOajkzR1NzOFBPN0YwRkpTNk1yZllYSGlyTWtPNEVpcnNiSEVwTy1WeHFkbjc2YXltNHYwcllfY3NhNTFOYncxZEFkaC14My0xb2hHNTM5eFhuc1pTcjFRVHNidy1kanYzeGRYQjR5dTJaQmJ5RXA3RF9UeHc1dnNVRGtTOVd5TFhpMldvN3RFd2RpRUhM?oc=5"
+        },
+        {
+          "title": "Strategy Dropped 39% in November. Can MSTR Stock Get Back to $200 in 2027? - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcUFrYkNwblpKNm5NU0gwclBEWEZFMnNrUnNKWGJRUGVPTFRtVWZfQlNObVhadzVSeVF1UmRfMDJuMkU1bTVZQVdURW1JcFYtV21vQzFiVU9OZ3prbm5XamJZaFA3SkxiWkhTdDVWeTZ1Ukx1MEk5V3JIMzRISGFCakhJbU0yQ1Q4UjZ1TzZNZHF2VlJhMTVTdjd1YzJuaUtQZUVhTkxPWld6a2dpZTJfZEhzX04?oc=5"
+        },
+        {
+          "title": "Marathon Digital stock rallies amid completed Long Ridge Energy & Power acquisition - Traders Union",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQ2dwZUMyRWNIMUlUWjl0OHBzSnRKZHB1Ukxrc1Z0MEtvMWhtR0hwMUluYy1hRWIxX3J4TnNVbTJadmNkOUdvbFNtZzdpWmtNNnpjek9wX3lwWEJyRmlUdGswYTd3MnpoTGl4WWlFMi1HcUhOSzl1NUxSeHIteGUwV3k5VUI3dXN0VlQxYQ?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "1.01",
+          "2.01",
+          "2.03",
+          "7.01",
+          "9.01"
+        ],
+        "category": "New Contract/Partnership",
+        "label": "Material Contract or Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm"
+      },
+      "float_shares": "379.20M",
+      "short_float": "31.24%",
+      "daily_pct": 3.22,
+      "prev_close": 5.77,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 70,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Marathon Digital's acquisition of Long Ridge Power Plant significantly boosting its owned capacity (specifically 'over 300%').",
+        "discrepancy_note": "Finviz has no information. Of the Google News sources, only [4] mentions a specific percentage increase ('Over 300%') in owned capacity related to the Long Ridge acquisition. Source [5] confirms the acquisition but not the specific percentage. Source [3] mentions a different '$1.5 Billion AI Infrastructure Deal' which is not the Long Ridge Power Plant acquisition or related capacity boost."
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    },
+    {
+      "ticker": "ICL",
+      "price": 4.59,
+      "gap_pct": 6.25,
+      "pm_volume": 52534,
+      "avg_vol_10d": 2123930,
+      "avg_dollar_vol": 9748839,
+      "mkt_cap": 5575903640,
+      "rvol": 1.32,
+      "adr_pct": 2.61,
+      "category": "Insider Buying",
+      "theme": "Director's Securities Interest Change",
+      "reasoning": "Iceni Gold reported a **Director’s Securities Interest Change**, offering a speculative signal of potential insider activity.",
+      "hypothesis": "Medium Conviction (RS Hold) — Insider conviction signal; look for base breakout.",
+      "conviction": 57,
+      "grade": "C",
+      "finviz_theme": "Materials - Metals & Mining",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Iceni Gold disclosed a **Director’s Securities Interest Change** on **2026-12-01**, indicating a modification in a director's holdings. The specific nature or magnitude of this change (buy vs. sell, value) was not detailed in the headline.",
+        "impact": "This event provides a vague signal for the stock, as the lack of specifics on the transaction's size or direction limits its actionable insight for momentum."
+      },
+      "analysis_details": "• **The Buyer**\nIceni Gold announced a **Director’s Securities Interest Change**, indicating that an insider has altered their shareholdings. The headline on **2026-12-01** at **05:58 UTC** did not specify whether this change was a purchase or sale, nor did it disclose the amount involved, leaving the immediate impact unclear.\n\n• **Conviction Signal**\nWithout specifics on the transaction's size or direction, this news provides a low-conviction signal. While insider activity can sometimes precede significant price moves, a simple disclosure of an **interest change** without further detail is insufficient to gauge management's sentiment or trigger sustained momentum. Investors typically seek clear signals of substantial insider purchases to interpret conviction.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Iceni Gold Discloses Director’s Securities Interest Change - The Globe and Mail",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQS3JHcVpUMmlGdFZKNzByYk9kLWg3dlhGMGRwWGt4RXZjZ2pGa3l0bVBwMEVFWXJfYjY1VXF0bzRuTUlXRTN2ekRHMWpLclc3Qy16ekI3ZElpNFRPRlJVNy1SN1RZajllWm9xUkdYWklOa2RHdHUzektXai1iM3FDRWtoUEdtZmVwS3NwUDBhRkFpNlpPempkNG5tZ0dqQWlORllRTGxxMVRIMnVNNFUxSlJod1R5MGdQN0hLZkJjV2t5UWpabW1SNTlsRnhWdTZNamRUOQ?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "655.49M",
+      "short_float": "0.44%",
+      "daily_pct": 1.89,
+      "prev_close": 4.32,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (Avg $Vol $10M < $100M, ADR 2.6% < 4%)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 75,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Iceni Gold reported a Director’s Securities Interest Change",
+        "discrepancy_note": "Source B (Google News/The Globe and Mail) confirms 'Iceni Gold Discloses Director’s Securities Interest Change', but Source A (Finviz News) has no mention of this event."
+      },
+      "gates_passed": 2,
       "gates_detail": {
         "gate_rs": true,
         "gate_price": false,
         "gate_dollar_vol": false,
         "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "UMC",
+      "price": 14.64,
+      "gap_pct": 6.09,
+      "pm_volume": 73410,
+      "avg_vol_10d": 16908603,
+      "avg_dollar_vol": 247541948,
+      "mkt_cap": 34914216219,
+      "rvol": 0.65,
+      "adr_pct": 5.02,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "2.51B",
+      "short_float": "1.43%",
+      "daily_pct": 2.68,
+      "prev_close": 13.8,
+      "industry": "—",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found",
+        "discrepancy_note": null
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "FPS",
+      "price": 21.98,
+      "gap_pct": 6.02,
+      "pm_volume": 74751,
+      "avg_vol_10d": 8965420,
+      "avg_dollar_vol": 197059932,
+      "mkt_cap": 6310810846,
+      "rvol": 0.58,
+      "adr_pct": 10.49,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "190.82M",
+      "short_float": "9.16%",
+      "daily_pct": 5.44,
+      "prev_close": 20.73,
+      "industry": "—",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 85,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found",
+        "discrepancy_note": null
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "AGLT",
+      "price": 8.6,
+      "gap_pct": 5.91,
+      "pm_volume": 70763,
+      "avg_vol_10d": 2668484,
+      "avg_dollar_vol": 22948962,
+      "mkt_cap": 1965769750,
+      "rvol": 2.11,
+      "adr_pct": 16.23,
+      "category": "Thematic Narratives",
+      "theme": "New Orders & Capital Raise",
+      "reasoning": "Agility Robotics surged following news of significant Digit 5 robot orders and a substantial **$465 million capital raise**, drawing investor attention.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 60,
+      "grade": "C",
+      "finviz_theme": "AI Robotics",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Agility Robotics (AGLT) shares **surged 22%** driven by robust demand for its **Digit 5 robots** and a concurrent **$465 million capital raise**. This strong operational and financial news has fueled significant investor interest.",
+        "impact": "This catalyst signals strong product validation and a strengthened balance sheet, potentially supporting aggressive growth and solidifying market position in the AI Robotics sector, justifying the momentum."
+      },
+      "analysis_details": "• **The Narrative**\nAgility Robotics (AGLT) has seen its shares **surge 22%** and are described as \"suddenly on fire,\" directly attributed to a significant inflow of **Digit 5 Orders** and a substantial **$465 Million Capital Raise**. This dual catalyst highlights both strong product demand and the financial backing to scale operations, positioning AGLT as a key player in the AI Robotics space.\n\n• **Explosiveness**\nThe news has propelled AGLT's stock, demonstrating robust investor confidence in its product pipeline and growth trajectory. The **$465 million capital raise** provides significant funding for expansion, while the **Digit 5 Orders** validate the market's readiness for its humanoid robots. This combination indicates strong potential for continued momentum as the company executes on its bolstered resources and demand.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Agility Robotics (AGLT) Shares Are Suddenly on Fire - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNmF6ZHhzLTBCaU1GOHpTRHgyWThPY3BSQ25qZ0NJbVhuWVotczJldUIxRjU3TGpZQUxvLTd5eWpYTUtMeF9ZRGJ5UVZ3LTBXSW5ZR0U2TDV0dktsRkN0Tkw3a1ZDSjQtN0pCSGdwMVVTa3hhaXNZMmhUTnd1UkNDNXYyTm1DZWlTVERheGw1TUR2N1NoMHdJdEdTemtlR2M2STdhQg?oc=5"
+        },
+        {
+          "title": "Agility Robotics (NASDAQ:AGLT) Surges 22% Today as Digit 5 Orders and a $465 Million Capital Raise Draw Attention - Kalkine",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVGZhbVhSNnhHdW54S28xSkN6RF90SHJOYW9XQlFCcG9MUUk0bWRvZEVhaEp6TlJ2M2c3aFluYWZSV2pqTzdwMC1TQ2lwUEF0bmNQVUwyV1VSYncwM04xZHM0TkROSlJ5dENtSV90N2FlRVZOUVQ4Y0ZaUzZzT3BndnN2WHdocktkRzQ4ZC1JeDNJS2VUczdTcXdxbXFFaWo2Mnk2bGtSQ2lDeXRxcjM4a2NGNUd6d3FUQ0tDS2dEVWxnMU96RkNlbDFsU3JhZV9CY2pKRjNoQnJfZmZLT3NwMA?oc=5"
+        },
+        {
+          "title": "Accelevation (NASDAQ:ACCV) and Agility Robotics (NASDAQ:AGLT) Extend Gains as Recent IPO Stocks Trade Higher - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZXBpMVViNGJzSkdRcGxpWjVLWGRqQnBzNzh6SjZTVk56Qld0MkFOY09ZS28yZ2hmSVJZTmNQSWJrR0ZrNjFQUU1UMmF4bld3bVp1SWVHMmZKQTIzWUduQjAtdFRNbVRiOFk0LWxJTFF3dmlsZlU1dVpMYXd1OHVrbU9SV2prb0RzdVprbVVIbTNWcjNwRmxZR2N6RWZ2WFd6VVVneGRfNGJwSkViWWhhVmdjdy1TRlBHclhCQnFISFllXzM0eGxkYnpmY0lLa3JXalFpUkJn?oc=5"
+        },
+        {
+          "title": "symbol__ Stock Quote Price and Forecast - CNN",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83R2Jzd21vN1I5TmdtUDZEczI1QmxaNTZybGVoX29RVHZJeTN6eHN2dHVNdDU5VGw5d1BudjNIRnVUVEttekd0N2I1YWM2eVZO?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": null,
+      "short_float": null,
+      "daily_pct": 22.11,
+      "prev_close": 8.12,
+      "industry": "AI Robotics",
+      "technical_status": "Fail (Avg $Vol $23M < $100M)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "a $465 million capital raise",
+        "discrepancy_note": "Source A (Finviz News) contains no information regarding a capital raise. Source B (Google News), specifically the Kalkine article, confirms 'a $465 Million Capital Raise'. Since only one of the consulted sources mentions the specific dollar amount, it cannot be 'Verified' by both."
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "AXTI",
+      "price": 40.15,
+      "gap_pct": 5.77,
+      "pm_volume": 252935,
+      "avg_vol_10d": 11577314,
+      "avg_dollar_vol": 464829157,
+      "mkt_cap": 2494820387,
+      "rvol": 0.87,
+      "adr_pct": 13.27,
+      "category": "Thematic Narratives",
+      "theme": "AI Optical Play Positioning",
+      "reasoning": "AXT is highlighted as a **pure-play AI optical company**, emphasizing its strategic role in a high-growth sector despite underlying China risks.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "AI Compute",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "AXT is identified as a **'Pure-Play AI Optical Play'** by a Google News source, positioning the company within the booming artificial intelligence sector. The article also notes an inherent **'China Risk'** associated with the company's operations or market exposure.",
+        "impact": "This narrative re-focuses attention on AXT's AI-centric business, potentially attracting momentum flows. The mentioned China risk introduces a layer of caution for investors."
+      },
+      "analysis_details": "• **The Narrative**\nAn analysis published via Google News highlights AXT (AXTI) as a **'Pure-Play AI Optical Play'**, directly linking the company to the high-growth artificial intelligence sector. This article aims to frame AXT's business model and market opportunity for potential investors. Concurrently, the same analysis points out a notable **'China Risk'** associated with the company.\n\n• **Explosiveness**\nThis thematic re-positioning could spark increased investor interest and short-term momentum as the market focuses on AI-related plays. The mention of China risk introduces a fundamental caution, but the core AI narrative provides a strong tailwind for speculative capital. Momentum traders might view the AI optical pure-play status as a compelling reason for upside potential.",
+      "peer_tickers": [
+        "COHR",
+        "LITE",
+        "MRVL"
+      ],
+      "leverage_etfs": [
+        {
+          "ticker": "SOXL",
+          "mult": "3x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "SOXS",
+          "mult": "3x"
+        }
+      ],
+      "headlines": [
+        {
+          "title": "AXT (AXTI): A Pure-Play AI Optical Play With China Risk - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSDVvaWc3anJoRE43SGtVa0hodXNFeC1DR0JDekV5SWtMWVZUS3l1dElPVER5WmhQMkEyN1RhLS1tRW5Yc2tpeE5GMldyV1BWT2g5bVZqVEhnTXI2NlJIQWZyOXRZUzh5OW9hdzZTMWhneXpvcWRpQTdrQVN5a2Y5b1pRSDBmakZCNkdzR05R?oc=5"
+        },
+        {
+          "title": "AXT, Inc. Announces Upcoming Financial Conference Participation",
+          "source": "Finviz",
+          "url": "/news/428096/axt-inc-announces-upcoming-financial-conference-participation"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "62.99M",
+      "short_float": "22.96%",
+      "daily_pct": 4.37,
+      "prev_close": 37.96,
+      "industry": "AI Compute",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 60,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "AXT is a pure-play AI optical company",
+        "discrepancy_note": "Source B (specifically Yahoo Finance via Google News) confirms the claim 'AXT (AXTI): A Pure-Play AI Optical Play With China Risk'. However, Source A (Finviz) does not mention this classification; its news article focuses on conference participation."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "IREN",
+      "price": 15.74,
+      "gap_pct": 5.71,
+      "pm_volume": 3096803,
+      "avg_vol_10d": 96064958,
+      "avg_dollar_vol": 1512062439,
+      "mkt_cap": 6318681278,
+      "rvol": 1.11,
+      "adr_pct": 11.87,
+      "category": "Thematic Narratives",
+      "theme": "Valuation Narrative",
+      "reasoning": "IREN stock **soared 8%** after an Aschenbrenner Letter suggested its market price undervalues existing **contracts already signed**.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 57,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Catalyst: An Aschenbrenner Letter stated that the market is pricing **little beyond** IREN's “**contracts already signed**”. This commentary suggests a potential undervaluation of the company's future prospects. Impact: This narrative aims to highlight a disconnect between IREN's current valuation and its intrinsic value based on existing business, potentially attracting new investors and sustaining upward momentum.",
+        "impact": ""
+      },
+      "analysis_details": [
+        {
+          "title": "The Narrative",
+          "body": "IREN's stock experienced a significant **8% surge** following the release of an Aschenbrenner Letter. The letter articulates a view that the current market valuation of IREN prices **little beyond** the “**contracts already signed**” by the company. This implies that future growth opportunities or unannounced initiatives may not yet be reflected in the stock price."
+        },
+        {
+          "title": "Explosiveness",
+          "body": "The identified valuation gap, articulated by the Aschenbrenner Letter, could act as a potent catalyst for continued momentum as more investors recognize the potential undervaluation relative to IREN's underlying business. This narrative could drive further re-rating, particularly if the implied future contracts or growth drivers materialize, suggesting sustained upside beyond existing commitments."
+        }
+      ],
+      "peer_tickers": [],
+      "leverage_etfs": [
+        {
+          "ticker": "IREX",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "IREN Soars 8% as Aschenbrenner Letter Says Market Prices Little Beyond “Contracts Already Signed” - TIKR.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUU8tVzE4WVdfS2NYWEs3VlhZQnZKYVJ2TzFRdXRnbHhHcE1Cdl9QS3BwamR1YVQtVXprTUgya0RkQnBuZW5xeEZDMHhfSFVCR3MwakdJZWhmOXhWYkdfeTJVcjZReEY2ZmkzUUFocDdhdlAyLVJhOHNIVFJxb3AwclFtRlVtRlBjUU81ZGdHM1RxTEo4Q24tLXEzZDRvY2JuWVEtMWdIcDBlSFhYdDMwalgtcElXNG93eTFjcw?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "372.32M",
+      "short_float": "28.27%",
+      "daily_pct": 9.4,
+      "prev_close": 14.89,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "IREN stock soared 8%",
+        "discrepancy_note": "The catalyst claims IREN stock soared 8%. Source B [1] ('IREN Surges 9%') reports a different percentage than the catalyst and Source B [5] ('IREN Soars 8%'). Source A has no data."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CLSK",
+      "price": 5.38,
+      "gap_pct": 5.49,
+      "pm_volume": 340923,
+      "avg_vol_10d": 20624591,
+      "avg_dollar_vol": 110960300,
+      "mkt_cap": 1328599624,
+      "rvol": 1.54,
+      "adr_pct": 11.13,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "248.79M",
+      "short_float": "43.16%",
+      "daily_pct": -0.97,
+      "prev_close": 5.1,
+      "industry": "—",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found for CLSK.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": false,
         "gate_adr": true
       },
       "meets_all_gates": false,
@@ -1052,9 +1918,9 @@
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 9,
-    "large_gaps": 4,
-    "total_headlines": 46,
+    "small_gaps": 23,
+    "large_gaps": 2,
+    "total_headlines": 71,
     "monthly_cost_usd": 0.01
   }
 }
