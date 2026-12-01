@@ -1,90 +1,90 @@
 {
-  "generated_at": "2026-12-01 06:05 ET",
-  "phase": "PRE",
-  "session": "Pre-Market",
+  "generated_at": "2026-12-01 15:46 ET",
+  "phase": "POST",
+  "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 732.92,
-      "open": 731.83,
-      "high": 735.74,
-      "low": 728.83,
-      "close": 732.92,
-      "prev_open": 725.86,
-      "prev_close": 728.32,
-      "volume": 59838400,
-      "change_pct": 0.63
+      "price": 739.83,
+      "open": 735.52,
+      "high": 740.03,
+      "low": 733.44,
+      "close": 739.83,
+      "prev_open": 731.83,
+      "prev_close": 732.92,
+      "volume": 28428507,
+      "change_pct": 0.94
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 658.15,
-      "open": 655.79,
-      "high": 661.76,
-      "low": 653.39,
-      "close": 658.15,
-      "prev_open": 645.72,
-      "prev_close": 650.99,
-      "volume": 50056100,
-      "change_pct": 1.1
+      "price": 670.72,
+      "open": 661.37,
+      "high": 670.88,
+      "low": 659.5,
+      "close": 670.72,
+      "prev_open": 655.79,
+      "prev_close": 658.15,
+      "volume": 40686568,
+      "change_pct": 1.91
     },
     "^VIX": {
       "label": "VIX",
-      "price": 20.78,
+      "price": 19.33,
       "open": 21.37,
       "high": 21.41,
-      "low": 20.78,
-      "close": 20.78,
+      "low": 19.22,
+      "close": 19.33,
       "prev_open": 23.26,
       "prev_close": 21.96,
       "volume": 0,
-      "change_pct": -5.37
+      "change_pct": -11.98
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 83.45,
+      "price": 86.19,
       "open": 82.55,
-      "high": 84.4,
+      "high": 87.09,
       "low": 82.29,
-      "close": 83.45,
+      "close": 86.19,
       "prev_open": 83.45,
       "prev_close": 82.4,
-      "volume": 46447,
-      "change_pct": 1.27
+      "volume": 219007,
+      "change_pct": 4.6
     },
     "^N225": {
       "label": "Nikkei 225",
-      "price": 60355.85,
-      "open": 60045.94,
-      "high": 60537.0,
-      "low": 59631.89,
-      "close": 60355.85,
-      "prev_open": 59289.52,
-      "prev_close": 60070.75,
-      "volume": 0,
-      "change_pct": 0.47
+      "price": 60070.75,
+      "open": 59289.52,
+      "high": 60089.26,
+      "low": 59279.14,
+      "close": 60070.75,
+      "prev_open": 57669.79,
+      "prev_close": 58711.11,
+      "volume": 290800000,
+      "change_pct": 2.32
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25566.54,
+      "price": 25558.8,
       "open": 25558.6,
-      "high": 25577.92,
-      "low": 25486.53,
-      "close": 25566.54,
+      "high": 25594.91,
+      "low": 25429.85,
+      "close": 25558.8,
       "prev_open": 25591.69,
       "prev_close": 25373.68,
       "volume": 0,
-      "change_pct": 0.76
+      "change_pct": 0.73
     }
   },
   "fred": {
-    "hy_oas": 3.68,
+    "hy_oas": 3.6,
     "yield_curve": 0.19,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 58.2,
-    "mmth": 57.0
+    "s5fi": 59.4,
+    "mmth": 56.9
   },
   "regime": {
     "credit_status": "Yellow Flag",
@@ -98,34 +98,34 @@
     }
   },
   "analysis": {
-    "title": "Pre-Market Brief: December 01, 2026",
+    "title": "Post-Market Brief: December 01, 2026",
     "mood_emoji": "🚀",
-    "mood": "Broad Risk-On Momentum",
-    "narrative": "Equity markets are poised for a strong open, propelled by broad-based risk appetite and a notable decline in volatility. However, underlying credit conditions warrant continued vigilance despite the positive sentiment.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 732.92 | +0.63% | 📈 |\n| Nasdaq 100 ETF | 658.15 | +1.10% | 📈 |\n| VIX | 20.78 | -5.37% | 📉 |\n| Crude Oil | 83.45 | +1.27% | 📈 |\n| Nikkei 225 | 60355.85 | +0.47% | ➡️ |\n| DAX | 25566.54 | +0.76% | 📈 |",
-    "macro_section": "The High Yield Credit Spread (BAMLH0A0HYM2) stands at 3.68%, signaling a 'Yellow Flag' for credit risk. Concurrently, the 10-Year-2-Year Yield Curve (T10Y2Y) is 'Flat' at +0.190, often indicating economic uncertainty or slowing growth ahead. This combination implies that institutional risk appetite, while seemingly robust in equities, maintains a degree of underlying caution, especially concerning credit quality.",
-    "analysis_para1": "Global markets are showing strength this morning, with the Nikkei 225 up +0.47% and the DAX rising +0.76%, signaling positive momentum in key international indices. Crude Oil is also rallying, up +1.27% to $83.45, reflecting robust demand or supply concerns that typically support broader risk assets. Despite this global bullishness, the US High Yield Credit Spread remains at 3.68%, a 'Yellow Flag' reading, suggesting that credit markets are not fully echoing the equity rally's optimism. This divergence implies that while the global tape supports a risk-on stance, US institutional risk appetite may be tempered by underlying credit concerns.",
-    "analysis_para2": "Today's primary market flow is largely driven by a combination of positive corporate news flow and a resumption of broader momentum. Specific catalysts, such as SMMT's positive HARMONi-3 Lung Cancer Trial Data and SKHY's Corporate Action / Expansion, are fueling significant pre-market gapping in individual names. This positive sector-specific news, coupled with a notable -5.37% drop in the VIX, indicates declining market anxiety and provides a tailwind for general equity strength. The market appears to be embracing risk following a period of consolidation, leveraging fresh positive headlines to extend gains.",
-    "analysis_para3": "Traders should prepare for continued upward momentum at the open, focusing on long opportunities in strong sectors and individual names. Watch the S&P 500 ETF at 732.92 and the Nasdaq 100 ETF at 658.15 as potential levels for continuation, with pullbacks towards previous day's close acting as possible entry points. A key trigger for long entries would be a clean break and hold above pre-market highs. Conversely, a rapid spike in the VIX or a decisive break below the previous day's low for the major indices would serve as a risk-off threshold, signaling a need for caution and potential profit-taking.",
-    "technical_signal": "No reversal pattern confirmed yet. With S&P 500 stocks above SMA50 at 58.2% and S&P stocks above SMA200 at 57.0%, the market breadth remains healthy but not overextended. Traders should watch for any significant intra-day selling pressure or a failure to hold gains above the open to signal a potential shift in momentum.",
+    "mood": "Broad Risk Appetite",
+    "narrative": "Global markets rallied broadly today, with major indices showing significant gains and volatility subsiding. A resurgence in risk appetite was evident across global equities and commodities, pushing prices higher.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 739.83 | +0.94% | 📈 |\n| Nasdaq 100 ETF | 670.72 | +1.91% | 📈 |\n| VIX | 19.33 | -11.98% | 📉 |\n| Crude Oil | 86.19 | +4.60% | 📈 |\n| Nikkei 225 | 60070.75 | +2.32% | 📈 |\n| DAX | 25558.80 | +0.73% | 📈 |",
+    "macro_section": "The BAMLH0A0HYM2 (High Yield Credit Spread) remains at 3.60%, signaling a Yellow Flag in credit markets. Concurrently, the 10Y-2Y Yield Curve stands at +0.190, indicating a Flat regime. This combination suggests that while some underlying credit concerns persist, institutional risk appetite has found renewed footing, perhaps viewing current spreads as attractive given the overall market momentum.",
+    "analysis_para1": "Global markets exhibited strong performance today, with the Nikkei 225 surging by +2.32% and the DAX gaining +0.73%. Crude Oil also saw a robust rally, climbing +4.60% to $86.19. This synchronized global upward movement, particularly in risk-sensitive assets, suggests a broader appetite for risk. Despite the BAMLH0A0HYM2 (High Yield Credit Spread) remaining at a Yellow Flag level of 3.60%, the global tape implies that international investors are increasingly comfortable with risk, potentially influencing US institutional investors to follow suit.",
+    "analysis_para2": "Today's primary flow appears to be driven by a broad positioning squeeze and a return to risk rather than a single specific policy decision or macro data point. The sharp decline in the VIX by -11.98% suggests a significant unwinding of short volatility positions and a reduction in overall market hedging. This shift indicates that market participants are rotating back into risk assets, likely fueled by short covering and renewed confidence, driving the widespread gains across equity indices and commodities.",
+    "analysis_para3": "Traders should focus on maintaining long exposure to growth sectors, particularly those exhibiting high momentum. For the S&P 500 ETF, holding above 735.00 could signal continued strength, with a retest of 745.00 as an upside target. A break below 730.00 on the S&P 500 ETF, coupled with a VIX surge back above 22.00, would be a clear risk-off threshold, warranting a reduction in long positions. Today, the actionable plan is to monitor for continued follow-through on this risk-on sentiment and selectively add to high-conviction long plays.",
+    "technical_signal": "No reversal pattern confirmed yet. The current technical context shows strong bullish momentum across major indices, with S&P 500 stocks above SMA50 at 59.4% and S&P stocks above SMA200 at 56.9%, indicating broad participation in the rally. Traders should watch for any failed breakout attempts or a significant uptick in the VIX as early warning signs of potential trend exhaustion.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "SMMT",
-          "company": "Summit Therapeutics",
-          "reason": "Positive HARMONi-3 Lung Cancer Trial Data is providing a strong catalyst for pre-market gains."
+          "ticker": "BE",
+          "company": "Beam Enterprises",
+          "reason": "Beam Enterprises surged on news of securing a multi-year contract with SpaceX to develop advanced AI data center infrastructure, signaling significant revenue growth potential."
         },
         {
-          "ticker": "SKHY",
-          "company": "SK Hynix",
-          "reason": "Corporate Action / Expansion news is driving significant pre-market interest and price action."
+          "ticker": "MARA",
+          "company": "Marathon Digital Holdings",
+          "reason": "Marathon Digital Holdings soared following the successful completion of its strategic asset acquisition, significantly expanding its digital asset mining capacity."
         }
       ],
       "c_grade": [
         {
           "ticker": "TSLA",
-          "company": "Tesla Inc.",
-          "reason": "Currently trading on recycled headlines and technical flows, lacking a fresh, specific catalyst today."
+          "company": "Tesla, Inc.",
+          "reason": "Tesla, Inc. saw continued algorithmic interest as traders reacted to ongoing discussions about EV market share and technical price levels, without new fundamental catalysts."
         }
       ]
     }
