@@ -1,56 +1,86 @@
 {
-  "scan_time": "2026-11-30 08:38 ET",
+  "scan_time": "2026-12-01 02:12 ET",
   "earnings_today": [],
   "gappers": [
     {
       "ticker": "SMMT",
-      "price": 18.14,
-      "gap_pct": 70.65,
-      "pm_volume": 4531799,
-      "avg_vol_10d": 9147668,
-      "avg_dollar_vol": 165938698,
+      "price": 17.09,
+      "gap_pct": 60.77,
+      "pm_volume": 7098996,
+      "avg_vol_10d": 14918014,
+      "avg_dollar_vol": 254948859,
       "mkt_cap": 8501490519,
-      "rvol": 0.48,
-      "adr_pct": 8.82,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No specific fundamental catalyst was identified for SMMT; the move is likely attributable to technical factors or institutional trading flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 55,
-      "grade": "C",
+      "rvol": 6.58,
+      "adr_pct": 9.61,
+      "category": "FDA",
+      "theme": "Positive HARMONi-3 Lung Cancer Trial Data",
+      "reasoning": "SMMT surged after announcing positive HARMONi-3 lung cancer trial data for its drug, outperforming Keytruda in a late-stage study.",
+      "hypothesis": "High Risk (Volatility Trap) — Expect 2nd-half mean reversion; avoid open chase.",
+      "conviction": 38,
+      "grade": "A",
       "finviz_theme": "Biotech - Oncology",
-      "analysis_source": "gemini",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "Summit Therapeutics (SMMT) announced positive data from the **squamous portion** of its **global late-stage HARMONi-3 study** for a lung cancer drug. The trial data showed a **progression-free survival hazard ratio of 0.70**, which HC Wainwright noted was 'just inside' expectations, leading to a **stock surge of 90%** as the cancer drug reportedly **outperforms Keytruda**.",
+        "impact": "The positive late-stage trial data significantly de-risks the drug's path to potential FDA approval, opening a substantial market opportunity in lung cancer and positioning SMMT as a strong contender against established treatments like Keytruda."
       },
-      "analysis_details": "• **What Happened**\nNo specific fundamental news catalyst for SMMT has been identified in the last **24 hours**. The only headline relates to an **interactive stock chart** for a **Jan 2027 7.000 put option** (SMMT270115P00007000), which is not a driver of fundamental price movement.\n\n• **Key Consideration**\nGiven the absence of company-specific news, any significant price action is likely due to **technical factors** such as a low float squeeze, short covering, or institutional order flow. This scenario presents a high risk of a **Gap and Trap** where early gains can quickly reverse without a solid underlying narrative.",
+      "analysis_details": "• **The Drug**\nSummit Therapeutics (SMMT) announced positive data from the **squamous portion** of its **global late-stage HARMONi-3 study**. This study pertains to a lung cancer drug, which has been observed to **outperform Keytruda**. The progression-free survival hazard ratio of **0.70** was reported, with HC Wainwright noting it came in 'just inside' expectations, despite the significant stock rally.\n\n• **The Significance**\nThe positive late-stage trial data for SMMT's lung cancer drug has driven the stock to **surge 90%**, making investors 'rich' according to headlines. This positions SMMT with approaching **FDA catalysts**, as highlighted in comparative analyses. While one analyst, HC Wainwright, expresses surprise at the rally following 'unsurprising' data, the market reaction clearly signals strong investor confidence in the drug's potential.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "SMMT Jan 2027 7.000 put (SMMT270115P00007000) interactive stock chart - Yahoo Finance UK",
+          "title": "Summit Therapeutics (SMMT) is Suddenly Making Investors Rich - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94czkzUDJBZGNuYzl1ZGQzd2dSOFVaWWRQYnljWEF0XzlhRGNxTWZvaTJ6M1NCdUo5N1Y4ZEJYYlVqdksyS3dLb1Z5c1VrLTRhS2hRM21aRGVDTFVzYzVaU0FLZEYwMFd5cC1jZXNn?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONkxWcXh2SkNaX2YxQTJId1BlaUFMbkNDbGlqQVR6ckJCZUstOUxhWlJfX3h1UDF0Um13WFQ1MTd5bGkyLU91VE90UjQ4cjJVUGpaQUl0Ulpjb3ktRmFtOXlMckprRmhYSmxodTJ2d1NtOUhwUFpSdlF4cnQtcjNaV1p5clRHaTZnTnQwQTVMOGdScHFFc2lBQlNTLTF3eFJpbjNzX3FrRWc?oc=5"
+        },
+        {
+          "title": "SMMT Vs. MLTX Vs. IBRX: Which Biotech Stock Has The Biggest Upside As FDA Catalysts Approach?",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/healthcare/articles/smmt-vs-mltx-vs-ibrx-034148691.html"
+        },
+        {
+          "title": "SMMT Stock Rally Surprised Us Says HC Wainwright, Sees Little Reason To Chase The Hype After Unsurprising Lung Cancer Trial Data",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/smmt-stock-rally-surprised-us-182153819.html"
+        },
+        {
+          "title": "Summit Therapeutics (SMMT) stock surges 90% as cancer drug outperforms Keytruda - Beinsure",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOek5VMF9HSTdKLWpDTEhlNHgxQW9VSFo5SWVXMy0tRHF5SGxOaVpvOHVndVIzbFh4cWtBMHdtUHloV0hLUmhhQUh0Mm9neUp0SE45a0dRbU0teTlRWjAxZWM4eU5EcUNVcGticDZiQy1yYV8tNDhXMFZWVWlnLWpYbFowNzFzOHFMT2w4bGlDNU1jTnM?oc=5"
+        },
+        {
+          "title": "Akeso shares surge to nearly 7-week high after positive lung cancer trial data",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/healthcare/articles/akeso-shares-surge-nearly-7-025134773.html"
         }
       ],
-      "edgar_filing": null,
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "8.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/smmt-20261130.htm"
+      },
       "float_shares": "152.63M",
       "short_float": "25.52%",
-      "daily_pct": 0.38,
-      "prev_close": 10.63,
+      "daily_pct": 92.0,
+      "prev_close": 20.41,
       "industry": "Biotech - Oncology",
       "technical_status": "Pass",
       "verification": {
         "status": "Discrepancy",
-        "confidence_score": 100,
+        "confidence_score": 90,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No specific fundamental catalyst was identified for SMMT",
-        "discrepancy_note": "The primary catalyst claim states 'No specific fundamental catalyst was identified'. However, Google News [4] explicitly mentions 'HARMONI-3 PFS gains anchor a broad pipeline backed by ~$2.57B in cash' as a potential catalyst, directly contradicting the primary claim's assertion of no identified specific fundamental catalyst. Finviz provided no news."
+        "primary_claim": "SMMT's drug outperformed Keytruda in a late-stage lung cancer study (HARMONi-3).",
+        "discrepancy_note": "Source B (Google News, specifically IBD and Beinsure articles) explicitly confirms SMMT's cancer drug outperformed Keytruda in lung cancer trials. Source A (Finviz) mentions 'lung cancer trial data' for SMMT but the headline from HC Wainwright states it was 'Unsurprising' and advises 'Little Reason To Chase The Hype', directly contradicting the 'positive' and 'outperforming Keytruda' claim. HARMONi-3 is not mentioned in either source, though the context strongly points to it for Source B's positive claims."
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -61,52 +91,78 @@
         "gate_adr": true
       },
       "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
     },
     {
       "ticker": "CBIO",
-      "price": 18.68,
-      "gap_pct": 43.09,
-      "pm_volume": 383558,
-      "avg_vol_10d": 306548,
-      "avg_dollar_vol": 5726317,
-      "mkt_cap": 507780020,
-      "rvol": 0.55,
-      "adr_pct": 8.34,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
+      "price": 17.01,
+      "gap_pct": 30.29,
+      "pm_volume": 462365,
+      "avg_vol_10d": 730082,
+      "avg_dollar_vol": 12418695,
+      "mkt_cap": 737846570,
+      "rvol": 16.48,
+      "adr_pct": 9.04,
+      "category": "Thematic Narratives",
+      "theme": "Upcoming Clinical Trial Results",
+      "reasoning": "CBIO surged 43% as investors anticipate first CR-001 monotherapy results due in early 2027, creating a speculative narrative.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 99,
       "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
+      "finviz_theme": "Biotech - Oncology",
+      "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+        "catalyst": "Crescent Biopharma (NASDAQ:CBIO) surged by **43%** today, driven by market anticipation of its **first CR-001 monotherapy results** expected in **early 2027**. This significant move signals a strong speculative interest surrounding the upcoming clinical data for its lead candidate.",
+        "impact": "The upcoming trial results for CR-001 are a binary event; positive data could lead to further significant upside, while negative data poses substantial downside risk."
       },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "analysis_details": "• **The Narrative**\nCrescent Biopharma experienced a **43% rally** as investors eagerly await the **first CR-001 monotherapy results**, which are scheduled for release in **early 2027**. This pre-results momentum indicates high expectations surrounding the drug's potential efficacy and safety. Separately, the company announced inducement awards for **eight new hires**, granting them rights to buy shares at **$12.70 each**.\n\n• **Explosiveness**\nThe current price action is driven by speculative interest ahead of a major clinical data readout, characteristic of high-risk, high-reward biotech plays. The significant price surge suggests the market is pricing in a favorable outcome for CR-001, making the stock highly sensitive to any future updates regarding the trial.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
-      "headlines": [],
+      "headlines": [
+        {
+          "title": "Crescent Biopharma (NASDAQ:CBIO) Surges 43% Today as Investors Await First CR-001 Monotherapy Results in Early 2027 - Kalkine",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQNVVUS09zUjRxWWhEVXZwRmpqTERDd0g5R0RsdHluOG9fTUY4SDM3NnZ4QjE1S3B0NnFLeERyM080NDdVOFNaMGE0OUlTZGc1d2QtUHhvMWl0RUthSDVKM2tqMnNSWXBpbDZBb3dFLWRycmJfa1dKYWxEa2wyWWhDU3JTREEyZTA1c3JPb2FIdWIwbnFLUUpnbVl1NTBiQ3ZsMHlUUVhxbm53LTRhV256dUtKVUJ3d3F1ZXpVMmZCdTR3SzdlaFhkcHYtM3BzREpxM2xqdkxFcFM5QmhxY0M3TXVpckI?oc=5"
+        },
+        {
+          "title": "Crescent Biopharma (NASDAQ:CBIO) Stock Rallies 43% as First CR-001 Monotherapy Results Draw Near for Early 2027 - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSnZwaG9JTlpyeWxQY2FjTmUwaTNOZUhPeTRmM0VmX2RUT0pBSEZCYVFvVnRCT1V3MHU2SDZtMGlmUjMxQ1hjT1QtV19nZWZlZC16TkdqazFmLTJuTmxlUkxUR1JRSkkxMG54TEc3eTBKQW4wOG1LTDE0R0hMcFlwRW5tRmRiR29lVXRaYnNhZnJoR1E2MFFiaUh3T01BM3RDQUVjZ0RBV1YtVURFdDlHNExHQ1dFNWVfUm9aVE9yb3VXVG55TUR3NlQyMlZ5OHNqWmpuWVVPVTVqdw?oc=5"
+        },
+        {
+          "title": "Eight new hires get the right to buy Crescent Biopharma shares for $12.70 each. - Stock Titan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQldLYUd4d1lCMW82SjE0QjRYR29EZ19LNVp1SVdzUTU0Nk5yd25rWUZGRU1tVXZOSV9RSjJCSW10Qk13Zk9tdTU3TnF1eE1MUUw4aFNKQURmWWFnRDBOMUQ1NGtJUEgwWHFSMDdkUF91NjJ3WWhZMWdSSHNsOFVHaUJnczM2ZkpmZ19DcU53Z3BmZzJvVkdGY2FkbmVVWVZBUHA1OFF2dw?oc=5"
+        },
+        {
+          "title": "Crescent Biopharma Announces Grants of Inducement Awards",
+          "source": "Finviz",
+          "url": "/news/428110/crescent-biopharma-announces-grants-of-inducement-awards"
+        },
+        {
+          "title": "A Novartis scientist and GRI Bio CEO will discuss spotting fibrosis drug effects sooner - Stock Titan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVXd3SGc0SmlJRXRjVE95OHdfT3ppZXhZRDBPazJRVVpqejRkNXNoTmlJZzdTb1BkeUJORjh6MmpSdVA1dk1oVTZtazdMNVdPUnBTSkEtU051ZUtFbWpFMjhWdHhldFh6WWExNzA3d3hyTjVMRVhCZFFXTTRHQTRxc0xSNktJQ0huVTZZSEZoMDdfYUhGQnpoTElTcmwzZlktUVNRNlp5TGpubmxsX3FLWnloZzc5YzU1cGJfb0Nocw?oc=5"
+        }
+      ],
       "edgar_filing": null,
       "float_shares": "32.37M",
       "short_float": "18.05%",
-      "daily_pct": 2.8,
-      "prev_close": 13.05,
-      "industry": "—",
-      "technical_status": "Fail (Avg $Vol $6M < $100M)",
+      "daily_pct": 45.31,
+      "prev_close": 18.97,
+      "industry": "Biotech - Oncology",
+      "technical_status": "Fail (Avg $Vol $12M < $100M)",
       "verification": {
-        "status": "Verified",
-        "confidence_score": 100,
+        "status": "Discrepancy",
+        "confidence_score": 70,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found for CBIO",
-        "discrepancy_note": ""
+        "primary_claim": "CBIO surged 43%",
+        "discrepancy_note": "Finviz (Source A) does not mention the 43% surge or CR-001 results. Google News (Source B), specifically Kalkine articles, confirms the 43% surge, but it is not corroborated by the Finviz news headline provided."
       },
       "gates_passed": 3,
       "gates_detail": {
@@ -124,38 +180,53 @@
       "ticker": "LIND",
       "price": 40.32,
       "gap_pct": 24.1,
-      "pm_volume": 261229,
-      "avg_vol_10d": 806837,
-      "avg_dollar_vol": 32531668,
-      "mkt_cap": 2133224967,
-      "rvol": 1.1,
-      "adr_pct": 5.63,
+      "pm_volume": 719560,
+      "avg_vol_10d": 2101618,
+      "avg_dollar_vol": 84737238,
+      "mkt_cap": 2663084169,
+      "rvol": 24.47,
+      "adr_pct": 5.55,
       "category": "New Contract/Partnership",
-      "theme": "Acquisition by Advance for $3.2 Billion",
-      "reasoning": "Lindblad Expeditions (LIND) is being acquired by Advance for $3.2 billion, representing a significant structural change for the company.",
+      "theme": "Buyout Agreement",
+      "reasoning": "Lindblad Expeditions (LIND) stock surged after announcing a definitive **$41-per-share buyout agreement** with **Advance**.",
       "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 77,
+      "conviction": 99,
       "grade": "C",
-      "finviz_theme": "Others",
+      "finviz_theme": "Consumer - E-Commerce",
       "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Lindblad Expeditions Holdings Inc. (LIND) filed an 8-K, detailing a material contract for its acquisition. **Advance** is set to acquire Lindblad Expeditions for **$3.2 Billion**.",
-        "impact": "This acquisition represents a definitive liquidity event for shareholders and significantly alters the company's future competitive landscape and operational strategy."
+        "catalyst": "Lindblad Expeditions (LIND) confirmed a significant corporate transaction, with news headlines reporting the stock surged on a **$41-per-share buyout** by **Advance**. The SEC filing on **2026-11-30** details this as a **Material Contract or Agreement**.",
+        "impact": "The buyout offers a clear exit strategy for shareholders at a specific price, potentially limiting upside but providing certainty and triggering an investigation by Halper Sadeh LLC regarding fairness."
       },
-      "analysis_details": "• **Impact**\nLindblad Expeditions (LIND) filed an 8-K confirming a material contract, with news headlines specifying an acquisition. **Advance** is acquiring Lindblad Expeditions for a total of **$3.2 billion**, as announced in the latest updates.\n\n• **Strategic Value**\nThis acquisition by **Advance** implies a fundamental change for Lindblad Expeditions, shifting its competitive positioning entirely as it becomes part of a larger entity. This move provides a clear valuation and exit for existing shareholders, removing prior uncertainty regarding the company's standalone growth prospects and market position.",
+      "analysis_details": "• **Impact**\nLindblad Expeditions (LIND) stock saw a significant surge following the announcement of a **$41-per-share buyout** by **Advance**. This definitive agreement was disclosed via an **8-K filing** on **2026-11-30**, categorized as a **Material Contract or Agreement**.\n\n• **Strategic Value**\nThe buyout provides immediate shareholder value at the agreed-upon price, as reflected in headlines questioning whether the **$41-per-share** offer represents a **fair price** for shareholders. This transaction removes LIND from public trading, fundamentally altering its investment thesis from growth to a M&A arbitrage play.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "LIND: Lindblad Expeditions Holdings Inc. filed SEC Form 8-K: Entry... - Quantisnow",
+          "title": "Lindblad Expeditions (LIND) Stock May Still Be A Bargain Following Buyout Deal - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLWJXYWtFQ2ZqNC1faDZObUJMZmhWbVQ0UkxDc1kyMDRyLVp1bWNHS2dsWVFLM2x2dnNUMERYaHVFdkQ4Z1F2eWZTVzJoOUxlTnFNMm5OZ09mM3d3V0lrOVlrUklva1dGVGxMY1Z6aGZxbkdGLVNxWGFZS1hiRWtuYTdUVmhHbnNyMlFnRlRYWUdLMEpuSm8zbnFPNk1WS1RjT0ZFajZoSTdSZw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNLVp2cUljZEV3U1d2ZEI4MVNUNVFaWHlvbU9mSU4wMGhFRm41Zkx4MHFuS0YyWkJlQ2c4ODJ2UVlKZkZQeklXbURtbE4tZUdIQXB0a091SlFFajNEajd1ZXJSSG9SbEpsa3BpN2s5dl9DZWVLN3JCVVVTLWpCMXpTTjZtX04taFJnMWpGX0EwVEZYNk9fRjZvOGRvODNpdHVtQVE?oc=5"
         },
         {
-          "title": "Advance to Acquire Lindblad Expeditions for $3.2 Billion - grafa.com",
+          "title": "LIND Stock Alert: Halper Sadeh LLC is Investigating Whether Lindblad Expeditions Holdings, Inc. is Obtaining a Fair Price for its Shareholders - The Joplin Globe",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdEoyeTRmYWxzNFpxTUg3RmtQOUFEM05PQmFzM3E4bDc3WXpibDVqS29abXhVWE5QSHRyRG9sQXJjNlcxX2xXZmd6eEw5X1F5T3NDWVh2QnFQNGpEdGFYUGpwTWlvT2xsX2ZaSWpsZDJfVUNUSWVDWmZPNWdUWW5oWUk3UjZydjJHaDFVZUljVHhSRFU?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNeVd1cXRMUFdyb1dKRl9IV0tqY1h2NndQLWFUazBvX1A4RFVoRHh0aVVYZ3ktWEFONFB3WGdmV0w3S2I5Z2VoVzRXZkxsczhUT2FpdkxKNGVhemJGXzV6bmk2RFh1OGpFaHlIbS1feE1QbUVPaEI0RmpzMGxER0Z5c09OaXZEbENUSjdYci1kemFLZXhWd2ZNdm5WYlNIcFR0cWtxOGZMVVFYX1lJbkFuRjhVaTVfbDRnYUlTd1VNQjBoQ2RmUzV2ZHJ3SWNFS0FScjBuVThuUlh6Q01Fb3RFQzJFUm9UWXY0VzVCRmFvVHJwNVNIbFZQTFN0WUpzblQ4NGd0U1d3dTd1TUlSVUx5VEtYR3hwTnhPeUFMS1o0NFl2cHJTRGJuRm51V0tIb1EzWmc?oc=5"
+        },
+        {
+          "title": "Markets & Stocks - FinancialContent",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPeFJRWm1XcWdMZFRlbnpaOWw5Y3BMdXBRVUpFYjJiY0duMkswa0xYWldVczR6TVlZZXF5MFlDcXdOVDBQb0F1aVdIZXJwbU9OYkVodDBzSFQ1cTY0Rmxab3RhS3VBbENrczlrSDczUzFvcF9idF9iXzBRNnNkcDJxdTZISmZfRzdHNHJ3RWVjakd3Z3Y5NnlSbmQtSGVFZXV6ZDFteFBFUmxoWFl4enhlbkFiSENIa2QxbWpmYTQzdjRjd1g4c0ZCeUtEOHhiTF9FXzVwc2k2T25ESHF6RVBpSU1IZm5OcTdaUUZ5cnRhNktVaEo2WjcxWmo4aC01Rzc1dndRXw?oc=5"
+        },
+        {
+          "title": "??Under the Radar: Lindblad Expeditions Stock Takes Off",
+          "source": "Finviz",
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-30-2026/card/-under-the-radar-lindblad-expeditions-stock-takes-off-F5MCQAGg8C1tI0WAhVox?mod=wsj_FV"
+        },
+        {
+          "title": "Lindblad Expeditions stock surges on $41-per-share buyout by Advance",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/lindblad-expeditions-stock-surges-41-140009228.html"
         }
       ],
       "edgar_filing": {
@@ -172,19 +243,19 @@
       },
       "float_shares": "49.25M",
       "short_float": "10.28%",
-      "daily_pct": 2.3,
-      "prev_close": 32.49,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $33M < $100M)",
+      "daily_pct": 24.84,
+      "prev_close": 40.56,
+      "industry": "Consumer - E-Commerce",
+      "technical_status": "Fail (Avg $Vol $85M < $100M)",
       "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 95,
+        "status": "Verified",
+        "confidence_score": 100,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Lindblad Expeditions is being acquired for $3.2 billion",
-        "discrepancy_note": "Source A (Finviz News) provides no information. Source B (Google News) contains conflicting reports regarding the acquisition amount, with some articles stating $3.2 billion ([3], [4]) and one article stating $2.7 billion ([2])."
+        "primary_claim": "$41-per-share buyout agreement",
+        "discrepancy_note": ""
       },
       "gates_passed": 4,
       "gates_detail": {
@@ -199,59 +270,132 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "SHAZ",
-      "price": 19.51,
-      "gap_pct": 12.91,
-      "pm_volume": 269812,
-      "avg_vol_10d": 3640264,
-      "avg_dollar_vol": 71021551,
-      "mkt_cap": 664905545,
-      "rvol": 0.4,
-      "adr_pct": 14.57,
+      "ticker": "NLST",
+      "price": 4.85,
+      "gap_pct": 16.47,
+      "pm_volume": 53721,
+      "avg_vol_10d": 1949084,
+      "avg_dollar_vol": 9453057,
+      "mkt_cap": 2153630872,
+      "rvol": 1.9,
+      "adr_pct": 9.9,
       "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found for SHAZ, suggesting recent price action is likely driven by technical flows or options activity.",
+      "theme": "Nasdaq Uplisting",
+      "reasoning": "Netlist is uplisting to Nasdaq, which improves visibility, liquidity, and eligibility for institutional investment and index inclusion.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 55,
+      "conviction": 59,
       "grade": "C",
-      "finviz_theme": "Others",
-      "analysis_source": "gemini",
+      "finviz_theme": "Semiconductors - Memory",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "Netlist (NLST) announced a **Nasdaq uplisting**, making the stock look **fairly valued** following the news.",
+        "impact": "The uplisting typically enhances institutional investor appeal and can lead to increased liquidity and potential future index inclusions, broadening the investor base."
       },
-      "analysis_details": "• **What Happened**\nThe provided news headlines indicate reports on **SHAZ Dec 2026 19.000 call** historical prices and an interactive chart for **SHAZ Dec 2026 15.000 call**. These are automated reports on options data and not fundamental company news, indicating no specific catalyst for the stock's movement in the last 24 hours.\n\n• **Key Consideration**\nGiven the absence of specific company-related news, any significant price action is likely attributable to technical factors, institutional flows, or options-related trading. The current **RVOL of 0.4x** suggests trading volume is lower than average, which could indicate limited conviction behind any moves, making it susceptible to volatility.",
+      "analysis_details": "• **What Happened**\nNetlist (NLST) confirmed a **Nasdaq uplisting**, a significant move from its previous listing. This structural change is highlighted in the news as making the stock appear **fairly valued** after the announcement.\n\n• **Key Consideration**\nAn uplisting to a major exchange like Nasdaq typically attracts greater institutional investor interest due to increased visibility, enhanced liquidity, and potential eligibility for inclusion in various indices. This can drive broader market exposure and potentially higher valuation multiples over time.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "SHAZ Dec 2026 19.000 call (SHAZ261218C00019000) stock historical prices and data - Yahoo Finance Australia",
+          "title": "Netlist (NLST) Stock Looks Fairly Valued After Nasdaq Uplisting News - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11NHR2eGUtNTJTTldHd1NaY0I2VjlTakRYbG1VNmk5QWlacHVQMjhhOHVwc3lWWGROYlpvZ0J6NTZ2Sm9SbzJqWHVHaVhmVHRhYkJ3NVhLYmlzWGRzYlVYeWdGdEV4Wm1BZ1NpTVVjeXM?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY0tJdHlDTG5zUklKN1oyNGZvTy1NT0NYRlc4OEtyOUpFNFBrY3huVnNGaG1EWHhqR09wRzNhNVZEQWMxNldDMjdIRng2aUFsMFZGTXlrQlpLbkJDM1Uxb0FiTG01Q2RYUXRMUEM3YzJ3UVNsclVxbUcwbk1CMUFWUjJiQXBmcXBmNjI0bUcxUDlTWG03VTRXRFNqZEQ?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-11-30",
+        "form": "8-K",
+        "items": [
+          "5.02",
+          "8.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926132631/tm2630611d1_8k.htm"
+      },
+      "float_shares": "376.97M",
+      "short_float": "7.05%",
+      "daily_pct": 33.29,
+      "prev_close": 5.55,
+      "industry": "Semiconductors - Memory",
+      "technical_status": "Fail (Avg $Vol $9M < $100M)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 60,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Netlist uplisted to Nasdaq on December 2nd.",
+        "discrepancy_note": "Source A (Finviz) has no information. Source B (Google News) articles [1], [2], [3], [5] mention the Nasdaq uplisting but do not specify the exact date. Article [4] specifies 'Dec. 2' as the expected trading date on Nasdaq's highest tier, but this is only one article within Source B and Source A offers no corroboration."
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "SHAZ",
+      "price": 19.2,
+      "gap_pct": 11.11,
+      "pm_volume": 366654,
+      "avg_vol_10d": 4181678,
+      "avg_dollar_vol": 80288218,
+      "mkt_cap": 831901497,
+      "rvol": 2.12,
+      "adr_pct": 15.03,
+      "category": "New Contract/Partnership",
+      "theme": "Big Contract Backlog & GPU Ramp",
+      "reasoning": "SHAZ surged **35%** after news highlighted its **big contract backlog** and **GPU ramp**, signaling strong demand for its **AI compute offerings**.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 80,
+      "grade": "C",
+      "finviz_theme": "AI Compute",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "SharonAI Holdings (NASDAQ:SHAZ) **leaped 35%** after news highlighted a **big contract backlog** and a **GPU ramp**. The headlines indicated this was a driver for the jump in **AI compute stocks**.",
+        "impact": "The significant backlog provides strong revenue visibility and suggests robust demand for SHAZ's products, while the GPU ramp indicates production scale-up to meet this demand, enhancing its competitive position in the AI compute sector."
+      },
+      "analysis_details": "• **Impact**\nSharonAI Holdings (NASDAQ:SHAZ) **leaped 35%** today, driven by news highlighting a **big contract backlog** and a **GPU ramp**. These factors were presented as key reasons for the significant jump in **AI compute stocks**, with **SHAZ** specifically mentioned for its surge while **Nebius (NASDAQ:NBIS)** also gained.\n\n• **Strategic Value**\nThe **big contract backlog** signifies strong future revenue visibility and sustained demand for **SHAZ's** offerings, particularly within the booming **AI compute** sector. The mentioned **GPU ramp** indicates the company's ability to scale production to meet this demand, strengthening its market position and potential for continued momentum within the industry.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "What a Big Contract Backlog and a GPU Ramp Mean as SharonAI Holdings (NASDAQ:SHAZ) Leaps 35% Today - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS044RS0wRExTaXpTUU5Pa2U4MGwxZVFBT0NrWDB0bU1oUWZmcm4zWUZJTF9FbEtwQ1RCeGdTMlZqV3hFR2htb1duRGtFNG0tdTZ1LVhZVFlFMDdMZ1NYczBjUEFmYy1lRjE0aDFhQ3gwbnIyMUVDMzVNcVVjTUFERl8yRm9SQXVEcGJxT1lUZ2tXWjRPcEd3ZDNRTXA3UncwUkRMbm9IUlY5Yk1IRDg1ZVJReC1MYldvLVJTWG1zOXpJMVRhTWhweThyWC00cDVpUlpmQmJENXQ0QQ?oc=5"
         },
         {
-          "title": "SHAZ Dec 2026 15.000 call (SHAZ261218C00015000) interactive stock chart - Yahoo Finance UK",
+          "title": "Behind the Jump in AI Compute Stocks: SharonAI (NASDAQ:SHAZ) Surges While Nebius (NASDAQ:NBIS) Gains - kalkine.ca",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9Qb2poUldqVkM3LUhicXJ0akM0Y1JXaFpZVmM3VEhzdWwxalBySURtU2tTYXI1XzVWWkRBTl9CcUJTZC1IYXFUcnp1M3FzNi1GRDNnN1JadGdmQm9ZakRjVTFJdDNpUXR3X293cWtn?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZDNCc0ROTlVNQXA1azdDUkZTUzdfbG5KczhLbW92WVFSRlNhMWRMYUdCVURtQzhvUHZBTmp1VlBNTzY2Y2JFTjY1MDFjXzI4NUloaGMzalVVVlBxS1IxOUNGMkUyLTY4WVU5Y25acXE2RUQ4MG9LUHN3ajRZWjhjeTNPRXVXWDd4b051a1d4SWpLWG12dGVfZzZVQnNpenF0OXNWZ2VOQUNMeGxoMXVPcVJUT20zOFMyVFRqelNMbVg4NzNPWEFFSWln?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "33.44M",
       "short_float": "18.76%",
-      "daily_pct": 3.41,
-      "prev_close": 17.28,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $71M < $100M)",
+      "daily_pct": 25.12,
+      "prev_close": 21.62,
+      "industry": "AI Compute",
+      "technical_status": "Fail (Avg $Vol $80M < $100M)",
       "verification": {
-        "status": "Verified",
-        "confidence_score": 90,
+        "status": "Discrepancy",
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found for SHAZ, suggesting recent price action is likely driven by technical flows or options activity.",
-        "discrepancy_note": null
+        "primary_claim": "SHAZ surged 35%",
+        "discrepancy_note": "Source B (Google News) provides conflicting percentages for SHAZ's surge: Seeking Alpha reports '28%' (Source B[2]), while kalkine.ca reports '35%' (Source B[5]). Finviz (Source A) provides no details."
       },
       "gates_passed": 3,
       "gates_detail": {
@@ -266,64 +410,136 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "BNTX",
-      "price": 95.9,
-      "gap_pct": 8.18,
-      "pm_volume": 79599,
-      "avg_vol_10d": 1295968,
-      "avg_dollar_vol": 124283331,
-      "mkt_cap": 21978833535,
-      "rvol": 0.77,
-      "adr_pct": 3.19,
-      "category": "Others",
-      "theme": "Leadership Transition",
-      "reasoning": "BioNTech's **founders** ended their **executive roles**, leading to **interim leaders** stepping in, signaling a significant governance change.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "B",
-      "finviz_theme": "Biotech - Oncology",
+      "ticker": "AGLT",
+      "price": 7.37,
+      "gap_pct": 10.83,
+      "pm_volume": 123592,
+      "avg_vol_10d": 2668484,
+      "avg_dollar_vol": 19666727,
+      "mkt_cap": 1965769807,
+      "rvol": 2.11,
+      "adr_pct": 16.23,
+      "category": "New Contract/Partnership",
+      "theme": "Digit 5 Order Backlog & Capital Raise",
+      "reasoning": "Agility Robotics surged **22%** on strong demand for **Digit 5** and a **$465 million** capital raise, indicating significant business momentum.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 80,
+      "grade": "C",
+      "finviz_theme": "AI Robotics",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "BioNTech announced its **founders** have ended their **executive roles**, with **interim leaders** stepping in to manage the company. This marks a significant change in the company's top-level management structure.",
-        "impact": "This leadership transition could introduce uncertainty or signal a strategic pivot, impacting investor sentiment and future operational direction."
+        "catalyst": "Agility Robotics (AGLT) shares climbed **22%** due to strong demand and an accumulating backlog for its **Digit 5** product, coupled with a substantial **$465 million** capital raise.",
+        "impact": "This event signals robust market adoption for AGLT's core product and a strengthened financial position to support growth and fulfill orders, likely boosting investor confidence and future production capacity."
       },
-      "analysis_details": "• **What Happened**\nBioNTech's **founders** have concluded their **executive roles**, prompting **interim leaders** to take over their positions. This development was reported on **2026-11-30 at 11:45 UTC**, indicating a direct change in the company's core leadership team.\n\n• **Key Consideration**\nThis leadership change, while not immediately signaling a specific strategic shift, introduces a period of potential uncertainty or realignment for BioNTech. The transition from **founders** to **interim leaders** may lead to speculation about future company direction, affecting investor confidence and requiring close monitoring for further announcements regarding permanent appointments or strategic updates.",
+      "analysis_details": "• **Impact**\nAgility Robotics (AGLT) shares soared **22%** today, driven by substantial demand for its **Digit 5** humanoid robot, resulting in a growing backlog of orders. This commercial traction was further bolstered by a significant **$465 million** capital raise, which will fund the company's expansion and production capabilities.\n\n• **Strategic Value**\nThe strong order flow for **Digit 5** confirms market validation for Agility Robotics' technology and product strategy, while the large capital infusion provides the necessary resources to scale operations and accelerate development. This combination of commercial success and financial strength positions AGLT favorably in the competitive AI Robotics sector, potentially leading to sustained price momentum as the company executes on its backlog.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "BNTX May 2027 55.000 put (BNTX270521P00055000) stock historical prices and data - Yahoo Finance UK",
+          "title": "Agility Robotics (AGLT) Shares Are Suddenly on Fire - Yahoo Finance Singapore",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5RRkhERkRLUVZqSGtJVWQyYXEzN2djSXZXZGhvT1BqcEd6ek1MdThXZzRld1VTbTJzU2JrVFN5VzZaLW13aDc1b1FaNUtiS3BQRWdIYmxCeThTdmM0MjFpNTFTbng1QTlsODlpV2xJNmQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcG91OV9aWkdILUVRalN6QnZQRmhaVzJMQXZ3ai1id0pONE5mSUVfMUtqOGFfUzdSV0lTNngtcVBRZ0ZaWTBvQ0xJOGt2YXAzeWF2VzYxRG1JOTVoTDY0akhNVUNuNC13a3A3SkJXMnZDZUMzSDQ0ZTlBT0NObXVFQlZLVExQTW9VT0VzNjUwOA?oc=5"
         },
         {
-          "title": "BNTX Mar 2027 165.000 call (BNTX270319C00165000) interactive stock chart – Yahoo Finance - Yahoo Finance Singapore",
+          "title": "Agility Robotics (NASDAQ:AGLT) Surges 22% Today as Digit 5 Orders and a $465 Million Capital Raise Draw Attention - Kalkine",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBrZUZkT0NwV3JjZ29wZEFDMmtnUGU0b2lGNXItNVhiOGxwR0dsXzl4bklON0NJX29QcXNrTHl1RVR3R3o2djJRckpmVzlHa09wc1doVENvczRVUWZnZU03U09LVHYwYmZocDJOWkZR?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVGZhbVhSNnhHdW54S28xSkN6RF90SHJOYW9XQlFCcG9MUUk0bWRvZEVhaEp6TlJ2M2c3aFluYWZSV2pqTzdwMC1TQ2lwUEF0bmNQVUwyV1VSYncwM04xZHM0TkROSlJ5dENtSV90N2FlRVZOUVQ4Y0ZaUzZzT3BndnN2WHdocktkRzQ4ZC1JeDNJS2VUczdTcXdxbXFFaWo2Mnk2bGtSQ2lDeXRxcjM4a2NGNUd6d3FUQ0tDS2dEVWxnMU96RkNlbDFsU3JhZV9CY2pKRjNoQnJfZmZLT3NwMA?oc=5"
         },
         {
-          "title": "BioNTech's founders end executive roles as interim leaders step in - Stock Titan",
+          "title": "Accelevation (NASDAQ:ACCV) and Agility Robotics (NASDAQ:AGLT) Extend Gains as Recent IPO Stocks Trade Higher - kalkine.ca",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQX0VIVWZ0ZXRBMEwycTMySmxvbkZYT3FfNFpwNjNtenpIQWpXSG1NM3V6dVNiR2w0VHhtSjI4UkdzNGVWb3FLa1NMTUwwdURMRUxOdDdOOE5EUV83bHJCRHZ1LWE4NU5iY2RWaEFSQlRITlE2d040QXFXb1MwNDNfcEgyUUNNeDQtdy1yTVBrNlVoX2xVeWZGaC1yRWxlSkgyMUlDdlZQM3pwTFc4XzRnUlZqSVdYQkZaVnRBZG14QzM?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZXBpMVViNGJzSkdRcGxpWjVLWGRqQnBzNzh6SjZTVk56Qld0MkFOY09ZS28yZ2hmSVJZTmNQSWJrR0ZrNjFQUU1UMmF4bld3bVp1SWVHMmZKQTIzWUduQjAtdFRNbVRiOFk0LWxJTFF3dmlsZlU1dVpMYXd1OHVrbU9SV2prb0RzdVprbVVIbTNWcjNwRmxZR2N6RWZ2WFd6VVVneGRfNGJwSkViWWhhVmdjdy1TRlBHclhCQnFISFllXzM0eGxkYnpmY0lLa3JXalFpUkJn?oc=5"
+        },
+        {
+          "title": "Digit 5 Backlog and $465 Million Raise Keep Agility Robotics (NASDAQ:AGLT) in Focus as the Stock Climbs 22% Today - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxON0JWdjFOeW1VaUoyQ1hiOHIzc2g1a24wNEFSeUxCdEtfRTJDUUJSelRSZjBmanBxUE5WZjNfdUJzQWVKdHhhVERnSkRSNlM5eUtvd0x4UTVRNU1ISUoza1ozQ0tIRl9FS0phUFBwOGw3LWx5TlZCcGhwMFVBbWxCZ3pwWmJsQlJRRWJlX0pjZWVaZlBRMkVKLXhHR0VjeDlyTk5RVGI4WUpBQkdOa29lU1pYcVk5TEN0NHlpLUphZkxwRFNLVzQzeHhPMWZZM3Nyb0pGaUtXV0ltOUk?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": null,
+      "short_float": null,
+      "daily_pct": 22.11,
+      "prev_close": 8.12,
+      "industry": "AI Robotics",
+      "technical_status": "Fail (Avg $Vol $20M < $100M)",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 100,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "$465 million capital raise",
+        "discrepancy_note": "Source A (Finviz News) contains no information regarding the claim. While some articles in Source B (Google News) confirm the $465 million capital raise, the requirement is for *both* primary sources (Finviz and Google News) to confirm it."
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "BNTX",
+      "price": 95.58,
+      "gap_pct": 7.82,
+      "pm_volume": 132814,
+      "avg_vol_10d": 1431497,
+      "avg_dollar_vol": 136822483,
+      "mkt_cap": 21978833535,
+      "rvol": 1.45,
+      "adr_pct": 3.31,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No specific fundamental catalyst identified; price action likely driven by technical momentum or institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 58,
+      "grade": "C",
+      "finviz_theme": "Biotech - Immunology",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown. Recent headlines referenced **'two bits of good news'** for BioNTech but provided no specific details on the nature of this positive development.",
+        "impact": "Speculative. A significant move without a clear fundamental driver suggests technical triggers or institutional flow, carrying high volatility risk."
+      },
+      "analysis_details": "• **What Happened**\nHeadlines indicate **\"two bits of good news\"** for BioNTech (BNTX) within the last 24 hours. However, the specific details or nature of this good news remain **unspecified** in the provided reports. Another headline highlights that BioNTech stock **\"looks pricey\"** following a **\"67% five year fall,\"** reflecting a longer-term downtrend.\n\n• **Key Consideration**\nWithout explicit, verifiable fundamental news, any recent price movement is likely driven by technical factors, market sentiment, or potential undisclosed institutional flows. This creates a highly speculative environment with elevated risk due to the absence of a clear, actionable catalyst to support sustained momentum.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "BioNTech (BNTX) Stock Looks Pricey After a 67% Five Year Fall - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQWZMQjNQM09yLVlJcXB2Y0c4OEZTQlJIT1pySDhxNWszUG9WQzJIbzAxOF9CT2VQS3VpamZ3cVI3VElhWXplQVUwalRRQVowMkhyV0NVR1Q3eDNXVkFjT3A0VEhGdUdHdlZaQUE1NlZEbHloZThCWG1qbGh1S01fYzlITVZvaFFOOXRrTnhpOEVqcVZmNU0zeXNVdTRDdw?oc=5"
+        },
+        {
+          "title": "Two bits of good news for BioNTech - marketscreener.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYW5MWGJGOHczeDJMYnZZVVdHYk1tN2EzSDJWal9Wdk5tRUc4TXdMclhUT2R6YjlkeElUbFdZTlFvQUVEOW04bEltbnVCeGlWMjZoZkF1VkxzVlRUZmgwRmJZc0tSTERXd1RxTlNkX1dKMzBlRFVNVllqVzMya3B0aU1ZS3BYZW0xby1VWWl1N2Y?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "246.87M",
       "short_float": "3.93%",
-      "daily_pct": -1.96,
-      "prev_close": 88.65,
-      "industry": "Biotech - Oncology",
-      "technical_status": "Fail (ADR 3.2% < 4%)",
+      "daily_pct": 3.43,
+      "prev_close": 91.69,
+      "industry": "Biotech - Immunology",
+      "technical_status": "Fail (ADR 3.3% < 4%)",
       "verification": {
         "status": "Discrepancy",
-        "confidence_score": 70,
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "BioNTech's founders ended their executive roles, leading to interim leaders stepping in",
-        "discrepancy_note": "Finviz News provided no information to confirm the claim. Google News (Stock Titan headline) mentions and confirms the claim, but lacks a second source for verification."
+        "primary_claim": "No specific fundamental catalyst identified",
+        "discrepancy_note": "The primary claim states no specific fundamental catalyst was identified. However, Source B [4] identifies a specific fundamental catalyst: 'BioNTech names GSK oncology research head Hesham Abdullah as R&D chief'. Source B [5] also implies fundamental catalysts by stating 'Two bits of good news for BioNTech'."
       },
       "gates_passed": 4,
       "gates_detail": {
@@ -334,32 +550,113 @@
         "gate_adr": false
       },
       "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "WDC",
+      "price": 311.52,
+      "gap_pct": 6.64,
+      "pm_volume": 148911,
+      "avg_vol_10d": 7945057,
+      "avg_dollar_vol": 2475044157,
+      "mkt_cap": 120393588163,
+      "rvol": 1.36,
+      "adr_pct": 7.74,
+      "category": "Thematic Narratives",
+      "theme": "Semiconductor Sector Rotation",
+      "reasoning": "Western Digital (WDC) rallied **+7.15%** as bargain hunters bought **chip stocks** and **memory makers** on Cyber Monday.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 58,
+      "grade": "B",
+      "finviz_theme": "Semiconductors - Memory",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "On **November 30, 2026**, Wall Street saw bargain hunters scooping up **chip stocks** and **memory makers** like Seagate (STX) and Western Digital (WDC). This buying trend, occurring on Cyber Monday, specifically boosted WDC by **+7.15%** and STX by **+7.36%**.",
+        "impact": "This move suggests a rotation of capital into the **memory maker** segment, indicating renewed investor interest or perceived value within specific areas of the semiconductor industry."
+      },
+      "analysis_details": "• **The Narrative**\nOn **November 30, 2026**, bargain hunters initiated a significant buying spree in **chip stocks** and specifically **memory makers** during Cyber Monday. Western Digital (**WDC**) benefited directly from this trend, seeing its stock price jump **+7.15%**.\n\n• **Explosiveness**\nThe catalyst represents a sector-wide thematic uplift rather than company-specific news, making its momentum potentially sustainable if the broader narrative around **memory makers** persists. The significant **+7.15%** move for WDC, alongside **STX's +7.36%** jump, indicates strong capital flow into the sub-sector, excluding companies like Nvidia which were passed over.",
+      "peer_tickers": [
+        "STX",
+        "SMCI",
+        "NTAP"
+      ],
+      "leverage_etfs": [
+        {
+          "ticker": "SOXL",
+          "mult": "3x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "SOXS",
+          "mult": "3x"
+        }
+      ],
+      "headlines": [
+        {
+          "title": "Under a trading plan, Western Digital (WDC) legal chief Tregillis sold 728 shares at $286.38 each. - Stock Titan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeVFWaUNxaXhCR0NaWXNqZWNKQWNocURYNHBaRFl2UW45Zm1LTmh2WjJCUmNfV0pheDlGS2J0MENRUVZva1oyZVk2UU9fNDBRcFljUUFtT0M5bVFYLWFWZjB6dGUwMm9Hb2RlUEpURWdZODk5cEtBbzd6Q25zTElrOWxzejJHWEQtc25KZGVqbTlWWS1yVzdhVGE1XzgwcVJmVjRGQmtOTldKN2ZYeUlzRVVzYw?oc=5"
+        },
+        {
+          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "372.63M",
+      "short_float": "4.89%",
+      "daily_pct": 10.11,
+      "prev_close": 321.63,
+      "industry": "Semiconductors - Memory",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Western Digital (WDC) rallied +7.15%",
+        "discrepancy_note": null
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
       "tier": "T3",
       "tier_label": "Minor Catalyst"
     },
     {
       "ticker": "STX",
-      "price": 549.93,
-      "gap_pct": 7.9,
-      "pm_volume": 89292,
-      "avg_vol_10d": 4257043,
-      "avg_dollar_vol": 2341075657,
-      "mkt_cap": 116998116901,
-      "rvol": 0.72,
-      "adr_pct": 7.81,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
-      "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
+      "price": 543.18,
+      "gap_pct": 6.58,
+      "pm_volume": 122247,
+      "avg_vol_10d": 4443754,
+      "avg_dollar_vol": 2413758298,
+      "mkt_cap": 129378347731,
+      "rvol": 1.07,
+      "adr_pct": 7.66,
+      "category": "Thematic Narratives",
+      "theme": "Sector Buying in Memory Makers",
+      "reasoning": "Seagate surged **+7.36%** as Wall Street bargain hunters actively shopped for memory maker chip stocks on Cyber Monday.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 57,
+      "grade": "B",
+      "finviz_theme": "Semiconductors - Memory",
+      "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+        "catalyst": "Seagate (STX) saw its stock rise **+7.36%** on November 30, 2026, alongside Western Digital (**WDC +7.15%**), as 'bargain hunters' engaged in 'Cyber Monday shopping for chip stocks,' specifically targeting 'memory makers' after the S&P 500's strong week.",
+        "impact": "This suggests a broader sector rotation and value-driven buying into the semiconductor memory segment, indicating potential for continued momentum if the thematic buying trend persists."
       },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "analysis_details": "• **The Narrative**\nWall Street actively engaged in 'Cyber Monday shopping for chip stocks' on November 30, 2026, specifically targeting 'memory makers' such as Seagate (STX) and Western Digital (WDC). Seagate's stock saw a significant gain of **+7.36%**, with Western Digital also rising **+7.15%**, as investors bought into these companies following the S&P 500's best week since April 2025.\n\n• **Explosiveness**\nThis thematic buying represents a rotation of capital into the semiconductor memory sector, driven by 'bargain hunters.' The collective move in memory makers like STX and WDC indicates a sector-wide tailwind, suggesting that investor confidence in hard-drive demand and chip stocks, excluding Nvidia, is potentially strengthening. This broad-based buying could lead to sustained momentum for companies within this narrative.",
       "peer_tickers": [
         "WDC",
         "NTAP",
@@ -377,23 +674,39 @@
           "mult": "3x"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        {
+          "title": "Seagate (STX) Is Giving Investors Another Reason to Cheer - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWhWZF8xSEgzZG1EUk1uZWVXUW1rY09NeXJRYzlLajJFSVB2dzI1MjZNd2VQSld6aXNZQ04xS1BxZ0xfNTZXd3NDVzhnZ2R1Ynk0V2xfZ0otUUV0a1pVSUk4dGR0MGhFdzJaWnFEN1N2NmFQRC15Mkl2dmRqdlhLLXlld1g0SWJPYU9BZHhHeXdNc3VvWGNOUDd5MTVBVFVoVGp3?oc=5"
+        },
+        {
+          "title": "Seagate Stock Plunged 49%, but Hard-Drive Demand Isn't Ending Anytime Soon",
+          "source": "Finviz",
+          "url": "https://www.barrons.com/articles/seagate-stock-price-hard-drive-demand-518e468b?mod=bar_FV"
+        },
+        {
+          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
+        }
+      ],
       "edgar_filing": null,
       "float_shares": "228.69M",
       "short_float": "3.80%",
-      "daily_pct": 7.9,
-      "prev_close": 509.66,
-      "industry": "—",
+      "daily_pct": 10.58,
+      "prev_close": 563.59,
+      "industry": "Semiconductors - Memory",
       "technical_status": "Pass",
       "verification": {
-        "status": "Verified",
-        "confidence_score": 90,
+        "status": "Discrepancy",
+        "confidence_score": 80,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found",
-        "discrepancy_note": null
+        "primary_claim": "Seagate surged +7.36%",
+        "discrepancy_note": "Source B [3] states 'Seagate Technology (STX.US) Up Over 7%', which confirms a surge but does not precisely match '+7.36%'. Source A does not mention a specific percentage surge for STX."
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -408,84 +721,28 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "AGLT",
-      "price": 7.1,
-      "gap_pct": 6.77,
-      "pm_volume": 63267,
-      "avg_vol_10d": 2532179,
-      "avg_dollar_vol": 17978471,
-      "mkt_cap": 1609897686,
-      "rvol": 1.44,
-      "adr_pct": 16.28,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
-      "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
-      "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
-      },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [],
-      "edgar_filing": null,
-      "float_shares": null,
-      "short_float": null,
-      "daily_pct": 2.47,
-      "prev_close": 6.65,
-      "industry": "—",
-      "technical_status": "Fail (Avg $Vol $18M < $100M)",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 100,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found",
-        "discrepancy_note": null
-      },
-      "gates_passed": 2,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
       "ticker": "SNDK",
-      "price": 91.12,
-      "gap_pct": 6.75,
-      "pm_volume": 6327706,
-      "avg_vol_10d": 111296388,
-      "avg_dollar_vol": 10141326875,
-      "mkt_cap": 97166553673,
-      "rvol": 1.26,
-      "adr_pct": 8.93,
+      "price": 90.81,
+      "gap_pct": 6.38,
+      "pm_volume": 9151232,
+      "avg_vol_10d": 115950497,
+      "avg_dollar_vol": 10529464633,
+      "mkt_cap": 102254820951,
+      "rvol": 1.22,
+      "adr_pct": 10.22,
       "category": "Others",
-      "theme": "Stock Split",
-      "reasoning": "SanDisk completed an **8-for-1 stock split**, which historically often attracts increased retail investor interest and boosts liquidity.",
+      "theme": "Sector Sympathy (Semiconductors)",
+      "reasoning": "Sandisk is moving in sympathy with the broader Chip Index, which jumped 4.7% on optimism, despite its own 38% November loss.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
       "conviction": 57,
-      "grade": "B",
+      "grade": "C",
       "finviz_theme": "Semiconductors - Memory",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "SanDisk successfully implemented its **8-for-1 stock split**, a corporate action designed to make shares more accessible.",
-        "impact": "This event has already spurred significant positive price action, with SNDK posting its **best day since the split**, indicating strong investor reaction and potential for continued momentum."
+        "catalyst": "The **Chip Index jumped 4.7%** on November 30th, indicating a broad positive sentiment for semiconductor stocks. This move is noted heading into a busy stretch of earnings for the sector.",
+        "impact": "While there is no specific company news for Sandisk today, the strong sector performance suggests potential for upward momentum, though the stock recently experienced a significant **38% November loss**."
       },
-      "analysis_details": "• **What Happened**\nSanDisk completed its **8-for-1 stock split**, as explicitly noted in recent headlines. This corporate action has been identified as a significant driver for the stock, with SNDK reportedly posting its **best day since the split** today. The split has also been framed as a signal that \"**Now Is the Time to Buy**\" according to one headline.\n\n• **Key Consideration**\nStock splits often increase a company's shares outstanding, reduce the per-share price, and can enhance liquidity and appeal to a broader base of retail investors. The immediate positive price action suggests this split is being well-received, potentially signaling a period of sustained interest and buying pressure as the market digests the new share structure.",
+      "analysis_details": "• **What Happened**\nThe broader **Chip Index jumped 4.7%** on **November 30**, signaling a positive trend across the semiconductor sector. This comes as Wall Street generally shows signs of bouncing back from its **worst November since 2008**. Other semiconductor peers, such as **MU**, were also noted to be up **7.39%**.\n\n• **Key Consideration**\nDespite the positive sector tailwinds, Sandisk (SNDK) faces specific company challenges, having posted a **38% loss in November** before its anticipated **UBS Talk**. This suggests that while broader market and sector sentiment might provide a lift, individual company-specific pressures or upcoming communications (like the UBS talk) could temper the upside or introduce volatility.",
       "peer_tickers": [
         "STX",
         "WDC",
@@ -505,226 +762,32 @@
       ],
       "headlines": [
         {
-          "title": "SanDisk Stock Premarket: SNDK Posts Best Day Since Split - Coinpedia",
+          "title": "Sandisk Stock $89.83: 38% November Loss Before Its UBS Talk - FinanceFeeds",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdXlzM1pIVTM3X1haOE92RzN0Q2JkVkpsZkZSNUdpTFhiMHEwOHlvdzJ2SDB6Nk16MWxTdUZjUW9pdjdXRU1uX0p6SnRiTUVSNVppdFFwZVowa0ZXOHdra0xJU3dwaGZxb3ZXcS1GTlQ0SUhOVTU4MTBHbmlTVmNGSmVsMk1feE54eHQwaUdfcC1oNjlHcTBhazd0TdIBoAFBVV95cUxPMWlRRElxam9HZDFtSmpjaXQ2RzQ4SVdFSWRLRTM5cDVXV0JEYnQ4emNKYjhlblZCN2V1ek1tRWw4TTY2TF92Nk9Lamtsc0pGUmhVWmpTcjlHeG5uSjNDUUlTeHE5U2oxTFpHb1JFVHNJb1c5RFkxbTkya25aM3gzZzRFbWtsTHB1RldqWTQxSVNDamIyeW02MnVldW9rU0Zo?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeEU5ckFtM2pvbjFtRGxtWmp3cElQNGpnR2hJOHpFQ0EwWHR0djFyNDJXYmxQYXBzTkFyTzRxSTc2cUZqbS1HU29wRXgwcFRNdE1YVXV4cDNYclFmdHdscXZHbVJOalp3cG44RUtSWnBVZ3lnZ3BXbDd2V1JEQkxlcGN1WkJMOURmYTJ3b1k3STF6LWhSZkxrR2tYZkprM1pJaDAzQ21tMHlqYnhGZGptRFNDRTdWUQ?oc=5"
         },
         {
-          "title": "Sandisk Just Did Its 8-for-1 Stock Split. Now Is the Time to Buy. - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbTBkNllwN3NLcjMzNnQzVXZuSlB2dHhkQ3ZtSGl5UDI0SnROYzdQejhfWlBkZ2piZm9sOHdabmRsdG1ZV25IWHJ3eGM4dDNrOUJUWDh1YThlM0lfcWxSNTNhUEk5VnVHUHdlaFNrdzlDTEhsUWp4al9NZzdBNFNVSnpNTzBzdnBCNXhlWnBR?oc=5"
+          "title": "Wall Street is bouncing back from its worst November since 2008, but AI bubble and Fed fears aren't going anywhere",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/article/wall-street-is-bouncing-back-from-its-worst-november-since-2008-but-ai-bubble-and-fed-fears-arent-going-anywhere-194220630.html"
+        },
+        {
+          "title": "These AI stocks have risen the most since ChatGPT's launch four years ago",
+          "source": "Finviz",
+          "url": "https://www.marketwatch.com/story/these-ai-stocks-have-risen-the-most-since-chatgpts-launch-four-years-ago-2ae0fb94?mod=mw_FV"
+        },
+        {
+          "title": "Chip Index Jumps 4.7% Heading Into a Busy Stretch of Earnings",
+          "source": "Finviz",
+          "url": "/news/427989/chip-index-jumps-47-heading-into-a-busy-stretch-of-earnings"
         }
       ],
       "edgar_filing": null,
       "float_shares": "1.12B",
       "short_float": "3.75%",
-      "daily_pct": 15.96,
-      "prev_close": 85.36,
+      "daily_pct": 5.24,
+      "prev_close": 89.83,
       "industry": "Semiconductors - Memory",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 85,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "SanDisk completed an 8-for-1 stock split",
-        "discrepancy_note": "Finviz News provides no information on the stock split. Google News headline [1] explicitly mentions an '8-for-1 Stock Split', but since only one source confirms, it cannot be 'Verified' by both."
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "CHA",
-      "price": 11.44,
-      "gap_pct": 6.72,
-      "pm_volume": 112491,
-      "avg_vol_10d": 1070019,
-      "avg_dollar_vol": 12241017,
-      "mkt_cap": 2044982906,
-      "rvol": 1.45,
-      "adr_pct": 4.84,
-      "category": "Others",
-      "theme": "Sector Sympathy",
-      "reasoning": "CHA moved in sympathy with **Seagate** and **SanDisk** as **memory and storage stocks** experienced a sector-wide jump.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 58,
-      "grade": "C",
-      "finviz_theme": "Semiconductors - Memory",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Sector Tailwinds",
-        "impact": "Secondary. No company-specific news for CHA; its move is correlated to a broader **Memory and Storage** trend led by **Seagate** and **SanDisk**."
-      },
-      "analysis_details": "• **What Happened**\n**Seagate** and **SanDisk** were noted to be leading a **jump** in **memory and storage stocks** on **2026-11-30**. This indicates a sector-wide positive sentiment or news impacting the broader industry, rather than a company-specific event for CHA.\n\n• **Key Consideration**\nAs CHA's move is a **sympathy play** without specific company news, this suggests a **secondary impact** from broader industry tailwinds. Traders should consider the sustainability of this move given the lack of direct fundamental catalysts for CHA itself, implying higher risk of retracement if the sector leaders' momentum falters.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Seagate and SanDisk Lead a Jump in Memory and Storage Stocks - Stock Titan",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQU0pOeDR0TTFQSC14OEZZVVdnNmhOWmZWaWEwNjRkZmJBcl91QkNBdFliVjNlRFc3NVhHMzh0aGdWOHZhaFJNMEFaRWdYcTdFWWlGQXFjaWZ2WExkQnloVGN6SE0tQ211M0FTQW90cmxGY2hsemp1VjJZS3NCaTdadWFn?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "120.96M",
-      "short_float": "5.74%",
-      "daily_pct": -0.46,
-      "prev_close": 10.72,
-      "industry": "Semiconductors - Memory",
-      "technical_status": "Fail (Avg $Vol $12M < $100M)",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 60,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Seagate and SanDisk lead a jump in memory and storage stocks",
-        "discrepancy_note": null
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "ASX",
-      "price": 33.33,
-      "gap_pct": 6.35,
-      "pm_volume": 125014,
-      "avg_vol_10d": 13498090,
-      "avg_dollar_vol": 449891340,
-      "mkt_cap": 68705662539,
-      "rvol": 0.83,
-      "adr_pct": 6.75,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found for ASX; its significant move suggests a technical breakout or institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "C",
-      "finviz_theme": "Others",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. ASX's move is attributed to potential **technical strength** and investor interest, as reflected by the headline stating an **'ASX tech leader' is 'still undervalued after shares surge'**. The broader market context notes **'Nvidia’s Comeback Lifted Stocks'** but emphasizes **'the ASX Found Its Own Winners'**."
-      },
-      "analysis_details": "• **What Happened**\nThe provided headlines indicate that a specific **'ASX tech leader'** is perceived as **'still undervalued'** even after its **'shares surge'**. While **'Nvidia’s Comeback Lifted Stocks'** globally, the **'ASX Found Its Own Winners'**, suggesting a market-wide or specific sector strength, rather than a direct sympathy move for ASX itself.\n\n• **Key Consideration**\nWith no specific company-level news regarding earnings, contracts, or analyst actions directly for ASX (the exchange operator), the significant price action implied by the 'shares surge' suggests a primarily technical move or speculative institutional flow. This creates a high risk of a 'Gap and Trap' scenario without fundamental backing, making any momentum play highly susceptible to reversal.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Evolution Mining (ASX:EVN) Shares May Be Fairly Valued As Record Profit Lands - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOUY3MFFCNjRmR1hxdGp1MVc2QkxFWkdXZnNzNEJDZzgwTFI5ZFpqX3FGU293NTBvN2lEYVN4VDYtOUV3OTE2N2xoaTFJLWFIdnBQOGtqSl9VTzdWckRvOXFUNzlzRHFOYTVyWEVONGVjYThRYl9YMmU5anotb3h1ZjQ4cXhhckdqdnhFVGFJeG5vdmNTcjlSYm1KSHg?oc=5"
-        },
-        {
-          "title": "ASX tech leader still undervalued after shares surge - Morningstar Australia",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQY3JyT084RlNWd1VDMDNDd0JrUlZjRy04MHgweE53dnd3Z2ZvRDZ5dm92LXNtdWFDcDVYOUtDZXoxWklnZnM4cVdFOE0xdDRiR2d3TTBPV2xJMzF4TnFLQlhBaG83SmUyamNPTEoxQmJHVlF2Mmc4WDdKa1JsRUU1U2txT2c5Vm5ZZ1NhV2xjXzlZOWh5?oc=5"
-        },
-        {
-          "title": "Weekly Market Wrap: Nvidia’s Comeback Lifted Stocks, but the ASX Found Its Own Winners - Mitrade",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1VcUUtNWdrbXotZmxqUVVnSUNONWNuZHlhMzhFSmlSUnlRSTN2Y0sta3RFY2hUV012Z1VpX0FBM2pvR0VrMkZneU5oek91RWZraHFkX29YS3BmQ2pqYm9xcWtyVFdjclQ5N2d4Y0hXS25Fc2RKc0dz?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "2.21B",
-      "short_float": "0.64%",
-      "daily_pct": 6.27,
-      "prev_close": 31.34,
-      "industry": "Others",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 85,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found for ASX; its significant move suggests a technical breakout or institutional flow.",
-        "discrepancy_note": "Source B [2] explicitly states 'S&P/ASX 200 up 1.08%', confirming a 'significant move'. However, Source B [4] attributes the ASX's performance to 'Its Own Winners' despite Nvidia, implying fundamental reasons for the move, thus contradicting the 'No immediate fundamental catalyst found' aspect of the primary claim. Finviz (Source A) provides no information."
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "WDC",
-      "price": 310.37,
-      "gap_pct": 6.25,
-      "pm_volume": 97085,
-      "avg_vol_10d": 6862654,
-      "avg_dollar_vol": 2129961922,
-      "mkt_cap": 109343565707,
-      "rvol": 1.02,
-      "adr_pct": 7.71,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
-      "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
-      "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
-      },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
-      "peer_tickers": [
-        "STX",
-        "SMCI",
-        "NTAP"
-      ],
-      "leverage_etfs": [
-        {
-          "ticker": "SOXL",
-          "mult": "3x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "SOXS",
-          "mult": "3x"
-        }
-      ],
-      "headlines": [],
-      "edgar_filing": null,
-      "float_shares": "372.63M",
-      "short_float": "4.89%",
-      "daily_pct": 7.22,
-      "prev_close": 292.11,
-      "industry": "—",
       "technical_status": "Pass",
       "verification": {
         "status": "Discrepancy",
@@ -733,8 +796,8 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found",
-        "discrepancy_note": "The primary catalyst summary states 'No immediate fundamental catalyst found'. However, Source B reports a specific institutional flow event: '215,000 Shares in Western Digital Corporation $WDC Bought by BROOKFIELD Corp'. Source A has no news. This institutional buying could be considered a fundamental catalyst, directly contradicting the summary's initial assessment that *no* such catalyst was found, although the summary does speculate about 'institutional flow'."
+        "primary_claim": "SNDK's own 38% November loss",
+        "discrepancy_note": "Source B (Google News [5]) confirms the '38% November Loss' for Sandisk. Source A (Finviz) does not mention this specific claim for Sandisk's performance."
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -750,58 +813,68 @@
     },
     {
       "ticker": "SKHY",
-      "price": 126.7,
-      "gap_pct": 6.03,
-      "pm_volume": 1085403,
-      "avg_vol_10d": 23092962,
-      "avg_dollar_vol": 2925878285,
+      "price": 126.87,
+      "gap_pct": 6.17,
+      "pm_volume": 1450581,
+      "avg_vol_10d": 24304362,
+      "avg_dollar_vol": 3083494407,
       "mkt_cap": 583142184869,
-      "rvol": 0.97,
-      "adr_pct": 6.73,
+      "rvol": 1.02,
+      "adr_pct": 6.65,
       "category": "Others",
-      "theme": "Corporate Shareholder Returns",
-      "reasoning": "SK Hynix shares jumped over 7% pre-market following announcements regarding significant buyback and dividend moves.",
+      "theme": "Corporate Action / Expansion",
+      "reasoning": "SK hynix shares jumped 7% after news of doubled buybacks and emerging plans for an Ohio factory, signaling strategic expansion.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "B",
+      "conviction": 57,
+      "grade": "A",
       "finviz_theme": "Semiconductors - Memory",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "SK Hynix announced **buyback and dividend moves**, which caused its shares to jump **over 7% in pre-market** trading. The company also targets **TSMC 3nm talent** to expand its customized **HBM capabilities**.",
-        "impact": "The capital allocation actions signal confidence and directly enhance shareholder value, while the talent acquisition fortifies its strategic position in high-bandwidth memory."
+        "catalyst": "SK hynix stock rose **7%** following reports that its **buybacks doubled** and an **Ohio factory plan emerged**. The news indicates significant corporate action and strategic expansion plans for the memory chip maker.",
+        "impact": "This catalyst suggests strong internal confidence and a commitment to both shareholder returns and future growth in semiconductor manufacturing capacity."
       },
-      "analysis_details": "• **What Happened**\nSK Hynix shares saw a significant **pre-market jump of over 7%** after the company announced specific **buyback and dividend moves**. Additionally, news emerged that SK Hynix is actively targeting **TSMC 3nm talent** as part of its strategy to expand customized **High Bandwidth Memory (HBM)** offerings.\n\n• **Key Consideration**\nThe announced buyback and dividend initiatives provide a direct positive catalyst for shareholder returns and can boost investor confidence. The strategic hiring of **TSMC 3nm talent** underscores SK Hynix's commitment to advancing its **HBM technology** and competitive edge in the evolving semiconductor landscape, particularly for **AI compute** applications, positioning it for future growth.",
+      "analysis_details": "• **What Happened**\nSK hynix experienced a **7% jump** in its share price today after news broke that the company's **buybacks doubled**. Concurrently, an **Ohio factory plan emerged**, indicating a strategic expansion of its manufacturing capabilities in the region.\n\n• **Key Consideration**\nThe doubling of buybacks signals robust financial health and a strong commitment to shareholder value, potentially boosting investor confidence. The emerging plan for an Ohio factory points towards future capacity expansion and strategic positioning within the memory semiconductor market, vital for sustained long-term growth and competitive advantage.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "SK Hynix Shares Jump Over 7% in Pre-Market on Buyback and Dividend Moves - KuCoin",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSE1EQkhTemtuV0RjWjhZU1VNWTFaVFh4X3pyOENwanZ6bk9aOG5fYXROLXY0RFozeGlCQWFJVVg0Q1JqZGQxN1dTSDVrT3ZjWDYwMlk5cGZGMnAya1RuWXRIUFRrSktCb3BiQVJFZ3BsYU1sdzVzczFyenZ0UW9EOEo0dUU3OU1xVm5sMjVkdkZBZHk0ZUlQamduSEtwOXlSZ250c1VicjQ?oc=5"
+          "title": "Wall Street goes Cyber Monday shopping for chip stocks  just not Nvidia",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/article/wall-street-goes-cyber-monday-shopping-for-chip-stocks--just-not-nvidia-160538333.html"
         },
         {
-          "title": "SK Hynix targets TSMC 3nm talent for customized HBM expansion",
+          "title": "KIDZ AI Joins Compute Express Link Consortium to Support GPU Cloud and AI Infrastructure Development",
           "source": "Finviz",
-          "url": "https://www.digitimes.com/news/a20261130PD208/sk-hynix-hbm-3nm-tsmc-talent.html"
+          "url": "https://finance.yahoo.com/technology/ai/articles/kidz-ai-joins-compute-express-153503400.html"
+        },
+        {
+          "title": "Tech moves higher as Anthropic stock extends gains, Nvidia stock slips: AlphaCheck",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/article/tech-moves-higher-as-anthropic-extends-gains-nvdia-stock-slips-alphacheck-144523932.html"
+        },
+        {
+          "title": "SK hynix shares jump 7% as buybacks double and Ohio factory plan emerges - Proactive financial news",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPR2JsbmFmT21vaVBiSFhGa29XR3NwTURwMTI4V3Z5VFMxTUExalpEZEgzbllYdTJWdjZIRUpISkNXX2M5UGVqcmIyVWM5UmFndDRaN1FKRTJKMTVYQVlwNDRaYUx6Qi1DbUZESEFHQ2M4dFVDLVBvSVFoa2l2LW5nakNBcXRvTXVta3B3dlV1Vkh2T1p1ZVpoZmtfa2YzVXZfUy1mZWkwNTk4dlJCNHNnajNiTHVEeXI3ZmFvYjJGcllYRnZSV3pydy1QTXhhMzllQm1OajJUSl9pQQ?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "6.87B",
       "short_float": null,
-      "daily_pct": 7.52,
-      "prev_close": 119.5,
+      "daily_pct": 6.66,
+      "prev_close": 127.46,
       "industry": "Semiconductors - Memory",
       "technical_status": "Pass",
       "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 75,
+        "status": "Verified",
+        "confidence_score": 100,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "SK Hynix shares jumped over 7% pre-market following announcements regarding significant buyback and dividend moves.",
-        "discrepancy_note": "Source A (Finviz) does not mention any share price movement, pre-market status, or buyback/dividend announcements. While Source B (Google News) includes one article (KuCoin) that matches the claim precisely ('SK Hynix Shares Jump Over 7% in Pre-Market on Buyback and Dividend Moves'), other articles within Source B report different percentages and contexts ('Up 6% Overnight' from Yahoo Finance, 'Rises Nearly 9% in Seoul' from Benzinga), and Source A fails to confirm any part of the claim. Therefore, not both primary sources confirm the claim with matching specifics."
+        "primary_claim": "SK hynix shares jumped 7%",
+        "discrepancy_note": null
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -816,62 +889,69 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "AXTI",
-      "price": 38.21,
-      "gap_pct": 5.06,
-      "pm_volume": 330771,
-      "avg_vol_10d": 11446141,
-      "avg_dollar_vol": 437357048,
-      "mkt_cap": 2390321838,
-      "rvol": 0.99,
-      "adr_pct": 13.63,
+      "ticker": "ASX",
+      "price": 33.15,
+      "gap_pct": 5.78,
+      "pm_volume": 190848,
+      "avg_vol_10d": 13740294,
+      "avg_dollar_vol": 455490746,
+      "mkt_cap": 68705662539,
+      "rvol": 0.77,
+      "adr_pct": 6.53,
       "category": "Others",
       "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
+      "reasoning": "No immediate fundamental catalyst found for ASX; its movement is likely due to broader market sentiment or technical flows.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
       "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
+      "finviz_theme": "Others",
+      "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no company-specific news suggests market-wide or technical drivers. High risk of volatility."
       },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
-      "peer_tickers": [
-        "COHR",
-        "LITE",
-        "MRVL"
-      ],
-      "leverage_etfs": [
+      "analysis_details": "• **What Happened**\nThe provided news primarily focuses on the **ASX 200 index** performance, noting its rise as **property and energy stocks rally**. Specifically, the **ASX Midday Sector Update** highlighted that **Real Estate Stocks Rise** while Tech slides, indicating a broader market or sector-specific rotation rather than company-specific news for ASX (Australian Securities Exchange).\n\n• **Key Consideration**\nGiven the absence of any direct fundamental catalyst for the company ASX within the last 24 hours, its stock movement is likely attributable to either general market momentum, technical factors, or institutional flow. The observed sector trends like **Real Estate Stocks Rise** might indirectly influence market sentiment, but there is no specific event tied to ASX's operations or financials. This situation carries higher risk due to a lack of clear fundamental drivers.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
         {
-          "ticker": "SOXL",
-          "mult": "3x"
+          "title": "Evening Wrap: ASX 200 rises as property and energy stocks rally – Woodside Energy soars 4% - Market Index",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaDRGS2t1QjBrUjRUVGdyajZrMzBCNkp3SzNPTFFlUDNFUTc4RHJkTnNNeC1xOHhGSjBTTy15ZGktQ0hMQ0lGYm42ZldhLUFETGtCOXVTcTBfS0FUNlRNRWRGM29MeUhMYkhJb1dUUnVUVk5rWXVRV2ZjNVlpTktSeVZDTGxPQ0lfTWlUcUVPbG1XT2FZVmZfM21wOS14M0F5LS1CclRnS3FxTnc?oc=5"
+        },
+        {
+          "title": "ASX Midday Sector Update: Real Estate Stocks Rise, Tech Slides - www.marketscreener.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNanAxa2owUVRNTHd4Unl4N3hUaXF1VE9Ndy1pemo4d3NhVnktcDNfRF9pcGEyTkNzRUNLamlxSXNaNUJjSUFTV054aS0tMXItaE1TanR0T21BTU9SYk1HejVwWUdhMmtrMEhBWVZlak5pblNmOV9rbmc3Zlo1U1dBVXFIODBWbmc4ekViNnAzWl9YNmI1LWlCUzUyN2IxTWRPRjBqUlRJTUVhengyX3AzQVBySQ?oc=5"
+        },
+        {
+          "title": "Is Reece (ASX:REH) Getting Too Pricey For Its Cash Flow? - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVG53QVBPYnZFRlAySlAtcjY2NkZNclVSVFlUQXlGWTdwU2ppWnl4SXBDU09wQndNWF95Z0p5RzdGLXJBRE5iNURSWXlGUWFWUUJISGY2a0F3THBYMnBfZWs5ZXNfVFpCUjU4ZzhCQVBUSk5YX0xNRlo3bHc1NDdtRGZZSWhoS1Vwdl9rVUVDenNkd0NR?oc=5"
+        },
+        {
+          "title": "HUB24 (ASX:HUB) Shares Look 47% Overvalued On Current Estimates - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcUFpcDhXb2VhRDVGRlFMb3oya3gxN1lEMTJaSl84RUNJZUxncE5mdUJuYllXWS1uNk9VTlJlWUpWeUpZeVVDRkxDZzFkOXczaFkxclc3Ny1JMjB2TmlJQ3NPSnE3Q3Q1d3lkTHlBVUZfdlM0Zk5iNmNiYkFvRUVmQ1B2SFlkeGEwbWstbVFwYlpUOWpp?oc=5"
         }
       ],
-      "inverse_etfs": [
-        {
-          "ticker": "SOXS",
-          "mult": "3x"
-        }
-      ],
-      "headlines": [],
       "edgar_filing": null,
-      "float_shares": "62.99M",
-      "short_float": "22.96%",
-      "daily_pct": 13.73,
-      "prev_close": 36.37,
-      "industry": "—",
+      "float_shares": "2.21B",
+      "short_float": "0.64%",
+      "daily_pct": 6.16,
+      "prev_close": 33.27,
+      "industry": "Others",
       "technical_status": "Pass",
       "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 100,
+        "status": "Unconfirmed",
+        "confidence_score": 60,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-        "discrepancy_note": "The primary claim states 'No immediate fundamental catalyst found', but Source B (Google News headline [1]) explicitly mentions 'Strong Earnings And AI Demand Optimism' as reasons for AXTI being in focus, which are immediate fundamental catalysts."
+        "primary_claim": "No immediate fundamental catalyst found for ASX; its movement is likely due to broader market sentiment or technical flows.",
+        "discrepancy_note": "The primary catalyst claim asserts the *absence* of a specific fundamental catalyst and attributes movement to broader sentiment. While Google News mentions the ASX 200 rising (up 0.78% in [2], [4]) and highlights sector movements (Real Estate, Energy up, Tech slides in [3], [4]), which aligns with 'broader market sentiment or technical flows,' none of the articles explicitly confirm the *absence* of a specific overarching fundamental catalyst. Finviz has no information. Therefore, the core claim about the *lack* of an immediate fundamental catalyst for the *entire ASX* remains unconfirmed as the sources don't directly address the *absence* or *presence* of such a catalyst. The individual stock news ([1], [5]) are specific to those companies and don't speak to the overall market driver."
       },
       "gates_passed": 5,
       "gates_detail": {
@@ -884,15 +964,97 @@
       "meets_all_gates": true,
       "tier": "T3",
       "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CHA",
+      "price": 11.29,
+      "gap_pct": 5.32,
+      "pm_volume": 128710,
+      "avg_vol_10d": 1160684,
+      "avg_dollar_vol": 13104122,
+      "mkt_cap": 2044982906,
+      "rvol": 2.78,
+      "adr_pct": 5.47,
+      "category": "Earnings",
+      "theme": "Revenue Beat, EPS Miss",
+      "reasoning": "Chagee reported Q3 2026 revenue up 25% and positive same-store GMV, but missed EPS, leading Jefferies to lower its price target.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 82,
+      "grade": "C",
+      "finviz_theme": "Consumer - E-Commerce",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Chagee Holdings announced **unaudited Third Quarter 2026 financial results**, reporting **revenue up 25%** year-over-year. The company noted that **same-store GMV finally turned positive**, signaling a potential operational improvement. However, **EPS missed expectations**, and **profit conversion lagged** the revenue rebound.",
+        "impact": "The mixed earnings report, characterized by revenue growth and positive same-store GMV contrasted with an EPS miss and lagging profit conversion, suggests underlying operational challenges despite top-line strength. The **Jefferies price target reduction to $14.70 from $14.90** underscores a cautious outlook."
+      },
+      "analysis_details": "• **The Beats (Surprise Factor)**\nChagee announced **Third Quarter 2026 unaudited financial results**, revealing **revenue was up 25%**. Notably, **Same-Store GMV finally turned positive**, marking a significant operational inflection point for the company. Despite these top-line achievements, **Chagee Holdings Q3 2026 EPS Missed** analyst expectations.\n\n• **The Growth (Momentum)**\nWhile revenue showed strong growth, headlines indicated that **profit conversion lagged the revenue rebound**. This suggests that while the company is generating increased sales, it is struggling to translate that into bottom-line profitability. Following the results, Jefferies **lowered Chagee stock price target to $14.70 from $14.90** on the 3Q26 results.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Jefferies lowers Chagee stock price target to $14.70 from $14.90 on 3Q26 results - Investing.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRDlleVZvSWlNcXN2aDY1Q3RnbDByNUNma2gySWQ5akRCMm9DUTZYNWR4S1E2NFJPdzNzejMzbWh1cVZpTUU0b1hqVDYxcU1RUHk3Z3ZYRnhDV2Z5bG9saE13RU92bDByLTdWN3l4UnJPZUJGeFZ0eGMtN2g2U3EyTHNtckNGMnRja3VnejI5Uk04Z0VOOUE1TlBuZ2JrN0diTjhPdUtaZVlZSWUtMTh3bUVVNUVpNHZqU0tFdkEtSEVLWUFhVWkyRlBvYjNwTzI4ZXc?oc=5"
+        },
+        {
+          "title": "Chagee Holdings Q3 2026 Deep Dive: EPS Misses, Revenue Up 25% - AlphaStreet",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRkJqbF9CeG90VF9SdjVvODNXaXUzbl9VaDJ3UjRLMy1mMHJUdnZmMm8xOFdCZGFDMUZodEF5elpFaUVpb3A0WVpOZl9ycWVBYW5LaTI0Smc3YkJyMUZPSVAwVEdmbmVkNHRlbkFIOXRrdWZDQzU5dmtyYUhEVUdiX0xCZTZZOTltdVlRcTZ0bVpFWnFrcDAw0gGXAUFVX3lxTE9GQmpsX0J4b3RUX1J2NW84M1dpdTNuX1VoMndSNEszLWYwclR2dmYybzE4V0JkYUMxRmh0QXl6WkVpRWlvcDRZWk5mX3JxZUFhbktpMjRKZzdiQnIxRk9JUDBUR2ZuZWQ0dGVuQUg5dGt1ZkNDNTl2a3JhSERVR2JfTEJlNlk5OW11WVFxNnRtWkVacWtwMDA?oc=5"
+        },
+        {
+          "title": "Chagee Q3 Earnings Call Highlights - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0JIOFRMTEpRejZjejBXblpfOVBHbG00MGVjZkxiSWcyR1BlTExBUmlxcjVLVTl3NW5lZVJNVjljellScEV5b1NQMTEzYlB4X0U5Nk9MeWRJV0hnNFVGYnlyYkktd3FJeXFac0c3aUY4anI3QktmNG1zQVFUbWVQMzlkN1JBNGpfXzRuME1kTDl2bnRISUZXSTEzd0wzbnFy?oc=5"
+        },
+        {
+          "title": "Chagee Beats As Same-Store GMV Finally Turns Positive, But Profit Conversion Lags The Revenue Rebound",
+          "source": "Finviz",
+          "url": "/news/427987/chagee-beats-as-same-store-gmv-finally-turns-positive-but-profit-conversion-lags-the-revenue-rebound"
+        },
+        {
+          "title": "Chagee Announces Third Quarter 2026 Unaudited Financial Results",
+          "source": "Finviz",
+          "url": "/news/427708/chagee-announces-third-quarter-2026-unaudited-financial-results"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "120.96M",
+      "short_float": "5.74%",
+      "daily_pct": 2.15,
+      "prev_close": 10.95,
+      "industry": "Consumer - E-Commerce",
+      "technical_status": "Fail (Avg $Vol $13M < $100M)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Q3 2026 revenue up 25%",
+        "discrepancy_note": "Source B (Google News via AlphaStreet) confirms 'Revenue Up 25%' for Q3 2026. Source A (Finviz) mentions a 'Revenue Rebound' but does not specify the '25%' increase in the provided snippets."
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 10,
-    "large_gaps": 3,
-    "total_headlines": 16,
+    "small_gaps": 9,
+    "large_gaps": 4,
+    "total_headlines": 46,
     "monthly_cost_usd": 0.01
   }
 }
