@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-01 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Broad Risk-On Momentum",
+    "spy_price": 732.92,
+    "spy_change_pct": 0.63,
+    "vix": 20.78,
+    "hy_oas": 3.68,
+    "yield_curve": 0.19,
+    "credit_status": "Yellow Flag",
+    "s5fi": 58.2,
+    "mmth": 57.0,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "SMMT",
+          "company": "Summit Therapeutics",
+          "reason": "Positive HARMONi-3 Lung Cancer Trial Data is providing a strong catalyst for pre-market gains."
+        },
+        {
+          "ticker": "SKHY",
+          "company": "SK Hynix",
+          "reason": "Corporate Action / Expansion news is driving significant pre-market interest and price action."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc.",
+          "reason": "Currently trading on recycled headlines and technical flows, lacking a fresh, specific catalyst today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-01 04:34 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1380,43 +1418,5 @@
     "reversal": false,
     "reversal_description": "",
     "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-09 21:54 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Aggressive Risk-On Surge",
-    "spy_price": 752.69,
-    "spy_change_pct": 2.37,
-    "vix": 19.92,
-    "hy_oas": 3.42,
-    "yield_curve": 0.32,
-    "credit_status": "Complacent",
-    "s5fi": 65.4,
-    "mmth": 63.7,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "CRM",
-          "company": "Salesforce, Inc.",
-          "reason": "Salesforce announced a strategic acquisition in the AI sector today, signaling aggressive expansion and integration of generative AI into its core offerings."
-        },
-        {
-          "ticker": "LLY",
-          "company": "Eli Lilly and Company",
-          "reason": "Eli Lilly received accelerated FDA approval for a new blockbuster drug, significantly expanding its market presence in a high-growth therapeutic area."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "MSFT",
-          "company": "Microsoft Corporation",
-          "reason": "Microsoft continued its upward trajectory today on technical momentum, extending gains from last week's positive AI-related announcements without fresh fundamental news."
-        }
-      ]
-    }
   }
 ]
