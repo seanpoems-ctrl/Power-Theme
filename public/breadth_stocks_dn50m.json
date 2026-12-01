@@ -3,36 +3,16 @@
   "filter": "dn50m",
   "label": "Down 50%+ Monthly",
   "min_cap_b": 1.0,
-  "count": 1,
-  "stocks": [
-    {
-      "ticker": "EMBJ",
-      "company": "Embraer S.A.",
-      "industry": "Aerospace & Defense",
-      "market_cap_b": 13.224,
-      "price": 19.1,
-      "change_pct": 1.17,
-      "dollar_volume": "$58.7M",
-      "adr_pct": 3.5,
-      "perf_1m": -74.84,
-      "perf_3m": -73.29,
-      "perf_34d": -73.46,
-      "perf_qtd": -74.22,
-      "perf_mtd": -73.98,
-      "week52_high": 83.46,
-      "week52_low": 16.92,
-      "avg_dollar_volume": 58744191,
-      "rs_ibd": 57
-    }
-  ],
+  "count": 0,
+  "stocks": [],
   "spx_benchmarks": {
     "spx_1d": 0.65,
     "spx_1m": -3.1,
     "spx_3m": -3.76,
     "spx_34d": -5.9,
     "spx_qtd": -4.2,
-    "spx_mtd": -3.1
+    "spx_mtd": 0.0
   },
-  "fetched_at_utc": "2026-11-30T23:58:04+00:00",
+  "fetched_at_utc": "2026-12-01T11:40:09+00:00",
   "source": "tradingview+yfinance"
 }
