@@ -9056,7 +9056,7 @@ const MarketBreadthTab = ({ data, internalsData, econData, fineThemeRankings = [
   );
 };
 
-const LeaderColumn = ({ ibkrThemesData, gapperData, livePrices = {}, mode }) => {
+const LeaderColumn = ({ ibkrThemesData, gapperData, mode }) => {
   // mode: "scanner" (ibkr power leaders) | "gapper" (gate-passing gappers + peers)
   const hoverTimer = useRef(null);
   const [hovered, setHovered] = useState(null);
@@ -9075,19 +9075,16 @@ const LeaderColumn = ({ ibkrThemesData, gapperData, livePrices = {}, mode }) => 
     return gappers
       .filter(g => g.meets_all_gates)
       .slice(0, 8)
-      .map(g => {
-        const lp = livePrices[g.ticker];
-        return {
-          ticker:   g.ticker,
-          price:    lp?.price ?? g.price ?? null,
-          gap_pct:  lp?.change_pct ?? g.gap_pct ?? null,
-          rs:       g.rs_52w ?? null,
-          peers:    g.peer_tickers || [],
-          leverage: g.leverage_etfs || [],
-          inverse:  g.inverse_etfs  || [],
-        };
-      });
-  }, [gapperData, mode, livePrices]);
+      .map(g => ({
+        ticker:   g.ticker,
+        price:    g.price ?? null,        // pre-market price and gap from the scan (a live quote only has the regular session)
+        gap_pct:  g.gap_pct ?? null,
+        rs:       g.rs_52w ?? null,
+        peers:    g.peer_tickers || [],
+        leverage: g.leverage_etfs || [],
+        inverse:  g.inverse_etfs  || [],
+      }));
+  }, [gapperData, mode]);
 
   const leaders = useMemo(() => {
     if (mode === "gapper") return []; // gapper mode uses gapperGroups instead
@@ -9327,8 +9324,8 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
     return () => clearInterval(id);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Live pre-market prices — Yahoo Finance v8 chart meta, refreshed every 30s
-  // (v7 bulk quote requires auth cookies; v8 chart meta works without them)
+  // Live regular-session quotes (Finnhub, else Finance Query), refreshed every 30s — for the Ticker cell's Prev Close / Close lines only.
+  // They carry no pre-market prices, so the Premkt Price column shows the scan's figures instead.
   const [livePrices, setLivePrices] = useState({});
   useEffect(() => {
     if (!gapperData?.gappers?.length || !FINNHUB_KEY) return;
@@ -9455,7 +9452,7 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
           <thead>
             <tr className="text-[11px] text-zinc-500 uppercase tracking-wider bg-zinc-900/80 border-b border-zinc-700/40 align-middle">
               <th className="text-center py-1.5 px-2 font-medium align-middle">Ticker</th>
-              <th className="text-center py-1.5 px-2 font-medium align-middle leading-tight">Premkt<br/>Price<br/>Chg %</th>
+              <th className="text-center py-1.5 px-2 font-medium align-middle leading-tight" title={`Pre-market price and gap as of the scan (${gapperData.scan_time}); they do not update live`}>Premkt<br/>Price<br/>Chg %</th>
               <th className="text-center py-1.5 px-2 font-medium align-middle leading-tight">Avg<br/>$Vol</th>
               <th className="text-center py-1.5 px-2 font-medium align-middle"><Tip text={lang === 'zh' ? "Relative Volume：今日成交量 ÷ 過去10天平均量。🟢 ≥5x 極強  🟡 ≥3x 強  ⚪ ≥2x 中等  灰色 <2x 弱" : "Relative Volume: Today's vol ÷ 10-day avg. 🟢 ≥5x Extreme  🟡 ≥3x Strong  ⚪ ≥2x Normal  Gray <2x Weak"}>RVol</Tip></th>
               <th className="text-center py-1.5 px-2 font-medium align-middle"><Tip text={lang === 'zh' ? "Daily %：昨日收盤漲跌幅（非盤前）" : "Daily %: Prior close change (not pre-market)"}>Daily %</Tip></th>
@@ -9480,9 +9477,6 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
                 flowTheme ? "border-dashed border-amber-800/40" : "",
               ].join(" ");
               const lp = livePrices[g.ticker];
-              const livePrice  = lp?.price ?? g.price;
-              const liveChgPct = lp?.change_pct ?? g.gap_pct;
-              const isLive     = !!lp;
               // prevClose: live fetch, then Finviz's own "Prev Close" field, then a last-resort
               // derivation from scan-time price ÷ (1 + gap%) — that division drifts whenever
               // TradingView's `close` has moved past the moment `gap_pct` was captured.
@@ -9500,29 +9494,16 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
                   <a href={`https://www.tradingview.com/chart/?symbol=${g.ticker}`} target="_blank" rel="noreferrer" className="ml-1">
                     <ExternalLink size={8} className="inline text-zinc-600 hover:text-blue-400"/>
                   </a>
-                  <div className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
-                    Prev Close ${prevClose.toFixed(2)}
-                    {g.daily_pct != null && (
-                      <span className={`ml-0.5 font-semibold ${g.daily_pct >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                        {g.daily_pct >= 0 ? "+" : ""}{g.daily_pct.toFixed(1)}%
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
-                    Close ${livePrice.toFixed(2)}
-                    <span className={`ml-0.5 font-semibold ${liveChgPct >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                      {liveChgPct >= 0 ? "+" : ""}{liveChgPct.toFixed(1)}%
-                    </span>
-                  </div>
+                  {/* Prices only: the one change % in these columns sits under Premkt Price. The price drops to its own line in this narrow
+                      column - kept on one line, "Prev Close $000.00" spilled into the Premkt column. */}
+                  <div className="text-[11px] font-mono text-zinc-500 leading-tight">Prev Close <span className="whitespace-nowrap">${prevClose.toFixed(2)}</span></div>
+                  {lp && <div className="text-[11px] font-mono text-zinc-500 leading-tight mt-0.5">Close <span className="whitespace-nowrap">${lp.price.toFixed(2)}</span></div>}
                 </td>
                 {/* Premkt % */}
                 <td className="py-1 px-2 align-middle text-center">
-                  <div className="text-[12px] font-mono text-zinc-300">
-                    ${livePrice.toFixed(2)}
-                    {isLive && <span className="ml-1 text-[9px] text-emerald-500/60">●</span>}
-                  </div>
-                  <span className={`text-[13px] font-bold font-mono ${liveChgPct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                    {liveChgPct >= 0 ? '+' : ''}{liveChgPct.toFixed(1)}%
+                  <div className="text-[12px] font-mono text-zinc-300">${g.price.toFixed(2)}</div>
+                  <span className={`text-[13px] font-bold font-mono ${g.gap_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {g.gap_pct >= 0 ? '+' : ''}{g.gap_pct.toFixed(1)}%
                   </span>
                 </td>
                 {/* Avg $Vol — 10-day average dollar volume; today's pre-market $ volume sits underneath */}
@@ -9641,7 +9622,7 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
         onTickerClick={(ticker, rect) => setHovered(prev => prev?.ticker === ticker ? null : { ticker, rect })}
       />
       </div>
-      <LeaderColumn ibkrThemesData={ibkrThemesData} gapperData={gapperData} livePrices={livePrices} mode="gapper" />
+      <LeaderColumn ibkrThemesData={ibkrThemesData} gapperData={gapperData} mode="gapper" />
     </div>
     {hovered && <TVPopup ticker={hovered.ticker} anchorRect={hovered.rect} onClose={() => setHovered(null)}/>}
     {modalData && (

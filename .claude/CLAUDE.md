@@ -114,6 +114,7 @@ Python dependencies: `requests`, `beautifulsoup4`, `yfinance`, `exchange_calenda
 
 **Tab 2: Pre-Market Gappers**
 - GapperTable with catalyst badge, Gemini reasoning, trade hypothesis, conviction bar
+- Institutional Gappers table (2026-12-01): the Ticker cell shows Prev Close / Close prices only (live regular-session quote, `fetchFinnhubQuote` c / pc; Close is left out when no quote loads), each wrapping in the narrow column. **Premkt Price** and the Gate Leaders side list show the scan's `price` / `gap_pct` (pre-market, fixed at scan time) - never overlay a live quote there: it has no extended-hours prices and showed the previous close and last day's change. A manual scan before 4 AM ET still carries the previous day's pre-market figures.
 
 **SVG Sparkline** — lightweight 6-month price mini-chart with gradient fill
 
