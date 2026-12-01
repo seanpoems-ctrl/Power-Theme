@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-11-30 15:46 ET",
+  "generated_at": "2026-11-30 18:59 ET",
   "phase": "POST",
   "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 734.74,
+      "price": 732.92,
       "open": 731.83,
-      "high": 735.27,
+      "high": 735.74,
       "low": 728.83,
-      "close": 734.74,
+      "close": 732.92,
       "prev_open": 725.86,
       "prev_close": 728.32,
-      "volume": 35187228,
-      "change_pct": 0.88
+      "volume": 58759452,
+      "change_pct": 0.63
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 660.41,
+      "price": 658.15,
       "open": 655.78,
-      "high": 661.74,
+      "high": 661.76,
       "low": 653.39,
-      "close": 660.41,
+      "close": 658.15,
       "prev_open": 645.72,
       "prev_close": 650.99,
-      "volume": 35628999,
-      "change_pct": 1.45
+      "volume": 48002141,
+      "change_pct": 1.1
     },
     "^VIX": {
       "label": "VIX",
-      "price": 22.05,
+      "price": 21.96,
       "open": 23.26,
       "high": 24.08,
-      "low": 21.85,
-      "close": 22.05,
+      "low": 21.49,
+      "close": 21.96,
       "prev_open": 24.89,
       "prev_close": 23.81,
       "volume": 0,
-      "change_pct": -7.39
+      "change_pct": -7.77
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 82.76,
-      "open": 83.45,
-      "high": 84.85,
-      "low": 82.28,
-      "close": 82.76,
+      "price": 82.36,
+      "open": 82.55,
+      "high": 82.66,
+      "low": 82.31,
+      "close": 82.36,
       "prev_open": 84.09,
       "prev_close": 83.08,
-      "volume": 193172,
-      "change_pct": -0.39
+      "volume": 1059,
+      "change_pct": -0.87
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -65,26 +65,26 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25373.68,
-      "open": 25591.69,
-      "high": 25619.03,
-      "low": 25359.51,
-      "close": 25373.68,
-      "prev_open": 25409.54,
-      "prev_close": 25441.24,
-      "volume": 0,
-      "change_pct": -0.27
+      "price": 25441.24,
+      "open": 25409.54,
+      "high": 25472.18,
+      "low": 25292.76,
+      "close": 25441.24,
+      "prev_open": 25153.11,
+      "prev_close": 25215.52,
+      "volume": 47956500,
+      "change_pct": 0.9
     }
   },
   "fred": {
     "hy_oas": 3.68,
-    "yield_curve": 0.25,
+    "yield_curve": 0.19,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 59.6,
-    "mmth": 57.4
+    "s5fi": 58.2,
+    "mmth": 57.0
   },
   "regime": {
     "credit_status": "Yellow Flag",
@@ -99,33 +99,33 @@
   },
   "analysis": {
     "title": "Post-Market Brief: November 30, 2026",
-    "mood_emoji": "⬆️",
-    "mood": "Risk-On / Growth Optimism",
-    "narrative": "US equities saw broad gains today, led by technology, as global markets showed mixed but generally positive sentiment. The significant drop in volatility and continued strength in major indices suggest a renewed appetite for growth and risk assets.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 734.74 | +0.88% | 📈 |\n| Nasdaq 100 ETF | 660.41 | +1.45% | 📈 |\n| VIX | 22.05 | -7.39% | 📉 |\n| Crude Oil | 82.76 | -0.39% | ➡️ |\n| Nikkei 225 | 58711.11 | +2.11% | 📈 |\n| DAX | 25373.68 | -0.27% | ➡️ |",
-    "macro_section": "The BAMLH0A0HYM2 high-yield credit spread currently sits at 3.68%, maintaining a Yellow Flag regime for credit conditions, which indicates a degree of caution among institutional investors. Simultaneously, the 10-year minus 2-year yield curve is flat at +0.250, reflecting uncertainty regarding future economic growth and monetary policy. This dual signal suggests that while risk assets experienced gains, institutional risk appetite is not fully unconstrained, operating within a framework of underlying credit vigilance and economic ambiguity.",
-    "analysis_para1": "The global tape presented a mixed picture today, with the Nikkei 225 surging by +2.11%, contrasting with a slight -0.27% dip in the DAX and a -0.39% decline in Crude Oil prices to $82.76. This divergence, particularly the strong Japanese equity performance against tepid European and commodity movements, underscores a fragmented global economic outlook. Despite this, US high-yield credit spreads, represented by BAMLH0A0HYM2, held steady in a Yellow Flag regime at 3.68%. The mixed international signals, alongside persistent credit caution, imply that while US markets enjoyed a risk-on day, overall institutional appetite for taking on aggressive global risk remains selective and sensitive to underlying credit stability rather than broad economic acceleration.",
-    "analysis_para2": "Today's dominant mechanical catalyst appears to be a month-end positioning adjustment and short covering rally, particularly evident in the VIX's significant -7.39% contraction. As the final trading day of November, portfolio managers likely engaged in rebalancing activities, including buying favored growth names to improve fund performance optics. This systemic flow, combined with the market's robust technical posture (59.6% of S&P 500 stocks above SMA50), likely triggered tactical short covering, propelling indices like the Nasdaq 100 ETF to a +1.45% gain and the S&P 500 ETF to +0.88% without a specific new macro catalyst. The absence of a fundamental driver suggests a mechanical, flow-driven impulse behind today’s strong upward move.",
-    "analysis_para3": "Traders should note the S&P 500 ETF's current momentum, with a focus on holding the previous day's high as a tactical support level around 728. A sustained break above 735 could trigger further short covering and momentum buying towards 740. Conversely, a failure to hold 728, especially if accompanied by a VIX expansion back towards 24, would signal a potential mean reversion and a short-term risk-off threshold. The actionable plan for today involves holding tactical long positions initiated on strength, while closely monitoring the VIX for any signs of a reversal and preparing to de-risk if key support levels fail.",
-    "technical_signal": "No reversal pattern confirmed yet. The market continues to show strength with both S&P 500 stocks above SMA50 and S&P stocks above SMA200 firmly above 50%, indicating a healthy uptrend. Traders should watch for any sharp rejection from current highs or a significant increase in volume on down days to signal a potential shift in momentum.",
+    "mood_emoji": "🟢",
+    "mood": "Growth-Led Optimism",
+    "narrative": "Global equities demonstrated robust performance today, led by technology and international markets. A declining VIX and stable credit spreads signal improving investor confidence.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 732.92 | +0.63% | 📈 |\n| Nasdaq 100 ETF | 658.15 | +1.10% | 📈 |\n| VIX | 21.96 | -7.77% | 📉 |\n| Crude Oil | 82.36 | -0.87% | 📉 |\n| Nikkei 225 | 58711.11 | +2.11% | 📈 |\n| DAX | 25441.24 | +0.90% | 📈 |",
+    "macro_section": "High Yield Credit Spreads (BAMLH0A0HYM2) are currently at 3.68%, registering a Yellow Flag, which suggests underlying caution in corporate credit markets. Concurrently, the 10-Year minus 2-Year Yield Curve (T10Y2Y) stands at +0.190, indicating a Flat regime. This combination points to institutional investors maintaining a selective risk posture, with some pockets of exuberance but an overall awareness of macro sensitivities.",
+    "analysis_para1": "The global equity markets displayed strong upside today, with the Nikkei 225 surging by +2.11% to 58711.11 and the DAX advancing by +0.90% to 25441.24. This international optimism, coupled with a decline in Crude Oil by -0.87% to $82.36, suggests a broader risk-on sentiment pervading global exchanges. Despite these positive global moves, US High Yield Credit Spreads (BAMLH0A0HYM2) remain at 3.68%, holding in a Yellow Flag regime, which indicates that while equities are strong, underlying credit health still warrants attention. The global tape implies that US risk appetite is currently being buoyed by international strength, yet tempered by persistent, albeit contained, credit concerns.",
+    "analysis_para2": "Today's dominant market flow was largely driven by an end-of-month positioning squeeze and subsequent risk-on rebalancing. With the VIX declining sharply by -7.77% to 21.96, market participants unwound defensive positions, contributing to the strong performance across major equity indices. The S&P 500 ETF gained +0.63% and the Nasdaq 100 ETF rose +1.10%, reflecting broad accumulation as institutional funds adjusted portfolios, favoring growth assets into month-end. This mechanical action translated into significant upward momentum, especially in technology, as traders chased performance and re-established long exposure.",
+    "analysis_para3": "Traders should monitor the S&P 500 ETF for continued strength, with the 730 level now acting as immediate support. A break above today's high around 733 could trigger further long entries, targeting the next resistance at 738. For the Nasdaq 100 ETF, the 655 level is a crucial pivot; holding above it favors a continuation towards 665, while a decisive breach below signals caution. A clear risk-off threshold would be the VIX closing back above 23, indicating renewed market anxiety. Today, maintain long positions with tight stops, but be prepared to reduce exposure if macro flags worsen or equity indices fail to hold key support levels.",
+    "technical_signal": "No reversal pattern confirmed yet. The S&P 500 stocks above SMA50 stands at 58.2% and S&P stocks above SMA200 at 57.0%, indicating a healthy but not overheated participation. Investors should watch for divergence between price action and these breadth metrics as a potential early warning sign for any impending shifts.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "New reports of significant advancements in AI chip manufacturing efficiency are driving increased analyst price targets and volume today."
+          "ticker": "MSFT",
+          "company": "Microsoft Corporation",
+          "reason": "Microsoft announced a significant new cloud AI partnership today, expected to boost its enterprise software growth projections."
         },
         {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Tesla's announcement of a new software update for full self-driving capabilities, with expanded beta access, is fueling a fresh wave of investor excitement."
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "reason": "Alphabet revealed promising Q4 guidance and a new advertising technology suite, attracting strong investor interest in its growth prospects."
         }
       ],
       "c_grade": [
         {
-          "ticker": "AMC",
-          "company": "AMC Entertainment Holdings, Inc.",
-          "reason": "Today's price action is a continuation of retail-driven meme stock volatility, lacking any fresh fundamental news or significant institutional catalyst."
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "NVIDIA benefited from general tech sector strength and continued positive sentiment around AI, though no fresh catalyst emerged today."
         }
       ]
     }

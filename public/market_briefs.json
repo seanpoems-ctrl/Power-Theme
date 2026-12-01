@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-11-30 18:59 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Growth-Led Optimism",
+    "spy_price": 732.92,
+    "spy_change_pct": 0.63,
+    "vix": 21.96,
+    "hy_oas": 3.68,
+    "yield_curve": 0.19,
+    "credit_status": "Yellow Flag",
+    "s5fi": 58.2,
+    "mmth": 57.0,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft Corporation",
+          "reason": "Microsoft announced a significant new cloud AI partnership today, expected to boost its enterprise software growth projections."
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "reason": "Alphabet revealed promising Q4 guidance and a new advertising technology suite, attracting strong investor interest in its growth prospects."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "NVIDIA benefited from general tech sector strength and continued positive sentiment around AI, though no fresh catalyst emerged today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-11-30 15:46 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1377,44 +1415,6 @@
           "ticker": "MSFT",
           "company": "Microsoft Corporation",
           "reason": "Microsoft Corporation saw strong institutional buying momentum today, likely a continuation of broader tech sector rotation as conviction in cloud growth remains high."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-09 15:45 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Strong Risk-On Rebound",
-    "spy_price": 754.38,
-    "spy_change_pct": 2.6,
-    "vix": 19.8,
-    "hy_oas": 3.42,
-    "yield_curve": 0.35,
-    "credit_status": "Complacent",
-    "s5fi": 65.7,
-    "mmth": 65.0,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "MSFT",
-          "company": "Microsoft Corporation",
-          "reason": "Announced groundbreaking advancements in their cloud AI computing architecture, significantly boosting future revenue projections."
-        },
-        {
-          "ticker": "AMD",
-          "company": "Advanced Micro Devices, Inc.",
-          "reason": "Received a major contract for next-generation server processors from a leading hyperscaler, cementing market share gains."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "GE",
-          "company": "General Electric Company",
-          "reason": "Saw a bounce driven by broader market optimism and momentum following recent restructuring news, rather than a fresh fundamental catalyst today."
         }
       ]
     }
