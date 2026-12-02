@@ -206,23 +206,22 @@ export function buildCotBrief(data, todayIso = new Date().toISOString().slice(0,
       : (s.c.idx3 >= CROWDED_HI ? "long is near its 3Y largest" : "long is near its 3Y smallest");
     return `${s.name} (${s.symbol}): leveraged funds ${side} ${Math.abs(s.c.net).toLocaleString("en-US")}, ${move} (idx ${r(s.c.idx3)})`;
   };
+  // Keep the rows lean (a test holds the whole prompt under 6,000 characters, and every extra 3Y extreme adds a sentence): only what the write-up
+  // instructions use. Share of open interest and dealer positions were dropped 2026-12-01.
   const keyRow = (s) => (s.tff ? {
     market: `${s.name} (${s.symbol})`,
     report: "TFF (Treasury)",
     asset_managers_side: s.ls.net < 0 ? "net short" : "net long",
     asset_managers_net: s.ls.net,
-    asset_managers_pct_of_oi: s.ls.pctOi == null ? null : +s.ls.pctOi.toFixed(1),
     asset_managers_wk_change: s.ls.chg,
     asset_managers_idx_3y: r(s.ls.idx3),
     asset_managers_idx_1y: r(s.ls.idx1),
     leveraged_funds_net: s.c.net,
     leveraged_funds_idx_3y: r(s.c.idx3),
-    dealers_net: s.ss.net,
   } : {
     market: `${s.name} (${s.symbol})`,
     large_specs_side: s.ls.net < 0 ? "net short" : "net long",
     large_specs_net: s.ls.net,
-    large_specs_pct_of_oi: s.ls.pctOi == null ? null : +s.ls.pctOi.toFixed(1),
     large_specs_wk_change: s.ls.chg,
     large_specs_idx_3y: r(s.ls.idx3),
     large_specs_idx_1y: r(s.ls.idx1),
