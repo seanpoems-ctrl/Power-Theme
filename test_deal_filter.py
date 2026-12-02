@@ -193,3 +193,13 @@ def test_settled_after_a_gap_allows_moves_in_between():
     assert settled_after_gap(c)["gap_pct"] == 18.0
     assert settled_after_gap(c[:-6]) is None                                              # not tight for long enough
     assert settled_after_gap(_base(40)) is None                                           # tight but never gapped
+
+
+def test_the_buyer_of_a_cash_deal_is_not_flagged_as_the_target():
+    """SNY (Sanofi) was auto-flagged on 2026-12-01: its headlines about buying Insmed say "per share in cash" and name Sanofi."""
+    titles = ["Sanofi to Acquire Insmed for $41bn, or $140 per share in cash", "Sanofi Strikes $41 Billion Deal to Buy U.S. Drugmaker Insmed",
+              "Sanofi agrees to acquire Insmed in all-cash deal", "Sanofi inks $41B Insmed buyout for post-Dupixent growth drivers"]
+    assert definitive_cash_deal(titles, [], "sanofi") is False
+    assert definitive_cash_deal(["Insmed to Be Acquired by Sanofi for $175 Per Share in Cash - TradingView",
+                                 "Insmed to Be Acquired by Sanofi for $175 Per Share in $41 Billion Cash Deal"], [], "sanofi") is False   # names the buyer after "by"
+    assert definitive_cash_deal(["Insmed to be acquired by Sanofi for $140 per share in cash", "Insmed agrees to be acquired by Sanofi in $41B all-cash deal"], [], "insmed") is True

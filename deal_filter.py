@@ -156,6 +156,15 @@ _RUMOUR_RE = re.compile(r"\b(?:weigh(?:s|ing)?|eye(?:s|ing)?|near(?:s|ing)?|in t
                         r"may|might|could|rumou?r(?:s|ed)?|potential|possible|approach(?:es|ed)?|interest|closes in)\b", re.IGNORECASE)
 
 
+def _as_buyer_re(company_word: str) -> "re.Pattern":
+    """Headlines where the company is the one doing the buying ("Sanofi to acquire Insmed for $X per share in cash").  Their cash wording describes the
+    TARGET's deal, so they must not count for the buyer (SNY was flagged as a pending cash deal on 2026-12-01 because of the Insmed headlines)."""
+    word = re.escape(company_word.lower())
+    return re.compile(rf"\b{word}\b(?:(?!\bto be\b|\bbe\b|\bbeing\b|\bby\b)[^|]){{0,45}}?\b(?:acquires?|acquiring|to acquire|agrees? to (?:acquire|buy)|buys?|to buy|buying|bid for)\b|"
+                      rf"\b(?:acquired|bought|purchased|taken private)\s+by\s+(?:\w+ ){{0,2}}{word}\b",      # "Insmed to Be Acquired by Sanofi ..." names the BUYER too
+                      re.IGNORECASE)
+
+
 def _as_target_re(company_word: str) -> "re.Pattern":
     """Headlines that name the company as the thing being bought ("Sanofi agrees to acquire Insmed ..."), never as the buyer."""
     word = re.escape(company_word.lower())
@@ -170,7 +179,8 @@ def definitive_cash_deal(titles: list[str], stock_titles: list[str], company_wor
     word = re.escape(company_word.lower())
     as_target = _as_target_re(company_word)
     named = {plain(t) for t in titles if re.search(rf"\b{word}\b", t, re.IGNORECASE)}
-    firm = [t for t in named if not _RUMOUR_RE.search(t) and (_DEFINITIVE_RE.search(t) or as_target.search(t))]
+    buyer = _as_buyer_re(company_word)
+    firm = [t for t in named if not _RUMOUR_RE.search(t) and not buyer.search(t) and (_DEFINITIVE_RE.search(t) or as_target.search(t))]
     if len(firm) < min_count:
         return False
     everything = list(named) + [plain(t) for t in stock_titles if re.search(rf"\b{word}\b", t, re.IGNORECASE)]
