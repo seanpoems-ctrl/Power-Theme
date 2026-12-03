@@ -16434,8 +16434,9 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 //   Returns         the plain price change over each window (default)
 //   % Change from 52W  the price at the START of each window as a % of TODAY'S 52W high (price then ÷ 52W high; 8.6% = it was at 8.6% of the high), so you can see
 //                   whether the gap is widening or closing. Price then = price now ÷ (1 + return).
-const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, y1: 60, offMin: 0, offMax: 100, w1off: 100 };
+const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, offMin: 0, offMax: 100, w1off: 100, pk: "y1", pmin: 60 };
 const HS_LS = "high_screen_filters_v1";
+const HS_PERF_PICK = [["m1", "1M"], ["m3", "3M"], ["m6", "6M"], ["ytd", "YTD"], ["y1", "1Y"]];   // periods the performance filter can use
 const HS_WINDOWS = [["d1", "1D"], ["w1", "1W"], ["m1", "1M"], ["m3", "3M"], ["m6", "6M"], ["ytd", "YTD"], ["y1", "1Y"]];
 const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XLV", Financial: "XLF", "Financial Services": "XLF", Energy: "XLE", Industrials: "XLI",
   "Consumer Defensive": "XLP", "Consumer Cyclical": "XLY", Utilities: "XLU", "Real Estate": "XLRE", "Basic Materials": "XLB", Materials: "XLB", "Communication Services": "XLC" };
@@ -16473,7 +16474,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
     return () => { dead = true; };
   }, []);
   const [f, setFState] = React.useState(() => {
-    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => k === "w1off" || Number.isFinite(v[k]))) { const rest = { ...v }; delete rest.w1; return { ...HS_DEFAULTS, ...rest, offMin: Math.min(100, Math.abs(v.offMin)), offMax: Math.min(100, Math.abs(v.offMax)), w1off: Number.isFinite(v.w1off) ? Math.min(100, Math.abs(v.w1off)) : 100 }; } } catch { /* ignore */ }
+    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => k === "w1off" || k === "pk" || k === "pmin" || Number.isFinite(v[k]))) { const rest = { ...v }; delete rest.w1; delete rest.y1; return { ...HS_DEFAULTS, ...rest, offMin: Math.min(100, Math.abs(v.offMin)), offMax: Math.min(100, Math.abs(v.offMax)), w1off: Number.isFinite(v.w1off) ? Math.min(100, Math.abs(v.w1off)) : 100, ...(HS_PERF_PICK.some(([k]) => k === v.pk) && Number.isFinite(v.pmin) ? { pk: v.pk, pmin: v.pmin } : { pk: "y1", pmin: Number.isFinite(v.y1) ? v.y1 : 60 }) }; } } catch { /* ignore */ }   // older saves had a fixed 1Y box (y1), which becomes the picker's 1Y value
     return HS_DEFAULTS;
   });
   const saveF = n => { try { localStorage.setItem(HS_LS, JSON.stringify(n)); } catch { /* ignore */ } return n; };
@@ -16537,7 +16538,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
       if (f.dv > 0 && (r.adrDv == null || r.adrDv < f.dv * 1e6)) return false;
       if (f.adr > 0 && (r.adr ?? 0) < f.adr) return false;
       if (f.cap > 0 && (r.cap == null || r.cap < f.cap * 1e9)) return false;
-      if (r.y1 == null || r.y1 < f.y1) return false;
+      if (f.pmin > -100 && (r[f.pk] == null || r[f.pk] < f.pmin)) return false;   // minimum return over the chosen period (1M / 3M / 6M / YTD / 1Y)
       if (f.w1off < 100 && (r.s_w1 == null || -r.s_w1 > f.w1off)) return false;   // a week ago the price was within w1off % of today's 52W high
       if (Math.abs(f.offMin) > 0 || Math.abs(f.offMax) < 100) { const lo = Math.abs(f.offMin), hi2 = Math.abs(f.offMax); if (r.off == null || -r.off < lo || -r.off > hi2) return false; }
       if (!nelF.passes(r)) return false;
@@ -16594,14 +16595,17 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
       <div className="flex items-center gap-2 flex-wrap">
         <h3 className="text-sm font-semibold text-zinc-100">Custom Screener</h3>
         <span className="text-xs font-mono text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{rows.length}{rows.length !== all.length ? ` of ${all.length}` : ""}</span>
-        <span className="text-[11px] text-zinc-600">US stocks ≥ $500M · {ADR_DVOL_LABEL} ≥ ${f.dv}M · ADR ≥ {f.adr}% · cap ≥ ${f.cap}B · 1Y ≥ {f.y1}%{file.generatedAt ? ` · data ${file.generatedAt}` : ""}</span>
+        <span className="text-[11px] text-zinc-600">US stocks ≥ $500M · {ADR_DVOL_LABEL} ≥ ${f.dv}M · ADR ≥ {f.adr}% · cap ≥ ${f.cap}B {f.pmin > -100 ? ` · ${HS_PERF_PICK.find(([k]) => k === f.pk)?.[1]} ≥ ${f.pmin}%` : ""}{file.generatedAt ? ` · data ${file.generatedAt}` : ""}</span>
       </div>
       {!hasHigh && <p className="text-[11px] text-amber-300/90 border border-amber-700/40 bg-amber-900/10 rounded px-2 py-1">52-week highs are not in the stock file yet (they arrive with the next nightly run) — the “% off high” columns stay blank until then.</p>}
       <div className="flex items-center gap-4 flex-wrap">
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title={ADR_DVOL_TIP}>{ADR_DVOL_LABEL} ≥ {num(f.dv, "dv", 100, "w-16")}<span className="text-zinc-600">M</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">ADR ≥ {num(f.adr, "adr", 0.5)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 1)}<span className="text-zinc-600">B</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">1Y ≥ {num(f.y1, "y1", 10)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum return over the period you pick: 1M, 3M, 6M, YTD or 1Y. Type the minimum % (−100 = no filter).">
+          <select value={f.pk} onChange={e => setFState(prev => saveF({ ...prev, pk: e.target.value }))} className="px-1 py-0.5 text-[12px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50">
+            {HS_PERF_PICK.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select> ≥ {num(f.pmin, "pmin", 10)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
         <NelButton nel={nelF} />
