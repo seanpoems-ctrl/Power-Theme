@@ -16432,7 +16432,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 // Every US stock >= $500M (public/industry_stocks.json) screened by ADR x Avg$Vol, ADR %, market cap and 1Y performance, with how far it sits below its
 // 52-week high (`hi`, written by industry_intraday_builder.py). Two views of the 1D…1Y columns:
 //   Returns         the plain price change over each window (default)
-//   % of 52W High  the price at the START of each window as a % of TODAY'S 52W high (price then ÷ 52W high; 8.6% = it was at 8.6% of the high), so you can see
+//   % Change from 52W  the price at the START of each window as a % of TODAY'S 52W high (price then ÷ 52W high; 8.6% = it was at 8.6% of the high), so you can see
 //                   whether the gap is widening or closing. Price then = price now ÷ (1 + return).
 const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, y1: 60, offMin: 0, offMax: 100, w1: -100 };
 const HS_LS = "high_screen_filters_v1";
@@ -16617,7 +16617,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] uppercase tracking-wide text-zinc-600">1D–1Y columns</span>
-          {[["now", "Returns", "Plain price change over each window"], ["start", "% of 52W High", "The price at the START of each window as a % of today's 52-week high (8.6% = the price was at 8.6% of the high). 'Now' is today's price as a % of the high."]].map(([k, l, tip]) => (
+          {[["now", "Returns", "Plain price change over each window"], ["start", "% Change from 52W", "The price at the START of each window as a % of today's 52-week high (8.6% = the price was at 8.6% of the high). 'Now' is today's price as a % of the high."]].map(([k, l, tip]) => (
             <button key={k} onClick={() => setView(k)} title={tip}
               className={`text-[11px] font-medium px-2.5 py-1 rounded border transition-colors whitespace-nowrap ${view === k ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>{l}</button>
           ))}
