@@ -12476,6 +12476,7 @@ const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etf
       ) : rows.length === 0 ? (
         <div className="text-[11px] text-zinc-600">No stocks {onlyEtf ? "in this ETF" : "in this theme"} clear ADR ≥ {f.adr}% and ${f.dv}M/day{nel ? ` with Extension < ${nelMax}×` : ""} — lower the cut-offs{nel ? " or switch NEL off" : ""}{!etfOther && !onlyEtf ? "; \"+ ETF holdings\" adds the stocks its ETFs hold from other themes" : ""}.</div>
       ) : (
+        <>
         <table className="w-full text-xs border-collapse">
           <thead><tr className="text-zinc-600 text-[9px] uppercase tracking-wide">
             <SortTh sort={sort} col="ticker" label="Ticker" textual align="left" className="px-2 py-1" />
@@ -12520,6 +12521,13 @@ const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etf
             ))}
           </tbody>
         </table>
+        {rows.length > 25 && (
+          <div className="flex items-center justify-center gap-2 pt-2 pb-1 text-[11px] text-zinc-500">
+            <span>{showAll ? `All ${rows.length} stocks shown` : `Showing the top ${shown.length} of ${rows.length}`}</span>
+            <button onClick={() => setShowAll(v => !v)} className="px-2 py-0.5 rounded border border-zinc-700 text-sky-400 hover:bg-zinc-800">{showAll ? "Show top 25" : `Show all ${rows.length}`}</button>
+          </div>
+        )}
+        </>
       )}
     </div>
   );
