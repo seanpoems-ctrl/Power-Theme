@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-12-03 15:43 ET",
+  "generated_at": "2026-12-03 15:45 ET",
   "phase": "POST",
   "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 738.76,
+      "price": 738.58,
       "open": 733.1,
       "high": 740.73,
       "low": 732.98,
-      "close": 738.76,
+      "close": 738.58,
       "prev_open": 737.95,
       "prev_close": 738.86,
-      "volume": 27853266,
-      "change_pct": -0.01
+      "volume": 28097657,
+      "change_pct": -0.04
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 671.87,
+      "price": 671.43,
       "open": 663.56,
       "high": 675.47,
       "low": 663.42,
-      "close": 671.87,
+      "close": 671.43,
       "prev_open": 665.46,
       "prev_close": 666.26,
-      "volume": 31811351,
-      "change_pct": 0.84
+      "volume": 32174800,
+      "change_pct": 0.78
     },
     "^VIX": {
       "label": "VIX",
-      "price": 18.76,
+      "price": 18.72,
       "open": 18.61,
       "high": 21.87,
       "low": 18.06,
-      "close": 18.76,
+      "close": 18.72,
       "prev_open": 19.86,
       "prev_close": 18.38,
       "volume": 0,
-      "change_pct": 2.07
+      "change_pct": 1.85
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 84.2,
-      "open": 86.35,
+      "price": 84.19,
+      "open": 87.44,
       "high": 87.54,
       "low": 84.14,
-      "close": 84.2,
+      "close": 84.19,
       "prev_open": 86.35,
       "prev_close": 86.99,
-      "volume": 160002,
-      "change_pct": -3.21
+      "volume": 160104,
+      "change_pct": -3.22
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -83,8 +83,8 @@
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 56.3,
-    "mmth": 55.5
+    "s5fi": 56.8,
+    "mmth": 55.6
   },
   "regime": {
     "credit_status": "Complacent",
@@ -100,32 +100,32 @@
   "analysis": {
     "title": "Post-Market Brief: December 03, 2026",
     "mood_emoji": "⚖️",
-    "mood": "Sector Rotation Underneath Flat Indices",
-    "narrative": "The broader equity market finished the session virtually unchanged as mega-cap technology strength offset weakness in cyclical and energy assets. Meanwhile, rising volatility and a sharp pullback in crude oil signaled underlying cross-currents beneath the surface.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 738.76 | -0.01% | ➡️ |\n| Nasdaq 100 ETF | 671.87 | +0.84% | 📈 |\n| VIX | 18.76 | +2.07% | 📈 |\n| Crude Oil | 84.20 | -3.21% | 📉 |\n| Nikkei 225 | 60632.73 | +0.46% | ➡️ |\n| DAX | 25812.68 | +0.04% | ➡️ |\n\nFRED Macro Data:\n  BAMLH0A0HYM2 (HY Credit Spread): 3.48% → Complacent\n  T10Y2Y (10Y-2Y Yield Curve):      +0.210 → Flat\n  S&P 500 stocks above SMA50 (% stocks > 50DMA):  56.3%\n  S&P stocks above SMA200 (% stocks > 200DMA):    55.5%",
-    "macro_section": "The High-Yield credit spread stands at 3.48%, maintaining a firmly Complacent regime that encourages continued institutional risk-taking. Simultaneously, the 10-year minus 2-year yield curve reading of +0.210 remains flat, pointing to a stable yet unaccelerated economic backdrop. Together, these metrics suggest that credit markets are unconcerned about near-term distress, providing a resilient tailwind for equity investors despite intermittent sector rotations.",
-    "analysis_para1": "Global equity markets displayed steady resilience today, with the Nikkei 225 advancing 0.46% to 60,632.73 and the DAX edging up 0.04% to 25,812.68. However, this calm international tape contrasted sharply with a 3.21% drop in crude oil down to $84.20 per barrel, driven by shifting demand expectations. When mapped against the domestic high-yield credit spread sitting tightly at 3.48%, the global cross-currents indicate that institutional capital is rotating away from commodity-linked cyclicals rather than fleeing systemic risk. Consequently, domestic risk appetite remains highly selective, favoring technology over raw material exposures.",
-    "analysis_para2": "The primary mechanical catalyst driving today's bifurcated session was an aggressive rotation out of energy and value sectors into growth and artificial intelligence proxies. Crude oil's 3.21% plunge exerted severe downward pressure on heavy industries, while the Nasdaq 100 ETF outperformed with a 0.84% gain as institutional allocators rebalanced portfolios toward large-cap technology. This positioning adjustment kept the S&P 500 ETF flat at a 0.01% decline despite 56.3% of index stocks holding above their 50-day moving average. Ultimately, the session was defined by sector-specific reallocation rather than any broad macroeconomic shock.",
-    "analysis_para3": "For the upcoming session, traders should monitor the S&P 500 ETF support level at 735.00 and resistance near 742.00, while keeping a close eye on the Nasdaq 100 ETF at the 665.00 support boundary. Long entries are favored on confirmed intraday bounces in high-momentum technology leaders provided the VIX stays below the 20.00 psychological threshold. If the VIX breaks above 20.00 and crude oil accelerates its decline, strict risk-off protocols should be deployed to cut long exposure. Traders should today lock in profits on extended cyclical laggards and prepare dry powder for high-conviction momentum breakouts.",
-    "technical_signal": "No reversal pattern confirmed yet. Breadth indicators show 56.3% of S&P 500 stocks above their 50-day moving average and 55.5% above their 200-day moving average, pointing to a neutral-to-constructive medium-term trend. Watch for a decisive close outside today's narrow range to signal the next directional impulse.",
+    "mood": "Tech-Led Divergence in Flat Regime",
+    "narrative": "Technology equities demonstrated resilience while broader markets compressed into a tight, mixed range. Meanwhile, crude oil retraced sharply, altering cross-asset dynamics.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 738.58 | -0.04% | ➡️ |\n| Nasdaq 100 ETF | 671.43 | +0.78% | 📈 |\n| VIX | 18.72 | +1.85% | 📈 |\n| Crude Oil | 84.19 | -3.22% | 📉 |\n| Nikkei 225 | 60632.73 | +0.46% | ➡️ |\n| DAX | 25812.68 | +0.04% | ➡️ |",
+    "macro_section": "The High Yield Credit Spread sits at 3.48%, marking a firmly Complacent regime that encourages underlying institutional risk retention. Simultaneously, the 10Y-2Y Yield Curve rests at a flat +0.210, pointing to muted macroeconomic signaling. With S&P 500 stocks above SMA50 at 56.8% and S&P stocks above SMA200 at 55.6%, institutional equity exposure remains balanced above key structural moving averages.",
+    "analysis_para1": "International equity benchmarks showed modest upside stability today, with the Nikkei 225 advancing 0.46% to 60,632.73 and the DAX edging up 0.04% to 25,812.68. Conversely, Crude Oil experienced a heavy 3.22% retreat down to 84.19, reflecting localized commodity weakness that contrasted with stable global risk assets. This cross-asset divergence did not derail risk appetite, as domestic high yield credit spreads held tightly at 3.48% to support underlying liquidity.",
+    "analysis_para2": "The dominant catalyst behind today's price action was a pronounced growth-versus-value rotation, favoring high-beta technology leaders while defensive and cyclical sectors lagged. Heavy selling pressure in Crude Oil at -3.22% weighed on energy components, keeping the broader S&P 500 ETF flat at -0.04%. At the same time, strong institutional accumulation drove the Nasdaq 100 ETF higher by 0.78% as market participants chased high-conviction large-cap catalysts.",
+    "analysis_para3": "Traders should monitor the S&P 500 ETF near the 735.00 support level for potential dip-buying opportunities, using 732.00 as a strict risk-off threshold. Long entries are favored on the Nasdaq 100 ETF if it sustains momentum above 665.00, while short positions should only be considered if volatility pushes the VIX decisively past 20.00. Maintain disciplined sizing as the flat yield curve signals potential intraday chop.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth metrics indicate steady distribution beneath the surface, requiring patience as prices test recent consolidation boundaries.",
     "ticker_intel": {
       "a_grade": [
         {
           "ticker": "NTSK",
           "company": "NTSK Corporation",
-          "reason": "Continuing to attract strong institutional inflows following a standout beat-and-raise earnings report backed by exceptional volume."
+          "reason": "Exceptional post-earnings momentum supported by an aggressive beat-and-raise fundamental catalyst and heavy institutional volume."
         },
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
-          "reason": "Serving as the primary engine for the Nasdaq 100 outperformance as institutional capital rotates aggressively back into leading artificial intelligence proxies."
+          "reason": "Leading the Nasdaq 100 higher with robust relative strength and sustained liquidity driving large-cap tech inflows."
         }
       ],
       "c_grade": [
         {
           "ticker": "TSLA",
-          "company": "Tesla Inc",
-          "reason": "Recycled headline name experiencing choppy range-bound action with no fresh fundamental catalysts to justify directional capital commitment today."
+          "company": "Tesla, Inc.",
+          "reason": "Recycled technical name drifting without a fresh fundamental headline, offering low-conviction directional setups."
         }
       ]
     }

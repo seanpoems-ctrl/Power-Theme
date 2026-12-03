@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-03 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Tech-Led Divergence in Flat Regime",
+    "spy_price": 738.58,
+    "spy_change_pct": -0.04,
+    "vix": 18.72,
+    "hy_oas": 3.48,
+    "yield_curve": 0.21,
+    "credit_status": "Complacent",
+    "s5fi": 56.8,
+    "mmth": 55.6,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NTSK",
+          "company": "NTSK Corporation",
+          "reason": "Exceptional post-earnings momentum supported by an aggressive beat-and-raise fundamental catalyst and heavy institutional volume."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Leading the Nasdaq 100 higher with robust relative strength and sustained liquidity driving large-cap tech inflows."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla, Inc.",
+          "reason": "Recycled technical name drifting without a fresh fundamental headline, offering low-conviction directional setups."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-03 15:43 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "TSLA",
           "company": "Tesla, Inc.",
           "reason": "Tesla experienced strong short-covering today following a technical breakout above its 50-day moving average, despite no new fundamental catalysts being released."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-11 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "Global Tailwinds, Domestic Flat",
-    "spy_price": 749.92,
-    "spy_change_pct": -0.37,
-    "vix": 18.56,
-    "hy_oas": 3.34,
-    "yield_curve": 0.25,
-    "credit_status": "Complacent",
-    "s5fi": 64.8,
-    "mmth": 63.3,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "MSFT",
-          "company": "Microsoft Corporation",
-          "reason": "Microsoft announces a significant expansion of its Azure cloud services with a major new enterprise client, signaling robust growth in its cloud segment."
-        },
-        {
-          "ticker": "LLY",
-          "company": "Eli Lilly and Company",
-          "reason": "Eli Lilly reports overwhelmingly positive Phase 3 clinical trial results for its novel metabolic disorder treatment, greatly expanding its addressable market."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA continues to see strong buying pressure driven by sustained institutional accumulation and the ongoing enthusiasm for artificial intelligence infrastructure."
         }
       ]
     }
