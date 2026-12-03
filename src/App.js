@@ -16473,11 +16473,12 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
     return () => { dead = true; };
   }, []);
   const [f, setFState] = React.useState(() => {
-    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => Number.isFinite(v[k]))) return v; } catch { /* ignore */ }
+    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => Number.isFinite(v[k]))) return { ...v, offMin: Math.min(100, Math.abs(v.offMin)), offMax: Math.min(100, Math.abs(v.offMax)) }; } catch { /* ignore */ }
     return HS_DEFAULTS;
   });
   const saveF = n => { try { localStorage.setItem(HS_LS, JSON.stringify(n)); } catch { /* ignore */ } return n; };
-  const setF = (k, v) => setFState(prev => saveF({ ...prev, [k]: Number.isFinite(v) ? v : 0 }));
+  // The two Off-high boxes are a distance below the high, so they stay between 0 and 100 (a typed minus sign counts as 40 -> 40).
+  const setF = (k, v) => setFState(prev => saveF({ ...prev, [k]: !Number.isFinite(v) ? 0 : k === "offMin" || k === "offMax" ? Math.min(100, Math.abs(v)) : v }));
   const setMany = patch => setFState(prev => saveF({ ...prev, ...patch }));
   const [view, setViewState] = React.useState(() => { try { return localStorage.getItem("high_screen_view_v1") === "start" ? "start" : "now"; } catch { return "now"; } });
   const setView = v => { setViewState(v); try { localStorage.setItem("high_screen_view_v1", v); } catch { /* ignore */ } };
@@ -16549,8 +16550,8 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
   const gap = v => v == null ? <span className="text-zinc-700">—</span> : <span className={hsOffCls(v)}>{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
-  const num = (v, key, step = 1, w = "w-14") => (
-    <input type="number" step={step} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
+  const num = (v, key, step = 1, w = "w-14", min = undefined, max = undefined) => (
+    <input type="number" step={step} min={min} max={max} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
       className={`${w} px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right`} />
   );
   const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
@@ -16588,7 +16589,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">ADR ≥ {num(f.adr, "adr", 0.5)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 1)}<span className="text-zinc-600">B</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">1Y ≥ {num(f.y1, "y1", 10)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum 1-week return (−100 = no filter)">1W ≥ {num(f.w1, "w1", 5)}<span className="text-zinc-600">%</span></label>
         <NelButton nel={nelF} />
         {!isDefault && <button onClick={() => { setFState(HS_DEFAULTS); saveF(HS_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
