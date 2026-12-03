@@ -98,6 +98,8 @@ def build() -> dict | None:
             "m3": _r(_num(r.get("Perf.3M"))), "m6": _r(_num(r.get("Perf.6M"))), "ytd": _r(_num(r.get("Perf.YTD"))), "y": _r(_num(r.get("Perf.Y"))),
             "ext": round(((c / sma50) - 1) / (atr / c), 2) if sma50 and atr else None,
             "rng": round((c - lo) / (hi - lo) * 100) if hi and lo and hi > lo else None,
+            "hi": round(hi, 2) if hi and hi > 0 else None,      # 52-week high (price): the Custom Screener's "% off high" and its "at each window start" view
+
             "dv": round(c * vol) if vol else None, "adr": round(atr / c * 100, 1) if atr else None, "cap": round(cap),
         })
 
