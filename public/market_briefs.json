@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-03 15:43 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Sector Rotation Underneath Flat Indices",
+    "spy_price": 738.76,
+    "spy_change_pct": -0.01,
+    "vix": 18.76,
+    "hy_oas": 3.48,
+    "yield_curve": 0.21,
+    "credit_status": "Complacent",
+    "s5fi": 56.3,
+    "mmth": 55.5,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NTSK",
+          "company": "NTSK Corporation",
+          "reason": "Continuing to attract strong institutional inflows following a standout beat-and-raise earnings report backed by exceptional volume."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Serving as the primary engine for the Nasdaq 100 outperformance as institutional capital rotates aggressively back into leading artificial intelligence proxies."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc",
+          "reason": "Recycled headline name experiencing choppy range-bound action with no fresh fundamental catalysts to justify directional capital commitment today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-03 08:14 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "NVIDIA continues to see strong buying pressure driven by sustained institutional accumulation and the ongoing enthusiasm for artificial intelligence infrastructure."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-10 19:53 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Balanced Divergence, Measured Tone",
-    "spy_price": 749.92,
-    "spy_change_pct": -0.37,
-    "vix": 19.46,
-    "hy_oas": 3.34,
-    "yield_curve": 0.25,
-    "credit_status": "Complacent",
-    "s5fi": 64.8,
-    "mmth": 63.3,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "CAT",
-          "company": "Caterpillar Inc.",
-          "reason": "Caterpillar Inc. secured a multi-billion dollar infrastructure contract with a major European government, boosting its long-term revenue outlook."
-        },
-        {
-          "ticker": "JPM",
-          "company": "JPMorgan Chase & Co.",
-          "reason": "JPMorgan Chase & Co. announced a new strategic acquisition in wealth management, signaling aggressive expansion and market share gains."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA Corporation saw continued institutional buying interest today, extending its recent technical breakout on sustained AI sector momentum."
         }
       ]
     }
