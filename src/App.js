@@ -14542,7 +14542,7 @@ const LEADER_PERF_LABEL = Object.fromEntries(LEADER_PERF_OPTIONS.map(o => [o.k, 
 
 // `mode` / `onModeChange` / `leadView` / `onLeadViewChange` are passed by the App-level menu (Stocks | Themes | Sectors | Breadth); when they
 // are present the in-page mode buttons are hidden because the menu's second row replaces them.
-const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, mode: modeProp = null, onModeChange = null, leadView = null, onLeadViewChange = null, onOpenBreadth = null }) => {
+const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, mode: modeProp = null, onModeChange = null, leadView = null, onLeadViewChange = null, onOpenBreadth = null, onOpenList = null }) => {
   const openStock = useOpenStock();
   const [gapperData, setGapperData]   = React.useState(null);
   const [etfRsData,  setEtfRsData]    = React.useState(null);
@@ -15262,7 +15262,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
       {mode === "ipo" && <BreadthStockScreener variant="ipo" />}
 
       {/* ── Custom Screener (mode "highScreen") — ADR × Avg$Vol / ADR / cap / 1Y screen with distance from the 52-week high ── */}
-      {mode === "highScreen" && <CustomScreenerScreen data={data} etfRsData={etfRsData} onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Custom Screener", tickers })} />}
+      {mode === "highScreen" && <CustomScreenerScreen data={data} etfRsData={etfRsData} onOpenList={onOpenList} onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Custom Screener", tickers })} />}
 
       {/* ── UNIVERSE (mode "adrUniverse" — not to be confused with mode "universe" = Group ETF) ── */}
       {mode === "adrUniverse" && <UniverseScreen stocks={screenerStocks} tickerThemeMap={tickerThemeMap}
@@ -16461,7 +16461,7 @@ const LevPair = ({ ticker }) => {
   if (!bull && !inv) return null;
   return <span className="ml-1 inline-flex items-center gap-1">{tag(bull, "text-emerald-500/90", "long")}{tag(inv, "text-rose-400/90", "inverse")}</span>;
 };
-const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
+const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList = null }) => {
   const [file, setFile] = React.useState(undefined);        // undefined = loading, null = no file
   const [db, setDb] = React.useState(null);                 // stock_db.json
   const [spdr, setSpdr] = React.useState(null);             // spdr_holdings.json (full holdings of the State Street funds)
@@ -16656,9 +16656,15 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
                     <div className="text-zinc-300">{r.sector || "—"}</div>
                     {r.sectorEtf && <a href={`https://www.tradingview.com/chart/?symbol=${r.sectorEtf}`} target="_blank" rel="noreferrer" className="font-mono text-[10px] text-sky-400/90 hover:underline">{r.sectorEtf}</a>}
                   </td>
-                  <td className="px-1.5 py-1.5 text-zinc-400 max-w-[125px]"><div className="truncate" title={r.industry}>{r.industry}</div></td>
+                  <td className="px-1.5 py-1.5 text-zinc-400 max-w-[125px]">
+                    <div className="truncate" title={onOpenList ? `List the stocks in ${r.industry}` : r.industry}>
+                      {onOpenList ? <button type="button" onClick={() => onOpenList({ kind: "industry", name: r.industry })} className={`text-left ${CARD_LINK}`}>{r.industry}</button> : r.industry}
+                    </div>
+                  </td>
                   <td className="px-1.5 py-1.5 whitespace-nowrap">
-                    <div className="text-blue-300">{r.theme || "—"}</div>
+                    <div className="text-blue-300">{r.theme && onOpenList
+                      ? <button type="button" title={`Open the ${r.theme} theme: its stocks and ETF holdings`} onClick={() => onOpenList({ kind: "theme", name: r.theme })} className={`text-left ${CARD_LINK}`}>{r.theme}</button>
+                      : r.theme || "—"}</div>
                     <div className="flex gap-1.5 font-mono text-[10px]">
                       {r.themeEtfs.map(e => <a key={e} href={`https://www.tradingview.com/chart/?symbol=${e}`} target="_blank" rel="noreferrer" title={`${e} holds ${r.ticker}`} className="text-emerald-400/90 hover:underline">{e}</a>)}
                       {!r.themeEtfs.length && r.themeEtfFallback && <a href={`https://www.tradingview.com/chart/?symbol=${r.themeEtfFallback}`} target="_blank" rel="noreferrer" title={`None of the theme's ETFs lists ${r.ticker} in the holdings we store; ${r.themeEtfFallback} is the theme's lead ETF`} className="text-zinc-500 hover:underline">{r.themeEtfFallback}</a>}
@@ -19544,7 +19550,7 @@ const appScreenerMap = useMemo(() => {
         </div>
       </div>
 
-      {tab === "checklist" ? <ChecklistTab/> : tab === "watchlist" ? <DailyWatchlistTab data={data} categoryThemeMap={categoryThemeMap} livePricesRef={livePricesRef} mode={watchMode} onModeChange={setWatchMode} leadView={leadView} onLeadViewChange={setLeadView} onOpenBreadth={() => setTab("breadthcycle")}/> : tab === "journal" ? <TradeJournalTab data={data} categoryThemeMap={categoryThemeMap} etfRsData={appEtfRsData}/> : tab === "earnings" ? <EarningsReportTab/> : tab === "news" ? <CalendarTab econData={econData} earningsData={earningsData} thematicData={data} categoryThemeMap={categoryThemeMap}/> : tab === "breadth" ? <MarketBreadthTab data={data} internalsData={internalsData} econData={econData} fineThemeRankings={fineThemeRankings} onOpenCot={() => setTab("cot")} onOpenBreadthCycle={() => setTab("breadthcycle")}/> : tab === "cot" ? <React.Suspense fallback={<p className="text-xs text-zinc-600 italic p-6">Loading COT…</p>}><CotTab/></React.Suspense> : tab === "breadthcycle" ? <BreadthCycleTab/> : tab === "gapper" ? <GapperScanner finvizThemeRankings={data?.finviz_theme_rankings || []} themeRankings={data?.theme_rankings || []} earningsData={earningsData} ibkrThemesData={ibkrThemesData} etfHoldings={data?.etf_holdings || {}}/> : (
+      {tab === "checklist" ? <ChecklistTab/> : tab === "watchlist" ? <DailyWatchlistTab data={data} categoryThemeMap={categoryThemeMap} livePricesRef={livePricesRef} mode={watchMode} onModeChange={setWatchMode} leadView={leadView} onLeadViewChange={setLeadView} onOpenBreadth={() => setTab("breadthcycle")} onOpenList={openCardList}/> : tab === "journal" ? <TradeJournalTab data={data} categoryThemeMap={categoryThemeMap} etfRsData={appEtfRsData}/> : tab === "earnings" ? <EarningsReportTab/> : tab === "news" ? <CalendarTab econData={econData} earningsData={earningsData} thematicData={data} categoryThemeMap={categoryThemeMap}/> : tab === "breadth" ? <MarketBreadthTab data={data} internalsData={internalsData} econData={econData} fineThemeRankings={fineThemeRankings} onOpenCot={() => setTab("cot")} onOpenBreadthCycle={() => setTab("breadthcycle")}/> : tab === "cot" ? <React.Suspense fallback={<p className="text-xs text-zinc-600 italic p-6">Loading COT…</p>}><CotTab/></React.Suspense> : tab === "breadthcycle" ? <BreadthCycleTab/> : tab === "gapper" ? <GapperScanner finvizThemeRankings={data?.finviz_theme_rankings || []} themeRankings={data?.theme_rankings || []} earningsData={earningsData} ibkrThemesData={ibkrThemesData} etfHoldings={data?.etf_holdings || {}}/> : (
         <>
         <div className="max-w-[1560px] mx-auto px-4 pt-2 pb-4 flex flex-col lg:flex-row items-stretch lg:items-start gap-3">
           {/* ── MAIN CONTENT ─────────────────────────────────────── */}
