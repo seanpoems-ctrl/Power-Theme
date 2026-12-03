@@ -16547,6 +16547,17 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   }, [all, f, search, nelF.passes]); // eslint-disable-line react-hooks/exhaustive-deps
   const sort = useTableSort(rows, "adrDv", "desc");
 
+  // An ETF ticker opens that fund's holdings module (full SPDR holdings, Mini Charts, enlarged chart) like the Index / Sector Benchmarks table; Ctrl/Cmd/Shift-click opens TradingView.
+  const etfLabel = Object.fromEntries((etfRsData?.etfs || []).map(e => [e.ticker, e.label ?? e.theme]));
+  const etfLink = (etf, cls, themeName, title) => (
+    <a href={`https://www.tradingview.com/chart/?symbol=${etf}`} target="_blank" rel="noreferrer" title={title}
+      onClick={ev => {
+        if (!onOpenList || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+        ev.preventDefault();
+        onOpenList({ kind: "etf", name: etf, etf, theme: etfLabel[etf] || themeName || etf, holdings: data?.etf_holdings?.[etf] ?? [] });
+      }}
+      className={`${cls} hover:underline`}>{etf}</a>
+  );
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
   const gap = v => v == null ? <span className="text-zinc-700">—</span> : <span className={hsOffCls(v)}>{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
@@ -16653,8 +16664,12 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                     <div className="text-[10px] text-zinc-500 max-w-[110px] truncate" title={r.name}>{r.name}</div>
                   </td>
                   <td className="px-1.5 py-1.5 whitespace-nowrap">
-                    <div className="text-zinc-300">{r.sector || "—"}</div>
-                    {r.sectorEtf && <a href={`https://www.tradingview.com/chart/?symbol=${r.sectorEtf}`} target="_blank" rel="noreferrer" className="font-mono text-[10px] text-sky-400/90 hover:underline">{r.sectorEtf}</a>}
+                    <div className="text-zinc-300">{r.sector && r.sectorEtf && onOpenList
+                      ? <button type="button" title={`Open ${r.sectorEtf}, the SPDR ${r.sector} sector fund: holdings, Mini Charts, enlarged chart`}
+                          onClick={() => onOpenList({ kind: "etf", name: r.sectorEtf, etf: r.sectorEtf, theme: etfLabel[r.sectorEtf] || `${r.sector} Sector`, holdings: data?.etf_holdings?.[r.sectorEtf] ?? [] })}
+                          className={`text-left ${CARD_LINK}`}>{r.sector}</button>
+                      : r.sector || "—"}</div>
+                    {r.sectorEtf && etfLink(r.sectorEtf, "font-mono text-[10px] text-sky-400/90", `${r.sector} Sector`, `${r.sectorEtf}: SPDR ${r.sector} sector fund (Ctrl-click: TradingView)`)}
                   </td>
                   <td className="px-1.5 py-1.5 text-zinc-400 max-w-[125px]">
                     <div className="truncate" title={onOpenList ? `List the stocks in ${r.industry}` : r.industry}>
@@ -16666,8 +16681,8 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                       ? <button type="button" title={`Open the ${r.theme} theme: its stocks and ETF holdings`} onClick={() => onOpenList({ kind: "theme", name: r.theme })} className={`text-left ${CARD_LINK}`}>{r.theme}</button>
                       : r.theme || "—"}</div>
                     <div className="flex gap-1.5 font-mono text-[10px]">
-                      {r.themeEtfs.map(e => <a key={e} href={`https://www.tradingview.com/chart/?symbol=${e}`} target="_blank" rel="noreferrer" title={`${e} holds ${r.ticker}`} className="text-emerald-400/90 hover:underline">{e}</a>)}
-                      {!r.themeEtfs.length && r.themeEtfFallback && <a href={`https://www.tradingview.com/chart/?symbol=${r.themeEtfFallback}`} target="_blank" rel="noreferrer" title={`None of the theme's ETFs lists ${r.ticker} in the holdings we store; ${r.themeEtfFallback} is the theme's lead ETF`} className="text-zinc-500 hover:underline">{r.themeEtfFallback}</a>}
+                      {r.themeEtfs.map(e => <React.Fragment key={e}>{etfLink(e, "text-emerald-400/90", r.theme, `${e} holds ${r.ticker} (Ctrl-click: TradingView)`)}</React.Fragment>)}
+                      {!r.themeEtfs.length && r.themeEtfFallback && etfLink(r.themeEtfFallback, "text-zinc-500", r.theme, `None of the theme's ETFs lists ${r.ticker} in the holdings we store; ${r.themeEtfFallback} is the theme's lead ETF`)}
                     </div>
                   </td>
                   <td className="px-1.5 py-1.5 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
