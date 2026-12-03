@@ -2,64 +2,76 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 4,
+  "count": 5,
   "stocks": [
     {
-      "ticker": "BRBR",
-      "company": "BellRing Brands, Inc.",
-      "industry": "Beverages: Non-Alcoholic",
-      "price": 16.3,
-      "change_pct": 1.94,
-      "adr_pct": 5.4,
-      "dollar_volume": "$105.9M",
-      "market_cap_b": 1.897,
-      "rs_ibd": 35,
-      "above50dma_pct": 60.9
-    },
-    {
-      "ticker": "REPL",
-      "company": "Replimune Group, Inc.",
+      "ticker": "CBIO",
+      "company": "Crescent Biopharma, Inc.",
       "industry": "Biotechnology",
-      "price": 25.35,
-      "change_pct": 4.24,
-      "adr_pct": 5.4,
-      "dollar_volume": "$58.8M",
-      "market_cap_b": 2.403,
-      "rs_ibd": 93,
-      "above50dma_pct": 53.4
+      "price": 26.48,
+      "change_pct": 23.45,
+      "adr_pct": 7.4,
+      "dollar_volume": "$21.6M",
+      "market_cap_b": 1.03,
+      "rs_ibd": 90,
+      "above50dma_pct": 88.5
     },
     {
       "ticker": "SMMT",
       "company": "Summit Therapeutics Inc.",
       "industry": "Biotechnology",
-      "price": 23.48,
-      "change_pct": 15.04,
-      "adr_pct": 8.2,
-      "dollar_volume": "$352.2M",
-      "market_cap_b": 18.778,
-      "rs_ibd": 85,
-      "above50dma_pct": 53.0
+      "price": 27.69,
+      "change_pct": 17.93,
+      "adr_pct": 7.6,
+      "dollar_volume": "$451.7M",
+      "market_cap_b": 22.145,
+      "rs_ibd": 89,
+      "above50dma_pct": 77.9
+    },
+    {
+      "ticker": "BRBR",
+      "company": "BellRing Brands, Inc.",
+      "industry": "Beverages: Non-Alcoholic",
+      "price": 16.19,
+      "change_pct": -0.67,
+      "adr_pct": 5.4,
+      "dollar_volume": "$101.8M",
+      "market_cap_b": 1.884,
+      "rs_ibd": 32,
+      "above50dma_pct": 57.5
+    },
+    {
+      "ticker": "REPL",
+      "company": "Replimune Group, Inc.",
+      "industry": "Biotechnology",
+      "price": 25.59,
+      "change_pct": 0.93,
+      "adr_pct": 5.3,
+      "dollar_volume": "$63.9M",
+      "market_cap_b": 2.425,
+      "rs_ibd": 93,
+      "above50dma_pct": 52.6
     },
     {
       "ticker": "VRDN",
       "company": "Viridian Therapeutics, Inc.",
       "industry": "Pharmaceuticals: Major",
-      "price": 38.39,
-      "change_pct": 2.32,
-      "adr_pct": 4.8,
-      "dollar_volume": "$105.7M",
-      "market_cap_b": 4.36,
-      "rs_ibd": 80,
-      "above50dma_pct": 51.8
+      "price": 38.74,
+      "change_pct": 0.91,
+      "adr_pct": 4.7,
+      "dollar_volume": "$108.6M",
+      "market_cap_b": 4.399,
+      "rs_ibd": 81,
+      "above50dma_pct": 51.2
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": 0.81,
-    "spx_1m": -1.82,
-    "spx_3m": -3.42,
-    "spx_34d": -4.08,
-    "spx_qtd": -3.42,
-    "spx_mtd": 0.0
+    "spx_1d": -0.04,
+    "spx_1m": -2.22,
+    "spx_3m": -4.47,
+    "spx_34d": -4.43,
+    "spx_qtd": -3.46,
+    "spx_mtd": -0.04
   },
-  "fetched_at_utc": "2026-12-01T23:12:16+00:00"
+  "fetched_at_utc": "2026-12-03T02:53:20+00:00"
 }

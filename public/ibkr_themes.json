@@ -1,6 +1,33 @@
 {
-  "generated_at": "2026-12-01T23:12:10.843365+00:00",
+  "generated_at": "2026-12-03T02:53:13.898770+00:00",
   "data_source": "fallback",
-  "power_themes": [],
+  "power_themes": [
+    {
+      "name": "Other",
+      "theme_rs": 97.0,
+      "perf_1d": 23.0,
+      "leaders": [
+        {
+          "ticker": "GTLB",
+          "price": 53.71,
+          "rs_52w": 97,
+          "adr_pct": 5.66,
+          "vol_surge": 4.99,
+          "mkt_cap": 8948891497,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Other",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        }
+      ]
+    }
+  ],
   "account_equity": null
 }
