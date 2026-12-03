@@ -16434,7 +16434,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 //   Returns         the plain price change over each window (default)
 //   % Change from 52W  the price at the START of each window as a % of TODAY'S 52W high (price then ÷ 52W high; 8.6% = it was at 8.6% of the high), so you can see
 //                   whether the gap is widening or closing. Price then = price now ÷ (1 + return).
-const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, y1: 60, offMin: 0, offMax: 100, w1: -100 };
+const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, y1: 60, offMin: 0, offMax: 100, w1off: 100 };
 const HS_LS = "high_screen_filters_v1";
 const HS_WINDOWS = [["d1", "1D"], ["w1", "1W"], ["m1", "1M"], ["m3", "3M"], ["m6", "6M"], ["ytd", "YTD"], ["y1", "1Y"]];
 const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XLV", Financial: "XLF", "Financial Services": "XLF", Energy: "XLE", Industrials: "XLI",
@@ -16442,10 +16442,10 @@ const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XL
 const HS_SECTOR_NAME = { Healthcare: "Health Care", Financial: "Financials", "Financial Services": "Financials", "Consumer Cyclical": "Consumer Discretionary",
   "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials" };
 const HS_PRESETS = [
-  { k: "all", label: "All", tip: "No distance-from-high filter", f: { offMin: 0, offMax: 100, w1: -100 } },
-  { k: "near", label: "Near highs", tip: "Within 10% of the 52-week high", f: { offMin: 0, offMax: 10, w1: -100 } },
-  { k: "deep", label: "Deep pullback", tip: "40% or more below the 52-week high", f: { offMin: 40, offMax: 100, w1: -100 } },
-  { k: "rebound", label: "Rebounding", tip: "25% or more below the high, but up 10%+ over the last week", f: { offMin: 25, offMax: 100, w1: 10 } },
+  { k: "all", label: "All", tip: "No distance-from-high filter", f: { offMin: 0, offMax: 100, w1off: 100 } },
+  { k: "near", label: "Near highs", tip: "Within 10% of the 52-week high", f: { offMin: 0, offMax: 10, w1off: 100 } },
+  { k: "deep", label: "Deep pullback", tip: "40% or more below the 52-week high", f: { offMin: 40, offMax: 100, w1off: 100 } },
+  { k: "drop", label: "Fresh drop", tip: "25% or more below the high now, but within 10% of it a week ago (fell hard in the last week)", f: { offMin: 25, offMax: 100, w1off: 10 } },
 ];
 const hsOffCls = v => v == null ? "text-zinc-600" : v >= -10 ? "text-emerald-400" : v >= -25 ? "text-zinc-300" : v >= -40 ? "text-amber-300" : v >= -60 ? "text-orange-400" : "text-rose-300 font-bold";
 // Most liquid long and inverse leveraged ETF on a stock (leveraged_stock_etfs.json, same shared fetch as LevEtfTag).
@@ -16473,12 +16473,12 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
     return () => { dead = true; };
   }, []);
   const [f, setFState] = React.useState(() => {
-    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => Number.isFinite(v[k]))) return { ...v, offMin: Math.min(100, Math.abs(v.offMin)), offMax: Math.min(100, Math.abs(v.offMax)) }; } catch { /* ignore */ }
+    try { const v = JSON.parse(localStorage.getItem(HS_LS)); if (v && Object.keys(HS_DEFAULTS).every(k => k === "w1off" || Number.isFinite(v[k]))) { const rest = { ...v }; delete rest.w1; return { ...HS_DEFAULTS, ...rest, offMin: Math.min(100, Math.abs(v.offMin)), offMax: Math.min(100, Math.abs(v.offMax)), w1off: Number.isFinite(v.w1off) ? Math.min(100, Math.abs(v.w1off)) : 100 }; } } catch { /* ignore */ }
     return HS_DEFAULTS;
   });
   const saveF = n => { try { localStorage.setItem(HS_LS, JSON.stringify(n)); } catch { /* ignore */ } return n; };
   // The two Off-high boxes are a distance below the high, so they stay between 0 and 100 (a typed minus sign counts as 40 -> 40).
-  const setF = (k, v) => setFState(prev => saveF({ ...prev, [k]: !Number.isFinite(v) ? 0 : k === "offMin" || k === "offMax" ? Math.min(100, Math.abs(v)) : v }));
+  const setF = (k, v) => setFState(prev => saveF({ ...prev, [k]: !Number.isFinite(v) ? 0 : k === "offMin" || k === "offMax" || k === "w1off" ? Math.min(100, Math.abs(v)) : v }));
   const setMany = patch => setFState(prev => saveF({ ...prev, ...patch }));
   const [view, setViewState] = React.useState(() => { try { return localStorage.getItem("high_screen_view_v1") === "start" ? "start" : "now"; } catch { return "now"; } });
   const setView = v => { setViewState(v); try { localStorage.setItem("high_screen_view_v1", v); } catch { /* ignore */ } };
@@ -16538,7 +16538,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
       if (f.adr > 0 && (r.adr ?? 0) < f.adr) return false;
       if (f.cap > 0 && (r.cap == null || r.cap < f.cap * 1e9)) return false;
       if (r.y1 == null || r.y1 < f.y1) return false;
-      if (f.w1 > -100 && (r.w1 == null || r.w1 < f.w1)) return false;
+      if (f.w1off < 100 && (r.s_w1 == null || -r.s_w1 > f.w1off)) return false;   // a week ago the price was within w1off % of today's 52W high
       if (Math.abs(f.offMin) > 0 || Math.abs(f.offMax) < 100) { const lo = Math.abs(f.offMin), hi2 = Math.abs(f.offMax); if (r.off == null || -r.off < lo || -r.off > hi2) return false; }
       if (!nelF.passes(r)) return false;
       return !q || r.ticker.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.industry.toLowerCase().includes(q)
@@ -16603,7 +16603,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 1)}<span className="text-zinc-600">B</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">1Y ≥ {num(f.y1, "y1", 10)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum 1-week return (−100 = no filter)">1W ≥ {num(f.w1, "w1", 5)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
         <NelButton nel={nelF} />
         {!isDefault && <button onClick={() => { setFState(HS_DEFAULTS); saveF(HS_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
       </div>
