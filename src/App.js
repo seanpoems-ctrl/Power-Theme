@@ -16726,10 +16726,33 @@ const stockLinkClick = (e, open, ticker) => {
   e.preventDefault(); e.stopPropagation();
   open(ticker);
 };
+// Company names for the ticker tooltip: one shared lazy load (stock_db.json = every scanned stock, then industry_stocks.json for the rest), like the
+// leveraged-ETF map above. Until it lands (or for a ticker neither file knows, e.g. an ETF) the tooltip is just the ticker.
+let _nameMap = null, _nameStarted = false;
+const _nameSubs = new Set();
+const _loadNameMap = () => {
+  if (_nameStarted) return;
+  _nameStarted = true;
+  Promise.all([loadStockDb().catch(() => []), loadIndustryStocks().catch(() => null)]).then(([db, ind]) => {
+    const m = {};
+    for (const [t, r] of Object.entries(ind?.byTicker || {})) if (r?.n) m[t] = r.n;
+    for (const r of (Array.isArray(db) ? db : [])) if (r?.ticker && r.company) m[r.ticker] = r.company;
+    _nameMap = m;
+    _nameSubs.forEach(f => f());
+  });
+};
+const _nameSubscribe = cb => { _nameSubs.add(cb); _loadNameMap(); return () => _nameSubs.delete(cb); };
+const _nameSnapshot = () => _nameMap;
+const useCompanyName = ticker => {
+  const m = React.useSyncExternalStore(_nameSubscribe, _nameSnapshot);
+  const screener = React.useContext(ScreenerCtx);
+  return screener?.[ticker]?.company || m?.[ticker] || null;
+};
 const TickerLink = ({ ticker, tone = "cyan", children = null }) => {
   const open = useOpenStock();
+  const company = useCompanyName(ticker);
   return (
-    <a href={`https://www.tradingview.com/chart/?symbol=${ticker}`} target="_blank" rel="noreferrer" title={`${ticker} — click for the stock panel (Ctrl-click: TradingView)`}
+    <a href={`https://www.tradingview.com/chart/?symbol=${ticker}`} target="_blank" rel="noreferrer" title={`${ticker}${company ? ` — ${company}` : ""} — click for the stock panel (Ctrl-click: TradingView)`}
        onClick={e => stockLinkClick(e, open, ticker)}
        className={`font-mono font-bold hover:underline ${tone === "rose" ? "text-rose-400" : "text-cyan-400"}`}>{children ?? ticker}</a>
   );
