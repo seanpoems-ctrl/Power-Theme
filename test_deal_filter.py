@@ -203,3 +203,12 @@ def test_the_buyer_of_a_cash_deal_is_not_flagged_as_the_target():
     assert definitive_cash_deal(["Insmed to Be Acquired by Sanofi for $175 Per Share in Cash - TradingView",
                                  "Insmed to Be Acquired by Sanofi for $175 Per Share in $41 Billion Cash Deal"], [], "sanofi") is False   # names the buyer after "by"
     assert definitive_cash_deal(["Insmed to be acquired by Sanofi for $140 per share in cash", "Insmed agrees to be acquired by Sanofi in $41B all-cash deal"], [], "insmed") is True
+
+
+def test_an_unsolicited_bid_is_not_an_agreed_cash_deal():
+    """TU (Telus) was auto-flagged on 2026-12-03 after Quebecor's unsolicited C$31B offer; the board has concerns and a bidding war is expected."""
+    titles = ["Quebecor offers $19.45 per share to buy Telus in a $31B deal but the board flags major concerns",
+              "Quebecor makes $31B offer to acquire Telus", "Telus sees serious concerns with Quebecor's $31B takeover bid",
+              "Bidding war for Telus expected, analysts say, as Quebecor calls out Bell"]
+    assert definitive_cash_deal(titles, [], "telus") is False
+    assert definitive_cash_deal(["Insmed to be acquired by Sanofi for $175 per share in cash", "Insmed agrees to be acquired in $41B all-cash deal"], [], "insmed") is True

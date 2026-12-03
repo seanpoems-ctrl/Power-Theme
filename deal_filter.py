@@ -153,7 +153,10 @@ _DEFINITIVE_RE = re.compile(
     r"definitive (?:merger )?agreement|per share in cash|in cash per share|all[- ]cash (?:deal|offer|transaction|acquisition)|"
     r"take[- ]private (?:deal )?of|\$[\d.]+ ?(?:billion|bn|million) (?:take[- ]private|buyout)", re.IGNORECASE)
 _RUMOUR_RE = re.compile(r"\b(?:weigh(?:s|ing)?|eye(?:s|ing)?|near(?:s|ing)?|in talks|talks to|explor(?:es|ing)|consider(?:s|ing)|reportedly|sources|"
-                        r"may|might|could|rumou?r(?:s|ed)?|potential|possible|approach(?:es|ed)?|interest|closes in)\b", re.IGNORECASE)
+                        r"may|might|could|rumou?r(?:s|ed)?|potential|possible|approach(?:es|ed)?|interest|closes in|"
+                        # an unsolicited / contested bid is not an agreed deal: the target keeps trading on the odds of a higher bid (Quebecor / Telus, 2026-12-03)
+                        r"unsolicited|proposals?|hostile|rebuff\w*|rejects?|rejected|concerns?|bidding war|scrutiny|strategic (?:alternatives|combination)|"
+                        r"counter-?bid|counter-?offer)\b", re.IGNORECASE)
 
 
 def _as_buyer_re(company_word: str) -> "re.Pattern":
