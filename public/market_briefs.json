@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-03 08:14 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Defensive Volatility Expansion",
+    "spy_price": 738.86,
+    "spy_change_pct": -0.03,
+    "vix": 21.57,
+    "hy_oas": 3.51,
+    "yield_curve": 0.21,
+    "credit_status": "Yellow Flag",
+    "s5fi": 59.5,
+    "mmth": 58.8,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NTSK",
+          "company": "NantKwest Inc",
+          "reason": "Trading higher on heavy pre-market volume following a robust beat-and-raise quarterly earnings report."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Experiencing active institutional order flow and heavy liquidity as options markets reprice semiconductor beta."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc",
+          "reason": "Recycled name seeing range-bound retail interest without any fresh fundamental catalysts driving the tape today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-03 06:06 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "NVIDIA Corporation saw continued institutional buying interest today, extending its recent technical breakout on sustained AI sector momentum."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-10 15:45 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "US Dips, Global Resilient",
-    "spy_price": 749.33,
-    "spy_change_pct": -0.45,
-    "vix": 19.85,
-    "hy_oas": 3.34,
-    "yield_curve": 0.32,
-    "credit_status": "Complacent",
-    "s5fi": 64.3,
-    "mmth": 63.1,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "AAPL",
-          "company": "Apple Inc.",
-          "reason": "Apple is poised for a strong holiday season as its innovative augmented reality headset generates significant pre-order interest."
-        },
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Tesla's strategic European gigafactory expansion significantly de-risks future production targets and boosts long-term growth projections."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA is attracting short-term technical buyers as it consolidates recent strong gains, but lacks a fresh fundamental catalyst for new longs."
         }
       ]
     }

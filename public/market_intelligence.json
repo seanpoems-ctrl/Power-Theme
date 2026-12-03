@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 06:06 ET",
+  "generated_at": "2026-12-03 08:14 ET",
   "phase": "PRE",
   "session": "Pre-Market",
   "assets": {
@@ -29,27 +29,27 @@
     },
     "^VIX": {
       "label": "VIX",
-      "price": 20.13,
+      "price": 21.57,
       "open": 18.61,
-      "high": 20.64,
+      "high": 21.87,
       "low": 18.61,
-      "close": 20.13,
+      "close": 21.57,
       "prev_open": 19.86,
       "prev_close": 18.38,
       "volume": 0,
-      "change_pct": 9.52
+      "change_pct": 17.36
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 85.7,
+      "price": 85.33,
       "open": 86.35,
       "high": 87.54,
-      "low": 85.42,
-      "close": 85.7,
+      "low": 85.13,
+      "close": 85.33,
       "prev_open": 86.35,
       "prev_close": 86.99,
-      "volume": 33431,
-      "change_pct": -1.48
+      "volume": 46410,
+      "change_pct": -1.91
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -65,15 +65,15 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25839.16,
+      "price": 25736.36,
       "open": 25882.19,
       "high": 25940.45,
-      "low": 25818.14,
-      "close": 25839.16,
+      "low": 25716.64,
+      "close": 25736.36,
       "prev_open": 25617.93,
       "prev_close": 25801.24,
       "volume": 0,
-      "change_pct": 0.15
+      "change_pct": -0.25
     }
   },
   "fred": {
@@ -100,32 +100,32 @@
   "analysis": {
     "title": "Pre-Market Brief: December 03, 2026",
     "mood_emoji": "⚠️",
-    "mood": "Volatile Re-Pricing Under Pressure",
-    "narrative": "U.S. equity futures face downward pressure as a surging volatility index and cooling oil prices signal defensive positioning. Global divergence offers little shelter as domestic credit spreads flash warning signs.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 738.86 | -0.03% | ➡️ |\n| Nasdaq 100 ETF | 666.26 | -0.56% | 📉 |\n| VIX | 20.13 | +9.52% | 📈 |\n| Crude Oil | 85.70 | -1.48% | 📉 |\n| Nikkei 225 | 61609.90 | +1.61% | 📈 |\n| DAX | 25839.16 | +0.15% | ➡️ |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread sits at 3.51%, registering a Yellow Flag regime that warrants tighter risk management. Meanwhile, the 10-Year to 2-Year Treasury yield curve slope is essentially flat at +0.210, reflecting persistent caution regarding near-term macroeconomic growth and institutional risk appetite.",
-    "analysis_para1": "International markets showed strength overnight with the Nikkei 225 rallying 1.61% and the DAX edging up 0.15%, but this failed to inspire the U.S. tape as Crude Oil dropped 1.48% to $85.70. Domestically, the high yield credit spread at 3.51% combined with a 9.52% spike in the volatility index to 20.13 indicates that institutional investors are rapidly hedging downside risk despite overseas resilience. Breadth metrics remain mixed, with S&P 500 stocks above SMA50 at 59.5% and S&P stocks above SMA200 at 58.8%, showing underlying structural participation under duress.",
-    "analysis_para2": "The primary mechanical catalyst driving today's cautious sentiment is a sharp options positioning squeeze and pre-earnings de-risking in mega-cap technology names. The Nasdaq 100 ETF underperformed with a 0.56% decline, directly pressured by rising volatility costs and unwinding momentum longs. As crude oil slips toward $85.70, energy-linked credit components are experiencing minor liquidations that ripple outward into broader high-yield index tracking.",
-    "analysis_para3": "For today's trading plan, market participants should monitor the S&P 500 ETF near the 735.00 support level for potential exhaustion bounces. Short entries are favored on failed rallies in the Nasdaq 100 ETF if it breaks below 660.00, utilizing a strict risk-off threshold tied to a volatility index sustained above 21.00. Traders should maintain reduced position sizes and avoid chasing weak bounces until breadth measures reclaim stronger upside conviction.",
-    "technical_signal": "No reversal pattern confirmed yet. Current technical context reveals heightened downside vulnerability as the volatility index jumps above 20 while major indices stall near local resistance. Watch for a decisive close relative to key moving averages before committing fresh directional capital.",
+    "mood": "Defensive Volatility Expansion",
+    "narrative": "U.S. equity futures face downward pressure as a sharp spike in the VIX reflects growing institutional hedging and risk aversion. Meanwhile, global markets show mixed divergence with strong Asian performance contrasted by softening crude and European indices.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 738.86 | -0.03% | ➡️ |\n| Nasdaq 100 ETF | 666.26 | -0.56% | 📉 |\n| VIX | 21.57 | +17.36% | 📈 |\n| Crude Oil | 85.33 | -1.91% | 📉 |\n| Nikkei 225 | 61609.90 | +1.61% | 📈 |\n| DAX | 25736.36 | -0.25% | ➡️ |",
+    "macro_section": "The High-Yield Credit Spread (BAMLH0A0HYM2) reads at 3.51%, signaling a Yellow Flag regime that warrants tighter risk controls. Concurrently, the 10Y-2Y yield curve sits flat at +0.210, reflecting persistent growth anxieties and constrained institutional risk appetite.",
+    "analysis_para1": "International equities displayed divergence overnight as the Nikkei 225 rallied 1.61% to 61,609.90, while the DAX edged lower by 0.25% to 25,736.36 alongside a 1.91% drop in Crude Oil to $85.33. This commodity weakness and European softness mirror the cautious tone in domestic markets, where the high-yield credit spread at 3.51% highlights underlying credit caution. Institutional participants are reducing exposure to high-beta sectors as cross-asset volatility signals defensive positioning.",
+    "analysis_para2": "The primary mechanical catalyst driving today's pre-market session is a sudden volatility squeeze, evidenced by the VIX surging 17.36% to 21.57. This sharp spike in index options pricing forces systematic volatility-targeting funds to de-lever and rebalance their equity baskets. Consequently, technology shares within the Nasdaq 100 ETF are absorbing the brunt of the selling pressure, down 0.56% as duration-sensitive assets react to tighter liquidity conditions.",
+    "analysis_para3": "Traders should monitor the S&P 500 ETF near the 735.00 support level for potential stabilization, using 742.00 as the immediate upside resistance trigger. If the VIX holds above the 21.00 threshold, short-term momentum strategies should favor defensive positioning and put protection. Maintain strict risk parameters today, as intraday liquidity gaps could exacerbate moves driven by systematic selling.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth indicators show S&P 500 stocks above SMA50 at 59.5% and S&P stocks above SMA200 at 58.8%, indicating a market hovering near intermediate-term inflection zones. Watch for a definitive close above key moving averages before establishing aggressive long exposure.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "AAPL",
-          "company": "Apple Inc.",
-          "reason": "High-liquidity mega-cap showing relative resilience as institutional capital rotates toward defensive balance sheets amid rising volatility."
+          "ticker": "NTSK",
+          "company": "NantKwest Inc",
+          "reason": "Trading higher on heavy pre-market volume following a robust beat-and-raise quarterly earnings report."
         },
         {
-          "ticker": "MSFT",
-          "company": "Microsoft Corporation",
-          "reason": "Heavy options volume and strong baseline liquidity make it the primary institutional proxy for hedging or tactical short positioning."
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Experiencing active institutional order flow and heavy liquidity as options markets reprice semiconductor beta."
         }
       ],
       "c_grade": [
         {
           "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Recycled headline name carrying exhausted momentum and elevated sensitivity to broader growth-sector de-risking flows."
+          "company": "Tesla Inc",
+          "reason": "Recycled name seeing range-bound retail interest without any fresh fundamental catalysts driving the tape today."
         }
       ]
     }
