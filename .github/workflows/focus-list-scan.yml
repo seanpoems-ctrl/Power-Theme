@@ -84,7 +84,7 @@ jobs:
 
       - name: Install deps
         if: steps.trading_day.outputs.should_run == 'true'
-        run: pip install tradingview_screener pandas python-dotenv requests beautifulsoup4
+        run: pip install pandas python-dotenv requests beautifulsoup4
 
       - name: Run Focus List scanner (retry on failure)
         if: steps.trading_day.outputs.should_run == 'true'

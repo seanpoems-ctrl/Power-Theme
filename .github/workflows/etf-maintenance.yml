@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python deps
-        run: pip install yfinance pandas google-genai==2.34.0 tradingview_screener python-dotenv
+        run: pip install yfinance pandas google-genai==2.34.0 python-dotenv
 
       - name: Run ETF maintenance (auto-prune + discover)
         env:
