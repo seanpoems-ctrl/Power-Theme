@@ -16432,7 +16432,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 // Every US stock >= $500M (public/industry_stocks.json) screened by ADR x Avg$Vol, ADR %, market cap and 1Y performance, with how far it sits below its
 // 52-week high (`hi`, written by industry_intraday_builder.py). Two views of the 1D…1Y columns:
 //   Returns         the plain price change over each window (default)
-//   Gap to high     where the stock stood relative to TODAY'S 52W high at the START of each window (price then ÷ 52W high - 1), so you can see
+//   % Chg from High where the stock stood relative to TODAY'S 52W high at the START of each window (price then ÷ 52W high - 1), so you can see
 //                   whether the gap is widening or closing. Price then = price now ÷ (1 + return).
 const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, y1: 60, offMin: 0, offMax: 100, w1: -100 };
 const HS_LS = "high_screen_filters_v1";
@@ -16538,7 +16538,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
       if (f.cap > 0 && (r.cap == null || r.cap < f.cap * 1e9)) return false;
       if (r.y1 == null || r.y1 < f.y1) return false;
       if (f.w1 > -100 && (r.w1 == null || r.w1 < f.w1)) return false;
-      if (f.offMin > 0 || f.offMax < 100) { if (r.off == null || -r.off < f.offMin || -r.off > f.offMax) return false; }
+      if (Math.abs(f.offMin) > 0 || Math.abs(f.offMax) < 100) { const lo = Math.abs(f.offMin), hi2 = Math.abs(f.offMax); if (r.off == null || -r.off < lo || -r.off > hi2) return false; }
       if (!nelF.passes(r)) return false;
       return !q || r.ticker.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.industry.toLowerCase().includes(q)
         || r.theme.toLowerCase().includes(q) || r.sector.toLowerCase().includes(q);
@@ -16556,7 +16556,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
   const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
     const head = ["Symbol", "Company", "Sector", "Sector ETF", "Industry", "Theme", "Theme ETF", "Long LETF", "Inverse LETF", "ADR x Avg$Vol", "ADR %", "Mkt Cap", "Price", "52W High", "% off 52W high",
-      ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `Gap to high at start of ${l} %`)];
+      ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `% Chg from High at start of ${l}`)];
     const lev = t => { const l = _levState?.all?.[t] || []; return [l.find(e => e.direction === "bull")?.ticker || "", l.find(e => e.direction === "inverse")?.ticker || ""]; };
     const r1 = v => v == null ? "" : Math.round(v * 10) / 10;
     const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.sector, r.sectorEtf, r.industry, r.theme, r.themeEtfs.join(" ") || r.themeEtfFallback, ...lev(r.ticker), r.adrDv ?? "", r.adr ?? "", r.cap ?? "", r.p ?? "", r.hi ?? "", r1(r.off),
@@ -16574,7 +16574,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
   const isDefault = Object.keys(HS_DEFAULTS).every(k => f[k] === HS_DEFAULTS[k]);
   const activePreset = HS_PRESETS.find(p => Object.entries(p.f).every(([k, v]) => f[k] === v))?.k;
   const start = view === "start";
-  const th = "px-2 py-2";
+  const th = "px-1.5 py-2";
   return (
     <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/60 p-4 space-y-3">
       <div className="flex items-center gap-2 flex-wrap">
@@ -16588,7 +16588,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">ADR ≥ {num(f.adr, "adr", 0.5)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 1)}<span className="text-zinc-600">B</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">1Y ≥ {num(f.y1, "y1", 10)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high: from … to …">Off high {num(f.offMin, "offMin", 5)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum 1-week return (−100 = no filter)">1W ≥ {num(f.w1, "w1", 5)}<span className="text-zinc-600">%</span></label>
         <NelButton nel={nelF} />
         {!isDefault && <button onClick={() => { setFState(HS_DEFAULTS); saveF(HS_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
@@ -16603,7 +16603,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] uppercase tracking-wide text-zinc-600">1D–1Y columns</span>
-          {[["now", "Returns", "Plain price change over each window"], ["start", "Gap to high", "How far below today's 52-week high the stock was at the START of each window (price then ÷ 52W high − 1)"]].map(([k, l, tip]) => (
+          {[["now", "Returns", "Plain price change over each window"], ["start", "% Chg from High", "How far below today's 52-week high the stock was at the START of each window (price then ÷ 52W high − 1)"]].map(([k, l, tip]) => (
             <button key={k} onClick={() => setView(k)} title={tip}
               className={`text-[11px] font-medium px-2.5 py-1 rounded border transition-colors whitespace-nowrap ${view === k ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>{l}</button>
           ))}
@@ -16639,36 +16639,36 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null }) => {
                 <SortTh sort={sort} col="given" label="Given back" title="Share of the 52-week low→high move that has been given back: 100% − position in the 52W range" className={th} />
                 {HS_WINDOWS.map(([k, l]) => (
                   <SortTh key={k} sort={sort} col={start ? `s_${k}` : k} label={start ? (k === "ytd" ? "YTD start" : `${l} ago`) : l}
-                    title={start ? `Gap to today's 52W high at the start of the ${l} window` : `${l} price change`} className={th} />
+                    title={start ? `% change from today's 52W high at the start of the ${l} window` : `${l} price change`} className={th} />
                 ))}
               </tr>
             </thead>
             <tbody>
               {sort.rows.map((r, i) => (
                 <tr key={r.ticker} className="border-t border-zinc-800/70 hover:bg-zinc-800/30 align-top">
-                  <td className="px-2 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
-                  <td className="px-2 py-1.5 whitespace-nowrap">
+                  <td className="px-1.5 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
+                  <td className="px-1.5 py-1.5 whitespace-nowrap">
                     <div><TickerLink ticker={r.ticker} /><LevPair ticker={r.ticker} /></div>
-                    <div className="text-[10px] text-zinc-500 max-w-[150px] truncate" title={r.name}>{r.name}</div>
+                    <div className="text-[10px] text-zinc-500 max-w-[110px] truncate" title={r.name}>{r.name}</div>
                   </td>
-                  <td className="px-2 py-1.5 whitespace-nowrap">
+                  <td className="px-1.5 py-1.5 whitespace-nowrap">
                     <div className="text-zinc-300">{r.sector || "—"}</div>
                     {r.sectorEtf && <a href={`https://www.tradingview.com/chart/?symbol=${r.sectorEtf}`} target="_blank" rel="noreferrer" className="font-mono text-[10px] text-sky-400/90 hover:underline">{r.sectorEtf}</a>}
                   </td>
-                  <td className="px-2 py-1.5 text-zinc-400 max-w-[170px]"><div className="truncate" title={r.industry}>{r.industry}</div></td>
-                  <td className="px-2 py-1.5 whitespace-nowrap">
+                  <td className="px-1.5 py-1.5 text-zinc-400 max-w-[125px]"><div className="truncate" title={r.industry}>{r.industry}</div></td>
+                  <td className="px-1.5 py-1.5 whitespace-nowrap">
                     <div className="text-blue-300">{r.theme || "—"}</div>
                     <div className="flex gap-1.5 font-mono text-[10px]">
                       {r.themeEtfs.map(e => <a key={e} href={`https://www.tradingview.com/chart/?symbol=${e}`} target="_blank" rel="noreferrer" title={`${e} holds ${r.ticker}`} className="text-emerald-400/90 hover:underline">{e}</a>)}
                       {!r.themeEtfs.length && r.themeEtfFallback && <a href={`https://www.tradingview.com/chart/?symbol=${r.themeEtfFallback}`} target="_blank" rel="noreferrer" title={`None of the theme's ETFs lists ${r.ticker} in the holdings we store; ${r.themeEtfFallback} is the theme's lead ETF`} className="text-zinc-500 hover:underline">{r.themeEtfFallback}</a>}
                     </div>
                   </td>
-                  <td className="px-2 py-1.5 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
-                  <td className="px-2 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-zinc-400">{money(r.cap)}</td>
-                  <td className="px-2 py-1.5 text-right font-mono">{gap(r.off)}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
-                  {HS_WINDOWS.map(([k]) => <td key={k} className="px-2 py-1.5 text-right font-mono">{start ? gap(r[`s_${k}`]) : pc(r[k])}</td>)}
+                  <td className="px-1.5 py-1.5 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
+                  <td className="px-1.5 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
+                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{money(r.cap)}</td>
+                  <td className="px-1.5 py-1.5 text-right font-mono">{gap(r.off)}</td>
+                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
+                  {HS_WINDOWS.map(([k]) => <td key={k} className="px-1.5 py-1.5 text-right font-mono">{start ? gap(r[`s_${k}`]) : pc(r[k])}</td>)}
                 </tr>
               ))}
             </tbody>
