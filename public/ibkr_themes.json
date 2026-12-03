@@ -1,19 +1,159 @@
 {
-  "generated_at": "2026-12-03T02:53:13.898770+00:00",
+  "generated_at": "2026-12-03T22:17:30.293616+00:00",
   "data_source": "fallback",
   "power_themes": [
     {
-      "name": "Other",
-      "theme_rs": 97.0,
-      "perf_1d": 23.0,
+      "name": "Cybersecurity",
+      "theme_rs": 95.8,
+      "perf_1d": 8.37,
       "leaders": [
         {
-          "ticker": "GTLB",
-          "price": 53.71,
-          "rs_52w": 97,
-          "adr_pct": 5.66,
-          "vol_surge": 4.99,
-          "mkt_cap": 8948891497,
+          "ticker": "OKTA",
+          "price": 232.17,
+          "rs_52w": 98,
+          "adr_pct": 7.16,
+          "vol_surge": 1.43,
+          "mkt_cap": 40621561972,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "ZS",
+          "price": 302.75,
+          "rs_52w": 98,
+          "adr_pct": 5.83,
+          "vol_surge": 2.03,
+          "mkt_cap": 49689879760,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "PANW",
+          "price": 461.91,
+          "rs_52w": 96,
+          "adr_pct": 5.54,
+          "vol_surge": 2.99,
+          "mkt_cap": 379228113006,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "S",
+          "price": 26.58,
+          "rs_52w": 96,
+          "adr_pct": 5.49,
+          "vol_surge": 2.35,
+          "mkt_cap": 9251145503,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "CRWD",
+          "price": 271.62,
+          "rs_52w": 94,
+          "adr_pct": 6.12,
+          "vol_surge": 2.18,
+          "mkt_cap": 279930622001,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "SAIL",
+          "price": 27.46,
+          "rs_52w": 93,
+          "adr_pct": 5.64,
+          "vol_surge": 2.08,
+          "mkt_cap": 15677232919,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Cybersecurity",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        }
+      ]
+    },
+    {
+      "name": "Other",
+      "theme_rs": 94.5,
+      "perf_1d": 11.4,
+      "leaders": [
+        {
+          "ticker": "NTSK",
+          "price": 37.03,
+          "rs_52w": 98,
+          "adr_pct": 6.56,
+          "vol_surge": 3.98,
+          "mkt_cap": 15130003809,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Other",
+          "secondary_themes": [],
+          "setup_label": "Flag"
+        },
+        {
+          "ticker": "NET",
+          "price": 373.65,
+          "rs_52w": 91,
+          "adr_pct": 6.36,
+          "vol_surge": 2.81,
+          "mkt_cap": 133913263893,
           "gates_passed": 5,
           "gates_detail": {
             "rs_52w > 85": true,
