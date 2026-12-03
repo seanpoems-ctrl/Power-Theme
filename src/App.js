@@ -10550,7 +10550,8 @@ Please analyze ${ticker}${company ? ` (${company})` : ""} and provide the follow
         <div className="flex items-baseline gap-2 flex-wrap">
           <span
             className="text-sm font-bold text-zinc-100 cursor-pointer hover:text-blue-400 transition-colors"
-            onClick={e => { const panel = e.currentTarget.closest('[class*="shadow-2xl"]') || e.currentTarget; const rect = panel.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === fullResult.ticker ? null : { ticker: fullResult.ticker, rect }); }}
+            title={onOpenList ? "Open the enlarged chart" : undefined}
+            onClick={e => { if (onOpenList) { onOpenList({ kind: "chart", name: fullResult.ticker }); return; } const panel = e.currentTarget.closest('[class*="shadow-2xl"]') || e.currentTarget; const rect = panel.getBoundingClientRect(); setTickerHover(prev => prev?.ticker === fullResult.ticker ? null : { ticker: fullResult.ticker, rect }); }}
           >{fullResult.ticker}</span>
           {livePriceLoading && !displayPrice && (
             <span className="text-[13px] text-zinc-600 animate-pulse">{lang === 'zh' ? '載入中…' : 'Loading...'}</span>
@@ -11092,7 +11093,9 @@ const CardListLayer = ({ spec, depth = 0, data, etfRsData, onClose }) => {
       {spec.kind === "etf"
         ? <EtfHoldingsModal etf={spec.etf} theme={spec.theme} holdings={spec.holdings} screenerMap={screenerMap || {}} onClose={close}
             onMiniCharts={(tickers, title) => openMini(tickers, title || `${spec.theme} (${spec.etf})`)} />
-        : list && <IndustryGroupModal {...list} industryRankings={data?.industry_rankings || []} etfHoldings={data?.etf_holdings || {}} onClose={close} onMiniCharts={openMini} />}
+        : spec.kind === "chart"
+          ? <MiniChartGridModal title={spec.name} tickers={[spec.name]} initialEnlarged={0} onClose={close} />      // the card's ticker: its enlarged chart
+          : list && <IndustryGroupModal {...list} industryRankings={data?.industry_rankings || []} etfHoldings={data?.etf_holdings || {}} onClose={close} onMiniCharts={openMini} />}
       {mini && <MiniChartGridModal title={mini.title} tickers={mini.tickers} onClose={() => setMini(null)} />}
     </div>
   );
@@ -14247,7 +14250,7 @@ const CopyTickersButton = ({ tickers, selected = [], fileName = "tickers" }) => 
   );
 };
 
-const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsData = null, industryRankings = [] }) => {
+const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsData = null, industryRankings = [], initialEnlarged = null }) => {
   const [etfFor, setEtfFor] = React.useState(null);          // an ETF chart's ticker was clicked: { ticker, name } -> EtfStocksModal
   usePhoneViewport();
   const scrollRef = React.useRef(null);
@@ -14256,7 +14259,7 @@ const MiniChartGridModal = ({ title, tickers, onClose, etfHoldings = {}, etfRsDa
   // Index into `items` of the currently-enlarged chart, or
   // null when showing the grid. Kept as a global index (not page-relative)
   // so prev/next can carry across page boundaries.
-  const [enlargedIdx, setEnlargedIdx] = React.useState(null);
+  const [enlargedIdx, setEnlargedIdx] = React.useState(initialEnlarged);
   // `tickers` is either a flat array of ticker strings (Clean Bases, ETF RS,
   // RS Flip Scanner) or {ticker, category} objects (Theme Leaderboard,
   // which groups/orders by category) — normalize once so the rest of this
