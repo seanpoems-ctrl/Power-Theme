@@ -15211,8 +15211,13 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                 <SortTh sort={sort} col="adr" label="ADR%" className={th} />
                 <SortTh sort={sort} col="extension" label="Ext" title={EXTENSION_TIP} className={th} />
                 <SortTh sort={sort} col="cap" label="Mkt Cap" className={th} />
-                <SortTh sort={sort} col="off" label={start ? "Now" : "% off high"} title={start ? "Today's price as a % of the 52-week high" : "How far below the 52-week high the price is"} className={th} />
-                <SortTh sort={sort} col="given" label="Given back" title="Share of the 52-week low→high move that has been given back: 100% − position in the 52W range" className={th} />
+                <th className={`${th} text-right font-medium select-none`}>
+                  {[["off", start ? "Now" : "% off high", start ? "Today's price as a % of the 52-week high" : "How far below the 52-week high the price is", ""],
+                    ["given", "given back", "Share of the 52-week low→high move that has been given back: 100% − position in the 52W range", "text-[9px] normal-case tracking-normal"]].map(([c, l, tip, cls]) => (
+                    <div key={c} onClick={() => sort.toggle(c)} title={tip} className={`cursor-pointer hover:text-zinc-300 transition-colors whitespace-nowrap ${cls} ${sort.col === c ? "text-blue-400" : ""}`}>
+                      {l}<span className={`ml-0.5 text-[9px] ${sort.col === c ? "text-blue-400" : "text-zinc-700"}`}>{sort.col === c ? (sort.dir === "asc" ? "↑" : "↓") : "⇅"}</span>
+                    </div>))}
+                </th>
                 {ipo && <SortTh sort={sort} col="listed" label="Listed" textual title="Listing date (the earlier of the IPO date and the first trading day)" className={th} />}
                 {ipo && <SortTh sort={sort} col="sinceList" label="Since listing" title="Price change since the first trading day's open (not the offer price)" className={th} />}
                 <SortTh sort={sort} col="rs" label="RS" title={ipo ? "Relative strength 1-99 against the Stock Screener's stocks (6-month return based). Under it: where today's score sits in its 25-day range." : "Relative strength 1-99 (6-month return, ranked against the S&P 1500 + the scanned stocks). Under it: where today's score sits in its 25-day range. Only the ~500 most liquid stocks have one."} className={th} />
@@ -15260,8 +15265,10 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                   <td className="px-1 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
                   <td className={`px-1 py-1.5 text-right font-mono ${extensionCls(r.extension)}`}>{fmtExtension(r.extension)}</td>
                   <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{money(r.cap)}</td>
-                  <td className="px-1 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
-                  <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
+                  <td className="px-1 py-1.5 text-right font-mono leading-tight">
+                    <div>{start ? ofHigh(r.off) : gap(r.off)}</div>
+                    <div className="text-[10px] text-zinc-500" title="Given back: share of the 52-week low→high move that has been given back">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</div>
+                  </td>
                   {ipo && <td className="px-1 py-1.5 text-right font-mono text-[11px] text-zinc-400 whitespace-nowrap">{r.listed || "—"}{r.listingType !== "ipo" && <span className="block text-[9px] text-sky-400" title="Spin-off or other new listing without an IPO">NEW</span>}</td>}
                   {ipo && <td className="px-1 py-1.5 text-right font-mono">{pc(r.sinceList)}</td>}
                   <td className="px-1 py-1.5 text-right font-mono leading-tight">
