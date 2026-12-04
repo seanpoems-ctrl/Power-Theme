@@ -8,6 +8,11 @@
     "GWRE": -11.65,
     "WLTH": 10.36,
     "VEEV": -8.55
+   },
+   "pre": {
+    "PATH": -11.22,
+    "S": 10.94,
+    "DOCU": 8.11
    }
   }
  },
@@ -117,7 +122,61 @@
     "Quantitative Factors & Volatility"
    ],
    "reason": "Headlines: Veeva Systems Inc. (VEEV) Stock Forecasts | Veeva Systems Beats Q3 Earnings, Revenue Estimates, But Q4 Profit Outlook Falls Short"
+  },
+  {
+   "day": "2026-12-04",
+   "session": "pre",
+   "time": "2026-12-04 07:56 ET",
+   "ticker": "PATH",
+   "name": "UiPath, Inc.",
+   "change": -11.22,
+   "price": 11.41,
+   "volume": 538765,
+   "etfs": [
+    "XSW"
+   ],
+   "themes": [
+    "Software"
+   ],
+   "reason": "PATH fell due to a soft forecast following Q3 earnings."
+  },
+  {
+   "day": "2026-12-04",
+   "session": "pre",
+   "time": "2026-12-04 07:56 ET",
+   "ticker": "S",
+   "name": "SentinelOne, Inc.",
+   "change": 10.94,
+   "price": 26.58,
+   "volume": 375893,
+   "etfs": [
+    "BUG",
+    "XSW"
+   ],
+   "themes": [
+    "Cybersecurity",
+    "Software"
+   ],
+   "reason": "S popped on solid earnings and renewed cybersecurity fears."
+  },
+  {
+   "day": "2026-12-04",
+   "session": "pre",
+   "time": "2026-12-04 07:56 ET",
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "change": 8.11,
+   "price": 76.72,
+   "volume": 43723,
+   "etfs": [
+    "XSW"
+   ],
+   "themes": [
+    "Software"
+   ],
+   "reason": "DOCU soared due to a Q3 earnings and revenue beat alongside a raised FY2027 outlook."
   }
  ],
- "updated": "2026-12-04 01:22 ET"
+ "updated": "2026-12-04 07:56 ET",
+ "gemini_error": ""
 }
