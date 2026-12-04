@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, useId } from "react";
+import { ScreenerExport, downloadText } from "./screenerExport";
 import ETF_MAP_JSON from "./etf_map.json";
 import BreadthRegime, { REGIMES } from "./BreadthRegime";
 import { futuresInfo, futuresMultiplier } from "./futuresMultipliers";
@@ -14776,7 +14777,6 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
     return PULLBACK_DEFAULTS;
   });
   React.useEffect(() => { try { localStorage.setItem(PULLBACK_LS_KEY, JSON.stringify(crit)); } catch { /* ignore */ } }, [crit]);
-  const [copied, setCopied] = React.useState(false);
   const [guideOpen, setGuideOpen] = React.useState(false);
   React.useEffect(() => {
     withoutDeals(fetch(`${process.env.PUBLIC_URL}/pullback_watchlist.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "rows"))
@@ -14803,16 +14803,11 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
   const pf = v => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
   const tickers = sort.rows.map(r => r.ticker);
 
-  const copy = () => { (navigator.clipboard?.writeText(tickers.join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
     const head = ["Symbol", "Lists", "Industry", "Status", "Score", "Up-leg %", "Pullback %", "Support", "Dist (ATR)", "ADR %", "Stop", "Risk %", "Risk/ADR", "1M %", "3M %", "Extension", "Avg $ Vol"];
     const lines = [head, ...sort.rows.map(r => [r.ticker, r.sources, r.industry || "", r.status, r.score, r.leg_pct, r.pullback_pct, r.support, r.support_dist_atr, r.adr_pct, r.stop, r.risk_pct, r.risk_adr, r.ret_1m, r.ret_3m, r.extension ?? "", r.avg_dollar_volume ?? ""])];
     const csv = lines.map(l => l.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = `pullback-watchlist-${file?.date || "latest"}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`pullback-watchlist-${file?.date || "latest"}.csv`, "﻿" + csv, "text/csv;charset=utf-8");   // BOM so Excel reads UTF-8 names
   };
   const input = (label, key, step, suffix) => (
     <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">{label}
@@ -14833,8 +14828,7 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
           <PendingDealsNote tickers={file.pending_deals_hidden} />
           <div className="ml-auto flex items-center gap-2">
             <button onClick={() => setGuideOpen(true)} className="text-[11px] font-medium px-2 py-1 rounded border border-blue-500/40 text-blue-300 hover:bg-blue-500/10 transition-colors">📖 Guide</button>
-            <button onClick={copy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{copied ? "Copied ✓" : `Copy ${tickers.length}`}</button>
-            <button onClick={exportCsv} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+            <ScreenerExport tickers={tickers} onExcel={exportCsv} name="pullback-watchlist" />
             {onMiniCharts && rows.length > 0 && <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.industry })), "Pullback Watchlist")}
               className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>}
           </div>
@@ -14959,7 +14953,6 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
   });
   const setF = (k, v) => setFState(prev => { const n = { ...prev, [k]: Number.isFinite(v) && v >= 0 ? v : 0 }; try { localStorage.setItem("earnings_gap_filters_v1", JSON.stringify(n)); } catch { /* ignore */ } return n; });
   const [search, setSearch] = React.useState("");
-  const [copied, setCopied] = React.useState(false);
   const [kind, setKindState] = React.useState(() => { try { const v = localStorage.getItem("earnings_gap_kind_v1"); return v === "e" || v === "o" ? v : "all"; } catch { return "all"; } });
   const setKind = v => { setKindState(v); try { localStorage.setItem("earnings_gap_kind_v1", v); } catch { /* ignore */ } };
   const nelF = useNelFilter("earnings_gap_nel_v1");
@@ -14985,16 +14978,11 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
     <input type="number" min="0" step={step} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
       className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" />
   );
-  const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
     const head = ["Symbol", "Industry", "Gap day", "Type", "Gap %", "Day %", "Gap-day RVOL", "EPS surprise %", "Since gap %", "ADR x Avg$Vol", "ADR %", "Extension", "Avg $ Vol", "Mkt Cap", "Catalyst summary"];
     const lines = [head, ...sort.rows.map(r => [r.ticker, r.industry, r.rd, r.kind === "e" ? `earnings${r.tod === "b" ? " (before open)" : r.tod === "a" ? " (after close)" : ""}` : "no earnings", r.gap, r.day, r.rv ?? "", r.sur ?? "", r.since == null ? "" : r.since.toFixed(1), r.adrDv ?? "", r.adr ?? "", r.extension ?? "", r.dv ?? "", r.cap ?? "", r.cat || ""])];
     const csv = lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = `earnings-gaps-${season?.key || "list"}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`earnings-gaps-${season?.key || "list"}.csv`, "﻿" + csv, "text/csv;charset=utf-8");   // BOM so Excel reads UTF-8 names
   };
   if (data === undefined) return <p className="text-xs text-zinc-600 italic py-6">Loading earnings gaps…</p>;
   if (!data) return <p className="text-sm text-zinc-500 italic py-8 text-center">No earnings-gap data yet — run <code className="text-zinc-400">python earnings_gap_builder.py</code> to generate public/earnings_gaps.json.</p>;
@@ -15037,8 +15025,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
               className="pl-6 pr-3 py-1 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50 w-56" />
             <span className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-600 text-[10px]">⌕</span>
           </div>
-          <button onClick={copy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
-          <button onClick={exportCsv} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+          <ScreenerExport tickers={sort.rows.map(r => r.ticker)} onExcel={exportCsv} name="earnings-gaps" />
           {onMiniCharts && rows.length > 0 && (
             <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.industry })), `Earnings gaps · ${season?.key}`)}
               className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
@@ -15145,59 +15132,6 @@ const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XL
   "Consumer Defensive": "XLP", "Consumer Cyclical": "XLY", Utilities: "XLU", "Real Estate": "XLRE", "Basic Materials": "XLB", Materials: "XLB", "Communication Services": "XLC" };
 const HS_SECTOR_NAME = { Healthcare: "Health Care", Financial: "Financials", "Financial Services": "Financials", "Consumer Cyclical": "Consumer Discretionary",
   "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials" };
-// Copy + Export for the Custom Screener (all three modes): Copy puts the tickers on the clipboard; Export ▾ offers TradingView (tickers-only .txt for its Import list),
-// DeepVue (tickers copied to paste into its watchlist Import box - it reads symbols separated by commas, spaces or new lines) and Excel (every column, as a UTF-8 .csv).
-// Always the rows currently shown, in the current sort.
-const downloadText = (filename, text, mime = "text/plain") => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type: mime }));
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-};
-const ScreenerExport = ({ tickers, onExcel, name }) => {
-  const [open, setOpen] = React.useState(false);
-  const [note, setNote] = React.useState("");
-  const box = React.useRef(null);
-  React.useEffect(() => {
-    if (!open) return undefined;
-    const away = e => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
-    const esc = e => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", away); document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
-  }, [open]);
-  const list = tickers.join(",");
-  const flash = msg => { setNote(msg); setTimeout(() => setNote(""), 2500); };
-  const copyList = msg => { (navigator.clipboard?.writeText(list) || Promise.reject()).then(() => flash(msg)).catch(() => flash("The browser blocked copying")); };
-  const btn = "text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors disabled:opacity-40";
-  const item = "w-full text-left px-3 py-2 hover:bg-zinc-800 transition-colors";
-  const n = tickers.length;
-  return (
-    <div className="flex items-center gap-2" ref={box}>
-      {note && <span className="text-[11px] text-emerald-300 whitespace-nowrap">{note}</span>}
-      <button type="button" disabled={!n} onClick={() => copyList(`Copied ${n} tickers ✓`)} title="Copy the tickers shown, comma-separated" className={btn}>Copy</button>
-      <div className="relative">
-        <button type="button" disabled={!n} onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} className={btn}>Export ▾</button>
-        {open && (
-          <div role="menu" className="absolute right-0 top-full mt-1 z-30 w-72 rounded-lg border border-zinc-700 bg-zinc-900 shadow-xl text-[11px] overflow-hidden">
-            <button type="button" role="menuitem" className={item} onClick={() => { downloadText(`${name}-tradingview-${new Date().toISOString().slice(0, 10)}.txt`, list); setOpen(false); flash(`Saved ${n} tickers for TradingView ✓`); }}>
-              <div className="text-zinc-200 font-medium">TradingView</div>
-              <div className="text-zinc-500">Tickers only · .txt file · TradingView → Watchlist → Import list</div>
-            </button>
-            <button type="button" role="menuitem" className={`${item} border-t border-zinc-800`} onClick={() => { copyList(`Copied ${n} tickers for DeepVue ✓`); setOpen(false); }}>
-              <div className="text-zinc-200 font-medium">DeepVue</div>
-              <div className="text-zinc-500">Tickers only · copied to the clipboard · paste into DeepVue → Watchlist → Import</div>
-            </button>
-            <button type="button" role="menuitem" className={`${item} border-t border-zinc-800`} onClick={() => { onExcel(); setOpen(false); flash(`Exported ${n} rows to .csv ✓`); }}>
-              <div className="text-zinc-200 font-medium">Excel</div>
-              <div className="text-zinc-500">Every column · .csv file · opens in Excel</div>
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
 // Saved presets for the Custom Screener: a named snapshot of the filter boxes + NEL toggle + view (+ mode extras: the IPO age buttons, the ETF Nasdaq minimum).
 // One list per mode (own localStorage key), up to HS_SAVED_MAX, saving under an existing name replaces it. A chip is lit while the screen matches it.
 const HS_SAVED_MAX = 12;
@@ -16287,7 +16221,7 @@ const NelButton = ({ nel }) => (
     className={`text-[10px] font-medium px-2 py-1 rounded border transition-colors whitespace-nowrap ${nel.on ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>NEL &lt; {nel.max}×</button>
 );
 // One LL / NEL / T-NEL table (module-level so its sort state survives the parent re-rendering).
-const LeadershipTier = ({ title, short = "NEL", sub, showTight, rows: rowsIn, total, win, perWindow, copied, onCopy, onExport, onMini, tabs = null }) => {
+const LeadershipTier = ({ title, short = "NEL", sub, showTight, rows: rowsIn, total, win, perWindow, tickers, exportName = "leadership", onExport, onMini, tabs = null }) => {
   const rows = React.useMemo(() => rowsIn.map(x => ({ ...x, adr_dvol: adrDollarVol(x.adr_pct, x.avg_dollar_volume) })), [rowsIn]);
   const sort = useTableSort(rows, "perf", "desc");
   const fmtD  = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(0)}M` : `$${(v / 1e3).toFixed(0)}K`;
@@ -16304,8 +16238,7 @@ const LeadershipTier = ({ title, short = "NEL", sub, showTight, rows: rowsIn, to
               className={`text-[11px] font-medium px-2.5 py-1 rounded border transition-colors ${t.active ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>{t.label}</button>
           ))}
           {tabs && <span className="text-zinc-800">|</span>}
-          <button onClick={onCopy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
-          <button onClick={onExport} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+          <ScreenerExport tickers={tickers || []} onExcel={onExport} name={exportName} />
           {onMini && rows.length > 0 && (
             <button onClick={() => onMini(sort.rows)} className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
           )}
@@ -16402,7 +16335,6 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
     return LEADERSHIP_DEFAULTS;
   });
   React.useEffect(() => { try { localStorage.setItem(LEADERSHIP_LS_KEY, JSON.stringify(crit)); } catch { /* ignore */ } }, [crit]);
-  const [copied, setCopied]   = React.useState(null);
   React.useEffect(() => {
     const v = Date.now();
     withoutDeals(fetch(`${process.env.PUBLIC_URL}/leadership.json?v=${v}`).then(r => r.ok ? r.json() : null), stripLeadership).then(d => { if (d?.leaders) setLatest(d); }).catch(() => {});
@@ -16450,19 +16382,11 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
   }, [data, crit, isSuper]);
   const uniq = tier => [...new Set(LEADERSHIP_WINDOWS.flatMap(w => tiers[tier][w].map(x => x.ticker)))];
 
-  const copyList = (tier) => {
-    const txt = uniq(tier).join(",");
-    (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => { setCopied(tier); setTimeout(() => setCopied(null), 1500); }).catch(() => {});
-  };
   const exportList = (tier, label) => {
     const rows = [["Window", "Symbol", "Leveraged ETF", "Industry", "Performance %", "Avg $ Vol", "Extension", "Coil", "RMV"]];
     for (const w of LEADERSHIP_WINDOWS) for (const x of tiers[tier][w]) rows.push([w, x.ticker, x.lev_etf || "", x.industry || "", x.perf, x.avg_dollar_volume, x.extension ?? "", x.coil ?? "", x.rmv ?? ""]);
     const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = `${label}-${data?.date || "leadership"}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`${label}-${data?.date || "leadership"}.csv`, "﻿" + csv, "text/csv;charset=utf-8");   // BOM so Excel reads UTF-8 names
   };
 
   const numInput = (label, key, step, suffix) => (
@@ -16484,7 +16408,7 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
         { label: P.TNEL, active: view === "TNEL", onClick: () => setView(view === "TNEL" ? "LL" : "TNEL"), title: `Show only the tight ${P.NEL} (RMV ≤ ${crit.maxRmv}${crit.minCoil ? `, Coil ≥ ${crit.minCoil}` : ""}) — ${uniq("TNEL").length} tickers` },
       ]}
       perWindow={LEADERSHIP_WINDOWS.map(w => `${w} ${tiers[tier][w].length}`).join(" · ")}
-      copied={copied === tier} onCopy={() => copyList(tier)} onExport={() => exportList(tier, short)}
+      tickers={uniq(tier)} exportName={`leadership-${short.toLowerCase()}${isSuper ? "-super" : ""}`} onExport={() => exportList(tier, short)}
       onMini={onMiniCharts ? rows => onMiniCharts(rows.map(x => ({ ticker: x.ticker, category: x.industry })), `${short} · ${win}`) : null} />
   );
 
@@ -17116,7 +17040,6 @@ const ThemeLeadersView = ({ etfRsData = null, etfHoldings = {}, onMiniCharts = n
     return { maxExt: 4, minDvolM: 10 };
   });
   React.useEffect(() => { try { localStorage.setItem("leadership_etf_nel_v1", JSON.stringify(nelCrit)); } catch { /* ignore */ } }, [nelCrit]);
-  const [nelCopied, setNelCopied] = React.useState(false);
   const nel = React.useMemo(() => tables.map(t => {
     const top = new Set(t.rows.slice(0, 10).map(r => r.name));
     // Same "confirmed" test as the ranking table: up over the window AND at/above the median of all (non-benchmark) ETFs, so a
@@ -17128,18 +17051,11 @@ const ThemeLeadersView = ({ etfRsData = null, etfHoldings = {}, onMiniCharts = n
     return { w: t.w, k: t.k, rows };
   }), [tables, etfs, stats, nelCrit, nq.shares, nq.minPct]); // eslint-disable-line react-hooks/exhaustive-deps
   const nelUnique = [...new Set(nel.flatMap(n => n.rows.map(r => r.ticker)))];
-  const nelCopy = () => {
-    (navigator.clipboard?.writeText(nelUnique.join(",")) || Promise.reject()).then(() => { setNelCopied(true); setTimeout(() => setNelCopied(false), 1500); }).catch(() => {});
-  };
   const nelExport = () => {
     const out = [["Window", "ETF", "Group", "Performance %", "ADR %", "Avg $ Vol", "Extension", "Nasdaq %"]];
     for (const n of nel) for (const r of n.rows) out.push([n.w, r.ticker, r.group, r.perf, r.adr ?? "", r.dvol ?? "", r.ext, r.nasdaq ?? ""]);
     const csv = out.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = "NEL-ETFs.csv";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`NEL-ETFs-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + csv, "text/csv;charset=utf-8");   // BOM so Excel reads UTF-8 names
   };
   const fmtD = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(0)}M` : `$${(v / 1e3).toFixed(0)}K`;
 
@@ -17165,8 +17081,7 @@ const ThemeLeadersView = ({ etfRsData = null, etfHoldings = {}, onMiniCharts = n
           <span className="text-xs font-mono text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{nelUnique.length} tickers</span>
           <span className="text-[11px] text-zinc-600">confirmed ETFs (up and above the all-ETF median) in each window's top-10 groups, with Extension &lt; {nelCrit.maxExt}×</span>
           <div className="ml-auto flex items-center gap-2">
-            <button onClick={nelCopy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{nelCopied ? "Copied ✓" : "Copy"}</button>
-            <button onClick={nelExport} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+            <ScreenerExport tickers={nelUnique} onExcel={nelExport} name="nel-etfs" />
           </div>
         </div>
         <div className="flex items-center gap-4 flex-wrap">

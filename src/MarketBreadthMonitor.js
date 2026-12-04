@@ -11,8 +11,9 @@
  */
 
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { BarChart3, Check, Clipboard, Copy, Download, ExternalLink, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
+import { BarChart3, Clipboard, ExternalLink, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
 import BreadthStockModal from "./BreadthStockModal";
+import { ScreenerExport, downloadCsv } from "./screenerExport";
 import { GEMINI_ENABLED, geminiFetch } from "./gemini";
 
 // ---------------------------------------------------------------------------
@@ -40,8 +41,6 @@ const EARLY_CLOSE_DATES = new Set([
 
 const WatchlistClipboard = memo(function WatchlistClipboard({ groups, onRemoveGroup, onClear, onClose }) {
   const [tab, setTab]       = useState("bullish");
-  const [copied, setCopied] = useState(false);
-  const timerRef            = useRef(null);
 
   const bullish = groups.filter((g) => g.sentiment === "bullish");
   const bearish = groups.filter((g) => g.sentiment === "bearish");
@@ -50,26 +49,11 @@ const WatchlistClipboard = memo(function WatchlistClipboard({ groups, onRemoveGr
   const allTickers = active.flatMap((g) => g.tickers);
   const uniqueTickers = [...new Set(allTickers)];
 
-  const handleCopy = () => {
-    if (!uniqueTickers.length) return;
-    navigator.clipboard.writeText(uniqueTickers.join(",")).then(() => {
-      setCopied(true);
-      clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setCopied(false), 1800);
-    });
+  // Excel export: one row per ticker with the group(s) it came from
+  const handleExcel = () => {
+    const rows = [...new Map(active.flatMap((g) => g.tickers.map((t) => [t, g.label]))).entries()];
+    downloadCsv(`watchlist-clipboard-${tab}-${new Date().toISOString().slice(0, 10)}.csv`, ["Ticker", "Group"], rows);
   };
-
-  const handleDownload = () => {
-    if (!uniqueTickers.length) return;
-    const csv = "Ticker\n" + uniqueTickers.join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement("a");
-    a.href = url; a.download = `${tab}_tickers.csv`; a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
     <div className="absolute right-0 top-full mt-1 z-50 w-80 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl">
@@ -130,20 +114,7 @@ const WatchlistClipboard = memo(function WatchlistClipboard({ groups, onRemoveGr
 
       {/* Footer actions */}
       <div className="flex items-center justify-between border-t border-zinc-800 px-3 py-2">
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
-        >
-          {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
-        <button
-          onClick={handleDownload}
-          className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
-        >
-          <Download className="h-3 w-3" />
-          Download CSV
-        </button>
+        <ScreenerExport tickers={uniqueTickers} onExcel={handleExcel} name={`breadth-${tab}`} />
         <button
           onClick={() => onClear(tab)}
           className="flex items-center gap-1 text-xs text-zinc-400 hover:text-rose-400 transition-colors"

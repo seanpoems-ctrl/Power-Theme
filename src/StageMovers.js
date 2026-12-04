@@ -1,5 +1,6 @@
 import React from "react";
 import { STAGES, loadStageStocks } from "./stageDefs";
+import { ScreenerExport, downloadCsv } from "./screenerExport";
 
 // "Stage Movers" table under the Stage Analysis chart: which stocks just entered (or sit in) each stage, with TraderLion's breakout-volume test.
 // Data: public/stage_stocks.json (stage_analysis_builder.py). `group` = the card's scope ("All" or a sector).
@@ -27,7 +28,6 @@ export default function StageMovers({ group, StockCell = null, onMiniCharts = nu
   React.useEffect(() => { let dead = false; loadStageStocks().then(d => { if (!dead) setStk(d); }); return () => { dead = true; }; }, []);
   const [f, setF] = React.useState({ preset: "new2", stage: 2, within: 4, minVx: 0, from: 0, below: 0, minDvM: 10 });
   const [sort, setSort] = React.useState({ col: null, dir: "desc" });
-  const [copied, setCopied] = React.useState(false);
   const pick = p => { setF(prev => ({ ...prev, preset: p.id, stage: p.stage, within: p.within, minVx: p.minVx, from: p.from, below: p.below })); setSort({ col: null, dir: "desc" }); };
   const set = patch => setF(prev => ({ ...prev, preset: "custom", ...patch }));
 
@@ -61,7 +61,11 @@ export default function StageMovers({ group, StockCell = null, onMiniCharts = nu
       {label}<span className="text-[9px] ml-0.5 opacity-60">{sort.col === col ? (sort.dir === "desc" ? "▼" : "▲") : "⬍"}</span>
     </th>
   );
-  const copy = () => { (navigator.clipboard?.writeText(rows.map(r => r.t).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400); }).catch(() => {}); };
+  const exportCsv = () => {
+    const header = ["Ticker", "Company", "Sector", warn ? "Weeks below 10W MA" : "Weeks in stage", "Stage", "From stage", "Price", "vs 10W MA %", "vs 30W MA %", warn ? "Break volume x" : "Volume x", "ADR x Avg $ Vol", "Avg $ Vol"];
+    const data = rows.map(r => [r.t, r.n, r.sec, warn ? r.bw : r.w, r.st, r.pv, r.px, r.d10, r.d30, warn ? r.bvx : r.vx, r.adrDv, r.dv]);
+    downloadCsv(`stage-movers-S${f.stage}-${new Date().toISOString().slice(0, 10)}.csv`, header, data);
+  };
 
   return (
     <div className="mt-4 pt-3 border-t border-zinc-800/80">
@@ -80,7 +84,7 @@ export default function StageMovers({ group, StockCell = null, onMiniCharts = nu
             <button onClick={() => onMiniCharts(rows.map(r => r.t), `Stage ${f.stage}${f.within ? ` · last ${f.within}w` : ""}`)}
               className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
           )}
-          <button onClick={copy} disabled={!rows.length} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 disabled:opacity-30 transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
+          <ScreenerExport tickers={rows.map(r => r.t)} onExcel={exportCsv} name={`stage-movers-s${f.stage}`} />
         </div>
       </div>
       <div className="flex flex-wrap gap-1.5 mb-2">
