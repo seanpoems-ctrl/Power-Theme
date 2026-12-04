@@ -310,6 +310,8 @@ def main(argv=None) -> int:
     ap.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD)
     ap.add_argument("--min-volume", type=float, default=DEFAULT_MIN_VOLUME)
     ap.add_argument("--dry-run", action="store_true", help="print the alert, send nothing, write nothing")
+    ap.add_argument("--resend", action="store_true",
+                    help="TEST: ignore what was already reported, mark the message as a test and remember nothing")
     ap.add_argument("--defer", action="store_true",
                     help="do not send: keep the alerts for the morning digest (falls back to sending when today's digest is already out)")
     args = ap.parse_args(argv)
@@ -327,14 +329,14 @@ def main(argv=None) -> int:
     now = datetime.now(ET)
     day, now_label = now.strftime("%Y-%m-%d"), now.strftime("%Y-%m-%d %H:%M ET")
     state = load_state()
-    fresh = only_new(state, day, args.session, movers)
+    fresh = movers if args.resend else only_new(state, day, args.session, movers)
     logger.info("%d stocks moved >= %g%% (%d new since the last run today)", len(movers), args.threshold, len(fresh))
     if not fresh:
         return 0
     for m in fresh:
         m["session_label"] = FIELDS[args.session][2]
     attach_reasons(fresh)
-    if args.defer and not args.dry_run and not digest_sent_today(day):
+    if args.defer and not args.resend and not args.dry_run and not digest_sent_today(day):
         state = store_pending(state, day, args.session, fresh, now_label, GEMINI_ERROR)
         STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         logger.info("%d alert(s) kept for the morning digest", len(fresh))
@@ -345,7 +347,11 @@ def main(argv=None) -> int:
     if args.dry_run:
         print("\n\n".join(re.sub(r"</?[a-z]+>", "", m) for m in messages))
         return 0
+    if args.resend:
+        messages[0] = "🧪 <b>TEST</b> - repeats today's movers, nothing is recorded\n" + messages[0]
     sent = send_telegram(messages)
+    if sent and args.resend:
+        return 0
     if sent:                      # only remember what was actually delivered, so a failed send is retried on the next run
         state = remember(state, day, args.session, fresh, now_label)
         state["gemini_error"] = GEMINI_ERROR

@@ -78,3 +78,9 @@ def test_missing_gemini_key_is_reported_not_silent(monkeypatch):
 
 def test_error_text_never_contains_the_key():
     assert "SECRET123" not in t._short_error(RuntimeError("bad key SECRET123 rejected"), "SECRET123")
+
+
+def test_resend_flag_exists_and_skips_the_once_per_day_filter():
+    import inspect
+    src = inspect.getsource(t.main)
+    assert "--resend" in src and "movers if args.resend else only_new" in src

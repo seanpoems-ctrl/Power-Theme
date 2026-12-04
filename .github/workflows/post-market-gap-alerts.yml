@@ -7,7 +7,16 @@
 name: Post-Market Gap Alerts
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Test: resend the current movers even if already reported (marked TEST, nothing is remembered)"
+        type: boolean
+        default: false
+      threshold:
+        description: "Minimum % move (8 normally; use 3-4 to be sure something shows up in a test)"
+        type: string
+        default: "8"
   schedule:
     - cron: '0 22 * * 1-5'   # 6 PM ET in EDT (5 PM in EST)
     - cron: '0 23 * * 1-5'   # 7 PM ET in EDT (6 PM in EST) - catches the later movers
@@ -60,7 +69,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python theme_gap_alerts.py --session post
+          TEST: ${{ github.event.inputs.test }}
+          THRESHOLD: ${{ github.event.inputs.threshold }}
+        run: |
+          args="--session post"
+          if [ -n "$THRESHOLD" ]; then args="$args --threshold $THRESHOLD"; fi
+          if [ "$TEST" = "true" ]; then args="$args --resend"; fi
+          python theme_gap_alerts.py $args
 
       - name: Commit what was reported (so it is not repeated)
         if: steps.day.outputs.run == 'true'
