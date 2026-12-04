@@ -14851,7 +14851,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 // IPO mode: 6-month price line (ipo_screener.json `sparkline`, newest last) and the RS reading (score + where today's score sits in its 25-day range)
 const IpoSpark = ({ data }) => {
   if (!Array.isArray(data) || data.length < 2) return <span className="text-zinc-700">—</span>;
-  const W = 72, H = 22, lo = Math.min(...data), hi = Math.max(...data), span = hi - lo || 1;
+  const W = 40, H = 22, lo = Math.min(...data), hi = Math.max(...data), span = hi - lo || 1;
   const pts = data.map((v, i) => `${(i / (data.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / span * (H - 4)).toFixed(1)}`).join(" ");
   return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="inline-block align-middle"><polyline points={pts} fill="none" stroke={data[data.length - 1] >= data[0] ? "#34d399" : "#f87171"} strokeWidth="1.4" strokeLinejoin="round" /></svg>;
 };
@@ -15125,7 +15125,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   };
   const activePreset = HS_PRESETS.find(p => Object.entries(p.f).every(([k, v]) => f[k] === v))?.k;
   const start = view === "start";
-  const th = "px-1.5 py-2";
+  const th = "px-1 py-2";
   return (
     <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/60 p-4 space-y-3">
       <div className="flex items-center gap-2 flex-wrap">
@@ -15209,7 +15209,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                 <SortTh sort={sort} col="theme" label="Theme" textual align="left" title="Industry Matrix theme and the ETFs of that theme that hold the stock (muted = the theme's lead ETF, when none of them lists the stock)" className={th} />
                 <SortTh sort={sort} col="adrDv" label={ADR_DVOL_LABEL} title={ADR_DVOL_TIP} className={th} />
                 <SortTh sort={sort} col="adr" label="ADR%" className={th} />
-                <SortTh sort={sort} col="extension" label="Extension" title={EXTENSION_TIP} className={th} />
+                <SortTh sort={sort} col="extension" label="Ext" title={EXTENSION_TIP} className={th} />
                 <SortTh sort={sort} col="cap" label="Mkt Cap" className={th} />
                 <SortTh sort={sort} col="off" label={start ? "Now" : "% off high"} title={start ? "Today's price as a % of the 52-week high" : "How far below the 52-week high the price is"} className={th} />
                 <SortTh sort={sort} col="given" label="Given back" title="Share of the 52-week low→high move that has been given back: 100% − position in the 52W range" className={th} />
@@ -15226,50 +15226,50 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
             <tbody>
               {sort.rows.map((r, i) => (
                 <tr key={r.ticker} className="border-t border-zinc-800/70 hover:bg-zinc-800/30 align-top">
-                  <td className="px-1.5 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
-                  <td className="px-1.5 py-1.5 whitespace-nowrap">
+                  <td className="px-1 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
+                  <td className="px-1 py-1.5 whitespace-nowrap">
                     <div><TickerLink ticker={r.ticker} /><LevPair ticker={r.ticker} />{r.viaEtf && <span className="ml-1 text-[9px] font-semibold px-1 py-0.5 rounded bg-violet-900/50 text-violet-300 align-middle" title="Joins through its leveraged ETF; the stock itself is below the ADR / volume boxes">via ETF</span>}</div>
                     <div className="text-[10px] text-zinc-500 max-w-[110px] truncate" title={r.name}>{r.name}</div>
                   </td>
-                  <td className="px-1.5 py-1.5 whitespace-nowrap">
-                    <div className="text-zinc-300">{r.sector && r.sectorEtf && onOpenList
+                  <td className="px-1 py-1.5 max-w-[88px]">
+                    <div className="text-zinc-300 break-words">{r.sector && r.sectorEtf && onOpenList
                       ? <button type="button" title={`Open ${r.sectorEtf}, the SPDR ${r.sector} sector fund: holdings, Mini Charts, enlarged chart`}
                           onClick={() => onOpenList({ kind: "etf", name: r.sectorEtf, etf: r.sectorEtf, theme: etfLabel[r.sectorEtf] || `${r.sector} Sector`, holdings: data?.etf_holdings?.[r.sectorEtf] ?? [] })}
                           className={`text-left ${CARD_LINK}`}>{r.sector}</button>
                       : r.sector || "—"}</div>
                     {r.sectorEtf && etfLink(r.sectorEtf, "font-mono text-[10px] text-sky-400/90", `${r.sector} Sector`, `${r.sectorEtf}: SPDR ${r.sector} sector fund (Ctrl-click: TradingView)`)}
                   </td>
-                  <td className="px-1.5 py-1.5 text-zinc-400 max-w-[125px]">
+                  <td className="px-1 py-1.5 text-zinc-400 max-w-[78px]">
                     <div className="truncate" title={onOpenList ? `List the stocks in ${r.industry}` : r.industry}>
                       {onOpenList && file.byIndustry[r.industry] ? <button type="button" onClick={() => onOpenList({ kind: "industry", name: r.industry })} className={`text-left ${CARD_LINK}`}>{r.industry}</button> : r.industry}
                     </div>
                   </td>
-                  <td className="px-1.5 py-1.5 whitespace-nowrap">
-                    <div className="text-blue-300">{r.theme && onOpenList
+                  <td className="px-1 py-1.5 max-w-[118px]">
+                    <div className="text-blue-300 break-words">{r.theme && onOpenList
                       ? <button type="button" title={`Open the ${r.theme} theme: its stocks and ETF holdings`} onClick={() => onOpenList({ kind: "theme", name: r.theme })} className={`text-left ${CARD_LINK}`}>{r.theme}</button>
                       : r.theme || "—"}</div>
-                    <div className="flex gap-1.5 font-mono text-[10px]">
+                    <div className="flex flex-wrap gap-x-1.5 font-mono text-[10px]">
                       {r.themeEtfs.map(e => <React.Fragment key={e}>{etfLink(e, "text-emerald-400/90", r.theme, `${e} holds ${r.ticker} (Ctrl-click: TradingView)`)}</React.Fragment>)}
                       {!r.themeEtfs.length && r.themeEtfFallback && etfLink(r.themeEtfFallback, "text-zinc-500", r.theme, `None of the theme's ETFs lists ${r.ticker} in the holdings we store; ${r.themeEtfFallback} is the theme's lead ETF`)}
                     </div>
                   </td>
-                  <td className="px-1.5 py-1.5 text-right font-mono leading-tight">
+                  <td className="px-1 py-1.5 text-right font-mono leading-tight">
                     <div className="font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</div>
                     <div className="text-[10px] text-zinc-500" title="10-day average dollar volume">{money(r.dv)}/d</div>
                   </td>
-                  <td className="px-1.5 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
-                  <td className={`px-1.5 py-1.5 text-right font-mono ${extensionCls(r.extension)}`}>{fmtExtension(r.extension)}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{money(r.cap)}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
-                  {ipo && <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400 whitespace-nowrap">{r.listed || "—"}{r.listingType !== "ipo" && <span className="ml-1 text-[9px] text-sky-400" title="Spin-off or other new listing without an IPO">NEW</span>}</td>}
-                  {ipo && <td className="px-1.5 py-1.5 text-right font-mono">{pc(r.sinceList)}</td>}
-                  <td className="px-1.5 py-1.5 text-right font-mono leading-tight">
+                  <td className="px-1 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
+                  <td className={`px-1 py-1.5 text-right font-mono ${extensionCls(r.extension)}`}>{fmtExtension(r.extension)}</td>
+                  <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{money(r.cap)}</td>
+                  <td className="px-1 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
+                  <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
+                  {ipo && <td className="px-1 py-1.5 text-right font-mono text-[11px] text-zinc-400 whitespace-nowrap">{r.listed || "—"}{r.listingType !== "ipo" && <span className="block text-[9px] text-sky-400" title="Spin-off or other new listing without an IPO">NEW</span>}</td>}
+                  {ipo && <td className="px-1 py-1.5 text-right font-mono">{pc(r.sinceList)}</td>}
+                  <td className="px-1 py-1.5 text-right font-mono leading-tight">
                     <div className={r.rs == null ? "text-zinc-600" : r.rs >= 90 ? "text-emerald-400 font-bold" : r.rs >= 70 ? "text-emerald-400" : r.rs >= 50 ? "text-zinc-300" : "text-rose-400"}>{r.rs ?? "—"}</div>
                     {r.rsPct != null && <div className={`text-[10px] ${r.rsPct >= 80 ? "text-emerald-300" : r.rsPct >= 50 ? "text-emerald-400/80" : r.rsPct >= 20 ? "text-zinc-500" : "text-rose-400"}`} title="Position of today's score in its 25-day range">{r.rsPct}%</div>}
                   </td>
-                  {ipo && <td className="px-1.5 py-1.5 text-center"><IpoSpark data={r.spark} /></td>}
-                  {(start ? HS_WINDOWS : [["intra", "Intra"], ...HS_WINDOWS]).map(([k]) => <td key={k} className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
+                  {ipo && <td className="px-1 py-1.5 text-center"><IpoSpark data={r.spark} /></td>}
+                  {(start ? HS_WINDOWS : [["intra", "Intra"], ...HS_WINDOWS]).map(([k]) => <td key={k} className="px-1 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -15367,7 +15367,7 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
   };
   const activePreset = HS_PRESETS.find(p => Object.entries(p.f).every(([k, v]) => f[k] === v))?.k;
   const start = view === "start";
-  const th = "px-1.5 py-2";
+  const th = "px-1 py-2";
   const winCols = start ? HS_WINDOWS : [["intra", "Intra"], ...HS_WINDOWS];
   return (
     <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/60 p-4 space-y-3">
@@ -15445,27 +15445,27 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
             <tbody>
               {sort.rows.map((r, i) => (
                 <tr key={r.ticker} className="border-t border-zinc-800/70 hover:bg-zinc-800/30 align-top">
-                  <td className="px-1.5 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
-                  <td className="px-1.5 py-1.5 whitespace-nowrap">
+                  <td className="px-1 py-1.5 text-center text-zinc-600 font-mono">{i + 1}</td>
+                  <td className="px-1 py-1.5 whitespace-nowrap">
                     <a href={`https://www.tradingview.com/chart/?symbol=${r.ticker}`} target="_blank" rel="noreferrer" onClick={ev => openEtf(ev, r)}
                       title={`Open ${r.ticker}: holdings, Mini Charts, enlarged chart (Ctrl-click: TradingView)`} className="font-mono font-semibold text-sky-300 hover:underline">{r.ticker}</a>
                     <div className="text-[10px] text-zinc-500 max-w-[150px] truncate" title={r.name}>{r.name}</div>
                   </td>
-                  <td className="px-1.5 py-1.5 whitespace-nowrap">
+                  <td className="px-1 py-1.5 whitespace-nowrap">
                     <div className="text-blue-300">{r.theme && onOpenList
                       ? <button type="button" title={`Open the ${r.theme} theme: its stocks and ETF holdings`} onClick={() => onOpenList({ kind: "theme", name: r.theme })} className={`text-left ${CARD_LINK}`}>{r.theme}</button>
                       : r.theme || "—"}</div>
                     <div className="text-[10px] text-zinc-500 max-w-[150px] truncate" title={r.category}>{r.category}</div>
                   </td>
-                  <td className="px-1.5 py-1.5 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{money(r.dv)}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{r.extension != null ? `${r.extension.toFixed(1)}×` : "—"}</td>
-                  <td className={`px-1.5 py-1.5 text-right font-mono ${nasdaqCls(r.nasdaqInfo)}`} title={nasdaqCellTitle(r.nasdaqInfo)}>{r.nasdaq != null ? `${r.nasdaq}%` : "—"}</td>
-                  <td className={`px-1.5 py-1.5 text-right font-mono ${rsRankCls(r.rs)}`}>{r.rs ?? "—"}</td>
-                  <td className={`px-1.5 py-1.5 text-right font-mono ${rsRankCls(r.rs1m)}`}>{r.rs1m ?? "—"}</td>
-                  <td className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
-                  {winCols.map(([k]) => <td key={k} className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
+                  <td className="px-1 py-1.5 text-right font-mono font-semibold text-zinc-300">{fmtAdrDollarVol(r.adrDv)}</td>
+                  <td className="px-1 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
+                  <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{money(r.dv)}</td>
+                  <td className="px-1 py-1.5 text-right font-mono text-zinc-400">{r.extension != null ? `${r.extension.toFixed(1)}×` : "—"}</td>
+                  <td className={`px-1 py-1.5 text-right font-mono ${nasdaqCls(r.nasdaqInfo)}`} title={nasdaqCellTitle(r.nasdaqInfo)}>{r.nasdaq != null ? `${r.nasdaq}%` : "—"}</td>
+                  <td className={`px-1 py-1.5 text-right font-mono ${rsRankCls(r.rs)}`}>{r.rs ?? "—"}</td>
+                  <td className={`px-1 py-1.5 text-right font-mono ${rsRankCls(r.rs1m)}`}>{r.rs1m ?? "—"}</td>
+                  <td className="px-1 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
+                  {winCols.map(([k]) => <td key={k} className="px-1 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
                 </tr>
               ))}
             </tbody>
