@@ -15145,6 +15145,59 @@ const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XL
   "Consumer Defensive": "XLP", "Consumer Cyclical": "XLY", Utilities: "XLU", "Real Estate": "XLRE", "Basic Materials": "XLB", Materials: "XLB", "Communication Services": "XLC" };
 const HS_SECTOR_NAME = { Healthcare: "Health Care", Financial: "Financials", "Financial Services": "Financials", "Consumer Cyclical": "Consumer Discretionary",
   "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials" };
+// Copy + Export for the Custom Screener (all three modes): Copy puts the tickers on the clipboard; Export ▾ offers TradingView (tickers-only .txt for its Import list),
+// DeepVue (tickers copied to paste into its watchlist Import box - it reads symbols separated by commas, spaces or new lines) and Excel (every column, as a UTF-8 .csv).
+// Always the rows currently shown, in the current sort.
+const downloadText = (filename, text, mime = "text/plain") => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+const ScreenerExport = ({ tickers, onExcel, name }) => {
+  const [open, setOpen] = React.useState(false);
+  const [note, setNote] = React.useState("");
+  const box = React.useRef(null);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const away = e => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = e => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", away); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const list = tickers.join(",");
+  const flash = msg => { setNote(msg); setTimeout(() => setNote(""), 2500); };
+  const copyList = msg => { (navigator.clipboard?.writeText(list) || Promise.reject()).then(() => flash(msg)).catch(() => flash("The browser blocked copying")); };
+  const btn = "text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors disabled:opacity-40";
+  const item = "w-full text-left px-3 py-2 hover:bg-zinc-800 transition-colors";
+  const n = tickers.length;
+  return (
+    <div className="flex items-center gap-2" ref={box}>
+      {note && <span className="text-[11px] text-emerald-300 whitespace-nowrap">{note}</span>}
+      <button type="button" disabled={!n} onClick={() => copyList(`Copied ${n} tickers ✓`)} title="Copy the tickers shown, comma-separated" className={btn}>Copy</button>
+      <div className="relative">
+        <button type="button" disabled={!n} onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} className={btn}>Export ▾</button>
+        {open && (
+          <div role="menu" className="absolute right-0 top-full mt-1 z-30 w-72 rounded-lg border border-zinc-700 bg-zinc-900 shadow-xl text-[11px] overflow-hidden">
+            <button type="button" role="menuitem" className={item} onClick={() => { downloadText(`${name}-tradingview-${new Date().toISOString().slice(0, 10)}.txt`, list); setOpen(false); flash(`Saved ${n} tickers for TradingView ✓`); }}>
+              <div className="text-zinc-200 font-medium">TradingView</div>
+              <div className="text-zinc-500">Tickers only · .txt file · TradingView → Watchlist → Import list</div>
+            </button>
+            <button type="button" role="menuitem" className={`${item} border-t border-zinc-800`} onClick={() => { copyList(`Copied ${n} tickers for DeepVue ✓`); setOpen(false); }}>
+              <div className="text-zinc-200 font-medium">DeepVue</div>
+              <div className="text-zinc-500">Tickers only · copied to the clipboard · paste into DeepVue → Watchlist → Import</div>
+            </button>
+            <button type="button" role="menuitem" className={`${item} border-t border-zinc-800`} onClick={() => { onExcel(); setOpen(false); flash(`Exported ${n} rows to .csv ✓`); }}>
+              <div className="text-zinc-200 font-medium">Excel</div>
+              <div className="text-zinc-500">Every column · .csv file · opens in Excel</div>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 // Saved presets for the Custom Screener: a named snapshot of the filter boxes + NEL toggle + view (+ mode extras: the IPO age buttons, the ETF Nasdaq minimum).
 // One list per mode (own localStorage key), up to HS_SAVED_MAX, saving under an existing name replaces it. A chip is lit while the screen matches it.
 const HS_SAVED_MAX = 12;
@@ -15241,7 +15294,6 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   const [view, setViewState] = React.useState(() => { try { return localStorage.getItem("high_screen_view_v1") === "start" ? "start" : "now"; } catch { return "now"; } });
   const setView = v => { setViewState(v); try { localStorage.setItem("high_screen_view_v1", v); } catch { /* ignore */ } };
   const [search, setSearch] = React.useState("");
-  const [copied, setCopied] = React.useState(false);
   const nelF = useNelFilter(ipo ? "high_screen_ipo_nel_v1" : "high_screen_nel_v1");
 
   // Theme of each industry (Industry Matrix), the ETFs of each theme and which of them hold each stock.
@@ -15346,7 +15398,6 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
     <input type="number" step={step} min={min} max={max} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
       className={`${w} px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right`} />
   );
-  const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
     const head = ["Symbol", "Company", "Sector", "Sector ETF", "Industry", "Theme", "Theme ETF", "Long LETF", "Inverse LETF", "ADR x Avg$Vol", "ADR %", "Mkt Cap", "Price", "52W High", "% off 52W high", ...(ipo ? ["Listed", "Since listing %", "RS", "RS 25-day range %"] : []), "Intraday %",
       ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `% of 52W high at start of ${l}`)];
@@ -15355,11 +15406,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
     const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.sector, r.sectorEtf, r.industry, r.theme, r.themeEtfs.join(" ") || r.themeEtfFallback, ...lev(r.ticker), r.adrDv ?? "", r.adr ?? "", r.cap ?? "", r.p ?? "", r.hi ?? "", r1(r.off), ...(ipo ? [r.listed, r1(r.sinceList), r.rs ?? "", r.rsPct ?? ""] : []), r1(r.intra),
       ...HS_WINDOWS.map(([k]) => r1(r[k])), ...HS_WINDOWS.map(([k]) => r1(r[`s_${k}`]))])];
     const csv = lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = ipo ? "custom-screener-ipos.csv" : "custom-screener.csv";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`${ipo ? "custom-screener-ipos" : "custom-screener"}-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + csv, "text/csv;charset=utf-8");   // BOM so Excel reads the UTF-8 names
   };
 
   if (file === undefined || (ipo && ipoRaw === undefined)) return <p className="text-xs text-zinc-600 italic py-6">Loading {ipo ? "IPOs" : "stocks"}…</p>;
@@ -15434,8 +15481,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
               className="pl-6 pr-3 py-1 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50 w-60" />
             <span className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-600 text-[10px]">⌕</span>
           </div>
-          <button onClick={copy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
-          <button onClick={exportCsv} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+          <ScreenerExport tickers={sort.rows.map(r => r.ticker)} onExcel={exportCsv} name={ipo ? "custom-screener-ipos" : "custom-screener"} />
           {onMiniCharts && rows.length > 0 && (
             <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.industry })), ipo ? "Custom Screener — IPOs" : "Custom Screener")}
               className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
@@ -15545,7 +15591,6 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
   const [view, setViewState] = React.useState(() => { try { return localStorage.getItem("high_screen_view_v1") === "start" ? "start" : "now"; } catch { return "now"; } });
   const setView = v => { setViewState(v); try { localStorage.setItem("high_screen_view_v1", v); } catch { /* ignore */ } };
   const [search, setSearch] = React.useState("");
-  const [copied, setCopied] = React.useState(false);
   const nelF = useNelFilter("high_screen_etf_nel_v1");
   const nq = useNasdaqShares(data?.etf_holdings);   // share of each ETF's liquid top holdings that are Nasdaq-listed (same shared minimum as Theme Leaders)
 
@@ -15588,7 +15633,6 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
     ev.preventDefault();
     onOpenList({ kind: "etf", name: r.ticker, etf: r.ticker, theme: r.name || r.theme || r.ticker, holdings: data?.etf_holdings?.[r.ticker] ?? [] });
   };
-  const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
     const head = ["Symbol", "Name", "Theme", "Category", "ADR x Avg$Vol", "ADR %", "Avg $ Vol", "Extension", "Nasdaq %", "RS", "RS 25-day range %", "% off 52W high", "Intraday %",
       ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `% of 52W high at start of ${l}`)];
@@ -15596,11 +15640,7 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
     const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.theme, r.category, r.adrDv ?? "", r.adr ?? "", r.dv ?? "", r.extension ?? "", r.nasdaq ?? "", r.rs ?? "", r.rs1m ?? "", r1(r.off), r1(r.intra),
       ...HS_WINDOWS.map(([k]) => r1(r[k])), ...HS_WINDOWS.map(([k]) => r1(r[`s_${k}`]))])];
     const csv = lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = "custom-screener-etfs.csv";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadText(`custom-screener-etfs-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + csv, "text/csv;charset=utf-8");
   };
 
   if (!etfRsData?.etfs || stats === undefined) return <p className="text-xs text-zinc-600 italic py-6">Loading ETFs…</p>;
@@ -15659,8 +15699,7 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
               className="pl-6 pr-3 py-1 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50 w-52" />
             <span className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-600 text-[10px]">⌕</span>
           </div>
-          <button onClick={copy} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
-          <button onClick={exportCsv} className="text-[11px] px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Export</button>
+          <ScreenerExport tickers={sort.rows.map(r => r.ticker)} onExcel={exportCsv} name="custom-screener-etfs" />
           {onMiniCharts && rows.length > 0 && (
             <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.theme, name: r.name, etf: true })), "Custom Screener — ETFs")}
               className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
