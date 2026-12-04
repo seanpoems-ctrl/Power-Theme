@@ -15128,6 +15128,7 @@ const IpoSpark = ({ data }) => {
   const pts = data.map((v, i) => `${(i / (data.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / span * (H - 4)).toFixed(1)}`).join(" ");
   return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="inline-block align-middle"><polyline points={pts} fill="none" stroke={data[data.length - 1] >= data[0] ? "#34d399" : "#f87171"} strokeWidth="1.4" strokeLinejoin="round" /></svg>;
 };
+const rsRankCls = v => v == null ? "text-zinc-600" : v >= 90 ? "text-emerald-400 font-bold" : v >= 70 ? "text-emerald-400" : v >= 50 ? "text-zinc-300" : "text-rose-400";
 const rsRangePct = (hist) => {
   if (!Array.isArray(hist) || hist.length < 2) return null;
   const mn = Math.min(...hist), mx = Math.max(...hist);
@@ -15492,17 +15493,18 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
   const [search, setSearch] = React.useState("");
   const [copied, setCopied] = React.useState(false);
   const nelF = useNelFilter("high_screen_etf_nel_v1");
+  const nq = useNasdaqShares(data?.etf_holdings);   // share of each ETF's liquid top holdings that are Nasdaq-listed (same shared minimum as Theme Leaders)
 
   const all = React.useMemo(() => (etfRsData?.etfs || []).filter(e => !e.benchmark).map(e => {
     const st = stats?.[e.ticker] || {};
     const off = Number.isFinite(e.pct_off_52wh) ? Math.min(0, e.pct_off_52wh) : null;
     const rets = { d1: e.perf_1d, w1: e.perf_1w, m1: e.perf_1m, m3: e.perf_3m, m6: e.perf_6m, ytd: e.perf_ytd, y1: e.perf_12m };
     const row = { ticker: e.ticker, name: e.label ?? e.theme ?? "", theme: e.fine_theme || e.category || "", category: e.category || "", off,
-      adr: st.adr_pct ?? null, dv: st.avg_dollar_volume ?? null, extension: st.extension ?? null, adrDv: adrDollarVol(st.adr_pct, st.avg_dollar_volume), intra: e.perf_intraday ?? null, ...rets };
+      adr: st.adr_pct ?? null, dv: st.avg_dollar_volume ?? null, extension: st.extension ?? null, adrDv: adrDollarVol(st.adr_pct, st.avg_dollar_volume), intra: e.perf_intraday ?? null, rs: e.rs ?? null, rs1m: e.rs_1m ?? null, nasdaq: nq.shares[e.ticker]?.pct ?? null, nasdaqInfo: nq.shares[e.ticker] || null, ...rets };
     // price is only needed relative to the high here: price = 1 + off/100, high = 1
     for (const [k] of HS_WINDOWS) row[`s_${k}`] = off == null ? null : gapAtStart(1 + off / 100, 1, rets[k]);
     return row;
-  }), [etfRsData, stats]);
+  }), [etfRsData, stats, nq.shares]);
 
   const rows = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -15513,9 +15515,10 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
       if (f.w1off < 100 && (r.s_w1 == null || -r.s_w1 > f.w1off)) return false;
       if (f.offMin > 0 || f.offMax < 100) { if (r.off == null || -r.off < f.offMin || -r.off > f.offMax) return false; }
       if (!nelF.passes(r)) return false;
+      if (!nq.passes(r.ticker)) return false;
       return !q || r.ticker.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.theme.toLowerCase().includes(q) || r.category.toLowerCase().includes(q);
     });
-  }, [all, f, search, nelF.passes]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [all, f, search, nelF.passes, nq.minPct, nq.shares]); // eslint-disable-line react-hooks/exhaustive-deps
   const sort = useTableSort(rows, "m3", "desc");
 
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
@@ -15533,10 +15536,10 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
   };
   const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
-    const head = ["Symbol", "Name", "Theme", "Category", "ADR x Avg$Vol", "ADR %", "Avg $ Vol", "Extension", "% off 52W high", "Intraday %",
+    const head = ["Symbol", "Name", "Theme", "Category", "ADR x Avg$Vol", "ADR %", "Avg $ Vol", "Extension", "Nasdaq %", "RS", "RS 25-day range %", "% off 52W high", "Intraday %",
       ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `% of 52W high at start of ${l}`)];
     const r1 = v => v == null ? "" : Math.round(v * 10) / 10;
-    const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.theme, r.category, r.adrDv ?? "", r.adr ?? "", r.dv ?? "", r.extension ?? "", r1(r.off), r1(r.intra),
+    const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.theme, r.category, r.adrDv ?? "", r.adr ?? "", r.dv ?? "", r.extension ?? "", r.nasdaq ?? "", r.rs ?? "", r.rs1m ?? "", r1(r.off), r1(r.intra),
       ...HS_WINDOWS.map(([k]) => r1(r[k])), ...HS_WINDOWS.map(([k]) => r1(r[`s_${k}`]))])];
     const csv = lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
@@ -15570,6 +15573,7 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
         <NelButton nel={nelF} />
+        <NasdaqFilter minPct={nq.minPct} setMinPct={nq.setMinPct} />
         {!isDefault && <button onClick={() => { setFState(HS_ETF_DEFAULTS); saveF(HS_ETF_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
       </div>
       <div className="flex items-center gap-3 flex-wrap">
@@ -15613,6 +15617,9 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
                 <SortTh sort={sort} col="adr" label="ADR%" className={th} />
                 <SortTh sort={sort} col="dv" label="Avg $ Vol" className={th} />
                 <SortTh sort={sort} col="extension" label="Ext" title="Extension: ATR multiple from the 50-day average" className={th} />
+                <SortTh sort={sort} col="nasdaq" label="Nasdaq %" title="Share of the ETF's top holdings (those above the Min $ Vol in the holdings popups) that are Nasdaq-listed. Blank = fewer than 3 liquid holdings with a known exchange." className={th} />
+                <SortTh sort={sort} col="rs" label="RS" title="Relative-strength rank 1-99 among the dashboard's ETFs (99 = strongest)" className={th} />
+                <SortTh sort={sort} col="rs1m" label="RS 25d" title="Where today's RS score sits in its own 25-day range (100 = at its 25-day high, 0 = at its low): is RS rising or fading?" className={th} />
                 <SortTh sort={sort} col="off" label={start ? "Now" : "% off high"} title={start ? "Today's price as a % of the 52-week high" : "How far below the 52-week high the price is"} className={th} />
                 {winCols.map(([k, l]) => (
                   <SortTh key={k} sort={sort} col={start ? `s_${k}` : k} label={start ? (k === "ytd" ? "YTD start" : `${l} ago`) : l}
@@ -15639,6 +15646,9 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
                   <td className="px-1.5 py-1.5 text-right font-mono font-bold text-amber-300">{r.adr != null ? `${r.adr.toFixed(1)}%` : "—"}</td>
                   <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{money(r.dv)}</td>
                   <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{r.extension != null ? `${r.extension.toFixed(1)}×` : "—"}</td>
+                  <td className={`px-1.5 py-1.5 text-right font-mono ${nasdaqCls(r.nasdaqInfo)}`} title={nasdaqCellTitle(r.nasdaqInfo)}>{r.nasdaq != null ? `${r.nasdaq}%` : "—"}</td>
+                  <td className={`px-1.5 py-1.5 text-right font-mono ${rsRankCls(r.rs)}`}>{r.rs ?? "—"}</td>
+                  <td className={`px-1.5 py-1.5 text-right font-mono ${rsRankCls(r.rs1m)}`}>{r.rs1m ?? "—"}</td>
                   <td className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r.off) : gap(r.off)}</td>
                   {winCols.map(([k]) => <td key={k} className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
                 </tr>
