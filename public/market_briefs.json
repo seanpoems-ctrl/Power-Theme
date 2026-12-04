@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-04 14:40 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Tech-Led Deleveraging and Volatility Spike",
+    "spy_price": 729.84,
+    "spy_change_pct": -1.26,
+    "vix": 20.45,
+    "hy_oas": 3.48,
+    "yield_curve": 0.22,
+    "credit_status": "Complacent",
+    "s5fi": 55.5,
+    "mmth": 55.3,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "S",
+          "company": "SentinelOne, Inc.",
+          "reason": "Strong relative strength and heavy institutional volume following a well-received beat-and-raise quarterly earnings report."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "High-beta liquidity magnet experiencing heavy institutional rotation and option-driven volatility as tech leaders face aggressive liquidation."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "Recycled large-cap momentum name drifting lower in sympathy with the broader technology sector without any fresh fundamental catalysts."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-04 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "TSLA",
           "company": "Tesla Inc.",
           "reason": "Tesla shares saw continued volatility today on technical trading patterns and ongoing speculation regarding global EV market share, lacking fresh fundamental catalysts."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-12 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "Tech-led Rally / Elevated Volatility",
-    "spy_price": 759.81,
-    "spy_change_pct": 1.32,
-    "vix": 18.28,
-    "hy_oas": 3.34,
-    "yield_curve": 0.25,
-    "credit_status": "Complacent",
-    "s5fi": 67.2,
-    "mmth": 65.0,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "AAPL",
-          "company": "Apple Inc.",
-          "reason": "Apple announced groundbreaking advancements in its Vision Pro spatial computing platform, attracting significant developer interest and better-than-expected pre-order momentum."
-        },
-        {
-          "ticker": "MSFT",
-          "company": "Microsoft Corp.",
-          "reason": "Microsoft secured a multi-billion dollar strategic cloud computing partnership with a major global industrial conglomerate, highlighting strong Azure growth projections."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "reason": "Alphabet Inc. (GOOGL) sees continued technical consolidation following recent antitrust regulatory scrutiny, lacking fresh catalysts for a breakout."
         }
       ]
     }
