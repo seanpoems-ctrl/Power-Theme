@@ -173,9 +173,21 @@ def _json_from(text: str):
     return json.loads(m.group(0)) if m else {}
 
 
+GEMINI_ERROR = ""   # why the AI summaries were not used on this run (shown in the message and stored in the state file)
+
+
+def _short_error(exc: Exception, key: str) -> str:
+    text = " ".join(f"{type(exc).__name__}: {exc}".split())
+    return (text.replace(key, "***") if key else text)[:160]
+
+
 def gemini_reasons(movers: list[dict], news: dict[str, list[str]]) -> dict[str, str]:
+    global GEMINI_ERROR
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
-    if not key or not movers:
+    if not movers:
+        return {}
+    if not key:
+        GEMINI_ERROR = "no GEMINI_API_KEY in this run"
         return {}
     try:
         from google import genai
@@ -193,7 +205,8 @@ def gemini_reasons(movers: list[dict], news: dict[str, list[str]]) -> dict[str, 
         data = _json_from(resp.text)
         return {str(k).upper(): str(v).strip() for k, v in data.items() if isinstance(v, str) and v.strip()}
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Gemini reasons failed (%s) - falling back to headlines", exc)
+        GEMINI_ERROR = _short_error(exc, key)
+        logger.warning("Gemini reasons failed (%s) - falling back to headlines", GEMINI_ERROR)
         return {}
 
 
@@ -290,12 +303,16 @@ def main(argv=None) -> int:
         m["session_label"] = FIELDS[args.session][2]
     attach_reasons(fresh)
     messages = format_messages(fresh, args.session, day, args.threshold)
+    if GEMINI_ERROR:   # say so in the message: otherwise raw headlines look like a feature, and the cause is invisible
+        messages[-1] += "\n<i>ℹ️ AI summaries unavailable (" + html.escape(GEMINI_ERROR) + ") - showing raw headlines.</i>"
     if args.dry_run:
         print("\n\n".join(re.sub(r"</?[a-z]+>", "", m) for m in messages))
         return 0
     sent = send_telegram(messages)
     if sent:                      # only remember what was actually delivered, so a failed send is retried on the next run
-        STATE_PATH.write_text(json.dumps(remember(state, day, args.session, fresh, now_label), ensure_ascii=False, indent=1), encoding="utf-8")
+        state = remember(state, day, args.session, fresh, now_label)
+        state["gemini_error"] = GEMINI_ERROR
+        STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
     logger.error("::error::%d alert(s) found but Telegram did not deliver them (check TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)", len(fresh))
     return 1                      # a red run, not a silent green one: the alert exists but nobody was told

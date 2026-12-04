@@ -66,3 +66,15 @@ def test_message_escapes_html_and_splits_long_lists():
 def test_down_move_gets_a_red_arrow_and_sign():
     msg = t.format_messages([{"ticker": "MU", "change": -8.4, "price": 50.0, "volume": 2_500_000, "etfs": ["SMH"], "themes": [], "reason": ""}], "pre", "2026-12-04", 8)[0]
     assert "🔴▼" in msg and "-8.4%" in msg and "2.5M" in msg and "Why" not in msg
+
+
+def test_missing_gemini_key_is_reported_not_silent(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.setattr(t, "GEMINI_ERROR", "")
+    assert t.gemini_reasons([{"ticker": "A", "name": "A", "change": 9, "session_label": "After-hours"}], {}) == {}
+    assert "GEMINI_API_KEY" in t.GEMINI_ERROR
+
+
+def test_error_text_never_contains_the_key():
+    assert "SECRET123" not in t._short_error(RuntimeError("bad key SECRET123 rejected"), "SECRET123")
