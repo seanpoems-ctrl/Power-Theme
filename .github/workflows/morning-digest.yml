@@ -1,0 +1,86 @@
+# Morning digest - one Telegram message before the open: trend signal, breadth, stage analysis, COT extremes, the latest
+# market brief, breaking news of the last 24 h, today's key releases and earnings. Built from the data files already in the repo
+# (morning_digest.py), no AI call. Sent once per day (public/morning_digest.json).
+#
+# Two crons because GitHub starts them late and the clock changes: 12:30 UTC = 8:30 AM ET in summer / 7:30 in winter (outside
+# the window, skipped); 13:30 UTC = 9:30 AM ET in summer / 8:30 in winter. The once-per-day guard stops a double send.
+name: Morning Digest
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if today's digest was already sent"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '30 12 * * 1-5'
+    - cron: '30 13 * * 1-5'
+
+concurrency:
+  group: morning-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check NYSE trading day + morning window
+        id: day
+        run: |
+          pip install exchange-calendars -q
+          python - <<'EOF'
+          import exchange_calendars as xcals, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          et = datetime.now(ZoneInfo("America/New_York"))
+          is_session = xcals.get_calendar("XNYS").is_session(et.strftime("%Y-%m-%d"))
+          minutes = et.hour * 60 + et.minute
+          in_window = 480 <= minutes <= 705       # 8:00 - 11:45 AM ET
+          should_run = is_manual or (is_session and in_window)
+          print(f"manual={is_manual} session={is_session} ET={et:%H:%M} in_window={in_window} -> run={should_run}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"run={'true' if should_run else 'false'}\n")
+          EOF
+
+      - name: Install deps
+        if: steps.day.outputs.run == 'true'
+        run: pip install requests
+
+      - name: Send the morning digest (Telegram)
+        if: steps.day.outputs.run == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then python morning_digest.py --force; else python morning_digest.py; fi
+
+      - name: Commit the sent-today marker
+        if: steps.day.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f public/morning_digest.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "data: morning_digest $(date -u +%Y-%m-%dT%H:%M) [skip ci]"
+          pushed=false
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --autostash || true
+            if git push; then pushed=true; break; fi
+            echo "Push attempt $i failed - retrying in 15s..."
+            sleep 15
+          done
+          if [ "$pushed" = "false" ]; then
+            echo "::warning::could not push morning_digest.json - a later run may send the digest twice"
+          fi
