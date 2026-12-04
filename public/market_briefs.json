@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-04 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Friction Beneath the Surface",
+    "spy_price": 739.18,
+    "spy_change_pct": 0.04,
+    "vix": 20.47,
+    "hy_oas": 3.48,
+    "yield_curve": 0.22,
+    "credit_status": "Complacent",
+    "s5fi": 60.8,
+    "mmth": 58.6,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "AMD",
+          "company": "Advanced Micro Devices Inc.",
+          "reason": "Strong relative volume and institutional accumulation ahead of upcoming semiconductor sector rotation catalysts."
+        },
+        {
+          "ticker": "META",
+          "company": "Meta Platforms Inc.",
+          "reason": "High liquidity and persistent options market buying pressure position this stock to lead any tech-driven upside squeeze."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc.",
+          "reason": "Recycled name trading purely on retail momentum flows without any fresh fundamental catalyst supporting today's tape."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-04 05:25 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "GOOGL",
           "company": "Alphabet Inc.",
           "reason": "Alphabet Inc. (GOOGL) sees continued technical consolidation following recent antitrust regulatory scrutiny, lacking fresh catalysts for a breakout."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-11 21:00 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Measured Retreat, Calm Credit",
-    "spy_price": 749.92,
-    "spy_change_pct": -0.37,
-    "vix": 17.49,
-    "hy_oas": 3.34,
-    "yield_curve": 0.25,
-    "credit_status": "Complacent",
-    "s5fi": 67.2,
-    "mmth": 65.0,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "reason": "Google announced a breakthrough in AI-powered cloud infrastructure, securing major enterprise contracts and boosting future revenue outlook."
-        },
-        {
-          "ticker": "UNH",
-          "company": "UnitedHealth Group Inc.",
-          "reason": "UnitedHealth Group raised its full-year guidance after strong Q3 results, citing expanding Medicare Advantage enrollment and robust Optum performance."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA experienced continued technical selling pressure following yesterday's broad semiconductor weakness, driven by profit-taking and rebalancing flows."
         }
       ]
     }
