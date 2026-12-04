@@ -8,6 +8,7 @@ import { offHigh, gapAtStart } from "./highGap";
 import { usePhoneViewport, PhoneViewportGuard, _isPhone } from "./phoneViewport";
 import { loadMinDollarVolM, saveMinDollarVolM, isLiquid } from "./liquidity";
 import { nasdaqShare, loadNasdaqMin, saveNasdaqMin } from "./nasdaq";
+import { useMinCapB, capPasses, dollarsToB, MinCapControl } from "./minCap";
 import { parseOrderLog, isEntryRecord, matchOrderLog, loadOrderLog, saveOrderLog, recordKey } from "./orderLog";
 import { withEstimatedR, fixedRiskDollars, loadFixedRisk, saveFixedRisk } from "./fixedRisk";
 import BreadthStatus from "./BreadthStatus";
@@ -293,6 +294,7 @@ const IndustryGroupModal = ({ group, industryRankings = [], etfTickers = [], etf
 const ThemeHeatmap = ({ themes, heatmapThemes, finvizThemeRankings, industryRankings = [], fineThemeRankings = [], generatedAt, etfHoldings = {}, etfRsData = null, openTheme = null, onThemeOpened = null, stockFilter = null }) => {
   const lang = useLang();
   const [selectedTheme, setSelectedTheme] = useState(null); // { name, stocks, inTop5, fromEtf }
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu)
   const [tblSort, setTblSort] = useState({ col: null, dir: 'desc' });
   const [matrixMetric, setMatrixMetric] = useState('perf_1d');
   const [intraMap, setIntraMap] = useState({});   // { industry: intraday % } from public/industry_intraday.json
@@ -325,9 +327,11 @@ const ThemeHeatmap = ({ themes, heatmapThemes, finvizThemeRankings, industryRank
     if (!selectedTheme?.stocks?.length) return [];
     // ETF holdings rows have a different shape (rs / no rs_52w) — only scanner
     // stocks go through the global Filters predicate.
-    const base = (stockFilter && !selectedTheme.fromEtf && !selectedTheme.fromIndustry)
+    const filtered = (stockFilter && !selectedTheme.fromEtf && !selectedTheme.fromIndustry)
       ? selectedTheme.stocks.filter(stockFilter)
       : selectedTheme.stocks;
+    // The shared Stocks market-cap floor: industry / ETF rows carry the cap in dollars (market_cap), scanner stocks in $B (mkt_cap_b).
+    const base = filtered.filter(r => capPasses(r.market_cap != null ? dollarsToB(r.market_cap) : (r.mkt_cap_b ?? r.market_cap_b), minCap));
     const { col, dir } = tblSort;
     const withAdrDv = base.map(r => ({ ...r, adr_dvol: adrDollarVol(r.adr_pct, r.dollar_volume) }));
     if (!col) return withAdrDv;
@@ -339,7 +343,7 @@ const ThemeHeatmap = ({ themes, heatmapThemes, finvizThemeRankings, industryRank
       if (typeof av === 'string') return dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
       return dir === 'asc' ? av - bv : bv - av;
     });
-  }, [selectedTheme, tblSort, stockFilter]);
+  }, [selectedTheme, tblSort, stockFilter, minCap]);
 
   // Sortable <th> helper — defined as a closure so it captures tblSort/handleColSort
   const SortTh = ({ col, label, align = 'right', className = 'px-[3px] lg:px-3' }) => {
@@ -673,7 +677,7 @@ const ThemeHeatmap = ({ themes, heatmapThemes, finvizThemeRankings, industryRank
                         {lang === 'zh' ? `全部 ${selectedTheme.stocks.length} 檔股票皆未達篩選條件` : `All ${selectedTheme.stocks.length} stocks are below your filter thresholds`}
                       </div>
                       <div className="text-zinc-600 text-xs leading-relaxed">
-                        {lang === 'zh' ? '關閉 Filters 即可顯示完整列表。' : 'Toggle Filters off to see the full list.'}
+                        {lang === 'zh' ? '關閉 Filters 即可顯示完整列表。' : 'Toggle Filters off, or lower the Mkt Cap box in the Stocks menu, to see the full list.'}
                       </div>
                     </>
                   ) : selectedTheme.inTop5 === false && selectedTheme.fromEtf ? (
@@ -8754,6 +8758,7 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
     () => new Set((gapperData?.gappers || []).map(g => g.ticker)),
     [gapperData]
   );
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu), on top of this page's own Min Mkt Cap box
 
   if (loading) return <div className="flex items-center justify-center py-20"><RefreshCw size={20} className="text-zinc-500 animate-spin"/></div>;
 
@@ -8772,6 +8777,7 @@ const GapperScanner = ({ earningsData, ibkrThemesData, etfHoldings = {} }) => {
     g.price     >= fMinPrice &&
     (g.avg_vol_10d || 0)     >= fMinAvgVol * 1000 &&
     (g.mkt_cap   || 0)       >= fMinMktCap * 1e9 &&
+    capPasses(dollarsToB(g.mkt_cap), minCap) &&
     (g.avg_dollar_vol || g.price * (g.avg_vol_10d || 0)) >= fMinDolVol * 1e6 &&
     // In Stress regime: hide C-grade gappers to reduce noise
     (creditRegime !== "Stress" || (g.grade && g.grade !== "C"))
@@ -13102,6 +13108,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
     })();
   }, [gapperData]);
 
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu)
   // Flatten all stocks from all themes/subthemes — keep highest RS per ticker
   const allStocks = React.useMemo(() => {
     if (!data?.themes) return [];
@@ -13149,7 +13156,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
   // Also standardizes the displayed theme to the Theme Leaderboard's category
   // when the ticker is held by a tracked ETF (see buildCategoryThemeMap).
   const enrichedAllStocks = React.useMemo(() => {
-    return allStocks.map(s => {
+    return allStocks.filter(s => capPasses(s.mkt_cap_b ?? s.market_cap_b ?? screenerMap[s.ticker]?.market_cap_b ?? screenerMap[s.ticker]?.mkt_cap_b, minCap)).map(s => {
       const sc = screenerMap[s.ticker];
       const theme = categoryThemeMap[s.ticker] ?? s.theme;
       const adr_dvol = adrDollarVol(s.adr_pct, parseDvol(s.dollar_volume));
@@ -13162,7 +13169,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
         perf_ytd: sc.perf_ytd ?? s.perf_ytd,
       };
     });
-  }, [allStocks, screenerMap, categoryThemeMap]);
+  }, [allStocks, screenerMap, categoryThemeMap, minCap]);
 
   // ── Clean Bases ── filtered, then sorted by active column
   const cleanBases = React.useMemo(() => {
@@ -13260,7 +13267,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
     return source
       .filter(s =>
         (s.rs_score ?? s.rs_52w ?? 0) >= 90 &&
-        (s.market_cap_b ?? s.mkt_cap_b ?? 0) >= 10 &&
+        (s.market_cap_b ?? s.mkt_cap_b ?? 0) >= Math.max(10, minCap) &&
         (s.avg_dollar_volume ?? parseDvol(s.dollar_volume) ?? 0) >= 100_000_000
       )
       .map(s => ({
@@ -13270,7 +13277,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
         theme: tickerThemeMap[s.ticker] ?? s.theme ?? s.industry ?? "—",
       }))
       .sort((a, b) => (b.rs_52w ?? 0) - (a.rs_52w ?? 0));
-  }, [screenerStocks, allStocks, tickerThemeMap]);
+  }, [screenerStocks, allStocks, tickerThemeMap, minCap]);
 
   // themeFilter is set by clicking a Theme Leaderboard row (jumpToTheme) —
   // case-insensitive match against each stock's theme/industry tag. When active,
@@ -13287,7 +13294,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
     return source
       .filter(s =>
         (s.rs_score ?? s.rs_52w ?? 99) <= 50 &&
-        (s.market_cap_b ?? s.mkt_cap_b ?? 0) >= 10 &&
+        (s.market_cap_b ?? s.mkt_cap_b ?? 0) >= Math.max(10, minCap) &&
         (s.avg_dollar_volume ?? parseDvol(s.dollar_volume) ?? 0) >= 100_000_000
       )
       .map(s => ({
@@ -13297,7 +13304,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
         theme: tickerThemeMap[s.ticker] ?? s.theme ?? s.industry ?? "—",
       }))
       .sort((a, b) => (a.rs_52w ?? 99) - (b.rs_52w ?? 99));
-  }, [screenerStocks, allStocks, tickerThemeMap]);
+  }, [screenerStocks, allStocks, tickerThemeMap, minCap]);
 
   // Same themeFilter drives both Long and Short — only one mode is visible at a
   // time, so sharing the filter state is safe and keeps "jump to theme" symmetric.
@@ -13362,7 +13369,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
   }, [data, displayThemes, screenerMap]);
 
   // ── Gapper Watch ── conviction ≥ 55
-  const topGappers = (gapperData?.gappers ?? []).filter(g => (g.conviction ?? 0) >= 55).slice(0, 6);
+  const topGappers = (gapperData?.gappers ?? []).filter(g => (g.conviction ?? 0) >= 55 && capPasses(dollarsToB(g.mkt_cap), minCap)).slice(0, 6);
 
   // Helpers
   const rsCol = v => !v ? "text-zinc-500" : v >= 90 ? "text-emerald-300 font-bold" : v >= 80 ? "text-emerald-400" : v >= 70 ? "text-green-400" : "text-zinc-400";
@@ -13771,7 +13778,7 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
               </div>
               <div className="space-y-1.5">
                 {laggardThemes.map((theme, i) => {
-                  const rawStocks = theme.subthemes?.flatMap(s => s.stocks || []) ?? [];
+                  const rawStocks = (theme.subthemes?.flatMap(s => s.stocks || []) ?? []).filter(s => capPasses(s.mkt_cap_b ?? s.market_cap_b ?? screenerMap[s.ticker]?.market_cap_b ?? screenerMap[s.ticker]?.mkt_cap_b, minCap));
                   const stocks = rawStocks.map(s => {
                     const sc = screenerMap[s.ticker];
                     if (!sc) return s;
@@ -14526,8 +14533,11 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
   const num = (k, v) => set(k, Number.isFinite(v) ? v : 0);
   const isDefault = JSON.stringify(crit) === JSON.stringify(PULLBACK_DEFAULTS);
 
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu)
+  const capOf = useCapLookup();   // most rows have no market_cap_b of their own, so fall back to stock_lookup.json
   const all = React.useMemo(() => (file?.rows || []).map(r => ({ ...r, status: pullbackStatus(r), score: pullbackScore(r), srcCount: (r.sources || "").length, adr_dvol: adrDollarVol(r.adr_pct, r.avg_dollar_volume) })), [file]);
   const rows = React.useMemo(() => all.filter(r => {
+    if (!capPasses(capOf(r.ticker, r.market_cap_b), minCap)) return false;
     if (!(r.sources || "").split("").some(k => crit.src[k])) return false;
     if (crit.status !== "all" && r.status !== crit.status) return false;
     if ((r.adr_pct ?? 0) < crit.adr) return false;
@@ -14537,7 +14547,7 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
     if (r.support_dist_atr < crit.supMin || r.support_dist_atr > crit.supMax) return false;
     if (r.avg_dollar_volume != null && r.avg_dollar_volume < crit.dvolM * 1e6) return false;
     return true;
-  }), [all, crit]);
+  }), [all, crit, minCap, capOf]);
   const sort = useTableSort(rows, "score", "desc");
   const fmtD = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(0)}M` : `$${(v / 1e3).toFixed(0)}K`;
   const pf = v => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
@@ -14696,6 +14706,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
   const [kind, setKindState] = React.useState(() => { try { const v = localStorage.getItem("earnings_gap_kind_v1"); return v === "e" || v === "o" ? v : "all"; } catch { return "all"; } });
   const setKind = v => { setKindState(v); try { localStorage.setItem("earnings_gap_kind_v1", v); } catch { /* ignore */ } };
   const nelF = useNelFilter("earnings_gap_nel_v1");
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu)
   const season = React.useMemo(() => data?.seasons?.find(x => x.key === seasonKey) || data?.seasons?.[0] || null, [data, seasonKey]);
   const all = React.useMemo(() => (season?.events || []).map(e => {
     const c = cur?.[e.t] || null;
@@ -14708,9 +14719,9 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
   }), [season, cur]);
   const rows = React.useMemo(() => {
     const q = search.trim().toLowerCase();
-    return all.filter(r => (kind === "all" || r.kind === kind) && r.gap >= f.gap && (f.dv <= 0 || (r.dv != null && r.dv >= f.dv * 1e6)) && (f.adr <= 0 || (r.adr ?? 0) >= f.adr) && nelF.passes(r)
+    return all.filter(r => (kind === "all" || r.kind === kind) && r.gap >= f.gap && (f.dv <= 0 || (r.dv != null && r.dv >= f.dv * 1e6)) && (f.adr <= 0 || (r.adr ?? 0) >= f.adr) && capPasses(dollarsToB(r.cap), minCap) && nelF.passes(r)
       && (!q || r.ticker.toLowerCase().includes(q) || r.industry.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || (r.cat || "").toLowerCase().includes(q)));
-  }, [all, f, kind, search, nelF.passes]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [all, f, kind, search, nelF.passes, minCap]); // eslint-disable-line react-hooks/exhaustive-deps
   const sort = useTableSort(rows, "gap", "desc");
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
@@ -14744,7 +14755,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         {[["all", "All"], ["e", "Earnings"], ["o", "No earnings"]].map(([k, l]) => {
-          const n = all.filter(r => (k === "all" || r.kind === k) && r.gap >= f.gap && (f.dv <= 0 || (r.dv != null && r.dv >= f.dv * 1e6)) && (f.adr <= 0 || (r.adr ?? 0) >= f.adr) && nelF.passes(r)).length;
+          const n = all.filter(r => (k === "all" || r.kind === k) && r.gap >= f.gap && (f.dv <= 0 || (r.dv != null && r.dv >= f.dv * 1e6)) && (f.adr <= 0 || (r.adr ?? 0) >= f.adr) && capPasses(dollarsToB(r.cap), minCap) && nelF.passes(r)).length;
           return (
             <button key={k} onClick={() => setKind(k)} title={k === "e" ? "Gapped on an earnings report (before-open report: that day; after-close report: the next day)" : k === "o" ? "Gapped with no earnings report that day: upgrade, FDA, contract, M&A, sector move ..." : "Every gap-up"}
               className={`text-[11px] font-medium px-2.5 py-1 rounded border transition-colors whitespace-nowrap ${kind === k ? "bg-violet-500/20 border-violet-500/40 text-violet-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>
@@ -15607,6 +15618,14 @@ const loadStockLookup = () => {
   return _stockLookupP;
 };
 
+// Market cap ($B) for tickers whose own row has none (e.g. most Pullback Watchlist rows): the stock_lookup.json cap (every US stock >= $500M), so a stock
+// that is not in it is below $500M and fails any floor. Returns capOf(ticker, ownCapB).
+const useCapLookup = () => {
+  const [lookup, setLookup] = React.useState(null);
+  React.useEffect(() => { let dead = false; loadStockLookup().then(m => { if (!dead) setLookup(m || {}); }); return () => { dead = true; }; }, []);
+  return React.useCallback((ticker, own) => own != null ? own : (lookup?.[ticker]?.[0] ?? null), [lookup]);
+};
+
 const StockPanelCtx = React.createContext(null);
 const useOpenStock = () => React.useContext(StockPanelCtx) || (() => {});
 const stockLinkClick = (e, open, ticker) => {
@@ -15947,9 +15966,17 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
     return () => { dead = true; };
   }, [asOf]);
   // What the page shows: tonight's file, or a stored past day laid over its metadata.
-  const data = React.useMemo(() => (latest && snap && asOf
-    ? { ...latest, ...snap, industry_counts: leadershipCounts(snap.leaders), super_industry_counts: leadershipCounts(snap.super_leaders) }
-    : latest), [latest, snap, asOf]);
+  const minCap = useMinCapB();   // the shared Stocks market-cap floor (sub-menu); applied to the leader lists, industry counts follow
+  const capOf = useCapLookup();   // past-day snapshots are slim (no market cap), so fall back to today's cap from stock_lookup.json
+  const data = React.useMemo(() => {
+    const base = (latest && snap && asOf
+      ? { ...latest, ...snap, industry_counts: leadershipCounts(snap.leaders), super_industry_counts: leadershipCounts(snap.super_leaders) }
+      : latest);
+    if (!base || !(minCap > 0)) return base;
+    const cut = grp => Object.fromEntries(Object.entries(grp || {}).map(([w, rows]) => [w, (rows || []).filter(x => capPasses(capOf(x.ticker, dollarsToB(x.market_cap)), minCap))]));
+    const leaders = cut(base.leaders), super_leaders = cut(base.super_leaders);
+    return { ...base, leaders, super_leaders, industry_counts: leadershipCounts(leaders), super_industry_counts: leadershipCounts(super_leaders) };
+  }, [latest, snap, asOf, minCap, capOf]);
   const shownDate = data?.date || "";
   const saveSnapshot = async () => {
     if (!snapRef.current) return;
@@ -16849,7 +16876,14 @@ const LeadershipScreen = ({ onMiniCharts = null, etfRsData = null, etfHoldings =
   );
 };
 
-const FocusListTab = ({ data, onMiniCharts = null }) => {
+const FocusListTab = ({ data: dataIn, onMiniCharts = null }) => {
+  // The shared Stocks market-cap floor (sub-menu) applies to every scan and to the consolidated Scan Result.
+  const minCap = useMinCapB();
+  const data = React.useMemo(() => {
+    if (!dataIn || !(minCap > 0)) return dataIn;
+    const keep = list => (list || []).filter(s => capPasses(dollarsToB(s.market_cap), minCap));
+    return { ...dataIn, scans: (dataIn.scans || []).map(sc => ({ ...sc, stocks: keep(sc.stocks) })), scan_result: dataIn.scan_result ? { ...dataIn.scan_result, stocks: keep(dataIn.scan_result.stocks) } : dataIn.scan_result };
+  }, [dataIn, minCap]);
   // Stalk / Focus marks live in this browser only (weekly rebuild = Clear all).
   const [marks, setMarks] = React.useState(() => {
     try { return JSON.parse(localStorage.getItem("focus_marks") || "{}"); } catch { return {}; }
@@ -17646,7 +17680,7 @@ const appScreenerMap = useMemo(() => {
                     )}
                   </div>
                 </div>
-                {(visibleItems(section).length > 1 || hiddenCount(section) > 0) && (
+                {(visibleItems(section).length > 1 || hiddenCount(section) > 0 || section.key === "stocks") && (
                   <div className="flex flex-wrap items-center gap-1 py-1.5">
                     {visibleItems(section).map(it => (
                       <button key={it.label + (it.mode || "") + (it.view || "")} onClick={() => go(section, it)}
@@ -17655,6 +17689,7 @@ const appScreenerMap = useMemo(() => {
                         {it.label}
                       </button>
                     ))}
+                    {section.key === "stocks" && <MinCapControl />}
                     {hiddenCount(section) > 0 && (
                       <button onClick={() => setShowHiddenNav(!showHiddenNav)}
                         title={showHiddenNav ? "Hide the parked pages again" : "Show the parked pages (hidden from the menu)"}
