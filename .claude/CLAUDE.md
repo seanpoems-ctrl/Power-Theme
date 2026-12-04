@@ -302,6 +302,12 @@ Limits: a deal announced today isn't auto-detected until a few sessions of flat 
 
 ---
 
+## Stock Screener (retired 2026-12-04 → Custom Screener → Stock Screener preset)
+
+**The Scanner tab's Stock Screener table is gone** (`BreadthStockScreener`, `screener_nel_v1` as a live table; dashboard-consolidation step 4). The Scanner tab now shows Industry Matrix → a slim `StockScreenerLink` card → warnings → News Hub; the card's **Open Custom Screener →** button writes the preset's filters (`HS_STOCK_SCREENER_F`: Mkt Cap ≥ $1B, Avg $ Vol ≥ $240M, Avg Vol ≥ 0.5M shares, everything else off) into `high_screen_filters_v1`, copies the old `screener_nel_v1` choice to `high_screen_nel_v1`, sets `high_screen_kind_v1` = stock and opens Stocks → Custom Screener. The same screen is the built-in violet **Stock Screener** chip next to **Universe** (lit green while the screen matches). **Same list:** on 2026-12-04 the preset gave 517 stocks, a superset of the old table's 497 (0 missing, 20 extra right at the ~$240M/day edge, because `industry_stocks.json` and `screener_stocks.json` are built from different TradingView pulls); sorted by ADR × Avg$Vol like before. **New in Custom Screener stock mode:** an **RS** column (score + 25-day-range %, from `screener_stocks.json` via `rsMap`; blank for stocks outside its 500; also in the CSV). **Lost:** the header toggle for pending deals (the page hides them everywhere now via `pendingDeals.js`), the "52W%" column (Given back = 100 − it), the price next to the symbol, the `ss_etfs` badges (Long / Inverse LETF tags replace them), and the compact 320 px-high version on the Scanner tab. `screener_stocks.json` is still built nightly: Market Leaders, the stock panel, RS lookups and the Gemini write-up read it.
+
+---
+
 ## Leadership ladder (Watchlist → 🏆 Leadership)
 
 Modelled on the Liquid Leadership / NEL layout (i-manage-risk.github.io/NEL): a snapshot, then **LL → NEL → T-NEL** per window (1M/3M/6M/1Y). `leadership_builder.py` (nightly, after `leveraged_etf_builder.py`) writes `public/leadership.json` + `public/leadership_history.json` (daily industry counts, 60 days — the snapshot sparklines need ≥2 days). `LeadershipScreen` in `App.js` applies the tiers client-side so the thresholds are editable (localStorage `leadership_criteria_v1`).
