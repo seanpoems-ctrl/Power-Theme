@@ -13,6 +13,9 @@ Performance windows longer than the share has been listed are left blank.
 RS: a stock that is also in the Stock Screener carries that table's score and 25-day history; any other is ranked against the same table's
 composites, so the two RS columns are comparable.
 
+Sparkline: 6 months of daily closes per stock (every second session, so the file stays small), from Yahoo in one batched download; a stock
+Yahoo does not return keeps the sparkline from the previous file.
+
 Output: public/ipo_screener.json.   Run after screener_builder.py:  python ipo_screener_builder.py
 """
 from __future__ import annotations
@@ -110,6 +113,43 @@ def add_rs(rows: list[dict], screener: dict, previous: dict, screener_history: d
     return keep
 
 
+SPARK_STEP = 2           # keep every 2nd close, counted back from the latest
+
+
+def sparkline_from_closes(closes) -> list[float]:
+    """Daily closes (oldest first, may contain NaN) -> the points the page draws.  Needs >= 5 valid closes, else []. Pure (tested)."""
+    vals = [round(float(c), 2) for c in closes if c is not None and math.isfinite(float(c)) and float(c) > 0]
+    if len(vals) < 5:
+        return []
+    return vals[::-1][::SPARK_STEP][::-1]
+
+
+def fetch_sparklines(tickers: list[str]) -> dict[str, list[float]]:
+    """{ticker: sparkline} for every ticker Yahoo returned (never raises)."""
+    try:
+        import yfinance as yf
+        from yf_rounds import fetch_in_rounds
+    except Exception as e:                   # noqa: BLE001
+        logger.warning("Sparklines skipped (yfinance unavailable): %s", e)
+        return {}
+
+    def batch(part: list[str]) -> dict:
+        df = yf.download([t.replace(".", "-") for t in part], period="6mo", interval="1d", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+        out = {}
+        for t in part:
+            y = t.replace(".", "-")
+            try:
+                closes = (df[y]["Close"] if len(part) > 1 else df["Close"]).dropna().tolist()
+            except Exception:                # noqa: BLE001 — symbol missing from this batch
+                continue
+            line = sparkline_from_closes(closes)
+            if line:
+                out[t] = line
+        return out
+
+    return fetch_in_rounds(tickers, batch, batch=150, retry_batch=50, waits=(20,))
+
+
 def fetch_rows(today: date) -> list[dict]:
     from tradingview_screener import Query, col
 
@@ -161,6 +201,12 @@ def main() -> None:
     etfs = sb.fetch_ss_etf_data()
     for s in rows:
         s["ss_etfs"] = [etfs[t] for t in sb.SINGLE_STOCK_ETFS.get(s["ticker"], []) if t in etfs]
+
+    old = {s["ticker"]: s.get("sparkline") for s in _read(OUTPUT_PATH).get("stocks", [])}
+    lines = fetch_sparklines([s["ticker"] for s in rows])
+    for s in rows:
+        s["sparkline"] = lines.get(s["ticker"]) or old.get(s["ticker"]) or []
+    logger.info("Sparklines: %d of %d fresh", len(lines), len(rows))
 
     rows.sort(key=lambda s: -(s["adr_dvol"] or 0))
     payload = {"generated_at": now.strftime("%Y-%m-%d %H:%M ET"), "max_age_years": MAX_AGE_YEARS, "count": len(rows),

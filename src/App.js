@@ -12,8 +12,7 @@ import { withEstimatedR, fixedRiskDollars, loadFixedRisk, saveFixedRisk } from "
 import BreadthStatus from "./BreadthStatus";
 import BreadthBacktest from "./BreadthBacktest";
 import StageAnalysisCard, { loadStageAnalysis, loadStageStocks, buildStageBrief, buildMoversBrief } from "./StageAnalysis";
-import { ChevronDown, ChevronRight, Activity, RefreshCw, Search, SlidersHorizontal, X, Zap, AlertTriangle, Trophy, Landmark, Minimize2, Clock, ExternalLink } from "lucide-react";
-import { useReactTable, getCoreRowModel, flexRender } from "@tanstack/react-table";
+import { ChevronDown, ChevronRight, Activity, RefreshCw, Search, SlidersHorizontal, X, Zap, AlertTriangle, Clock, ExternalLink } from "lucide-react";
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries, createSeriesMarkers } from "lightweight-charts";
 import useMarketStore from "./useMarketStore";
 import GlobalAlertBanner from "./GlobalAlertBanner";
@@ -23,7 +22,7 @@ import { fetchFinnhubQuote } from "./finnhubQuote";
 import { BREADTH_PHASES, computeBreadthCycle, breadthDivergence, useBreadthCycle, loadBreadthCycle, addConfirmedPhase, rowsFromLongHistory, loadRegimeCalendar, regimeBefore } from "./breadthCycle";
 import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
-import { loadPendingDeals, withoutDeals, dropDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
+import { loadPendingDeals, withoutDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
 import { pickMarketNews } from "./marketNews";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
@@ -31,149 +30,8 @@ const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the C
 // ── Language context (ZH / EN toggle) ────────────────────────────────────────
 const LangCtx = React.createContext('en');
 const useLang = () => React.useContext(LangCtx);
-
-// eslint-disable-next-line no-unused-vars
-const MOCK_DATA = {
-  last_updated: "2026-03-13",
-  spy_benchmarks: { perf_1w: 1.2, perf_1m: 3.5, perf_3m: 8.2 },
-  themes: [
-    {
-      name: "Semiconductors",
-      subthemes: [
-        {
-          name: "AI Chips & Accelerators",
-          stocks: [
-            { ticker: "NVDA", company: "NVIDIA Corp", price: 142.50, change_pct: 3.21, volume: 58000000, dollar_volume: 8265000000, adr_pct: 5.1, rs_52w: 92, perf_1d: 3.21, perf_1w: 6.8, perf_1m: 12.5, perf_3m: 18.2, perf_6m: 35.1, sparkline: [118,125,121,130,128,135,138,132,140,142.5], pure_play: true },
-            { ticker: "AVGO", company: "Broadcom Inc", price: 186.30, change_pct: 1.85, volume: 22000000, dollar_volume: 4098600000, adr_pct: 4.8, rs_52w: 88, perf_1d: 1.85, perf_1w: 4.2, perf_1m: 9.8, perf_3m: 22.5, perf_6m: 42.3, sparkline: [160,165,158,170,175,172,178,180,183,186.3], pure_play: false },
-          ]
-        },
-        {
-          name: "Memory & Storage",
-          stocks: [
-            { ticker: "TSM", company: "Taiwan Semiconductor", price: 192.80, change_pct: 1.42, volume: 18000000, dollar_volume: 3470400000, adr_pct: 4.3, rs_52w: 80, perf_1d: 1.42, perf_1w: 3.8, perf_1m: 8.5, perf_3m: 15.2, perf_6m: 24.1, sparkline: [155,160,165,168,172,175,180,185,189,192.8], pure_play: true },
-            { ticker: "AMAT", company: "Applied Materials", price: 178.50, change_pct: 0.95, volume: 7200000, dollar_volume: 1285200000, adr_pct: 4.6, rs_52w: 55, perf_1d: 0.95, perf_1w: 2.1, perf_1m: 4.2, perf_3m: 5.8, perf_6m: 8.1, sparkline: [165,168,170,172,170,174,175,176,177,178.5], pure_play: false },
-          ]
-        }
-      ]
-    },
-    {
-      name: "Quantum Computing",
-      subthemes: [
-        {
-          name: "Quantum Computing",
-          stocks: [
-            { ticker: "IONQ", company: "IonQ Inc", price: 38.50, change_pct: 6.80, volume: 18000000, dollar_volume: 693000000, adr_pct: 10.5, rs_52w: 85, perf_1d: 6.80, perf_1w: 15.2, perf_1m: 32.5, perf_3m: 68.1, perf_6m: 220.8, sparkline: [12,15,18,22,25,28,30,33,36,38.5], pure_play: true },
-            { ticker: "RGTI", company: "Rigetti Computing", price: 14.20, change_pct: 8.40, volume: 35000000, dollar_volume: 497000000, adr_pct: 12.1, rs_52w: 80, perf_1d: 8.40, perf_1w: 18.5, perf_1m: 38.2, perf_3m: 78.5, perf_6m: 255.0, sparkline: [4,5,6.5,8,9,10,11,12.5,13.2,14.2], pure_play: true },
-          ]
-        }
-      ]
-    }
-  ]
-};
-
-const PERF_KEYS = [
-  { key: "perf_1d", label: "1D" },
-  { key: "perf_1w", label: "1W" },
-  { key: "perf_1m", label: "1M" },
-  { key: "perf_3m", label: "3M" },
-  { key: "perf_6m", label: "6M" },
-];
-
-function sparklineSeries(s) {
-  if (Array.isArray(s.sparkline) && s.sparkline.length >= 2) return s.sparkline;
-  if (Array.isArray(s.candles_10d) && s.candles_10d.length >= 2)
-    return s.candles_10d.map((row) => row.c);
-  return [];
-}
-
-const Sparkline = ({ data, width = 72, height = 26 }) => {
-  if (!data || data.length < 2) return null;
-  const min = Math.min(...data), max = Math.max(...data);
-  const r = max - min || 1;
-  const pts = data.map((v, i) => `${(i/(data.length-1))*width},${height-((v-min)/r)*(height-4)-2}`).join(" ");
-  const c = data[data.length-1] >= data[0] ? "#22c55e" : "#ef4444";
-  const gid = `g${Math.random().toString(36).slice(2,7)}`;
-  return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-      <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={c} stopOpacity="0.2"/><stop offset="100%" stopColor={c} stopOpacity="0"/></linearGradient></defs>
-      <path d={`M0,${height} L${pts.split(" ").map(p=>p).join(" L")} L${width},${height} Z`} fill={`url(#${gid})`}/>
-      <polyline points={pts} fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-};
-
-const PerfCell = ({ value, ticker }) => {
-  if (value == null) return <td className="text-center py-3 px-2 text-[13px] text-zinc-600">—</td>;
-  const v = parseFloat(value);
-  let bg, txt;
-  if (v >= 20) { bg = "bg-emerald-500/30"; txt = "text-emerald-300"; }
-  else if (v >= 10) { bg = "bg-emerald-500/20"; txt = "text-emerald-400"; }
-  else if (v >= 5) { bg = "bg-emerald-500/10"; txt = "text-emerald-400"; }
-  else if (v >= 0) { bg = "bg-emerald-500/5"; txt = "text-emerald-400/80"; }
-  else if (v >= -5) { bg = "bg-red-500/5"; txt = "text-red-400/80"; }
-  else if (v >= -10) { bg = "bg-red-500/10"; txt = "text-red-400"; }
-  else if (v >= -20) { bg = "bg-red-500/20"; txt = "text-red-400"; }
-  else { bg = "bg-red-500/30"; txt = "text-red-300"; }
-  return (
-    <td className="text-center py-3 px-1">
-      <span
-        className={`inline-block rounded-md px-2 py-1.5 text-[13px] font-mono font-medium ${txt} ${bg}`}
-        {...(ticker ? { "data-chg-cell": ticker } : {})}
-      >
-        {v >= 0 ? "+" : ""}{v.toFixed(1)}%
-      </span>
-    </td>
-  );
-};
-
-function getRSTrend(s) {
-  const m1 = s.perf_1m, m3 = s.perf_3m;
-  if (m1 == null || m3 == null) return null;
-  // Compare this month vs average monthly rate over last 3 months
-  return m1 > m3 / 3 ? "up" : "down";
-}
-
-const RSBadge = ({ value, trend }) => {
-  let cl;
-  if (value >= 80) cl = "bg-emerald-500/15 text-emerald-400 border-emerald-500/20";
-  else if (value >= 60) cl = "bg-blue-500/15 text-blue-400 border-blue-500/20";
-  else if (value >= 40) cl = "bg-amber-500/15 text-amber-400 border-amber-500/20";
-  else cl = "bg-red-500/15 text-red-400 border-red-500/20";
-  return (
-    <span className="inline-flex items-center gap-0.5">
-      <span className={`inline-flex items-center px-1.5 py-0.5 text-[12px] font-semibold rounded border ${cl}`}>{value}</span>
-      {trend === "up"   && <span className="text-[11px] font-bold text-blue-400" title="RS Improving">▲</span>}
-      {trend === "down" && <span className="text-[11px] font-bold text-rose-400" title="RS Declining">▼</span>}
-    </span>
-  );
-};
-
 const fmtVol = n => n >= 1e9 ? `$${(n/1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n/1e6).toFixed(0)}M` : `$${(n/1e3).toFixed(0)}K`;
 const fmtNum = n => n >= 1e6 ? `${(n/1e6).toFixed(1)}M` : n >= 1e3 ? `${(n/1e3).toFixed(0)}K` : `${n}`;
-
-const Dist52wCell = ({ value }) => {
-  if (value == null) return <td className="text-center py-3 px-2 text-[13px] text-zinc-600">—</td>;
-  const v = parseFloat(value);
-  let txt;
-  if (v >= -3) txt = "text-emerald-300 font-semibold";
-  else if (v >= -8) txt = "text-emerald-400";
-  else if (v >= -15) txt = "text-amber-400";
-  else txt = "text-zinc-500";
-  return <td className={`text-center py-3 px-2 text-[13px] font-mono ${txt}`}>{v.toFixed(1)}%</td>;
-};
-
-
-const RVolCell = ({ value }) => {
-  if (value == null) return <td className="text-center py-3 px-2 text-[13px] text-zinc-600">—</td>;
-  const v = parseFloat(value);
-  let txt;
-  if (v >= 2) txt = "text-emerald-300 font-semibold";
-  else if (v >= 1.5) txt = "text-emerald-400";
-  else if (v >= 1) txt = "text-zinc-300";
-  else txt = "text-zinc-500";
-  return <td className={`text-center py-3 px-2 text-[13px] font-mono ${txt}`}>{v.toFixed(2)}x</td>;
-};
-
 /* Instant tooltip — no browser delay */
 const TIP_COLORS = {
   amber:   'border-amber-500/60 text-amber-200',
@@ -217,46 +75,6 @@ const Tip = ({ text, color = 'zinc', width = "w-56", children }) => {
 };
 
 // ── Elite Badge System ──
-const BADGE_CONFIG = {
-  triple_crown:     { Icon: Trophy,   color: "text-amber-400",   bg: "bg-amber-500/10 border-amber-500/25",   tip: "Triple Crown: #1 Theme + ADR >5% + Pure Play",          tipColor: "amber"   },
-  volatility_king:  { Icon: Zap,      color: "text-blue-400",    bg: "bg-blue-500/10 border-blue-500/25",     tip: "Volatility King: ADR in top 10% of dataset",            tipColor: "blue"    },
-  liquidity_monster:{ Icon: Landmark, color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/25", tip: "Liquidity Monster: Daily Dollar Vol >$500M",          tipColor: "emerald" },
-  vcp_tightening:   { Icon: Minimize2,color: "text-violet-400",  bg: "bg-violet-500/10 border-violet-500/25", tip: "VCP Tightening: <2% range last 3 days + Volume dry-up", tipColor: "violet"  },
-};
-
-const EliteBadge = ({ type }) => {
-  const { Icon, color, bg, tip, tipColor } = BADGE_CONFIG[type];
-  return (
-    <Tip text={tip} color={tipColor}>
-      <span className={`inline-flex items-center justify-center w-4 h-4 rounded border backdrop-blur-sm cursor-pointer ${bg}`}>
-        <Icon size={9} className={color}/>
-      </span>
-    </Tip>
-  );
-};
-
-const GRADE_STYLE = {
-  "A+": "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-  "A":  "bg-blue-500/20 text-blue-300 border-blue-500/30",
-  "B":  "bg-zinc-700/40 text-zinc-400 border-zinc-600/30",
-};
-
-const GRADE_TIP = {
-  "A+": "A+ — Above all SMAs (20/50/200) + RS ≥ 90",
-  "A":  "A  — Above SMA50 & SMA200 + RS ≥ 80",
-  "B":  "B  — Above SMA200",
-};
-const GRADE_TIP_COLOR = { "A+": "emerald", "A": "blue", "B": "zinc" };
-const GradeBadge = ({ grade }) => {
-  if (!grade) return null;
-  return <Tip text={GRADE_TIP[grade]} color={GRADE_TIP_COLOR[grade]}><span className={`inline-flex items-center px-1 py-0.5 text-[11px] font-bold rounded border backdrop-blur-sm cursor-pointer ${GRADE_STYLE[grade]}`}>{grade}</span></Tip>;
-};
-
-// Flag/Base/Watch setup labels are computed server-side (scraper.py's
-// _classify_setup) from 30-day OHLCV bars — same VDU/tight-range/inside-day
-// signals this used to check client-side, now a single source of truth
-// covering both scanned stocks and ETF-holdings-fallback stocks.
-
 // ── Helpers ──
 function pearson(a, b) {
   const n = Math.min(a.length, b.length);
@@ -284,109 +102,6 @@ function getThemeDailyReturns(theme) {
   }
   return returns;
 }
-
-
-
-// ── Market Condition ──
-// eslint-disable-next-line no-unused-vars
-const MarketCondition = ({ mc }) => {
-  const lang = useLang();
-  if (!mc) return null;
-  const { signal } = mc;
-  const cfg = {
-    green:  { dot: "bg-emerald-400", ring: "border-emerald-500/40 bg-emerald-500/8",  label: "🟢 Uptrend",         sub: lang === 'zh' ? "價格站上 9 & 21 EMA — 強勢短期多頭，正常執行突破單" : "Price above 9 & 21 EMA — strong short-term bullish trend, run normal breakout entries" },
-    yellow: { dot: "bg-amber-400",   ring: "border-amber-500/40 bg-amber-500/8",      label: "🟡 Pullback",        sub: lang === 'zh' ? "價格跌破 9 & 21 EMA — 短期賣壓，只做 RS 最強的少數股票" : "Price below 9 & 21 EMA — short-term selling pressure, only trade highest RS stocks" },
-    orange: { dot: "bg-orange-400",  ring: "border-orange-500/40 bg-orange-500/8",    label: "🟠 Correction",      sub: lang === 'zh' ? "價格跌破 9、21 & 50 EMA — 中期下行修正，暫停常規突破" : "Price below 9, 21 & 50 EMA — medium-term correction, pause breakout entries" },
-    red:    { dot: "bg-red-400",     ring: "border-red-500/40 bg-red-500/8",          label: "🔴 Bear Market",     sub: lang === 'zh' ? "價格跌破所有 EMA — 停止所有新倉突破單" : "Price below all EMAs (9/21/50/200) — stop all new breakout entries" },
-  }[signal] || {};
-
-  const fmtChg = (v) => {
-    if (v == null) return "—";
-    const s = `${v > 0 ? "+" : ""}${v.toFixed(2)}%`;
-    return v > 0 ? <span className="text-emerald-400">{s}</span> : v < 0 ? <span className="text-red-400">{s}</span> : <span>{s}</span>;
-  };
-  const statusColor = (st) =>
-    st === "Strong"   ? "text-emerald-400"
-    : st === "Weak"   ? "text-red-500"
-    : st === "Lagging"  ? "text-red-400"
-    : st === "Mediocre" ? "text-yellow-400"
-    : "text-zinc-400";
-  // eslint-disable-next-line no-unused-vars
-  const IndexTag = ({ label, d }) => (
-    <span className="flex items-center gap-1">
-      <span className="text-zinc-400">{label}</span>
-      {d?.price != null && <span className="text-zinc-300">${d.price.toFixed(2)}</span>}
-      {fmtChg(d?.change_pct)}
-      {d?.index_status && <span className={`${statusColor(d.index_status)}`}>{d.index_status}</span>}
-    </span>
-  );
-  const { adv_dec, new_hl, sma50_counts, sma200_counts } = mc;
-
-  const BreadthCard = ({ leftLabel, leftVal, leftCount, rightLabel, rightVal, rightCount, centerLabel }) => {
-    const leftPct = leftVal ?? 0;
-    const rightPct = rightVal ?? 0;
-    return (
-      <div className="flex-1 min-w-[160px] bg-zinc-900/60 border border-zinc-700/40 rounded-lg px-3 py-2">
-        <div className="flex justify-between items-baseline mb-1.5">
-          <span className="text-[11px] font-semibold text-emerald-400">{leftLabel}</span>
-          {centerLabel && <span className="text-[11px] text-zinc-500 font-medium">{centerLabel}</span>}
-          <span className="text-[11px] font-semibold text-red-400">{rightLabel}</span>
-        </div>
-        <div className="flex justify-between items-baseline mb-1">
-          <span className="text-[13px] font-bold text-emerald-300">{leftPct.toFixed(1)}%{leftCount != null ? ` (${leftCount})` : ""}</span>
-          <span className="text-[13px] font-bold text-red-500">{rightPct.toFixed(1)}%{rightCount != null ? ` (${rightCount})` : ""}</span>
-        </div>
-        <div className="flex gap-0.5 h-1.5 rounded-full overflow-hidden">
-          <div className="bg-emerald-500 rounded-l-full transition-all" style={{ width: `${leftPct}%` }}/>
-          <div className="bg-red-500 rounded-r-full transition-all" style={{ width: `${rightPct}%` }}/>
-        </div>
-      </div>
-    );
-  };
-
-  return (
-    <div className={`mb-4 rounded-lg border ${cfg.ring}`}>
-      <div className="px-4 py-2 flex flex-wrap items-center gap-3 border-b border-zinc-700/30">
-        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}`}/>
-        <span className="text-[13px] font-semibold text-zinc-200">{cfg.label}</span>
-        <span className="text-[12px] text-zinc-500 hidden sm:block">{cfg.sub}</span>
-      </div>
-      {(adv_dec || new_hl || sma50_counts || sma200_counts) && (
-        <div className="px-3 py-2.5 flex flex-wrap gap-2">
-          {adv_dec && (
-            <BreadthCard
-              leftLabel="Advancing" leftVal={adv_dec.adv_pct} leftCount={adv_dec.advancing}
-              rightLabel="Declining" rightVal={adv_dec.dec_pct} rightCount={adv_dec.declining}
-            />
-          )}
-          {new_hl && (
-            <BreadthCard
-              leftLabel="New High" leftVal={new_hl.nh_pct} leftCount={new_hl.new_high}
-              rightLabel="New Low" rightVal={new_hl.nl_pct} rightCount={new_hl.new_low}
-            />
-          )}
-          {sma50_counts && (
-            <BreadthCard
-              leftLabel="Above" leftVal={sma50_counts.above_pct} leftCount={sma50_counts.above}
-              centerLabel="SMA50"
-              rightLabel="Below" rightVal={sma50_counts.below_pct} rightCount={sma50_counts.below}
-            />
-          )}
-          {sma200_counts && (
-            <BreadthCard
-              leftLabel="Above" leftVal={sma200_counts.above_pct} leftCount={sma200_counts.above}
-              centerLabel="SMA200"
-              rightLabel="Below" rightVal={sma200_counts.below_pct} rightCount={sma200_counts.below}
-            />
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
-
-
-
 const MarketWarnings = ({ themes }) => {
   const counterTrend = useMemo(() => {
     const themeAvg = (t, key) => {
@@ -1258,20 +973,6 @@ const CATEGORY_STYLE = {
   "FDA":                      "bg-rose-500/15 text-rose-400 border-rose-500/25",
   "Others":                   "bg-zinc-700/40 text-zinc-500 border-zinc-600/30",
 };
-
-// eslint-disable-next-line no-unused-vars
-const ConvictionBar = ({ value }) => {
-  const color = value >= 70 ? "bg-emerald-500" : value >= 50 ? "bg-amber-500" : "bg-rose-500";
-  return (
-    <div className="flex items-center gap-1.5">
-      <div className="w-16 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${value}%` }}/>
-      </div>
-      <span className="text-[11px] font-mono text-zinc-400">{value}%</span>
-    </div>
-  );
-};
-
 const gradeStyle = (g) => {
   if (g === "A+") return "text-emerald-300 border-emerald-500/40 bg-emerald-500/10";
   if (g === "A")  return "text-blue-300 border-blue-500/40 bg-blue-500/10";
@@ -1383,15 +1084,6 @@ const FormattedNumInput = React.forwardRef(({ value, onChange, placeholder, clas
     />
   );
 });
-
-const vixToRiskPct = (v) => {
-  if (!v) return null;
-  if (v >= 30) return null;       // EXTREME FEAR — no new trades
-  if (v >= 24) return '0.2';      // ELEVATED CONCERN
-  if (v >= 18) return '0.3';      // CAUTION
-  if (v >= 14) return '0.5';      // NORMAL
-  return '0.3';                   // COMPLACENT
-};
 
 const PositionCalc = ({ ibkrThemesData, thematicData, vix, onClose, large }) => {
   const lang = useLang();
@@ -7861,16 +7553,11 @@ const fmtExtension = v => v != null ? `${v > 0 ? "+" : ""}${v.toFixed(1)}x` : "�
 const EXTENSION_TIP = "ATR% multiple from the 50-MA: (% above 50-MA) ÷ ATR%. 4x+ stretched, 7x+ overextended (Jeff Sun)";
 
 // ── Hot-Money Stock Screener (independent universe) ──────────────────────────
-// variant "ipo" = Stocks → IPOs (public/ipo_screener.json, ipo_screener_builder.py): the same table and filters for shares listed in the last
-// 3 years, plus "Listed" and "Since listing" columns, age buttons and a button that adds spin-offs / other new listings.
+// (The IPOs page that used to be a variant of this table was retired 2026-12-04: Stocks → Custom Screener → IPOs does the same screen.)
 const IPO_AGES = [1, 2, 3];
 const readLs = (key, fallback) => { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } };
 const writeLs = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage unavailable */ } };
-const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
-  const ipo = variant === "ipo";
-  const [maxAge, setMaxAge] = useState(() => (IPO_AGES.includes(readLs("ipo_age_v1", 3)) ? readLs("ipo_age_v1", 3) : 3));
-  const [withNew, setWithNew] = useState(() => readLs("ipo_include_new_v1", false) === true);
-  const [loaded, setLoaded] = useState(false);
+const BreadthStockScreener = ({ data, compact = false }) => {
   const [sortCol, setSortCol] = useState("adr_dvol");
   const [sortDir, setSortDir] = useState("desc");
   const [search,  setSearch]  = useState("");
@@ -7879,26 +7566,19 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
 
   // Load screener_stocks.json — independent TradingView universe
   useEffect(() => {
-    Promise.all([fetch(`${process.env.PUBLIC_URL}/${ipo ? "ipo_screener" : "screener_stocks"}.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()])
+    Promise.all([fetch(`${process.env.PUBLIC_URL}/screener_stocks.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null), loadPendingDeals()])
       .then(([d, deals]) => { if (d?.stocks) setRawStocks(d.stocks.map(s => (!s.pending_deal && isDeal(deals, s.ticker) ? { ...s, pending_deal: true } : s))); })
-      .catch(() => {})
-      .finally(() => setLoaded(true));
+      .catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Stocks pinned under a pending cash takeover (BRZE/Salesforce, ADT/Thrive...) are flagged `pending_deal` by
   // screener_builder.py / deal_filter.py. They top every momentum sort on the deal-day jump but can't trade, so they are
   // hidden unless the header toggle is on.
   const [showDeals, setShowDeals] = useState(false);
-  // IPO page only: the listing-age and listing-type buttons narrow the list before everything else.
-  const inScope = useMemo(() => {
-    if (!ipo) return rawStocks;
-    const d = new Date(); d.setFullYear(d.getFullYear() - maxAge);
-    const since = d.toISOString().slice(0, 10);
-    return rawStocks.filter(s => (withNew || s.listing_type === "ipo") && s.listed >= since);
-  }, [rawStocks, ipo, maxAge, withNew]);
+  const inScope = rawStocks;
   const dealCount = useMemo(() => inScope.filter(s => s.price > 0 && s.pending_deal).length, [inScope]);
   const stocks = useMemo(() => inScope.filter(s => s.price > 0 && (showDeals || !s.pending_deal)), [inScope, showDeals]);
-  const nelF = useNelFilter(ipo ? "ipo_nel_v1" : "screener_nel_v1");
+  const nelF = useNelFilter("screener_nel_v1");
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
@@ -7948,18 +7628,14 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
   };
 
   // Column widths as % — must sum to 100 (# col is separate at 3%)
-  const COL_WIDTHS = ipo
-    ? ["9%","8%","7%","6.5%","5.5%","5.5%","7%","6.5%","5%","5%","5%","5%","5%","5%","5.5%","6.5%"]
-    : ["9%","9%","7%","7%","7%","8%","7%","5.5%","5.5%","5.5%","5.5%","5.5%","6%","8.5%"];
+  const COL_WIDTHS = ["9%","9%","7%","7%","7%","8%","7%","5.5%","5.5%","5.5%","5.5%","5.5%","6%","8.5%"];
   const COLS = [
     { col: "ticker",        label: "Sym"                                                                     },
     { col: "industry",      label: "Industry",  label2: "Theme",    leftAlign: true                         },
-    ...(ipo ? [{ col: "listed", label: "Listed", tooltip: "First listing date and age. Click for newest first." }] : []),
     { col: "adr_dvol",      label: "ADR×",      label2: "Avg$Vol",  tooltip: "ADR% × Avg Daily $Vol"        },
     { col: "pct_52w_range", label: "52W%",                          tooltip: "Price position in 52W range"  },
     { col: "adr_pct",       label: "ADR%"                                                                    },
     { col: "extension",     label: "Extension",                     tooltip: EXTENSION_TIP },
-    ...(ipo ? [{ col: "perf_since_listing", label: "Since", label2: "listing", tooltip: "Change since the first day's opening price (split-adjusted) - not the IPO offer price" }] : []),
     { col: "perf_intraday", label: "Intra",                         tooltip: "% change from today's open"   },
     { col: "perf_1d",       label: "1D%"                                                                     },
     { col: "perf_1w",       label: "1W%"                                                                     },
@@ -7970,34 +7646,16 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
     { col: "rs_52w",        label: "RS%",        label2: "25-day"                                           },
   ];
 
-  if (!rawStocks.length) {
-    return ipo ? <p className="text-sm text-zinc-600 italic py-8 text-center">{loaded ? "No IPO data yet — run python ipo_screener_builder.py." : "Loading IPOs…"}</p> : null;
-  }
-  const fmtListed = iso => {
-    const days = Math.max(0, Math.round((Date.now() - new Date(`${iso}T00:00:00Z`).getTime()) / 86400000));
-    return { date: new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
-             age: days < 365 ? `${Math.max(1, Math.round(days / 30.4))} mo` : `${(days / 365.25).toFixed(1)} yr` };
-  };
+  if (!rawStocks.length) return null;
 
   return (
     <div className={`p-4 bg-zinc-900/60 rounded-xl border border-zinc-800/60 w-full min-w-0 ${compact ? "mb-4" : "max-w-[1560px] mx-auto mb-8"}`}>
       {/* Header */}
       <div className="flex items-center gap-3 mb-3 flex-wrap">
         <h3 className="text-[12px] font-bold text-zinc-300 uppercase tracking-widest">
-          {ipo ? "🚀 IPOs" : "📊 Stock Screener"} · {sorted.length} stocks
+          📊 Stock Screener · {sorted.length} stocks
         </h3>
-        <span className="text-[11px] text-zinc-600">{ipo ? "Cap > $1B · vol > 500K · > $5" : "ADR% × Avg $Vol ↓ · click headers to sort"}</span>
-        {ipo && (
-          <div className="flex items-center gap-1">
-            {IPO_AGES.map(n => (
-              <button key={n} onClick={() => { setMaxAge(n); writeLs("ipo_age_v1", n); }} title={`Listed within the last ${n} year${n > 1 ? "s" : ""}`}
-                className={`text-[10px] font-semibold px-2 py-1 rounded border transition-colors ${maxAge === n ? "bg-blue-500/20 border-blue-500/40 text-blue-300" : "border-zinc-700 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"}`}>≤ {n}Y</button>
-            ))}
-            <button onClick={() => { setWithNew(v => { writeLs("ipo_include_new_v1", !v); return !v; }); }}
-              title="Also list shares with no IPO date: spin-offs, demergers, direct and other new listings (marked NEW)"
-              className={`text-[10px] font-medium px-2 py-1 rounded border transition-colors ${withNew ? "bg-violet-500/20 border-violet-500/40 text-violet-300" : "border-zinc-700 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"}`}>+ Spin-offs</button>
-          </div>
-        )}
+        <span className="text-[11px] text-zinc-600">ADR% × Avg $Vol ↓ · click headers to sort</span>
         <div className="ml-auto relative">
           <input
             value={search}
@@ -8017,7 +7675,7 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
           </button>
         )}
         {sorted.length > 0 && (
-          <button onClick={() => setMiniChartsFor({ title: ipo ? "IPOs" : "Stock Screener", tickers: sorted.map(s => ({ ticker: s.ticker, category: s.industry })) })}
+          <button onClick={() => setMiniChartsFor({ title: "Stock Screener", tickers: sorted.map(s => ({ ticker: s.ticker, category: s.industry })) })}
             className="text-[10px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">
             ▦ Mini Charts
           </button>
@@ -8025,7 +7683,7 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
       </div>
 
       {sorted.length === 0 && <p className="text-xs text-zinc-600 italic py-3">No stocks match these filters.</p>}
-      <div className={`overflow-y-auto ${compact ? "max-h-[320px]" : ipo ? "max-h-[70vh]" : "max-h-[480px]"}`} style={{ scrollbarGutter: "stable" }}>
+      <div className={`overflow-y-auto ${compact ? "max-h-[320px]" : "max-h-[480px]"}`} style={{ scrollbarGutter: "stable" }}>
         <table className="text-left" style={{ tableLayout: "fixed", width: "100%" }}>
           <colgroup>
             <col style={{ width: "3%" }} />
@@ -8091,10 +7749,6 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
                         <span title={s.deal_note || "Pending cash takeover — price is pinned to the offer"}
                           className="text-[9px] font-mono font-semibold px-1 py-0.5 rounded bg-amber-900/50 text-amber-300">DEAL</span>
                       )}
-                      {ipo && s.listing_type !== "ipo" && (
-                        <span title="No IPO date: spin-off, demerger, direct or other new listing" className="text-[9px] font-mono font-semibold px-1 py-0.5 rounded bg-violet-900/50 text-violet-300">NEW</span>
-                      )}
-                      {ipo && !(s.ss_etfs || []).length && <LevEtfTag ticker={s.ticker} />}
                       {(s.ss_etfs || []).map(etf => {
                         const name = etf.ticker || etf;
                         const isBull = /[LU]$/.test(name);
@@ -8112,12 +7766,6 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
                     <div className="text-[12px] font-mono text-zinc-300 truncate leading-tight">{s.industry || "—"}</div>
                     {s.theme && <div className="text-zinc-600 text-[10px] truncate leading-tight">{s.theme}</div>}
                   </td>
-                  {ipo && (
-                    <td className="px-2 py-1.5 text-center font-mono leading-tight">
-                      <div className="text-[11px] text-zinc-300 whitespace-nowrap">{fmtListed(s.listed).date}</div>
-                      <div className="text-[10px] text-zinc-600">{fmtListed(s.listed).age}</div>
-                    </td>
-                  )}
                   {/* ADR × Avg$Vol */}
                   <td className="px-2 py-1.5 text-center text-[12px] font-mono font-semibold text-zinc-300">
                     {fmtDvol(s.adr_dvol)}
@@ -8134,7 +7782,6 @@ const BreadthStockScreener = ({ data, compact = false, variant = "hot" }) => {
                   <td className={`px-2 py-1.5 text-center text-[12px] font-mono ${extensionCls(s.extension)}`}>
                     {fmtExtension(s.extension)}
                   </td>
-                  {ipo && <td className={`px-2 py-1.5 text-center text-[12px] font-mono ${perfCol(s.perf_since_listing)}`}>{fmtPerf(s.perf_since_listing)}</td>}
                   {/* Intraday 1D 1W 1M 3M 6M 1YR */}
                   {[s.perf_intraday, p1d, s.perf_1w, s.perf_1m, s.perf_3m, s.perf_6m, s.perf_1y ?? s.perf_12m].map((v, pi) => (
                     <td key={pi} className={`px-2 py-1.5 text-center text-[12px] font-mono ${perfCol(v)}`}>
@@ -9857,14 +9504,6 @@ const LETF_UNDERLYING_MAP = (() => {
 // ── Multi-theme overrides: legacy frontend fallback (now mostly handled by scraper's ticker_extra_subthemes) ──
 // Only add entries here for themes the scraper doesn't cover yet.
 const TICKER_EXTRA_THEMES = {};
-
-// Industries that map to custom themes not in INDUSTRY_TO_THEME
-const THEME_INDUSTRY_MAP = {
-  "Autonomous Vehicles": ["Auto Manufacturers", "Auto Parts", "Auto & Truck Dealerships"],
-};
-
-// Representative ETF or ticker per Finviz theme name — loaded from src/etf_map.json.
-// To add or change an ETF mapping, edit public/etf_map.json AND src/etf_map.json (keep them identical).
 const THEME_ETF_MAP = ETF_MAP_JSON;
 
 // ── Finnhub Catalyst Feed ──
@@ -11181,605 +10820,6 @@ const SnapshotMdTable = ({ md, wrap = false }) => {
     </div>
   );
 };
-
-
-// ── Macro Risk Card (Market Intelligence) ─────────────────────────────────────
-
-const MacroRiskCard = () => {
-  const [intel, setIntel] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${process.env.PUBLIC_URL}/market_intelligence.json?v=${Date.now()}`)
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { setIntel(d); setLoading(false); })
-      .catch(() => setLoading(false));
-  }, []);
-
-  if (loading) return (
-    <div className="flex items-center justify-center py-20 text-zinc-500">
-      <RefreshCw size={16} className="animate-spin mr-2"/> Loading Market Intelligence…
-    </div>
-  );
-  if (!intel) return (
-    <div className="text-center py-20 text-zinc-600 text-sm">
-      No data — run <code className="text-zinc-400">python market_intelligence.py</code> first
-    </div>
-  );
-
-  const { indices = {}, credit = {}, breadth = {}, global: gl = {},
-          reversal_signals: rev = {}, analysis: ana = {}, session, generated_at } = intel;
-  const spy = indices.spy || {};
-  const qqq = indices.qqq || {};
-  const vix = indices.vix || {};
-  const hasReversal   = rev.signal_detected;
-  const isGenerational = breadth.generational_buy_zone;
-
-  const PctChange = ({ v }) => v == null ? <span className="text-zinc-600">—</span> : (
-    <span className={v >= 0 ? "text-emerald-400" : "text-red-400"}>{v >= 0 ? "+" : ""}{v.toFixed(2)}%</span>
-  );
-
-  const regimeCls = r => ({
-    Complacent:    "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-    "Yellow Flag": "text-amber-400  border-amber-500/30  bg-amber-500/10",
-    Stress:        "text-red-400    border-red-500/30    bg-red-500/10",
-  }[r] || "text-zinc-400 border-zinc-700/40 bg-zinc-800/40");
-
-  return (
-    <div className="max-w-[1400px] mx-auto px-4 py-4 space-y-4">
-
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <Activity size={14} className="text-orange-400"/>
-        <span className="text-sm font-semibold text-zinc-200">Market Intelligence</span>
-        {session && (
-          <span className={`text-[11px] px-2 py-0.5 rounded-full border font-medium
-            ${session === "Pre-Market"
-              ? "bg-blue-500/15 border-blue-500/30 text-blue-400"
-              : session === "Post-Market"
-              ? "bg-violet-500/15 border-violet-500/30 text-violet-400"
-              : "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"}`}>
-            {session}
-          </span>
-        )}
-        {generated_at && <span className="text-[11px] text-zinc-600 ml-auto">{generated_at}</span>}
-      </div>
-
-      {/* Reversal / Generational Buy Banner */}
-      {hasReversal && (
-        <div className={`flex items-center gap-3 rounded-lg border p-3
-          ${isGenerational
-            ? "bg-orange-500/20 border-orange-500/40"
-            : "bg-amber-500/15 border-amber-500/35"}`}>
-          <span className="text-2xl flex-shrink-0">{isGenerational ? "🔥" : "🕯"}</span>
-          <div>
-            <div className={`font-bold text-sm ${isGenerational ? "text-orange-400" : "text-amber-400"}`}>
-              {isGenerational ? "GENERATIONAL BUY ZONE DETECTED" : "[🔥 REVERSAL SIGNAL DETECTED]"}
-            </div>
-            {rev.signal_description && (
-              <div className="text-[12px] text-amber-300/70 mt-0.5">{rev.signal_description}</div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Index Cards */}
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { label: "SPY", d: spy },
-          { label: "QQQ", d: qqq },
-          { label: "VIX", d: vix, isVix: true },
-        ].map(({ label, d, isVix }) => !d.price ? null : (
-          <div key={label} className="bg-zinc-900/60 border border-zinc-800/50 rounded-lg p-3">
-            <div className="text-[11px] text-zinc-500 font-semibold uppercase tracking-wider mb-1">{label}</div>
-            <div className="font-mono text-xl font-bold text-zinc-100">
-              {isVix ? d.price.toFixed(2) : `$${d.price.toFixed(2)}`}
-            </div>
-            <PctChange v={d.change_pct}/>
-            {!isVix && d.open != null && (
-              <div className="text-[11px] text-zinc-700 mt-1 font-mono">
-                O:{d.open.toFixed(2)} H:{d.high?.toFixed(2)} L:{d.low?.toFixed(2)}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Credit + Breadth + Global Row */}
-      <div className="grid grid-cols-3 gap-3">
-
-        {/* Credit Regime */}
-        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-lg p-3">
-          <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
-            Credit Risk · BAML HY
-          </div>
-          {credit.baml_hy != null ? (
-            <>
-              <div className="font-mono text-2xl font-bold text-zinc-100">{credit.baml_hy.toFixed(2)}%</div>
-              <span className={`text-[11px] font-bold px-2 py-0.5 rounded border mt-1 inline-block ${regimeCls(credit.regime)}`}>
-                {credit.regime}
-              </span>
-              {credit.date && <div className="text-[11px] text-zinc-700 mt-1.5">FRED · {credit.date}</div>}
-            </>
-          ) : <div className="text-zinc-600 text-[13px]">No data</div>}
-        </div>
-
-        {/* Breadth */}
-        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-lg p-3">
-          <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
-            Market Breadth
-          </div>
-          {breadth.s5fi != null ? (
-            <div className="space-y-2.5">
-              {[
-                { label: "S&P stocks above 50 Day Average",  val: breadth.s5fi },
-                { label: "S&P stocks above SMA200",  val: breadth.mmth },
-              ].map(({ label, val }) => val != null && (
-                <div key={label}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] text-zinc-400 font-mono">{label}</span>
-                    <span className={`font-mono text-sm font-bold
-                      ${val < 10 ? "text-orange-400" : val < 20 ? "text-amber-400" : val < 40 ? "text-yellow-400" : "text-emerald-400"}`}>
-                      {val.toFixed(1)}%
-                    </span>
-                  </div>
-                  <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full transition-all
-                      ${val < 20 ? "bg-amber-500" : "bg-emerald-500"}`}
-                      style={{ width: `${val}%` }}/>
-                  </div>
-                </div>
-              ))}
-              {breadth.breadth_flush && (
-                <div className="text-[11px] text-amber-400 font-semibold mt-1">⚠ Breadth Flush Active</div>
-              )}
-            </div>
-          ) : <div className="text-zinc-600 text-[13px]">No data</div>}
-        </div>
-
-        {/* Global Indices */}
-        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-lg p-3">
-          <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-2 font-semibold">Global</div>
-          <div className="space-y-2">
-            {[
-              { label: "Nikkei 225", key: "nikkei" },
-              { label: "DAX",        key: "dax" },
-              { label: "FTSE 100",   key: "ftse" },
-            ].map(({ label, key }) => {
-              const g = gl[key];
-              return (
-                <div key={key} className="flex items-center justify-between">
-                  <span className="text-[11px] text-zinc-400">{label}</span>
-                  {g?.change_pct != null
-                    ? <span className={`font-mono text-[13px] font-medium ${g.change_pct >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                        {g.change_pct >= 0 ? "+" : ""}{g.change_pct.toFixed(2)}%
-                      </span>
-                    : <span className="text-zinc-600 text-[13px]">—</span>
-                  }
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Gemini Analysis */}
-      {ana && !ana.error && (
-        <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-lg divide-y divide-zinc-800/60">
-
-          {ana.snapshot_md && (
-            <div className="p-4">
-              <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-1.5 font-semibold">Snapshot</div>
-              <SnapshotMdTable md={ana.snapshot_md}/>
-            </div>
-          )}
-
-          {ana.macro_section && (
-            <div className="p-4">
-              <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-1.5 font-semibold">Macro Overview</div>
-              <p className="text-[13px] text-zinc-300 leading-relaxed">{ana.macro_section}</p>
-            </div>
-          )}
-
-          {(ana.analysis_para1 || ana.analysis_para2) && (
-            <div className="p-4">
-              <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
-                Analysis &amp; Lessons
-              </div>
-              <div className="space-y-3">
-                {ana.analysis_para1 && (
-                  <p className="text-[13px] text-zinc-300 leading-relaxed">{ana.analysis_para1}</p>
-                )}
-                {ana.analysis_para2 && (
-                  <div>
-                    <div className="text-[11px] text-zinc-600 uppercase tracking-wide mb-1">Mechanical Catalyst</div>
-                    <p className="text-[13px] text-zinc-300 leading-relaxed">{ana.analysis_para2}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {ana.technical_signal && (
-            <div className={`p-4 ${hasReversal ? "bg-amber-500/5" : ""}`}>
-              <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-1.5 font-semibold">
-                Technical Signal
-              </div>
-              <p className={`text-[13px] leading-relaxed ${hasReversal ? "text-amber-300" : "text-zinc-400"}`}>
-                {ana.technical_signal}
-              </p>
-            </div>
-          )}
-
-          {ana.ticker_intel && (
-            <div className="p-4">
-              <div className="text-[11px] text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
-                Ticker Intel
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {(ana.ticker_intel.a_grade || []).map((t, i) => (
-                  <div key={i} className="bg-emerald-500/10 border border-emerald-500/20 rounded p-2 flex gap-2 items-start">
-                    <span className="text-[11px] font-bold text-emerald-500 border border-emerald-500/40 rounded px-1 mt-0.5 flex-shrink-0">A</span>
-                    <div>
-                      <div className="font-mono text-[13px] font-bold text-zinc-200">{t.ticker}</div>
-                      <div className="text-[11px] text-zinc-400 leading-tight mt-0.5">{t.reason}</div>
-                    </div>
-                  </div>
-                ))}
-                {(ana.ticker_intel.c_grade || []).map((t, i) => (
-                  <div key={i} className="bg-red-500/10 border border-red-500/20 rounded p-2 flex gap-2 items-start">
-                    <span className="text-[11px] font-bold text-red-400 border border-red-500/40 rounded px-1 mt-0.5 flex-shrink-0">C</span>
-                    <div>
-                      <div className="font-mono text-[13px] font-bold text-zinc-200">{t.ticker}</div>
-                      <div className="text-[11px] text-zinc-400 leading-tight mt-0.5">{t.reason}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-        </div>
-      )}
-      {ana?.error && (
-        <div className="text-red-400 text-[13px] bg-red-500/10 border border-red-500/20 rounded p-3">{ana.error}</div>
-      )}
-    </div>
-  );
-};
-
-
-// ── Momentum Catalyst Analyst Cockpit ────────────────────────────────────────
-
-const MomentumCockpit = () => {
-  const [gapperData, setGapperData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [selectedTicker, setSelectedTicker] = useState(null);
-  const [analysis, setAnalysis] = useState(null);
-  const [analyzing, setAnalyzing] = useState(false);
-  const [modalData, setModalData] = useState(null);
-
-  // Gapper data — poll every 5 min (matches scanner schedule)
-  useEffect(() => {
-    const fetchGapper = () => {
-      withoutDeals(fetch(process.env.PUBLIC_URL + "/gapper_data.json?v=" + Date.now())
-        .then(r => r.ok ? r.json() : null), (f, deals) => stripList(f, deals, "gappers"))
-        .then(d => { setGapperData(d); setLoading(false); })
-        .catch(() => setLoading(false));
-    };
-    fetchGapper();
-    const id = setInterval(fetchGapper, 5 * 60 * 1000);
-    return () => clearInterval(id);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const fetchAnalysis = useCallback(async (ticker, row) => {
-    setSelectedTicker(ticker);
-    setAnalysis(null);
-    setAnalyzing(true);
-    try {
-      const params = new URLSearchParams({
-        gap: row.gap_pct || 0, pm_vol: row.pm_volume || 0,
-        rvol: row.rvol || 0, price: row.price || 0, mkt_cap: row.mkt_cap || 0,
-      });
-      const r = await fetch(`http://localhost:5002/analyze/${ticker}?${params}`);
-      if (r.ok) setAnalysis(await r.json());
-      else setAnalysis({ error: `API error ${r.status}` });
-    } catch {
-      setAnalysis({ error: "Analyst API offline — run: python3 momentum_cockpit.py" });
-    }
-    setAnalyzing(false);
-  }, []);
-
-  const columns = useMemo(() => [
-    {
-      id: "ticker", header: "Ticker",
-      cell: ({ row }) => {
-        const g = row.original;
-        return (
-          <div>
-            <div className="font-bold font-mono text-[13px] text-zinc-100 hover:text-blue-400 cursor-pointer" onClick={() => fetchAnalysis(g.ticker, g)}>{g.ticker}</div>
-            <div className="text-[11px] text-zinc-500 truncate max-w-[90px]">{g.company || ""}</div>
-          </div>
-        );
-      }
-    },
-    {
-      id: "price", header: "Price / Chg",
-      cell: ({ row }) => {
-        const g = row.original;
-        return (
-          <div className="text-right">
-            <div className="font-mono text-[13px] text-zinc-200">{g.price != null ? `$${g.price.toFixed(2)}` : "—"}</div>
-            <div className={`text-[11px] font-mono ${(g.daily_pct || 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-              {g.daily_pct != null ? `${g.daily_pct >= 0 ? "+" : ""}${g.daily_pct.toFixed(2)}%` : "—"}
-            </div>
-          </div>
-        );
-      }
-    },
-    {
-      id: "gap", header: "Gap %",
-      cell: ({ row }) => <span className="font-mono text-[13px] text-emerald-400">+{(row.original.gap_pct || 0).toFixed(1)}%</span>
-    },
-    {
-      id: "adr", header: "ADR", accessorKey: "adr_pct",
-      cell: ({ getValue }) => {
-        const v = getValue();
-        return <span className={`font-mono text-[13px] ${v >= 5 ? "text-emerald-400" : v >= 4 ? "text-amber-400" : "text-zinc-500"}`}>{v != null ? `${v.toFixed(1)}%` : "—"}</span>;
-      }
-    },
-    {
-      id: "rvol", header: "RVOL", accessorKey: "rvol",
-      cell: ({ getValue }) => {
-        const v = getValue();
-        return <span className={`font-mono text-[13px] font-bold ${v >= 5 ? "text-emerald-300" : v >= 3 ? "text-emerald-400" : v >= 2 ? "text-amber-400" : "text-zinc-500"}`}>{v != null ? `${v.toFixed(2)}x` : "—"}</span>;
-      }
-    },
-    {
-      id: "industry", header: "Industry",
-      cell: ({ row }) => <span className="text-[11px] text-zinc-300">{row.original.industry || "—"}</span>
-    },
-    {
-      id: "theme", header: "Theme",
-      cell: ({ row }) => <span className="text-[11px] text-blue-300">{row.original.finviz_theme || row.original.theme || "—"}</span>
-    },
-    {
-      id: "grade", header: "Grade", accessorKey: "grade",
-      cell: ({ getValue }) => {
-        const g = getValue();
-        return g ? <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border ${gradeStyle(g)}`}>{g}</span> : <span className="text-zinc-600">—</span>;
-      }
-    },
-    {
-      id: "reasoning", header: "Reasoning", accessorKey: "reasoning",
-      cell: ({ getValue }) => (
-        <span className="text-[11px] text-zinc-400 line-clamp-2 leading-tight block max-w-[150px]">
-          {getValue() || "—"}
-        </span>
-      )
-    },
-    {
-      id: "analysis", header: "Analysis Detail",
-      cell: ({ row }) => {
-        const d = row.original.analysis_detail;
-        const text = d?.catalyst || d?.impact || "";
-        if (!text) return <span className="text-zinc-600 text-[11px]">—</span>;
-        return (
-          <div className="flex flex-col gap-0.5">
-            <span className="text-[11px] text-zinc-300 line-clamp-1 leading-tight">
-              {text}
-            </span>
-            <button
-              onClick={(e) => { e.stopPropagation(); setModalData(row.original); }}
-              className="text-[11px] text-blue-400 hover:text-blue-300 self-start"
-            >
-              ••• more
-            </button>
-          </div>
-        );
-      }
-    },
-  ], [fetchAnalysis]);
-
-  const table = useReactTable({
-    data: gapperData?.gappers || [],
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
-
-  if (loading) return <div className="flex items-center justify-center py-20 text-zinc-500"><RefreshCw size={20} className="animate-spin"/></div>;
-  if (!gapperData?.gappers?.length) return <div className="text-center py-16 text-zinc-500 text-sm">No gapper data — run gapper_service.py first</div>;
-
-  return (
-    <div className="relative flex min-h-0">
-      {/* Main Table */}
-      <div className={`flex-1 overflow-x-auto transition-all duration-300 ${selectedTicker ? "mr-[440px]" : ""}`}>
-        <div className="flex items-center justify-between px-4 py-2 border-b border-zinc-800/60">
-          <span className="text-[13px] text-zinc-500">
-            {gapperData.gappers.length} gappers · {gapperData.scan_time ? `Scanned ${gapperData.scan_time}` : ""}
-          </span>
-          <span className="text-[11px] text-zinc-600">Click any row to fetch live Gemini analysis →</span>
-        </div>
-        <table className="w-full min-w-[1100px] text-left border-collapse">
-          <thead>
-            {table.getHeaderGroups().map(hg => (
-              <tr key={hg.id} className="text-[11px] text-zinc-500 uppercase tracking-wider bg-zinc-900/80 border-b border-zinc-700/40">
-                {hg.headers.map(h => (
-                  <th key={h.id} className="py-2 px-2 font-medium whitespace-nowrap">
-                    {flexRender(h.column.columnDef.header, h.getContext())}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map(row => {
-              const g = row.original;
-              const isFail = g.technical_status === "Fail";
-              const isSelected = selectedTicker === g.ticker;
-              return (
-                <tr key={row.id}
-                  className={`border-b border-zinc-800/40 transition-colors cursor-pointer h-[56px]
-                    ${isSelected ? "bg-blue-500/10" : "hover:bg-zinc-800/20"}
-                    ${isFail ? "opacity-40" : ""}
-                  `}
-                  onClick={() => fetchAnalysis(g.ticker, g)}
-                >
-                  {row.getVisibleCells().map(cell => (
-                    <td key={cell.id} className={`py-1 px-2 align-top max-h-[56px] overflow-hidden ${cell.column.id === "analysis" ? "min-w-[280px]" : ""}`}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Slide-out Analysis Panel */}
-      <div className={`fixed right-0 top-0 h-full w-[440px] bg-zinc-950 border-l border-zinc-800 shadow-2xl z-30 flex flex-col transition-transform duration-300 ${selectedTicker ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="font-bold font-mono text-zinc-100">{selectedTicker}</span>
-            {analysis?.grade && <span className={`text-[13px] font-bold px-1.5 py-0.5 rounded border ${gradeStyle(analysis.grade)}`}>{analysis.grade}</span>}
-            {analysis?.technical_status && (
-              <span className={`text-[11px] px-1.5 py-0.5 rounded ${analysis.technical_status === "Pass" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-red-500/20 text-red-400 border border-red-500/30"}`}>
-                {analysis.technical_status}
-              </span>
-            )}
-          </div>
-          <button onClick={() => { setSelectedTicker(null); setAnalysis(null); }} className="text-zinc-500 hover:text-zinc-200 transition-colors text-lg leading-none">✕</button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
-          {analyzing && (
-            <div className="flex items-center gap-2 text-zinc-500 text-sm py-12 justify-center">
-              <RefreshCw size={16} className="animate-spin"/> Fetching live analysis…
-            </div>
-          )}
-          {analysis?.error && <div className="text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded p-3">{analysis.error}</div>}
-          {analysis && !analysis.error && (
-            <>
-              {/* Stats Grid */}
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { label: "Price",    value: analysis.price    != null ? `$${analysis.price.toFixed(2)}` : "—" },
-                  { label: "Gap",      value: analysis.gap_pct  != null ? `+${analysis.gap_pct.toFixed(1)}%` : "—" },
-                  { label: "PM $Vol",  value: analysis.pm_volume != null && analysis.price ? fmtVol(analysis.pm_volume * analysis.price) : "—" },
-                  { label: "ADR(20)",  value: analysis.adr_pct  != null ? `${analysis.adr_pct.toFixed(1)}%` : "—" },
-                  { label: "RVOL",     value: analysis.rvol     != null ? `${analysis.rvol.toFixed(2)}x` : "—" },
-                  { label: "Mkt Cap",  value: analysis.mkt_cap  != null ? `$${(analysis.mkt_cap/1e9).toFixed(2)}B` : "—" },
-                  { label: "Float",    value: analysis.float_shares || "—" },
-                  { label: "Short",    value: analysis.short_float || "—" },
-                  { label: "Avg $Vol", value: analysis.avg_vol_10d != null && analysis.price ? fmtVol(analysis.avg_vol_10d * analysis.price) : "—" },
-                ].map(({ label, value }) => (
-                  <div key={label} className="bg-zinc-900 rounded p-2">
-                    <div className="text-[11px] text-zinc-500 uppercase tracking-wide">{label}</div>
-                    <div className="font-mono text-[13px] text-zinc-200 mt-0.5">{value}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Category + Conviction */}
-              <div className="flex gap-2">
-                <div className="flex-1 bg-zinc-900 rounded p-2">
-                  <div className="text-[11px] text-zinc-500 uppercase mb-0.5">Category</div>
-                  <div className="text-[13px] text-zinc-200">{analysis.category || "—"}</div>
-                </div>
-                <div className="bg-zinc-900 rounded p-2 text-center w-20">
-                  <div className="text-[11px] text-zinc-500 uppercase mb-0.5">Conviction</div>
-                  <div className={`text-base font-bold ${analysis.conviction >= 70 ? "text-emerald-400" : analysis.conviction >= 50 ? "text-amber-400" : "text-zinc-500"}`}>{analysis.conviction ?? "—"}</div>
-                </div>
-              </div>
-
-              {/* Reasoning */}
-              {analysis.reasoning && (
-                <div>
-                  <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1">Mechanical Trigger</div>
-                  <div className="text-[13px] text-zinc-300 bg-zinc-900 rounded p-2.5 leading-relaxed">{analysis.reasoning}</div>
-                </div>
-              )}
-
-              {/* Catalyst + Impact */}
-              {analysis.analysis_detail && (
-                <div>
-                  <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1">Catalyst Breakdown</div>
-                  <div className="bg-zinc-900 rounded p-3 space-y-2">
-                    {analysis.analysis_detail.catalyst && (
-                      <div className="text-[12px] text-zinc-300 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: analysis.analysis_detail.catalyst.replace(/\*\*(.*?)\*\*/g, '<strong class="text-zinc-100">$1</strong>') }}/>
-                    )}
-                    {analysis.analysis_detail.impact && (
-                      <div className="text-[12px] text-zinc-500 italic border-t border-zinc-800 pt-2 leading-relaxed">{analysis.analysis_detail.impact}</div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Full Analysis markdown */}
-              {analysis.analysis_details && (
-                <div>
-                  <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1">Full Analysis</div>
-                  <div className="text-[12px] text-zinc-400 bg-zinc-900 rounded p-3 leading-relaxed whitespace-pre-line"
-                    dangerouslySetInnerHTML={{ __html: analysis.analysis_details
-                      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-zinc-200">$1</strong>') }}/>
-                </div>
-              )}
-
-              {/* Trade Hypothesis */}
-              {analysis.hypothesis && (
-                <div className="bg-blue-500/10 border border-blue-500/30 rounded p-3">
-                  <div className="text-[11px] text-blue-400 uppercase tracking-wide mb-1">Trade Hypothesis</div>
-                  <div className="text-[12px] text-blue-300 leading-relaxed">{analysis.hypothesis}</div>
-                </div>
-              )}
-
-              {/* Peer Stocks + Leverage/Inverse ETFs */}
-              {((analysis.peer_tickers?.length > 0) || (analysis.leverage_etfs?.length > 0)) && (
-                <div className="flex gap-3">
-                  {analysis.peer_tickers?.length > 0 && (
-                    <div className="flex-1 bg-zinc-900 rounded p-2">
-                      <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1.5">Sympathy Plays</div>
-                      <div className="flex flex-wrap gap-1">
-                        {analysis.peer_tickers.map(p => (
-                          <span key={p} className="text-[11px] font-mono font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-1.5 py-0.5 rounded">{p}</span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {analysis.leverage_etfs?.length > 0 && (
-                    <div className="flex-1 bg-zinc-900 rounded p-2">
-                      <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1.5">Leverage / Inverse ETFs</div>
-                      <div className="flex flex-wrap gap-1">
-                        {analysis.leverage_etfs.map(etf => (
-                          <span key={etf} className="text-[11px] font-mono font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-1.5 py-0.5 rounded">{etf}</span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Headlines */}
-              {analysis.headlines?.length > 0 && (
-                <div>
-                  <div className="text-[11px] text-zinc-500 uppercase tracking-wide mb-1">Recent Headlines</div>
-                  <div className="space-y-1">
-                    {analysis.headlines.map((h, i) => (
-                      <div key={i} className="text-[11px] text-zinc-400 bg-zinc-900/60 rounded px-2 py-1.5 leading-snug">· {h}</div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 // ─────────────────────────────────────────────────────────────────────────────
 // ETF RS Table — matches Stockbee-style layout exactly
 // Columns: Group | Group (name) | RS% | 1-Mth Chart | 1-Mth RS | % Intraday | % 1D | % 1-Mth | % Off 52W H
@@ -13417,305 +12457,6 @@ const IndexSectorBenchmarkTable = ({ etfRsData, etfHoldings = {}, screenerMap = 
     </div>
   );
 };
-
-const EtfRsTable = ({ etfRsData, etfHoldings = {}, screenerMap = {}, onMiniCharts = null }) => {
-  const [sortCol, setSortCol] = useState("score");
-  const [sortDir, setSortDir] = useState("desc");
-  const [selectedEtf, setSelectedEtf] = useState(null); // { ticker, theme, holdings }
-
-  // Exclude Index/Segment/EW Sector/SPDR Sector — those have their own
-  // dedicated table (IndexSectorBenchmarkTable) above this one.
-  const nq = useNasdaqShares(etfHoldings);
-  const etfsAll = (etfRsData?.etfs ?? []).filter(e => !e.benchmark);
-  const etfs = etfsAll.filter(e => nq.passes(e.ticker));      // Nasdaq filter (everything when it is off)
-
-  const etfRsMap = React.useMemo(() => {
-    const m = {};
-    for (const e of etfs) m[e.ticker] = e;
-    return m;
-  }, [etfs]);
-
-  const handleSort = col => {
-    if (sortCol === col) setSortDir(d => d === "asc" ? "desc" : "asc");
-    else { setSortCol(col); setSortDir(col === "ticker" || col === "theme" ? "asc" : "desc"); }
-  };
-
-  const SortIcon = ({ col }) => {
-    if (sortCol !== col) return <span className="ml-0.5 text-zinc-700">⇅</span>;
-    return <span className="ml-0.5 text-blue-400">{sortDir === "asc" ? "↑" : "↓"}</span>;
-  };
-
-  // Calculate RS% from histogram (for sorting)
-  const getRsPct = (hist) => {
-    if (!hist || hist.length < 2) return 50;
-    const last = hist[hist.length - 1];
-    const mn = Math.min(...hist), mx = Math.max(...hist);
-    const rng = mx - mn;
-    return rng === 0 ? 50 : Math.round(((last - mn) / rng) * 100);
-  };
-
-  const sorted = useMemo(() => [...etfs].sort((a, b) => {
-    let av, bv;
-    if (sortCol === "nasdaq_pct") {
-      av = nq.shares[a.ticker]?.pct ?? (sortDir === "asc" ? Infinity : -Infinity);
-      bv = nq.shares[b.ticker]?.pct ?? (sortDir === "asc" ? Infinity : -Infinity);
-    } else if (sortCol === "rs_pct") {
-      av = getRsPct(a.rs_histogram);
-      bv = getRsPct(b.rs_histogram);
-    } else {
-      av = a[sortCol] ?? (sortDir === "asc" ? Infinity : -Infinity);
-      bv = b[sortCol] ?? (sortDir === "asc" ? Infinity : -Infinity);
-    }
-    if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
-    return sortDir === "asc" ? av - bv : bv - av;
-  }), [etfs, sortCol, sortDir, nq.shares]);
-
-  const pctBg = v => {
-    if (v == null) return "";
-    if (v > 20) return "bg-emerald-500/30 text-emerald-300";
-    if (v > 10) return "bg-emerald-500/20 text-emerald-400";
-    if (v > 0)  return "bg-emerald-500/10 text-emerald-400";
-    if (v > -5) return "bg-rose-500/10 text-rose-400";
-    return "bg-rose-500/20 text-rose-400";
-  };
-  const offBg = v => {
-    if (v == null) return "text-zinc-500";
-    if (v >= -1)  return "text-zinc-400";
-    if (v >= -5)  return "bg-rose-500/10 text-rose-400";
-    if (v >= -15) return "bg-rose-500/20 text-rose-400";
-    return "bg-rose-500/30 text-rose-300";
-  };
-  const fmtP = v => v != null ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : "—";
-
-  // RS rank cell: color-coded 1-99 like screenshot reference
-  const rsCell = v => {
-    if (v == null) return <span className="text-zinc-700">—</span>;
-    const cls = v >= 90 ? "bg-emerald-700/60 text-emerald-200 font-bold"
-      : v >= 70 ? "bg-emerald-700/30 text-emerald-300 font-semibold"
-      : v >= 50 ? "text-zinc-300"
-      : v >= 30 ? "text-rose-400/70"
-      : "bg-rose-900/40 text-rose-300 font-semibold";
-    return <span className={`inline-block px-1 rounded text-[11px] font-mono ${cls}`}>{v}</span>;
-  };
-
-  const COLS = [
-    { col: "ticker",        label: "Group",       align: "left"  },
-    { col: "theme",         label: "Group",       align: "left"  },
-    { col: "nasdaq_pct",    label: "Nasdaq\n%",   align: "right", tooltip: "Share of the ETF's top holdings (above the Min $ Vol in the holdings popups) that are listed on Nasdaq" },
-    { col: "score",         label: "Score ↓",     align: "right" },
-    { col: "rs_thrust_1w",  label: "RS\nThrust", align: "right", tooltip: "1-week recency-weighted RS line vs its own 1-month baseline. >100% = relative strength accelerating this week; <100% = decelerating." },
-    { col: "rs_pct",        label: "RS%",         align: "right", tooltip: "Use Score for theme selection, and RS% for tactical entry/exit timing" },
-    { col: "perf_intraday", label: "Intra",     align: "right", tooltip: "Intraday: % change from today's open" },
-    { col: "perf_1d",       label: "1D",       align: "right" },
-    { col: "perf_1w",       label: "1Wk",        align: "right" },
-    { col: "perf_1m",       label: "1M",       align: "right" },
-    { col: "perf_3m",       label: "3M",       align: "right" },
-    { col: "perf_6m",       label: "6M",        align: "right" },
-    { col: "perf_12m",      label: "1YR",        align: "right" },
-    { col: "_chart",        label: "1M\nChart", align: "left",  nosort: true },
-    { col: "_rs_bar",       label: "RS\nTrend",  align: "left",  nosort: true, tooltip: "1-month RS histogram (last 25 days): shape of relative strength vs SPY" },
-    { col: "rs_day",        label: "1D\nRS",      align: "right" },
-    { col: "rs_wk",         label: "1Wk\nRS",       align: "right" },
-    { col: "rs_mth",        label: "1M\nRS",      align: "right" },
-    { col: "rs_qtr",        label: "3M\nRS",      align: "right" },
-    { col: "rs_hy",         label: "6M\nRS",       align: "right" },
-    { col: "rs_yr",         label: "1YR\nRS",       align: "right" },
-    { col: "pct_off_52wh",  label: "Off\n52W H", align: "right" },
-  ];
-
-  if (!etfRsData) return (
-    <p className="text-sm text-zinc-600 italic py-8 text-center">Loading ETF RS data…</p>
-  );
-
-  return (
-    <>
-    <div>
-      <div className="flex items-baseline gap-2 mb-3">
-        <h3 className="text-sm font-semibold text-zinc-100">Industry Sector Relative Strength</h3>
-        <span className="text-xs font-mono text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{sorted.length}</span>
-        <span className="text-xs text-zinc-600">IBD-style RS · click any header to sort</span>
-        <NasdaqFilter minPct={nq.minPct} setMinPct={nq.setMinPct} />
-        {etfRsData.generated_at && (
-          <span className="text-xs text-zinc-700 ml-auto font-mono">
-            {new Date(etfRsData.generated_at).toLocaleDateString()}
-          </span>
-        )}
-        {onMiniCharts && (
-          <button onClick={() => {
-            // Same grouping as Theme Leaderboard's Mini Charts: bucket by
-            // fine_theme/category, order categories by the table's own active
-            // sort metric (median across members), and order each category's
-            // members by that same metric. rs_pct isn't a stored field (it's
-            // derived from rs_histogram), and ticker/theme are non-numeric —
-            // both fall back to "score" so the grouping stays meaningful.
-            const memberSortCol = (sortCol === "ticker" || sortCol === "theme") ? "score" : sortCol;
-            const valueFor = e => memberSortCol === "rs_pct" ? getRsPct(e.rs_histogram) : e[memberSortCol];
-            const byCat = {};
-            for (const e of etfs) {
-              const cat = e.fine_theme || e.category || "Other";
-              (byCat[cat] ||= []).push(e);
-            }
-            const median = arr => {
-              const a = arr.filter(v => v != null).sort((x, y) => x - y);
-              if (!a.length) return null;
-              const mid = Math.floor(a.length / 2);
-              return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
-            };
-            const items = Object.entries(byCat)
-              .map(([cat, members]) => ({ cat, members, m: median(members.map(valueFor)) }))
-              .sort((a, b) => (b.m ?? -Infinity) - (a.m ?? -Infinity))
-              .flatMap(({ cat, members }) => [...members]
-                .sort((a, b) => (valueFor(b) ?? -Infinity) - (valueFor(a) ?? -Infinity))
-                .map(e => ({ ticker: e.ticker, category: cat })));
-            onMiniCharts(items);
-          }}
-            className={`${etfRsData.generated_at ? "" : "ml-auto "}text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors`}>
-            ▦ Mini Charts
-          </button>
-        )}
-      </div>
-      <div className="overflow-x-auto rounded-lg border border-zinc-800">
-        <table className="w-full text-xs border-collapse">
-          <thead>
-            <tr className="bg-zinc-900/80 border-b border-zinc-700 text-zinc-400 text-[11px] select-none">
-              {COLS.map(({ col, label, align, nosort, tooltip }) => (
-                <th key={col}
-                    onClick={() => !nosort && handleSort(col)}
-                    title={tooltip}
-                    className={`py-2 font-semibold whitespace-nowrap leading-tight align-middle border-r border-zinc-800 last:border-r-0
-                      ${col === "pct_off_52wh" ? "pl-4 pr-3 min-w-[104px]" : "px-2"}
-                      ${nosort ? "cursor-default" : "cursor-pointer hover:text-zinc-200 transition-colors"}
-                      text-center`}>
-                  {label.split("\n").map((ln, i, arr) => <React.Fragment key={i}>{ln}{i < arr.length - 1 && <br />}</React.Fragment>)}{!nosort && <SortIcon col={col}/>}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((e, i) => (
-              <tr key={e.ticker} className={`border-b border-zinc-800/60 hover:bg-zinc-800/40 ${i % 2 === 0 ? "bg-zinc-900/20" : ""}`}>
-                {/* Ticker — click opens holdings modal */}
-                <td className="px-2 py-1 border-r border-zinc-800">
-                  <button
-                    onClick={() => setSelectedEtf({ ticker: e.ticker, theme: e.theme, holdings: etfHoldings[e.ticker] ?? [] })}
-                    className="font-mono font-bold text-cyan-400 hover:underline text-[12px] cursor-pointer text-left">
-                    {e.ticker}
-                  </button>
-                </td>
-                {/* Theme name — plain text */}
-                <td className="px-2 py-1 text-zinc-300 text-[11px] border-r border-zinc-800 max-w-[180px] truncate">{e.theme}</td>
-                {/* Nasdaq % — share of the liquid top holdings listed on Nasdaq */}
-                <td className={`px-2 py-1 text-right font-mono text-[11px] border-r border-zinc-800 ${nasdaqCls(nq.shares[e.ticker])}`} title={nasdaqCellTitle(nq.shares[e.ticker])}>
-                  {nq.shares[e.ticker] ? `${nq.shares[e.ticker].pct}%` : "—"}
-                </td>
-                {/* Score */}
-                <td className="px-2 py-1 text-right font-mono font-bold text-[12px] border-r border-zinc-800">
-                  <span className={(e.score ?? 0) >= 70 ? "text-emerald-300" : (e.score ?? 0) >= 50 ? "text-zinc-200" : "text-rose-400"}>
-                    {e.score != null ? e.score.toFixed(1) : "—"}
-                  </span>
-                </td>
-                {/* RS Thrust % — 1-week recency-weighted RS line vs its own 1-month baseline */}
-                <td className="px-2 py-1 text-right font-mono border-r border-zinc-800">
-                  {e.rs_thrust_1w != null
-                    ? <span className={e.rs_thrust_1w >= 100 ? "text-emerald-400 font-semibold" : "text-rose-400"}>
-                        {e.rs_thrust_1w.toFixed(1)}%
-                      </span>
-                    : <span className="text-zinc-600">—</span>}
-                </td>
-                {/* RS% — position of today's RS bar within the 25-day min-max range */}
-                <td className="px-2 py-1 text-right font-mono border-r border-zinc-800">
-                  {(() => {
-                    const hist = e.rs_histogram;
-                    if (!hist || hist.length < 2) return <span className="text-zinc-600">—</span>;
-                    const last = hist[hist.length - 1];
-                    const mn = Math.min(...hist), mx = Math.max(...hist);
-                    const rng = mx - mn;
-                    if (rng === 0) return <span className="text-zinc-400">50%</span>;
-                    const pct = Math.round(((last - mn) / rng) * 100);
-                    const cls = pct >= 80 ? "text-emerald-300 font-bold"
-                              : pct >= 50 ? "text-emerald-400"
-                              : pct >= 20 ? "text-zinc-400"
-                              : "text-rose-400";
-                    return <span className={cls}>{pct}%</span>;
-                  })()}
-                </td>
-                {/* Intraday % — change from today's open */}
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_intraday)}`}>
-                  {fmtP(e.perf_intraday)}
-                </td>
-                {/* Day / Wk / Mth / Qtr / HY / Yr % — performance columns (swapped to position 5-10) */}
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_1d)}`}>
-                  {fmtP(e.perf_1d)}
-                </td>
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_1w)}`}>
-                  {fmtP(e.perf_1w)}
-                </td>
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_1m)}`}>
-                  {fmtP(e.perf_1m)}
-                </td>
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_3m)}`}>
-                  {fmtP(e.perf_3m)}
-                </td>
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_6m)}`}>
-                  {fmtP(e.perf_6m)}
-                </td>
-                <td className={`px-2 py-1 text-right font-mono border-r border-zinc-800 ${pctBg(e.perf_12m)}`}>
-                  {fmtP(e.perf_12m)}
-                </td>
-                {/* 1-Month Sparkline */}
-                <td className="px-2 py-0.5 border-r border-zinc-800">
-                  <EtfSparkline data={e.sparkline ?? []} />
-                </td>
-                {/* 1-Month RS histogram */}
-                <td className="px-2 py-0.5 border-r border-zinc-800">
-                  <EtfRsHistogram data={e.rs_histogram ?? []} />
-                </td>
-                {/* Day / Wk / Mth / Qtr / HY / Yr RS ranks (swapped to position 13-18) */}
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_day)}</td>
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_wk)}</td>
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_mth)}</td>
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_qtr)}</td>
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_hy)}</td>
-                <td className="px-2 py-1 text-right border-r border-zinc-800">{rsCell(e.rs_yr)}</td>
-                {/* % Off 52W High — pink bar (fixed width) proportional to distance from high */}
-                <td className="pl-4 pr-3 py-1 font-mono">
-                  <div className="flex items-center justify-end gap-2">
-                    {/* Value text */}
-                    <span className={`text-right shrink-0 ${e.pct_off_52wh == null ? "text-zinc-600" : e.pct_off_52wh >= -1 ? "text-zinc-400" : "text-rose-400"}`}>
-                      {e.pct_off_52wh != null ? `${e.pct_off_52wh > 0 ? "+" : ""}${e.pct_off_52wh.toFixed(0)}%` : "—"}
-                    </span>
-                    {/* Pink bar — wider = further from 52W high, fixed-width track so it can't crowd the text out */}
-                    <div className="w-10 h-3 flex items-center shrink-0">
-                      {e.pct_off_52wh != null && e.pct_off_52wh < 0 && (
-                        <div
-                          className="h-full rounded-sm bg-rose-400/70"
-                          style={{ width: `${Math.min(100, Math.abs(e.pct_off_52wh) / 40 * 100)}%` }}
-                        />
-                      )}
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-    {selectedEtf && (
-      <EtfHoldingsModal
-        etf={selectedEtf.ticker}
-        theme={selectedEtf.theme}
-        holdings={selectedEtf.holdings}
-        screenerMap={screenerMap}
-        etfRsMap={etfRsMap}
-        onClose={() => setSelectedEtf(null)}
-        onMiniCharts={onMiniCharts}
-      />
-    )}
-    </>
-  );
-};
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Daily Watchlist Tab
 // Auto-computes three sections from thematic + gapper data:
@@ -15115,11 +13856,6 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
             className={`px-3 py-1.5 transition-colors border-r border-zinc-700 ${mode === "etf" ? "bg-blue-600/25 text-blue-300" : "bg-zinc-800/60 text-zinc-500 hover:text-zinc-300"}`}>
             📊 Theme Tracker
           </button>
-          <button onClick={() => setMode("universe")}
-            title="Group ETFs — sector heatmap, full ETF RS table, ETF rotation, daily stock universe"
-            className={`px-3 py-1.5 transition-colors border-r border-zinc-700 ${mode === "universe" ? "bg-violet-600/25 text-violet-300" : "bg-zinc-800/60 text-zinc-500 hover:text-zinc-300"}`}>
-            🗂 Group ETF
-          </button>
           <button onClick={() => setMode("focus")}
             className={`px-3 py-1.5 transition-colors border-r border-zinc-700 ${mode === "focus" ? "bg-amber-600/25 text-amber-300" : "bg-zinc-800/60 text-zinc-500 hover:text-zinc-300"}`}>
             🎯 Focus List
@@ -15258,27 +13994,12 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
       {/* ── EARNINGS GAPS (mode "earningsGap") — stocks that gapped up >= 5 % on earnings, per season, with a catalyst summary ── */}
       {mode === "earningsGap" && <EarningsGapScreen onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Earnings Gaps", tickers })} />}
 
-      {/* ── IPOs (mode "ipo") — shares listed in the last 3 years, in the Stock Screener's table ── */}
-      {mode === "ipo" && <BreadthStockScreener variant="ipo" />}
-
       {/* ── Custom Screener (mode "highScreen") — ADR × Avg$Vol / ADR / cap / 1Y screen with distance from the 52-week high ── */}
       {mode === "highScreen" && <CustomScreenerPage data={data} etfRsData={etfRsData} onOpenList={onOpenList} onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Custom Screener", tickers })} />}
 
       {/* ── UNIVERSE (mode "adrUniverse" — not to be confused with mode "universe" = Group ETF) ── */}
       {mode === "adrUniverse" && <UniverseScreen stocks={screenerStocks} tickerThemeMap={tickerThemeMap}
         onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Universe", tickers })} />}
-
-      {/* ── GROUP ETF (mode "universe", formerly "Archive") ── the full flat ETF RS table and the Universe tab's sector
-          heatmap + ETF rotation + daily stock universe. Parked here instead of deleted. (The "Leading Themes" mini-list was removed
-          2026-10-13 — Theme Tracker / Theme Leaders cover it.) */}
-      {mode === "universe" && (
-        <div className="space-y-6">
-          <EtfRsTable etfRsData={etfRsData} etfHoldings={data?.etf_holdings || {}} screenerMap={screenerMap}
-            onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "ETF RS", tickers })} />
-          <UniverseTab etfHoldings={data?.etf_holdings || {}} screenerMap={screenerMap} etfRsData={etfRsData}
-            onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Daily Stock Universe", tickers })} />
-        </div>
-      )}
 
       {/* ── SHORT MODE ────────────────────────────────────── */}
       {mode === "short" && (
@@ -15520,40 +14241,6 @@ const SIG_META = {
   Weakening: { label: "Weakening", bg: "bg-rose-500/20",    text: "text-rose-400",    border: "border-rose-500/30"    },
   Neutral:   { label: "Neutral",   bg: "bg-zinc-800",       text: "text-zinc-500",    border: "border-zinc-700"       },
 };
-
-const SignalBadge = ({ signal }) => {
-  const m = SIG_META[signal] || SIG_META.Neutral;
-  return (
-    <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${m.bg} ${m.text} ${m.border}`}>
-      {m.label}
-    </span>
-  );
-};
-
-// Mini sparkline for ETF trend (20-day Score)
-const TrendSparkline = ({ data = [] }) => {
-  if (data.length < 2) return <span className="text-zinc-700 text-[9px]">—</span>;
-  const W = 72, H = 28, pad = 3;
-  const min = Math.min(...data), max = Math.max(...data);
-  const rng = max - min || (max * 0.02) || 1; // if flat, create artificial range for visibility
-  const x = (i) => pad + (i / (data.length - 1)) * (W - pad * 2);
-  const y = (v) => H - pad - ((v - (min - rng * 0.1)) / (rng * 1.2)) * (H - pad * 2);
-  const pts = data.map((v, i) => `${x(i)},${y(v)}`).join(" ");
-  const fillPts = `${x(0)},${H} ${pts} ${x(data.length-1)},${H}`;
-  const rising = data[data.length - 1] >= data[0];
-  const color = rising ? "#34d399" : "#f87171";
-  const fillColor = rising ? "rgba(52,211,153,0.15)" : "rgba(248,113,113,0.15)";
-  const lastX = x(data.length - 1);
-  const lastY = y(data[data.length - 1]);
-  return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ flexShrink: 0 }}>
-      <polygon points={fillPts} fill={fillColor}/>
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"/>
-      <circle cx={lastX} cy={lastY} r="2.5" fill={color}/>
-    </svg>
-  );
-};
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Inverse Arsenal — liquid inverse / long-volatility ETFs (public/inverse_arsenal.json,
 // built by inverse_arsenal_builder.py). Core = one most-liquid vehicle per exposure;
@@ -16434,6 +15121,18 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
 //   Returns         the plain price change over each window (default)
 //   % Change from 52W  the price at the START of each window as a % of TODAY'S 52W high (price then ÷ 52W high; 8.6% = it was at 8.6% of the high), so you can see
 //                   whether the gap is widening or closing. Price then = price now ÷ (1 + return).
+// IPO mode: 6-month price line (ipo_screener.json `sparkline`, newest last) and the RS reading (score + where today's score sits in its 25-day range)
+const IpoSpark = ({ data }) => {
+  if (!Array.isArray(data) || data.length < 2) return <span className="text-zinc-700">—</span>;
+  const W = 72, H = 22, lo = Math.min(...data), hi = Math.max(...data), span = hi - lo || 1;
+  const pts = data.map((v, i) => `${(i / (data.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / span * (H - 4)).toFixed(1)}`).join(" ");
+  return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="inline-block align-middle"><polyline points={pts} fill="none" stroke={data[data.length - 1] >= data[0] ? "#34d399" : "#f87171"} strokeWidth="1.4" strokeLinejoin="round" /></svg>;
+};
+const rsRangePct = (hist) => {
+  if (!Array.isArray(hist) || hist.length < 2) return null;
+  const mn = Math.min(...hist), mx = Math.max(...hist);
+  return mx === mn ? 50 : Math.round(((hist[hist.length - 1] - mn) / (mx - mn)) * 100);
+};
 const HS_DEFAULTS = { dv: 500, adr: 4, cap: 10, offMin: 0, offMax: 100, w1off: 100, pk: "y1", pmin: 60, bio: 50 };
 const HS_LS = "high_screen_filters_v1";
 // IPO mode: the IPO universe already has its own floors (cap > $1B ...), so only the biotech floor and "no minimum" defaults apply
@@ -16547,7 +15246,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
         const row = { ticker: r.ticker, name: r.company || dbMap[r.ticker]?.company || "", industry: matrixIndustry[r.ticker] || r.industry || "", sectorAlt: r.sector || "", p, hi, off: offHigh(p, hi),
           given: r.pct_52w_range != null ? 100 - r.pct_52w_range : null, adr: r.adr_pct ?? null, dv: r.avg_dollar_volume ?? null, cap: r.market_cap_b != null ? r.market_cap_b * 1e9 : null,
           extension: r.extension ?? null, adrDv: adrDollarVol(r.adr_pct, r.avg_dollar_volume), intra: r.perf_intraday ?? null, listed: r.listed || "", sinceList: r.perf_since_listing ?? null,
-          listingType: r.listing_type, ...rets };
+          listingType: r.listing_type, rs: r.rs_score ?? null, rsPct: rsRangePct(r.rs_histogram), spark: r.sparkline || [], ...rets };
         finish(row, rets);
       }
       return out;
@@ -16605,11 +15304,11 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   );
   const copy = () => { (navigator.clipboard?.writeText(sort.rows.map(r => r.ticker).join(",")) || Promise.reject()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => {}); };
   const exportCsv = () => {
-    const head = ["Symbol", "Company", "Sector", "Sector ETF", "Industry", "Theme", "Theme ETF", "Long LETF", "Inverse LETF", "ADR x Avg$Vol", "ADR %", "Mkt Cap", "Price", "52W High", "% off 52W high", ...(ipo ? ["Listed", "Since listing %"] : []), "Intraday %",
+    const head = ["Symbol", "Company", "Sector", "Sector ETF", "Industry", "Theme", "Theme ETF", "Long LETF", "Inverse LETF", "ADR x Avg$Vol", "ADR %", "Mkt Cap", "Price", "52W High", "% off 52W high", ...(ipo ? ["Listed", "Since listing %", "RS", "RS 25-day range %"] : []), "Intraday %",
       ...HS_WINDOWS.map(([, l]) => `${l} %`), ...HS_WINDOWS.map(([, l]) => `% of 52W high at start of ${l}`)];
     const lev = t => { const l = _levState?.all?.[t] || []; return [l.find(e => e.direction === "bull")?.ticker || "", l.find(e => e.direction === "inverse")?.ticker || ""]; };
     const r1 = v => v == null ? "" : Math.round(v * 10) / 10;
-    const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.sector, r.sectorEtf, r.industry, r.theme, r.themeEtfs.join(" ") || r.themeEtfFallback, ...lev(r.ticker), r.adrDv ?? "", r.adr ?? "", r.cap ?? "", r.p ?? "", r.hi ?? "", r1(r.off), ...(ipo ? [r.listed, r1(r.sinceList)] : []), r1(r.intra),
+    const lines = [head, ...sort.rows.map(r => [r.ticker, r.name, r.sector, r.sectorEtf, r.industry, r.theme, r.themeEtfs.join(" ") || r.themeEtfFallback, ...lev(r.ticker), r.adrDv ?? "", r.adr ?? "", r.cap ?? "", r.p ?? "", r.hi ?? "", r1(r.off), ...(ipo ? [r.listed, r1(r.sinceList), r.rs ?? "", r.rsPct ?? ""] : []), r1(r.intra),
       ...HS_WINDOWS.map(([k]) => r1(r[k])), ...HS_WINDOWS.map(([k]) => r1(r[`s_${k}`]))])];
     const csv = lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
@@ -16705,6 +15404,8 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                 <SortTh sort={sort} col="given" label="Given back" title="Share of the 52-week low→high move that has been given back: 100% − position in the 52W range" className={th} />
                 {ipo && <SortTh sort={sort} col="listed" label="Listed" textual title="Listing date (the earlier of the IPO date and the first trading day)" className={th} />}
                 {ipo && <SortTh sort={sort} col="sinceList" label="Since listing" title="Price change since the first trading day's open (not the offer price)" className={th} />}
+                {ipo && <SortTh sort={sort} col="rs" label="RS" title="Relative strength 1-99 against the Stock Screener's stocks (6-month return based). Under it: where today's score sits in its 25-day range." className={th} />}
+                {ipo && <th className={`${th} text-center`} title="Last 6 months of closes">6M chart</th>}
                 {(start ? HS_WINDOWS : [["intra", "Intra"], ...HS_WINDOWS]).map(([k, l]) => (
                   <SortTh key={k} sort={sort} col={start ? `s_${k}` : k} label={start ? (k === "ytd" ? "YTD start" : `${l} ago`) : l}
                     title={start ? `Price at the start of the ${l} window as a % of today's 52W high` : `${l} price change`} className={th} />
@@ -16748,6 +15449,11 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
                   <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400">{r.given != null ? `${r.given.toFixed(0)}%` : "—"}</td>
                   {ipo && <td className="px-1.5 py-1.5 text-right font-mono text-zinc-400 whitespace-nowrap">{r.listed || "—"}{r.listingType !== "ipo" && <span className="ml-1 text-[9px] text-sky-400" title="Spin-off or other new listing without an IPO">NEW</span>}</td>}
                   {ipo && <td className="px-1.5 py-1.5 text-right font-mono">{pc(r.sinceList)}</td>}
+                  {ipo && <td className="px-1.5 py-1.5 text-right font-mono leading-tight">
+                    <div className={r.rs == null ? "text-zinc-600" : r.rs >= 90 ? "text-emerald-400 font-bold" : r.rs >= 70 ? "text-emerald-400" : r.rs >= 50 ? "text-zinc-300" : "text-rose-400"}>{r.rs ?? "—"}</div>
+                    {r.rsPct != null && <div className={`text-[10px] ${r.rsPct >= 80 ? "text-emerald-300" : r.rsPct >= 50 ? "text-emerald-400/80" : r.rsPct >= 20 ? "text-zinc-500" : "text-rose-400"}`} title="Position of today's score in its 25-day range">{r.rsPct}%</div>}
+                  </td>}
+                  {ipo && <td className="px-1.5 py-1.5 text-center"><IpoSpark data={r.spark} /></td>}
                   {(start ? HS_WINDOWS : [["intra", "Intra"], ...HS_WINDOWS]).map(([k]) => <td key={k} className="px-1.5 py-1.5 text-right font-mono">{start ? ofHigh(r[`s_${k}`]) : pc(r[k])}</td>)}
                 </tr>
               ))}
@@ -18685,447 +17391,6 @@ const FocusSec = ({ title, sub }) => (
     {sub && <span className="text-xs text-zinc-600">{sub}</span>}
   </div>
 );
-
-const UniverseTab = ({ etfHoldings = {}, screenerMap = {}, etfRsData = null, onMiniCharts = null }) => {
-  const [uData, setUData]         = useState(null);
-  const [loading, setLoading]     = useState(true);
-  const [sigFilter, setSigFilter] = useState("All");
-  const [sectorFilter, setSectorFilter] = useState(null);
-  const [sortCol, setSortCol]     = useState("rs");
-  const [sortDir, setSortDir]     = useState("desc");
-  const [hmSort, setHmSort]       = useState({ col: "score", dir: "desc" }); // heatmap sort
-  const [holdingsModal, setHoldingsModal] = useState(null); // { ticker, theme, holdings }
-
-  const etfRsMap = useMemo(() => {
-    const m = {};
-    for (const e of etfRsData?.etfs ?? []) m[e.ticker] = e;
-    return m;
-  }, [etfRsData]);
-
-  // Adjustable filters — defaults: RS≥85 · $Vol≥$50M · ADR≥4% · MktCap≥$1B
-  const [minRS,   setMinRS]   = useState(85);
-  const [minVol,  setMinVol]  = useState(50);   // $M
-  const [minMC,   setMinMC]   = useState(1);    // $B
-  const [minADR,  setMinADR]  = useState(4);    // %
-  const [showNew, setShowNew] = useState(false); // only new ETF entrants
-
-  useEffect(() => {
-    withoutDeals(fetch(process.env.PUBLIC_URL + "/universe.json?v=" + Date.now())
-      .then(r => r.ok ? r.json() : null), stripList)
-      .then(d => { if (d) setUData(d); setLoading(false); })
-      .catch(() => setLoading(false));
-  }, []);
-
-  const SortIcon = ({ col }) => {
-    if (sortCol !== col) return <span className="ml-0.5 text-zinc-700">⇅</span>;
-    return <span className="ml-0.5 text-blue-400">{sortDir === "asc" ? "↑" : "↓"}</span>;
-  };
-  const handleSort = col => {
-    if (sortCol === col) setSortDir(d => d === "asc" ? "desc" : "asc");
-    else { setSortCol(col); setSortDir("desc"); }
-  };
-
-  const fmtP  = v => v != null ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : "—";
-  const fmtV  = v => { if (v == null) return "—"; if (v >= 1e9) return `$${(v/1e9).toFixed(1)}B`; if (v >= 1e6) return `$${(v/1e6).toFixed(0)}M`; return "—"; };
-  const fmtMC = v => { if (v == null) return "—"; if (v >= 1e12) return `$${(v/1e12).toFixed(1)}T`; if (v >= 1e9) return `$${(v/1e9).toFixed(0)}B`; if (v >= 1e6) return `$${(v/1e6).toFixed(0)}M`; return "—"; };
-  const pctColor = v => v == null ? "text-zinc-600" : v > 0 ? "text-emerald-400" : "text-rose-400";
-  const rsColor  = v => !v ? "text-zinc-600" : v >= 90 ? "text-emerald-300 font-bold" : v >= 70 ? "text-emerald-400" : v >= 50 ? "text-zinc-300" : "text-rose-400";
-  const rsCell   = v => { // heatmap cell color
-    if (v == null) return "bg-zinc-900 text-zinc-700";
-    if (v >= 80)   return "bg-emerald-700/50 text-emerald-200 font-bold";
-    if (v >= 60)   return "bg-emerald-700/25 text-emerald-300";
-    if (v >= 40)   return "text-zinc-400";
-    if (v >= 20)   return "bg-rose-900/30 text-rose-400";
-    return "bg-rose-900/50 text-rose-300 font-bold";
-  };
-
-  // Get ETFs belonging to a sector (for sector filter)
-  const sectorEtfs = useMemo(() => {
-    if (!sectorFilter || !uData?.sector_heatmap) return null;
-    const row = uData.sector_heatmap.find(r => r.sector === sectorFilter);
-    return row ? new Set(row.etfs) : null;
-  }, [sectorFilter, uData]);
-
-  const sortedHeatmap = useMemo(() => {
-    // universe.json's sector rows carry no intraday figure — derive it as the median of the sector's ETFs' perf_intraday.
-    const rows = (uData?.sector_heatmap || []).map(r => {
-      const v = (r.etfs || []).map(t => etfRsMap[t]?.perf_intraday).filter(x => x != null).sort((a, b) => a - b);
-      const mid = v.length >> 1;
-      return { ...r, perf_intraday: v.length ? (v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2) : null };
-    });
-    return [...rows].sort((a, b) => {
-      const av = a[hmSort.col] ?? (hmSort.dir === "asc" ? Infinity : -Infinity);
-      const bv = b[hmSort.col] ?? (hmSort.dir === "asc" ? Infinity : -Infinity);
-      return hmSort.dir === "asc" ? av - bv : bv - av;
-    });
-  }, [uData, hmSort, etfRsMap]);
-
-  const filteredStocks = useMemo(() => {
-    if (!uData?.stocks) return [];
-    // Enrich universe stocks with TradingView rolling perf (overrides Finviz calendar-month)
-    let base = uData.stocks.map(s => {
-      const sc = screenerMap[s.ticker];
-      if (!sc) return s;
-      return { ...s, perf_1d: sc.perf_1d ?? s.perf_1d, perf_1w: sc.perf_1w ?? s.perf_1w, perf_1m: sc.perf_1m ?? s.perf_1m, perf_3m: sc.perf_3m ?? s.perf_3m, perf_6m: sc.perf_6m ?? s.perf_6m, perf_1y: sc.perf_1y ?? s.perf_1y };
-    });
-    base = base.map(s => ({ ...s, adr_dvol: adrDollarVol(s.adr_pct, s.dollar_volume) }));
-    if (sigFilter !== "All") base = base.filter(s => s.signal === sigFilter);
-    if (sectorEtfs)          base = base.filter(s => (s.etfs||[]).some(e => sectorEtfs.has(e)));
-    if (showNew)             base = base.filter(s => (s.new_etfs||[]).length > 0);
-    if (minRS  > 0) base = base.filter(s => (s.rs ?? 0) >= minRS);
-    if (minVol > 0) base = base.filter(s => (s.dollar_volume ?? 0) >= minVol * 1e6);
-    if (minMC  > 0) base = base.filter(s => (s.mkt_cap ?? 0) >= minMC * 1e9);
-    if (minADR > 0) base = base.filter(s => (s.adr_pct ?? 0) >= minADR);
-    return [...base].sort((a, b) => {
-      const av = a[sortCol] ?? (sortDir === "asc" ? Infinity : -Infinity);
-      const bv = b[sortCol] ?? (sortDir === "asc" ? Infinity : -Infinity);
-      if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
-      return sortDir === "asc" ? av - bv : bv - av;
-    });
-  }, [uData, screenerMap, sigFilter, sectorFilter, sectorEtfs, showNew, minRS, minVol, minMC, minADR, sortCol, sortDir]);
-
-  if (loading) return <div className="text-center py-20 text-zinc-600 text-sm">Loading Universe…</div>;
-  if (!uData)  return <div className="text-center py-20 text-zinc-600 text-sm">No data — run universe_builder.py</div>;
-
-  const { etf_rotation, sector_heatmap = [], summary } = uData;
-  const rotIn  = etf_rotation?.rotating_in  || [];
-  const rotOut = etf_rotation?.rotating_out || [];
-
-  // Intra / Day / Wk / Mth % — the rotation lists only carry 1M, so pull the rest from the ETF RS table when it has the ticker.
-  const rotPerf = (e) => {
-    const r = etfRsMap[e.ticker] || {};
-    return [["I", r.perf_intraday ?? e.perf_intraday], ["D", r.perf_1d ?? e.perf_1d], ["W", r.perf_1w ?? e.perf_1w], ["M", r.perf_1m ?? e.perf_1m]];
-  };
-  // Two rows: ticker / theme / sparkline / RS on top, I / D / W / M % underneath. One row can't fit all of it in a ~350px
-  // column — the % group alone was ~190px and squeezed the ticker down to ~13px.
-  const EtfRotCard = ({ e, dir }) => (
-    <div className={`px-3 py-2 rounded-lg border ${dir === "in" ? "bg-emerald-900/20 border-emerald-700/30" : "bg-rose-900/20 border-rose-700/30"}`}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <button
-            onClick={() => setHoldingsModal({ ticker: e.ticker, theme: e.theme, holdings: etfHoldings[e.ticker] ?? [] })}
-            className="font-mono font-bold text-cyan-400 text-[12px] shrink-0 hover:underline cursor-pointer bg-none border-none p-0">
-            {e.ticker}
-          </button>
-          <span className="text-zinc-400 text-[11px] truncate">{e.theme}</span>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          {(e.trend||[]).length >= 2 && <TrendSparkline data={e.trend}/>}
-          <span className={`text-[10px] font-mono ${rsColor(e.rs_day ?? e.day_rs)}`}>{e.rs_day ?? e.day_rs ?? "—"}</span>
-          <span className="text-zinc-700 text-[9px]">→</span>
-          <span className={`text-[10px] font-mono ${rsColor(e.rs_mth ?? e.mth_rs)}`}>{e.rs_mth ?? e.mth_rs ?? "—"}</span>
-        </div>
-      </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-        {rotPerf(e).map(([lab, v]) => (
-          <span key={lab} className={`text-[10px] font-mono ${lab === "M" ? "font-semibold" : ""} ${pctColor(v)}`} title={{ I: "Intraday % (from today's open)", D: "Day %", W: "Week %", M: "Month %" }[lab]}>
-            <span className="text-zinc-600 mr-0.5">{lab}</span>{fmtP(v)}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-
-
-  const SIGNAL_TABS = ["All", "Strong", "Emerging", "Watch", "Weakening"];
-
-  return (
-    <>
-    <div className="max-w-[1560px] mx-auto px-4 pt-4 pb-8 space-y-5">
-
-      {/* ── Header ── */}
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h2 className="text-base font-bold text-zinc-100">Daily Stock Universe</h2>
-          <p className="text-xs text-zinc-500 mt-0.5">{summary.total_stocks} stocks · {summary.rotating_in} ETFs rotating in · {summary.rotating_out} rotating out · {uData.date}</p>
-          <PendingDealsNote tickers={uData.pending_deals_hidden} />
-        </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          {Object.entries(SIG_META).filter(([k]) => k !== "Neutral").map(([k, m]) => (
-            <span key={k} className={`text-[11px] px-1.5 py-0.5 rounded border ${m.bg} ${m.text} ${m.border}`}>
-              {m.label}: {summary.signal_counts?.[k] ?? 0}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Sector Heatmap + ETF Rotation side-by-side ── */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-3 items-start">
-
-        {/* Heatmap — takes 2/3 */}
-        <div className="xl:col-span-2">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Sector Heatmap</span>
-            <span className="text-[10px] text-zinc-600">click to filter stocks</span>
-            <div className="ml-auto flex items-center gap-2">
-            {sectorFilter && (
-              <button onClick={() => setSectorFilter(null)}
-                className="text-[10px] text-zinc-500 hover:text-zinc-300 border border-zinc-700 rounded px-1.5 py-0.5">
-                ✕ {sectorFilter}
-              </button>
-            )}
-            {onMiniCharts && (
-              <button
-                onClick={() => onMiniCharts(sortedHeatmap.flatMap(r => (r.etfs || []).map(t => ({ ticker: t, category: r.sector }))), "Sector Heatmap")}
-                title="Mini charts of every sector's ETFs, in the table's current sort order"
-                className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">
-                ▦ Mini Charts
-              </button>
-            )}
-            </div>
-          </div>
-                    <div className="rounded-lg border border-zinc-800 overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead className="bg-zinc-900 border-b border-zinc-700">
-                <tr className="text-zinc-500 text-[9px] uppercase tracking-wide select-none">
-                  <th className="px-2 py-1.5 text-left">Sector</th>
-                  {[
-                    { col:"score",    label:"Score" },
-                    { col:"rs_day",   label:"1D\nRS" },
-                    { col:"rs_wk",    label:"1Wk\nRS" },
-                    { col:"rs_mth",   label:"1M\nRS" },
-                    { col:"rs_qtr",   label:"3M\nRS" },
-                    { col:"rs_hy",    label:"6M\nRS" },
-                    { col:"rs_yr",    label:"1YR\nRS" },
-                    { col:"perf_intraday", label:"Intra" },
-                    { col:"perf_1d",  label:"1D" },
-                    { col:"perf_1w",  label:"1Wk" },
-                    { col:"perf_1m",  label:"1M" },
-                    { col:"perf_3m",  label:"3M" },
-                    { col:"perf_6m",  label:"6M" },
-                    { col:"perf_12m", label:"1YR" },
-                  ].map(({ col, label }) => {
-                    const isActive = hmSort.col === col;
-                    return (
-                      <th key={col}
-                          onClick={() => setHmSort(s => ({ col, dir: s.col===col && s.dir==="desc" ? "asc" : "desc" }))}
-                          className={`px-1.5 py-1.5 text-center w-11 cursor-pointer hover:text-zinc-200 transition-colors whitespace-nowrap ${isActive ? "text-blue-400" : ""}`}>
-                        {label.split("\n").map((ln, i, arr) => <React.Fragment key={i}>{ln}{i < arr.length - 1 && <br />}</React.Fragment>)}{isActive ? (hmSort.dir==="desc" ? "↓" : "↑") : ""}
-                      </th>
-                    );
-                  })}
-                  {onMiniCharts && <th className="px-1 py-1.5 w-7" title="Mini charts for the sector's ETFs" />}
-                </tr>
-              </thead>
-              <tbody>
-                {sortedHeatmap.map(row => {
-                  const active = sectorFilter === row.sector;
-                  return (
-                    <tr key={row.sector}
-                        onClick={() => setSectorFilter(active ? null : row.sector)}
-                        className={`border-b border-zinc-800/40 cursor-pointer transition-colors ${active ? "bg-violet-900/30" : "hover:bg-zinc-800/30"}`}>
-                      <td className="px-2 py-1 text-[11px] font-medium text-zinc-200 whitespace-nowrap">
-                        {active && <span className="mr-1 text-violet-400 text-[9px]">&#9658;</span>}
-                        {row.sector}
-                        <span className="ml-1 text-[9px] text-zinc-600">{row.etf_count}</span>
-                      </td>
-                      {[row.score, row.rs_day, row.rs_wk, row.rs_mth, row.rs_qtr, row.rs_hy, row.rs_yr].map((v, ci) => (
-                        <td key={ci} className={`px-1 py-1 text-center font-mono text-[10px] ${rsCell(v)}`}>
-                          {v != null ? (ci === 0 ? v.toFixed(1) : Math.round(v)) : "—"}
-                        </td>
-                      ))}
-                      {[row.perf_intraday, row.perf_1d, row.perf_1w, row.perf_1m, row.perf_3m, row.perf_6m, row.perf_12m].map((v, ci) => (
-                        <td key={"p"+ci} className={`px-1.5 py-1 text-right font-mono text-[10px] ${pctColor(v)}`}>{fmtP(v)}</td>
-                      ))}
-                      {onMiniCharts && (
-                        <td className="px-1 py-1 text-center">
-                          <button
-                            onClick={ev => { ev.stopPropagation(); onMiniCharts((row.etfs || []).map(t => ({ ticker: t, category: row.sector })), row.sector); }}
-                            title={`Mini charts: ${row.sector} ETFs`}
-                            className="text-[12px] leading-none text-zinc-500 hover:text-zinc-100 px-1">▦</button>
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Rotation panels — stacked in 1/3 */}
-        <div className="flex flex-col gap-3">
-          {/* Rotating In */}
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">▲ Rotating In</span>
-              <span className="ml-auto text-[10px] font-mono text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{rotIn.length}</span>
-              {onMiniCharts && rotIn.length > 0 && (
-                <button onClick={() => onMiniCharts(rotIn.map(e => ({ ticker: e.ticker, category: e.theme })), "Rotating In")}
-                  className="text-[10px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
-              )}
-            </div>
-            <div className="space-y-1 max-h-52 overflow-y-auto">
-              {rotIn.length === 0
-                ? <p className="text-xs text-zinc-600 italic py-3 text-center">None today</p>
-                : rotIn.map(e => <EtfRotCard key={e.ticker} e={e} dir="in" />)}
-            </div>
-          </div>
-          {/* Rotating Out */}
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">▼ Rotating Out</span>
-              <span className="ml-auto text-[10px] font-mono text-zinc-500 bg-zinc-800 px-1.5 py-0.5 rounded">{rotOut.length}</span>
-              {onMiniCharts && rotOut.length > 0 && (
-                <button onClick={() => onMiniCharts(rotOut.map(e => ({ ticker: e.ticker, category: e.theme })), "Rotating Out")}
-                  className="text-[10px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">▦ Mini Charts</button>
-              )}
-            </div>
-            <div className="space-y-1 max-h-52 overflow-y-auto">
-              {rotOut.length === 0
-                ? <p className="text-xs text-zinc-600 italic py-3 text-center">None today</p>
-                : rotOut.map(e => <EtfRotCard key={e.ticker} e={e} dir="out" />)}
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      {/* ── Stock Universe Table ── */}
-      <div>
-        {/* Signal + filter row */}
-        <div className="flex items-center gap-2 mb-3 flex-wrap">
-          {SIGNAL_TABS.map(s => {
-            const m = SIG_META[s] || { bg:"bg-zinc-800", text:"text-zinc-300", border:"border-zinc-700" };
-            const active = sigFilter === s;
-            return (
-              <button key={s} onClick={() => setSigFilter(s)}
-                className={`px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors
-                  ${active ? `${m.bg} ${m.text} ${m.border}` : "bg-zinc-900 text-zinc-500 border-zinc-800 hover:text-zinc-300"}`}>
-                {s}{s !== "All" ? ` (${summary.signal_counts?.[s] ?? 0})` : ` (${summary.total_stocks})`}
-              </button>
-            );
-          })}
-          <div className="flex items-center gap-1 ml-auto flex-wrap">
-            <label className="text-[10px] text-zinc-500">RS≥</label>
-            <input type="number" min="0" max="99" value={minRS} onChange={e => setMinRS(+e.target.value)}
-              className="w-12 px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 text-center"/>
-            <label className="text-[10px] text-zinc-500 ml-1">$Vol≥$</label>
-            <input type="number" min="0" value={minVol} onChange={e => setMinVol(+e.target.value)}
-              className="w-16 px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 text-center"/>
-            <span className="text-[10px] text-zinc-600">M</span>
-            <label className="text-[10px] text-zinc-500 ml-1">MC≥$</label>
-            <input type="number" min="0" value={minMC} onChange={e => setMinMC(+e.target.value)}
-              className="w-16 px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 text-center"/>
-            <span className="text-[10px] text-zinc-600">B</span>
-            <label className="text-[10px] text-zinc-500 ml-1">ADR≥</label>
-            <input type="number" min="0" step="0.5" value={minADR} onChange={e => setMinADR(+e.target.value)}
-              className="w-12 px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 text-center"/>
-            <span className="text-[10px] text-zinc-600">%</span>
-            <button onClick={() => setShowNew(n => !n)}
-              className={`ml-1 px-2 py-0.5 rounded text-[10px] font-bold border transition-colors
-                ${showNew ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-zinc-800 text-zinc-500 border-zinc-700"}`}>
-              NEW only
-            </button>
-          </div>
-          {onMiniCharts && filteredStocks.length > 0 && (
-            <button onClick={() => onMiniCharts(filteredStocks.map(s => ({ ticker: s.ticker, category: s.signal })), "Daily Stock Universe")}
-              className="text-[11px] font-medium px-2 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">
-              ▦ Mini Charts
-            </button>
-          )}
-          <span className="text-xs text-zinc-600 w-full text-right">{filteredStocks.length} stocks</span>
-        </div>
-
-        <div className="rounded-lg border border-zinc-800 overflow-x-auto">
-          <table className="w-full text-xs border-collapse">
-            <thead className="sticky top-0 bg-zinc-900 border-b border-zinc-700">
-              <tr className="text-zinc-500 text-[11px] uppercase tracking-wide select-none">
-                <th className="px-3 py-2.5 text-left w-8">#</th>
-                {[
-                  { col:"ticker",        label:"Ticker",   align:"left"  },
-                  { col:"name",          label:"Company",  align:"left"  },
-                  { col:"signal",        label:"Signal",   align:"left"  },
-                  { col:"rs",            label:"RS",       align:"right" },
-                  { col:"rs_change",     label:"RS Δ",     align:"right" },
-                  { col:"etf_count",     label:"ETFs",     align:"right" },
-                  { col:"perf_1d",       label:"1D",       align:"right" },
-                  { col:"perf_1w",       label:"1Wk",      align:"right" },
-                  { col:"perf_1m",       label:"1M",       align:"right" },
-                  { col:"perf_3m",       label:"3M",       align:"right" },
-                  { col:"perf_6m",       label:"6M",       align:"right" },
-                  { col:"adr_dvol",      label:ADR_DVOL_LABEL, align:"right", tip: ADR_DVOL_TIP },
-                  { col:"adr_pct",       label:"ADR%",     align:"right" },
-                  { col:"extension",     label:"Extension", align:"right", tip: EXTENSION_TIP },
-                  { col:"dollar_volume", label:"$ Vol",    align:"right" },
-                  { col:"mkt_cap",       label:"Mkt Cap",  align:"right" },
-                ].map(({ col, label, align, tip }) => (
-                  <th key={col} onClick={() => handleSort(col)} title={tip}
-                      className={`px-3 py-2.5 font-semibold cursor-pointer hover:text-zinc-200 transition-colors whitespace-nowrap ${align==="left"?"text-left":"text-right"}`}>
-                    {label}<SortIcon col={col}/>
-                  </th>
-                ))}
-                <th className="px-3 py-2.5 text-left font-semibold whitespace-nowrap">Themes / ETFs</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredStocks.map((s, i) => {
-                const rsChg = s.rs_change;
-                const isNew = (s.new_etfs || []).length > 0;
-                return (
-                  <tr key={s.ticker}
-                      className={`border-b border-zinc-800/50 hover:bg-zinc-800/40 transition-colors ${i%2===0?"":"bg-zinc-900/30"}`}>
-                    <td className="px-3 py-2 text-zinc-600 text-[11px]">{i+1}</td>
-                    <td className="px-3 py-2">
-                      <div className="flex items-center gap-1">
-                        <StockCell ticker={s.ticker} />
-                        {isNew && <span className="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1 rounded font-bold">NEW</span>}
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 text-zinc-300 max-w-[150px] truncate">{s.name||"—"}</td>
-                    <td className="px-3 py-2"><SignalBadge signal={s.signal}/></td>
-                    <td className={`px-3 py-2 text-right font-mono font-bold ${rsColor(s.rs)}`}>{s.rs??"—"}</td>
-                    <td className="px-3 py-2 text-right font-mono text-[11px]">
-                      {rsChg == null ? <span className="text-zinc-700">—</span>
-                        : rsChg > 0 ? <span className="text-emerald-400">+{rsChg}▲</span>
-                        : rsChg < 0 ? <span className="text-rose-400">{rsChg}▼</span>
-                        : <span className="text-zinc-600">0</span>}
-                    </td>
-                    <td className="px-3 py-2 text-right font-mono text-zinc-400">{s.etf_count||"—"}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${pctColor(s.perf_1d)}`}>{fmtP(s.perf_1d)}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${pctColor(s.perf_1w)}`}>{fmtP(s.perf_1w)}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${pctColor(s.perf_1m)}`}>{fmtP(s.perf_1m)}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${pctColor(s.perf_3m)}`}>{fmtP(s.perf_3m)}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${pctColor(s.perf_6m)}`}>{fmtP(s.perf_6m)}</td>
-                    <td className="px-3 py-2 text-right font-mono font-semibold text-zinc-300" title={ADR_DVOL_TIP}>{fmtAdrDollarVol(s.adr_dvol)}</td>
-                    <td className="px-3 py-2 text-right font-mono text-zinc-400">{s.adr_pct!=null?`${s.adr_pct.toFixed(1)}%`:"—"}</td>
-                    <td className={`px-3 py-2 text-right font-mono ${extensionCls(s.extension)}`}>{fmtExtension(s.extension)}</td>
-                    <td className="px-3 py-2 text-right font-mono text-zinc-400">{fmtV(s.dollar_volume)}</td>
-                    <td className="px-3 py-2 text-right font-mono text-zinc-400">{fmtMC(s.mkt_cap)}</td>
-                    <td className="px-3 py-2 max-w-[200px]">
-                      <div className="flex flex-wrap gap-0.5">
-                        {(s.themes||[]).slice(0,2).map(t=>(
-                          <span key={t} className="text-[9px] bg-blue-500/10 text-blue-400 px-1 rounded border border-blue-500/20">{t}</span>
-                        ))}
-                        {(s.new_etfs||[]).map(etk=>(
-                          <span key={etk} className="text-[9px] bg-amber-500/20 text-amber-300 px-1 rounded border border-amber-500/30 font-bold">{etk} +</span>
-                        ))}
-                        {(s.etfs||[]).filter(etk=>!(s.new_etfs||[]).includes(etk)).slice(0,3).map(etk=>(
-                          <span key={etk} className="text-[9px] bg-zinc-800 text-zinc-500 px-1 rounded border border-zinc-700">{etk}</span>
-                        ))}
-                    </div>
-                  </td>
-                </tr>
-              ); })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    {holdingsModal && (
-      <EtfHoldingsModal
-        etf={holdingsModal.ticker}
-        theme={holdingsModal.theme}
-        holdings={holdingsModal.holdings}
-        screenerMap={screenerMap}
-        etfRsMap={etfRsMap}
-        onClose={() => setHoldingsModal(null)}
-      />
-    )}
-    </>
-  );
-};
-
 /* ── Position Calc Modal ───────────────────────────────────────────────────── */
 const CalcModal = ({ onClose, ibkrThemesData, thematicData, vix }) => {
   React.useEffect(() => {
@@ -19686,14 +17951,10 @@ const appScreenerMap = useMemo(() => {
                 { label: "Super Liquid Leaders", tab: "watchlist", mode: "leadership", view: "super" },
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
                 { label: "Gap-Ups", tab: "watchlist", mode: "earningsGap" },
-                { label: "IPOs", tab: "watchlist", mode: "ipo" },
                 { label: "Custom Screener", tab: "watchlist", mode: "highScreen" },
               ] },
               { key: "themes", label: "Themes", items: [
                 { label: "Theme Tracker", tab: "watchlist", mode: "etf" },
-                // Group ETF page (mode "universe": ETF RS table + Daily Stock Universe) hidden 2026-11-16 — Theme Tracker / Theme Leaders cover it. Parked, not deleted:
-                // the "Hidden (n)" button at the end of this sub-menu row shows it again (remove `hidden: true` to make it a normal item).
-                { label: "Group ETF + Daily Universe", tab: "watchlist", mode: "universe", hidden: true },
                 { label: "Theme Leaders", tab: "watchlist", mode: "leadership", view: "themes" },
               ] },
               { key: "sectors", label: "Sectors", items: [

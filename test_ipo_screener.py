@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 
-from ipo_screener_builder import add_rs, blank_short_history, listing, rs_against, years_ago
+from ipo_screener_builder import add_rs, blank_short_history, listing, rs_against, sparkline_from_closes, years_ago
 
 TODAY = date(2026, 11, 29)
 
@@ -46,3 +46,13 @@ def test_screener_stocks_keep_its_numbers_and_others_build_history():
     assert rows[1]["rs_score"] == 99 and rows[1]["rs_histogram"] == [40, 99]
     again = add_rs(rows, screener, kept, {}, "2026-11-29")                 # a second run the same day replaces, never appends
     assert rows[1]["rs_histogram"] == [40, 99] and len(again["OUT"]) == 2
+
+
+def test_sparkline_keeps_every_second_close_ending_on_the_latest():
+    assert sparkline_from_closes([1, 2, 3, 4, 5, 6]) == [2.0, 4.0, 6.0]
+    assert sparkline_from_closes([1, 2, 3, 4, 5]) == [1.0, 3.0, 5.0]
+
+
+def test_sparkline_drops_bad_closes_and_short_series():
+    assert sparkline_from_closes([float("nan"), 1, 2, None, 3, 4, 5, 0]) == [1.0, 3.0, 5.0]  # NaN / None / 0 dropped -> 1,2,3,4,5
+    assert sparkline_from_closes([1, 2, 3]) == []
