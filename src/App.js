@@ -15145,6 +15145,49 @@ const HS_SECTOR_ETF = { Technology: "XLK", Healthcare: "XLV", "Health Care": "XL
   "Consumer Defensive": "XLP", "Consumer Cyclical": "XLY", Utilities: "XLU", "Real Estate": "XLRE", "Basic Materials": "XLB", Materials: "XLB", "Communication Services": "XLC" };
 const HS_SECTOR_NAME = { Healthcare: "Health Care", Financial: "Financials", "Financial Services": "Financials", "Consumer Cyclical": "Consumer Discretionary",
   "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials" };
+// Saved presets for the Custom Screener: a named snapshot of the filter boxes + NEL toggle + view (+ mode extras: the IPO age buttons, the ETF Nasdaq minimum).
+// One list per mode (own localStorage key), up to HS_SAVED_MAX, saving under an existing name replaces it. A chip is lit while the screen matches it.
+const HS_SAVED_MAX = 12;
+const hsStable = o => JSON.stringify(o, (k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+const hsSameScreen = (p, c) => hsStable([p.f, !!p.nel, p.extra || {}]) === hsStable([c.f, !!c.nel, c.extra || {}]);
+const PresetBar = ({ storeKey, current, onApply }) => {
+  const [list, setList] = React.useState(() => { const v = readLs(storeKey, []); return Array.isArray(v) ? v.filter(p => p && typeof p.name === "string" && p.f) : []; });
+  const [naming, setNaming] = React.useState(false);
+  const [name, setName] = React.useState("");
+  const persist = n => { setList(n); writeLs(storeKey, n); };
+  const save = () => {
+    const nm = name.trim().slice(0, 30);
+    if (!nm) return;
+    const entry = { name: nm, f: current.f, nel: !!current.nel, view: current.view, extra: current.extra || {} };
+    const kept = list.filter(p => p.name.toLowerCase() !== nm.toLowerCase());
+    persist([...kept, entry].slice(-HS_SAVED_MAX));
+    setNaming(false); setName("");
+  };
+  return (
+    <div className="flex items-center gap-1.5 flex-wrap">
+      <span className="text-[10px] uppercase tracking-wide text-zinc-600">Saved presets</span>
+      {list.map(p => (
+        <span key={p.name} className={`inline-flex items-center rounded border text-[11px] font-medium transition-colors ${hsSameScreen(p, current) ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300" : "border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>
+          <button type="button" onClick={() => onApply(p)} title={`Apply "${p.name}": filters, NEL and view as saved`} className="pl-2.5 pr-1.5 py-1 whitespace-nowrap">{p.name}</button>
+          <button type="button" onClick={() => persist(list.filter(x => x.name !== p.name))} title={`Delete "${p.name}"`} aria-label={`Delete preset ${p.name}`} className="pr-2 pl-0.5 py-1 text-zinc-600 hover:text-rose-400">×</button>
+        </span>
+      ))}
+      {naming ? (
+        <span className="inline-flex items-center gap-1">
+          <input autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={30} placeholder="Preset name"
+            onKeyDown={e => { if (e.key === "Enter") save(); else if (e.key === "Escape") { setNaming(false); setName(""); } }}
+            className="w-32 px-1.5 py-0.5 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50" />
+          <button type="button" onClick={save} disabled={!name.trim()} className="text-[11px] px-2 py-1 rounded border border-blue-500/40 text-blue-300 hover:bg-blue-500/10 disabled:opacity-40">Save</button>
+          <button type="button" onClick={() => { setNaming(false); setName(""); }} className="text-[11px] px-1.5 py-1 text-zinc-500 hover:text-zinc-300">Cancel</button>
+        </span>
+      ) : (
+        <button type="button" onClick={() => setNaming(true)} title="Save the current filters, NEL toggle and view under a name"
+          className="text-[11px] font-medium px-2.5 py-1 rounded border border-dashed border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors whitespace-nowrap">+ Save current</button>
+      )}
+      {!list.length && !naming && <span className="text-[11px] text-zinc-600">none yet — set the filters, then Save current</span>}
+    </div>
+  );
+};
 const HS_PRESETS = [
   { k: "all", label: "All", tip: "No distance-from-high filter", f: { offMin: 0, offMax: 100, w1off: 100 } },
   { k: "near", label: "Near highs", tip: "Within 10% of the 52-week high", f: { offMin: 0, offMax: 10, w1off: 100 } },
@@ -15323,6 +15366,15 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   if (ipo && !ipoRaw) return <p className="text-sm text-zinc-500 italic py-8 text-center">No IPO data yet — run <code className="text-zinc-400">python ipo_screener_builder.py</code>.</p>;
   if (!file) return <p className="text-sm text-zinc-500 italic py-8 text-center">No stock data yet — run <code className="text-zinc-400">python industry_intraday_builder.py</code>.</p>;
   const isDefault = Object.keys(dflt).every(k => f[k] === dflt[k]);
+  const applyPreset = p => {
+    setFState(saveF({ ...dflt, ...p.f }));
+    nelF.setOn(!!p.nel);
+    if (p.view === "start" || p.view === "now") setView(p.view);
+    if (ipo && p.extra) {
+      if (IPO_AGES.includes(p.extra.maxAge)) { setMaxAge(p.extra.maxAge); writeLs("ipo_age_v1", p.extra.maxAge); }
+      if (typeof p.extra.withNew === "boolean") { setWithNew(p.extra.withNew); writeLs("ipo_include_new_v1", p.extra.withNew); }
+    }
+  };
   const activePreset = HS_PRESETS.find(p => Object.entries(p.f).every(([k, v]) => f[k] === v))?.k;
   const start = view === "start";
   const th = "px-1.5 py-2";
@@ -15348,6 +15400,8 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
         <NelButton nel={nelF} />
         {!isDefault && <button onClick={() => { setFState(dflt); saveF(dflt); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
       </div>
+      <PresetBar storeKey={ipo ? "high_screen_presets_ipo_v1" : "high_screen_presets_stock_v1"} onApply={applyPreset}
+        current={{ f, nel: nelF.on, view, extra: ipo ? { maxAge, withNew } : {} }} />
       <div className="flex items-center gap-3 flex-wrap">
         {ipo && (
           <div className="flex items-center gap-1.5">
@@ -15551,6 +15605,12 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
 
   if (!etfRsData?.etfs || stats === undefined) return <p className="text-xs text-zinc-600 italic py-6">Loading ETFs…</p>;
   const isDefault = Object.keys(HS_ETF_DEFAULTS).every(k => f[k] === HS_ETF_DEFAULTS[k]);
+  const applyEtfPreset = p => {
+    setFState(saveF({ ...HS_ETF_DEFAULTS, ...p.f }));
+    nelF.setOn(!!p.nel);
+    if (p.view === "start" || p.view === "now") setView(p.view);
+    if (p.extra && Number.isFinite(p.extra.nasdaq)) nq.setMinPct(p.extra.nasdaq);
+  };
   const activePreset = HS_PRESETS.find(p => Object.entries(p.f).every(([k, v]) => f[k] === v))?.k;
   const start = view === "start";
   const th = "px-1.5 py-2";
@@ -15576,6 +15636,8 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
         <NasdaqFilter minPct={nq.minPct} setMinPct={nq.setMinPct} />
         {!isDefault && <button onClick={() => { setFState(HS_ETF_DEFAULTS); saveF(HS_ETF_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
       </div>
+      <PresetBar storeKey="high_screen_presets_etf_v1" onApply={applyEtfPreset}
+        current={{ f, nel: nelF.on, view, extra: { nasdaq: nq.minPct } }} />
       <div className="flex items-center gap-3 flex-wrap">
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] uppercase tracking-wide text-zinc-600">Distance from high</span>
