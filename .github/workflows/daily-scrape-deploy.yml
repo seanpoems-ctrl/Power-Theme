@@ -188,7 +188,6 @@ jobs:
           timeout 240 python inverse_arsenal_builder.py || echo "inverse_arsenal_builder.py failed (non-fatal)"
           # CFTC COT: positions update weekly (Fri 15:30 ET); the builder only rewrites the file when data changed.
           timeout 180 python cot_builder.py             || echo "cot_builder.py failed (non-fatal)"
-          timeout 120 python universe_builder.py        || echo "universe_builder.py failed (non-fatal)"
           # After screener_builder: it resolves each leveraged ETF's underlying against the fresh screener_stocks.json.
           timeout 120 python leveraged_etf_builder.py  || echo "leveraged_etf_builder.py failed (non-fatal)"
           timeout 300 python leadership_builder.py     || echo "leadership_builder.py failed (non-fatal)"
@@ -238,14 +237,11 @@ jobs:
           git add -f public/leveraged_stock_etfs.json 2>/dev/null || true   # same: new file
           git add -f public/ipo_screener.json public/leadership.json public/leadership_history.json public/etf_stats.json public/etf_extended_hours.json public/sector_leadership.json public/breadth_long_history.json public/earnings_history.json public/leadership_snapshots public/pullback_watchlist.json public/industry_intraday.json public/industry_stocks.json public/stock_lookup.json public/stage_analysis.json public/stage_stocks.json public/pending_deals.json public/spdr_holdings.json public/qqq_contribution.json public/earnings_gaps.json 2>/dev/null || true   # same: new files
           git add -f public/breadth_history/*.json 2>/dev/null || true
-          # Daily universe snapshots (RS Δ / "new ETF" diffs need yesterday's file). Never committed before, so every
-          # run started from an empty history and the Daily Stock Universe's RS Δ column was blank for all stocks.
-          git add -f public/universe_history/*.json 2>/dev/null || true
           # Never commit a broken data file: unstage + restore any staged .json that is not valid JSON (conflict markers, truncated write ...).
           python - <<'PYEOF'
           import json, subprocess
-          # --diff-filter=ACMR: only added / copied / modified / renamed files. DELETIONS must stay deleted (universe_builder prunes old
-          # universe_history snapshots; the first version of this check read a deleted file, called it "invalid JSON" and restored it).
+          # --diff-filter=ACMR: only added / copied / modified / renamed files. DELETIONS must stay deleted (builders that prune old
+          # snapshot files, e.g. leadership_snapshots; the first version of this check read a deleted file, called it "invalid JSON" and restored it).
           staged = subprocess.run(["git", "diff", "--staged", "--name-only", "--diff-filter=ACMR"], capture_output=True, text=True).stdout.split()
           for f in staged:
               if not f.endswith(".json"):
