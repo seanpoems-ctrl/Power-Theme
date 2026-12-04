@@ -296,7 +296,9 @@ def main(argv=None) -> int:
     sent = send_telegram(messages)
     if sent:                      # only remember what was actually delivered, so a failed send is retried on the next run
         STATE_PATH.write_text(json.dumps(remember(state, day, args.session, fresh, now_label), ensure_ascii=False, indent=1), encoding="utf-8")
-    return 0
+        return 0
+    logger.error("::error::%d alert(s) found but Telegram did not deliver them (check TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)", len(fresh))
+    return 1                      # a red run, not a silent green one: the alert exists but nobody was told
 
 
 if __name__ == "__main__":
