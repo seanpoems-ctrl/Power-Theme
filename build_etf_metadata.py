@@ -20,9 +20,6 @@ etf_master.json entry shape:
   label    : human-readable theme name — MUST be unique (display + map key)
   type     : "pure_sector" (broad liquid sector / RS anchor) | "beta_booster" (thematic basket)
   liquid   : True = Liquid Basket (always-on benchmark) | False = Niche Scout (flip-only)
-
-NOTE: etf_universe.json (the trendline scanner's curated list) is INTENTIONALLY
-separate and is NOT generated here.
 """
 import json
 import sys

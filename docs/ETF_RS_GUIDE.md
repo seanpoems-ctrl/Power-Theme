@@ -146,8 +146,6 @@ It **fails fast** if two ETFs share a label or a category has no pure-sector anc
 - **Brand-new ETFs** (launched < ~1 month ago) may not rank until they accrue ~10+ trading
   days of history. They'll appear automatically once they do.
 - New **categories** must also get an anchor in `etf_rs_builder.py` → `CATEGORY_ANCHORS`.
-- `etf_universe.json` is a **separate, intentional** small list for the trendline scanner
-  (`etf_trendline_service.py`) — *not* generated here.
 
 ---
 
