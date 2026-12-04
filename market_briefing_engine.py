@@ -1087,8 +1087,12 @@ async def run_brief(phase: Literal["PRE", "POST"]) -> None:
         log.error(f"Gemini error: {analysis['error']}")
 
     # [5] Build and send Telegram message (MarkdownV2)
-    tg_msgs = build_telegram_messages(analysis, pulse, regime, phase)
-    await send_telegram(tg_msgs)
+    # The morning (PRE) brief is carried by the Telegram morning digest (morning_digest.py); set PRE_BRIEF_OWN_MESSAGE=1 to send it alone again.
+    if phase == "PRE" and os.getenv("PRE_BRIEF_OWN_MESSAGE", "0") != "1":
+        log.info("PRE brief goes out inside the morning digest - no separate Telegram message")
+    else:
+        tg_msgs = build_telegram_messages(analysis, pulse, regime, phase)
+        await send_telegram(tg_msgs)
 
     # [6] Persist (JSON always; PostgreSQL if DATABASE_URL is set)
     _save_json(phase, pulse, regime, analysis, now_et)

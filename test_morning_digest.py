@@ -59,3 +59,48 @@ def test_messages_split_on_block_boundaries():
 def test_digest_builds_from_committed_data():
     msgs = md.build_digest(NOW)
     assert msgs and all(len(m) <= md.TELEGRAM_LIMIT for m in msgs)
+
+
+# ── step 3 / 4: held news, deferred gaps ─────────────────────────────────────────────────────────────────────────────────────────
+
+def _alert(**kw):
+    base = {"headline": "Fed signals pause", "source": "CNBC", "grade": 9, "direction": "bullish", "held": True, "delivered": False,
+            "timestamp": "2026-12-04T08:05:00-05:00"}
+    base.update(kw)
+    return base
+
+
+def test_only_held_undelivered_alerts_of_today_are_listed():
+    news = {"alerts": [_alert(), _alert(headline="sent alone", held=False, delivered=True),
+                       _alert(headline="done via digest", delivered=True),
+                       _alert(headline="yesterday", timestamp="2026-12-03T08:05:00-05:00")]}
+    out = "\n".join(md.section_news(news, "2026-12-04"))
+    assert "Fed signals pause" in out and "sent alone" not in out and "done via digest" not in out and "yesterday" not in out
+
+
+def test_gap_section_lists_biggest_first_and_flags_missing_ai():
+    movers = [{"ticker": "AAA", "change": 9.0, "price": 10, "volume": 50_000, "etfs": ["XBI"], "themes": [], "reason": "Beat"},
+              {"ticker": "BBB", "change": -15.0, "price": 5, "volume": 90_000, "etfs": ["IBB"], "themes": [], "reason": ""}]
+    out = "\n".join(md.section_gaps(movers, "no GEMINI_API_KEY in this run"))
+    assert out.index("BBB") < out.index("AAA") and "AI summaries unavailable" in out and md.section_gaps([]) == []
+
+
+def test_flushing_gaps_records_them_as_sent_and_clears_the_queue(tmp_path, monkeypatch):
+    import theme_gap_alerts as tga
+    monkeypatch.setattr(md, "PUBLIC", tmp_path)
+    state = tga.store_pending({"sent": {}, "alerts": []}, "2026-12-04", "pre",
+                              [{"ticker": "AAA", "change": 9.0, "price": 10, "volume": 5, "etfs": ["XBI"], "themes": [], "reason": "x"}], "t")
+    movers = tga.pending_movers(state, "2026-12-04")
+    assert [m["ticker"] for m in movers] == ["AAA"]
+    md._flush_gaps(state, "2026-12-04", movers, NOW)
+    saved = __import__("json").loads((tmp_path / "theme_gap_alerts.json").read_text(encoding="utf-8"))
+    assert "pending" not in saved and "AAA" in saved["sent"]["2026-12-04"]["pre"]
+    assert tga.pending_movers(saved, "2026-12-04") == []
+
+
+def test_pending_gaps_do_not_double_up_across_runs():
+    import theme_gap_alerts as tga
+    m = {"ticker": "AAA", "change": 9.0, "price": 10, "volume": 5, "etfs": [], "themes": [], "reason": ""}
+    st = tga.store_pending({"sent": {}}, "d", "pre", [m], "t")
+    st = tga.store_pending(st, "d", "pre", [m, {**m, "ticker": "BBB"}], "t2")
+    assert [x["ticker"] for x in st["pending"]["movers"]] == ["AAA", "BBB"]

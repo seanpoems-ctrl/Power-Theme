@@ -170,24 +170,50 @@ def section_brief(mi, today) -> list[str]:
     if an.get("mood"):
         lines.append(f"<i>{_e(an['mood'])}</i>")
     lines.append(_e(narrative))
+    signal = " ".join(str(an.get("technical_signal") or "").split())
+    if signal:
+        lines.append("<i>Technical:</i> " + _e(signal if len(signal) <= 260 else signal[:257].rsplit(" ", 1)[0] + "..."))
     return lines
 
 
-def section_news(news, now_utc) -> list[str]:
+def section_news(news, today_et: str) -> list[str]:
+    """Alerts the news monitor HELD for this digest (grade 9, before the digest). Anything it pushed on its own is not repeated."""
     out = []
     for a in (news or {}).get("alerts") or []:
+        if not a.get("held") or a.get("delivered"):
+            continue
         try:
-            ts = datetime.fromisoformat(str(a.get("ts") or a.get("timestamp")).replace("Z", "+00:00"))
-            if ts.tzinfo is None:
-                ts = ts.replace(tzinfo=timezone.utc)
-            if now_utc - ts > timedelta(hours=24):
+            ts = datetime.fromisoformat(str(a.get("timestamp")))
+            if ts.astimezone(ET).strftime("%Y-%m-%d") != today_et:
                 continue
         except Exception:  # noqa: BLE001
             continue
-        title = a.get("headline") or a.get("title") or ""
+        title = a.get("headline") or ""
         if title:
-            out.append(f"• {_e(title[:160])}")
-    return (["<b>Breaking news, last 24h</b>"] + out[:5]) if out else []
+            icon = {"bullish": "🟢", "bearish": "🔴"}.get(a.get("direction"), "•")
+            out.append(f"{icon} {_e(title[:170])} <i>({_e(a.get('source', ''))}, grade {_e(a.get('grade', ''))})</i>")
+    return (["<b>Breaking news held for this digest</b>"] + out[:6]) if out else []
+
+
+def section_gaps(movers: list[dict], gemini_error: str = "", cap_chars: int = 2600) -> list[str]:
+    """Pre-market gaps of stocks held by theme ETFs, kept by theme_gap_alerts.py --defer."""
+    if not movers:
+        return []
+    try:
+        import theme_gap_alerts as tga
+    except Exception:  # noqa: BLE001
+        return []
+    lines, used = [f"<b>🌅 Pre-market gaps in theme-ETF holdings</b> ({len(movers)})"], 0
+    for k, m in enumerate(sorted(movers, key=lambda x: -abs(x.get("change") or 0))):
+        block = tga.format_mover_block(m)
+        if used + len(block) > cap_chars:
+            lines.append(f"<i>+{len(movers) - k} more - see the dashboard</i>")
+            break
+        lines.append(block)
+        used += len(block)
+    if gemini_error:
+        lines.append(f"<i>AI summaries unavailable ({_e(gemini_error)}) - raw headlines shown.</i>")
+    return lines
 
 
 def section_calendar(econ, earnings, today_str) -> list[str]:
@@ -216,16 +242,16 @@ def section_calendar(econ, earnings, today_str) -> list[str]:
 
 # ── assembly / sending ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def build_digest(now_et: datetime) -> list[str]:
+def build_digest(now_et: datetime, gap_movers: list[dict] | None = None, gemini_error: str = "") -> list[str]:
     today_str = now_et.strftime("%Y-%m-%d")
-    now_utc = now_et.astimezone(timezone.utc)
     sections = [
         section_market(_read("thematic_data.json")),
         section_breadth(_read("breadth_monitor.json"), now_et),
         section_stage(_read("stage_analysis.json"), now_et),
         cot_extremes(_read("cot_data.json"), now_et),
         section_brief(_read("market_intelligence.json"), now_et),
-        section_news(_read("breaking_news.json"), now_utc),
+        section_news(_read("breaking_news.json"), today_str),
+        section_gaps(gap_movers or [], gemini_error),
         section_calendar(_read("econ_calendar.json"), _read("earnings_calendar.json"), today_str),
     ]
     blocks = ["\n".join(s) for s in sections if s]
@@ -268,6 +294,35 @@ def send_telegram(messages: list[str]) -> bool:
     return ok
 
 
+def _gap_state() -> dict:
+    try:
+        return json.loads((PUBLIC / "theme_gap_alerts.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _pending_gaps(state: dict, day: str) -> list[dict]:
+    try:
+        import theme_gap_alerts as tga
+        return tga.pending_movers(state, day, "pre")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Could not read the deferred gap alerts: %s", exc)
+        return []
+
+
+def _flush_gaps(state: dict, day: str, movers: list[dict], now_et: datetime) -> None:
+    """The digest carried these gaps, so record them as sent (same once-per-day rule as a stand-alone alert) and clear the queue."""
+    if not movers:
+        return
+    try:
+        import theme_gap_alerts as tga
+        state = tga.remember(state, day, "pre", movers, now_et.strftime("%Y-%m-%d %H:%M ET"))
+        state.pop("pending", None)
+        (PUBLIC / "theme_gap_alerts.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Could not record the digest's gap alerts as sent: %s", exc)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="print the digest, send nothing, change no state")
@@ -284,7 +339,9 @@ def main(argv=None) -> int:
         logger.info("Digest for %s was already sent - nothing to do", day)
         return 0
 
-    messages = build_digest(now_et)
+    state_gaps = _gap_state()
+    gaps = _pending_gaps(state_gaps, day)
+    messages = build_digest(now_et, gaps, (state_gaps.get("pending") or {}).get("gemini_error", "") if gaps else "")
     if not messages:
         logger.warning("Nothing to report (every data file missing or stale)")
         return 1
@@ -294,6 +351,7 @@ def main(argv=None) -> int:
         return 0
     if not send_telegram(messages):
         return 1
+    _flush_gaps(state_gaps, day, gaps, now_et)
     STATE_FILE.write_text(json.dumps({"last_sent": day, "sent_at": now_et.strftime("%Y-%m-%d %H:%M ET"), "messages": len(messages)}, indent=1), encoding="utf-8")
     logger.info("Sent %d message(s)", len(messages))
     return 0

@@ -146,6 +146,33 @@ def remember(state: dict, day: str, session: str, movers: list[dict], now_label:
     return state
 
 
+_KEEP_FIELDS = ("ticker", "name", "change", "price", "volume", "etfs", "themes", "reason")
+
+
+def store_pending(state: dict, day: str, session: str, movers: list[dict], now_label: str, gemini_error: str = "") -> dict:
+    """--defer: keep the alerts (with their reasons) for the morning digest instead of sending them on their own."""
+    cur = state.get("pending") if isinstance(state.get("pending"), dict) else {}
+    old = cur.get("movers", []) if cur.get("day") == day and cur.get("session") == session else []
+    have = {m["ticker"] for m in old}
+    new = [{k: m.get(k) for k in _KEEP_FIELDS} for m in movers if m["ticker"] not in have]
+    state["pending"] = {"day": day, "session": session, "time": now_label, "gemini_error": gemini_error or "", "movers": old + new}
+    return state
+
+
+def pending_movers(state: dict, day: str, session: str = "pre") -> list[dict]:
+    p = state.get("pending") if isinstance(state, dict) else None
+    if isinstance(p, dict) and p.get("day") == day and p.get("session") == session:
+        return [m for m in p.get("movers", []) if m.get("ticker") not in state.get("sent", {}).get(day, {}).get(session, {})]
+    return []
+
+
+def digest_sent_today(day: str) -> bool:
+    try:
+        return json.loads((PUBLIC / "morning_digest.json").read_text(encoding="utf-8")).get("last_sent") == day
+    except Exception:  # noqa: BLE001
+        return False
+
+
 # ── reasons ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def _clean_title(title: str) -> str:
     if " - " in title:
@@ -230,20 +257,23 @@ def _vol(v: int) -> str:
     return f"{v / 1e6:.1f}M" if v >= 1e6 else f"{v / 1e3:.0f}K"
 
 
+def format_mover_block(m: dict) -> str:
+    """One stock as a Telegram HTML block (shared by the stand-alone alert and the morning digest)."""
+    arrow = "🟢▲" if m["change"] > 0 else "🔴▼"
+    price = f" ${m['price']:.2f}" if m.get("price") else ""
+    etfs = ", ".join(m["etfs"][:6]) + (f" +{len(m['etfs']) - 6}" if len(m["etfs"]) > 6 else "")
+    theme = f" · {html.escape(', '.join(m['themes'][:2]))}" if m["themes"] else ""
+    lines = [f"{arrow} <b>{html.escape(m['ticker'])}</b> {m['change']:+.1f}%{price} · vol {_vol(m['volume'])}",
+             f"   ETFs: {html.escape(etfs)}{theme}"]
+    if m.get("reason"):
+        lines.append(f"   <i>Why:</i> {html.escape(m['reason'])}")
+    return "\n".join(lines)
+
+
 def format_messages(movers: list[dict], session: str, day: str, threshold: float) -> list[str]:
     label = FIELDS[session][2]
     head = f"<b>{'🌙' if session == 'post' else '🌅'} Theme-ETF gaps · {label} · {day}</b>\n{len(movers)} stock(s) held by theme ETFs moved ≥ {threshold:g}%\n"
-    blocks = []
-    for m in movers:
-        arrow = "🟢▲" if m["change"] > 0 else "🔴▼"
-        price = f" ${m['price']:.2f}" if m.get("price") else ""
-        etfs = ", ".join(m["etfs"][:6]) + (f" +{len(m['etfs']) - 6}" if len(m["etfs"]) > 6 else "")
-        theme = f" · {html.escape(', '.join(m['themes'][:2]))}" if m["themes"] else ""
-        lines = [f"{arrow} <b>{html.escape(m['ticker'])}</b> {m['change']:+.1f}%{price} · vol {_vol(m['volume'])}",
-                 f"   ETFs: {html.escape(etfs)}{theme}"]
-        if m.get("reason"):
-            lines.append(f"   <i>Why:</i> {html.escape(m['reason'])}")
-        blocks.append("\n".join(lines))
+    blocks = [format_mover_block(m) for m in movers]
     messages, cur = [], head
     for b in blocks:
         if len(cur) + len(b) + 2 > TELEGRAM_LIMIT:
@@ -280,6 +310,8 @@ def main(argv=None) -> int:
     ap.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD)
     ap.add_argument("--min-volume", type=float, default=DEFAULT_MIN_VOLUME)
     ap.add_argument("--dry-run", action="store_true", help="print the alert, send nothing, write nothing")
+    ap.add_argument("--defer", action="store_true",
+                    help="do not send: keep the alerts for the morning digest (falls back to sending when today's digest is already out)")
     args = ap.parse_args(argv)
 
     universe = build_universe(_read("etf_rs.json"), _read("thematic_data.json"), _read("spdr_holdings.json"))
@@ -302,6 +334,11 @@ def main(argv=None) -> int:
     for m in fresh:
         m["session_label"] = FIELDS[args.session][2]
     attach_reasons(fresh)
+    if args.defer and not args.dry_run and not digest_sent_today(day):
+        state = store_pending(state, day, args.session, fresh, now_label, GEMINI_ERROR)
+        STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+        logger.info("%d alert(s) kept for the morning digest", len(fresh))
+        return 0
     messages = format_messages(fresh, args.session, day, args.threshold)
     if GEMINI_ERROR:   # say so in the message: otherwise raw headlines look like a feature, and the cause is invisible
         messages[-1] += "\n<i>ℹ️ AI summaries unavailable (" + html.escape(GEMINI_ERROR) + ") - showing raw headlines.</i>"

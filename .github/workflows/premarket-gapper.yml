@@ -119,8 +119,9 @@ jobs:
         continue-on-error: true
         run: python etf_extended_hours_builder.py
 
-      # Telegram alert: stocks held by theme ETFs that gap 8%+ (up or down) pre-market, with the reason. Non-fatal. Reported once per day.
-      - name: Theme-ETF pre-market gap alerts (Telegram)
+      # Stocks held by theme ETFs that gap 8%+ (up or down) pre-market, with the reason. --defer = kept for the morning digest (sent in the
+      # step after the earnings calendar) instead of its own Telegram message. Non-fatal. Reported once per day.
+      - name: Theme-ETF pre-market gaps (kept for the digest)
         if: steps.trading_day.outputs.is_trading_day == 'true'
         continue-on-error: true
         env:
@@ -128,7 +129,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: pip install pandas -q && python theme_gap_alerts.py --session pre
+        run: pip install pandas -q && python theme_gap_alerts.py --session pre --defer
 
       - name: Run earnings calendar for gapper strip
         if: steps.trading_day.outputs.is_trading_day == 'true'
@@ -136,6 +137,16 @@ jobs:
         env:
           CI: true
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+
+      # ONE Telegram message: trend signal, breadth, stage analysis, COT, the morning brief, held breaking news, the pre-market gaps
+      # above and today's releases / earnings. Needs the earnings calendar from the step before. Non-fatal; once per day.
+      - name: Morning digest (Telegram)
+        if: steps.trading_day.outputs.is_trading_day == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python morning_digest.py
 
       # 把最新的 gapper_data.json 存回 repo，讓 daily scrape build 也能用到新資料
       - name: Commit gapper data to repo
@@ -146,6 +157,7 @@ jobs:
           git pull --rebase --autostash
           git add public/gapper_data.json public/earnings_calendar.json public/sec_cik_map.json
           git add -f public/etf_extended_hours.json 2>/dev/null || true
+          git add -f public/morning_digest.json 2>/dev/null || true
           git add -f public/theme_gap_alerts.json 2>/dev/null || true   # separate line: a missing file would make git skip the other path too
           git diff --staged --quiet || git commit -m "data: gapper_data $(date -u +%Y-%m-%dT%H:%M) [skip ci]"
           pushed=false

@@ -399,6 +399,45 @@ Output ONLY the JSON array. No markdown, no explanation."""
         return []
 
 
+# ── Quiet hours: hold ordinary alerts for the morning digest ────────────────
+
+HOLD_UNTIL_ET = (9, 45)   # before this time, and before today's digest is out, a grade 9 alert waits for the digest
+URGENT_GRADE  = 10        # a 10 is never held
+DIGEST_STATE  = Path("public/morning_digest.json")
+
+
+def digest_sent_today(now_et: datetime) -> bool:
+    try:
+        return json.loads(DIGEST_STATE.read_text(encoding="utf-8")).get("last_sent") == now_et.strftime("%Y-%m-%d")
+    except Exception:
+        return False
+
+
+def should_hold(alert: dict, now_et: datetime, digest_sent: bool) -> bool:
+    """True when this alert should wait for the morning digest instead of being pushed on its own."""
+    grade = alert.get("grade")
+    if not isinstance(grade, (int, float)) or grade >= URGENT_GRADE:   # GOV policy alerts and 10s go out at once
+        return False
+    if digest_sent or now_et.weekday() >= 5:
+        return False
+    return (now_et.hour, now_et.minute) < HOLD_UNTIL_ET
+
+
+def release_held(alerts: list[dict], now_et: datetime, digest_sent: bool, send=None) -> list[dict]:
+    """Settle alerts held earlier: today's digest carried them (mark delivered), or the hold window is over and the digest never
+    came (a holiday, a failed run) so they are sent now on their own. Returns the same list."""
+    send = send or send_telegram
+    for a in alerts:
+        if not a.get("held") or a.get("delivered"):
+            continue
+        if digest_sent:
+            a["delivered"], a["delivered_via"] = True, "digest"
+        elif (now_et.hour, now_et.minute) >= HOLD_UNTIL_ET:
+            if send(a):
+                a["delivered"], a["delivered_via"] = True, "alert"
+    return alerts
+
+
 # ── State Management ────────────────────────────────────────────────────────
 
 def load_existing() -> dict:
@@ -529,6 +568,8 @@ def main():
         return
 
     existing = load_existing()
+    digest_sent = digest_sent_today(now_et)
+    existing["alerts"] = release_held(existing.get("alerts", []), now_et, digest_sent)
 
     print("  [1/2] Fetching headlines…")
     headlines  = fetch_headlines()          # CNBC + Yahoo Finance RSS
@@ -572,6 +613,7 @@ def main():
             "headline":  h["title"],
             "source":    h["source"],
             "grade":     "GOV",
+            "delivered": True,
             "direction": "bullish",
             "timestamp": ts,
             "pub_time":  h.get("pub_time"),
@@ -598,7 +640,11 @@ def main():
     for a in graded:
         a["timestamp"] = ts
         a["pub_time"] = pub_time_map.get(a.get("headline", ""))
-        send_telegram(a)
+        if should_hold(a, now_et, digest_sent):
+            a["held"], a["delivered"] = True, False
+            print(f"  Held for the morning digest: grade {a.get('grade')} - {a.get('headline', '')[:70]}")
+        else:
+            a["delivered"] = bool(send_telegram(a))
 
     # Merge, expire old, cap
     merged = new_alerts + expire_old_alerts(existing.get("alerts", []))
