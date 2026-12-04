@@ -13616,6 +13616,14 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
           </button>
         </div>
         )}
+        {modeProp != null && (mode === "long" || mode === "short") && (
+          <div className="flex rounded-lg border border-zinc-700 overflow-hidden text-xs font-semibold">
+            <button onClick={() => setMode("long")}
+              className={`px-3 py-1.5 transition-colors border-r border-zinc-700 ${mode === "long" ? "bg-emerald-600/25 text-emerald-300" : "bg-zinc-800/60 text-zinc-500 hover:text-zinc-300"}`}>▲ Long</button>
+            <button onClick={() => setMode("short")}
+              className={`px-3 py-1.5 transition-colors ${mode === "short" ? "bg-rose-600/25 text-rose-300" : "bg-zinc-800/60 text-zinc-500 hover:text-zinc-300"}`}>▼ Short</button>
+          </div>
+        )}
         {mc?.spy?.sma50_pct != null && (
           <span className="text-xs font-mono text-zinc-400">SPY vs SMA50: <span className={mc.spy.sma50_pct > 0 ? "text-emerald-400" : "text-rose-400"}>{fmtPct(mc.spy.sma50_pct)}</span></span>
         )}
@@ -17559,8 +17567,7 @@ const appScreenerMap = useMemo(() => {
             const NAV = [
               { key: "stocks", label: "Stocks", items: [
                 { label: "Scanner", tab: "scanner" },
-                { label: "Long", tab: "watchlist", mode: "long" },
-                { label: "Short", tab: "watchlist", mode: "short" },
+                { label: "Long / Short", tab: "watchlist", mode: "long", modes: ["long", "short"] },   // Long | Short switch sits on the page
                 { label: "Focus List", tab: "watchlist", mode: "focus" },
                 { label: "Liquid Leaders", tab: "watchlist", mode: "leadership", view: "stocks", views: ["stocks", "super"] },   // Liquid | Super Liquid switch sits on the page
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
@@ -17585,11 +17592,11 @@ const appScreenerMap = useMemo(() => {
                 { label: "Trade Journal", tab: "journal" },
               ] },
             ];
-            const isActive = it => tab === it.tab && (!it.mode || watchMode === it.mode) && (!it.view || leadView === it.view || !!it.views?.includes(leadView));
+            const isActive = it => tab === it.tab && (!it.mode || watchMode === it.mode || !!it.modes?.includes(watchMode)) && (!it.view || leadView === it.view || !!it.views?.includes(leadView));
             const go = (sec, it) => {
               lastNavItem.current[sec.key] = it.label + "|" + (it.mode || "") + "|" + (it.view || "");
               setTab(it.tab);
-              if (it.mode) setWatchMode(it.mode);
+              if (it.mode) setWatchMode(it.modes?.includes(watchMode) ? watchMode : it.mode);
               if (it.view) setLeadView(it.views?.includes(leadView) ? leadView : it.view);
             };
             const section = NAV.find(sec => sec.items.some(isActive)) || NAV[0];
