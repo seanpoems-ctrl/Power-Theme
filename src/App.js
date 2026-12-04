@@ -2811,7 +2811,7 @@ const CHECKLIST_SECTIONS = [
         ],
       },
       {
-        section: "Step 5 — Pre-Market Gappers: Tools → Pre-Market Gappers (8:05 AM scan) (10 min)",
+        section: "Step 5 — Pre-Market Gappers: Stocks → Pre-Market Gappers (8:05 AM scan) (10 min)",
         items: [
           "Scan gappers ≥5% with Gemini conviction ≥60 only — check the Avg $Vol column (10-day average dollar volume; PM $ shown beneath) — thin names gap and fade",
           "Best setups: Earnings Gap & Go, New Contract/Partnership — gapper inside a ⚡ accelerating theme = top priority",
@@ -17565,6 +17565,7 @@ const appScreenerMap = useMemo(() => {
                 { label: "Liquid Leaders", tab: "watchlist", mode: "leadership", view: "stocks", views: ["stocks", "super"] },   // Liquid | Super Liquid switch sits on the page
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
                 { label: "Gap-Ups", tab: "watchlist", mode: "earningsGap" },
+                { label: "Pre-Market Gappers", tab: "gapper" },
                 { label: "Custom Screener", tab: "watchlist", mode: "highScreen" },
               ] },
               { key: "themes", label: "Themes", items: [
@@ -17578,7 +17579,6 @@ const appScreenerMap = useMemo(() => {
                 { label: "COT", tab: "cot" },
               ] },
               { key: "tools", label: "Tools", small: true, items: [
-                { label: "Pre-Market Gappers", tab: "gapper" },
                 { label: "Calendar", tab: "news" },
                 { label: "Earnings Report", tab: "earnings" },
                 { label: "Routine", tab: "checklist" },
