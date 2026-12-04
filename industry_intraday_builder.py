@@ -68,7 +68,7 @@ def build() -> dict | None:
 
     q = (Query().set_markets("america")
          .select("name", "open", "close", "market_cap_basic", "average_volume_10d_calc", "change", "Perf.W", "Perf.1M", "Perf.3M", "Perf.6M", "Perf.YTD", "Perf.Y", "ATR", "SMA50",
-                 "price_52_week_high", "price_52_week_low", "industry", "exchange")
+                 "price_52_week_high", "price_52_week_low", "industry", "exchange", "description")
          .where(col("type").isin(["stock", "dr"]), col("typespecs").has_none_of(["preferred"]), col("exchange").isin(["NASDAQ", "NYSE", "AMEX"]),
                 col("market_cap_basic") >= MIN_CAP, col("average_volume_10d_calc") >= MIN_AVG_VOL)
          .order_by("market_cap_basic", ascending=False).limit(5000))
@@ -86,14 +86,21 @@ def build() -> dict | None:
             lookup[t] = [round(_cap / 1e9, 2), str(r.get("industry") or "") or None, str(r.get("exchange") or "") or None]
         ind = industry_of.get(t)
         o, c, cap = _num(r.get("open")), _num(r.get("close")), _num(r.get("market_cap_basic"))
-        if not ind or not o or not c or not cap or o <= 0:
+        # Stocks stock_db.json doesn't know yet (new listings such as SPCX, recent IPOs / spin-offs) used to drop out of the file altogether, and with them out of the
+        # Custom Screener. They now go in under TradingView's own industry name: they don't take part in the Matrix's industry intraday figures (that needs the Matrix's
+        # Yahoo-style names) but they do show up in the stock lists, which only need *a* group to hang the row on.
+        tv_ind = str(r.get("industry") or "").strip() or "Unclassified"
+        matrix = bool(ind)
+        ind = ind or tv_ind
+        if not o or not c or not cap or o <= 0:
             continue
         intra = (c / o - 1) * 100
-        groups.setdefault(ind, []).append((intra, cap))
+        if matrix:
+            groups.setdefault(ind, []).append((intra, cap))
         vol, atr, sma50 = _num(r.get("average_volume_10d_calc")), _num(r.get("ATR")), _num(r.get("SMA50"))
         hi, lo = _num(r.get("price_52_week_high")), _num(r.get("price_52_week_low"))
         stocks.setdefault(ind, []).append({
-            "t": t, "n": company_of.get(t) or "", "p": round(c, 2), "i": round(intra, 2),
+            "t": t, "n": company_of.get(t) or str(r.get("description") or ""), "p": round(c, 2), "i": round(intra, 2),
             "d": _r(_num(r.get("change"))), "w": _r(_num(r.get("Perf.W"))), "m": _r(_num(r.get("Perf.1M"))),
             "m3": _r(_num(r.get("Perf.3M"))), "m6": _r(_num(r.get("Perf.6M"))), "ytd": _r(_num(r.get("Perf.YTD"))), "y": _r(_num(r.get("Perf.Y"))),
             "ext": round(((c / sma50) - 1) / (atr / c), 2) if sma50 and atr else None,
