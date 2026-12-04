@@ -16820,6 +16820,12 @@ const LeadershipScreen = ({ onMiniCharts = null, etfRsData = null, etfHoldings =
             className={`px-4 py-1 text-[12px] font-medium rounded-md transition-all ${view === k ? "bg-orange-500/20 text-orange-300 border border-orange-500/30" : "text-zinc-500 hover:text-zinc-300 border border-transparent"}`}>{l}</button>
         ))}
       </div>}
+      {viewProp != null && (view === "stocks" || view === "super") && <div className="flex bg-zinc-800/60 rounded-lg p-0.5 border border-zinc-700/40 w-fit">
+        {[["stocks", "Liquid Leaders"], ["super", "Super Liquid Leaders"]].map(([k, l]) => (
+          <button key={k} onClick={() => setView(k)}
+            className={`px-4 py-1 text-[12px] font-medium rounded-md transition-all ${view === k ? "bg-orange-500/20 text-orange-300 border border-orange-500/30" : "text-zinc-500 hover:text-zinc-300 border border-transparent"}`}>{l}</button>
+        ))}
+      </div>}
       {view === "stocks" ? <LeadershipStocksView onMiniCharts={onMiniCharts} />
         : view === "super" ? <LeadershipStocksView pool="super" onMiniCharts={onMiniCharts} />
         : view === "themes" ? <ThemeLeadersView etfRsData={etfRsData} etfHoldings={etfHoldings} onMiniCharts={onMiniCharts} />
@@ -17556,8 +17562,7 @@ const appScreenerMap = useMemo(() => {
                 { label: "Long", tab: "watchlist", mode: "long" },
                 { label: "Short", tab: "watchlist", mode: "short" },
                 { label: "Focus List", tab: "watchlist", mode: "focus" },
-                { label: "Liquid Leaders", tab: "watchlist", mode: "leadership", view: "stocks" },
-                { label: "Super Liquid Leaders", tab: "watchlist", mode: "leadership", view: "super" },
+                { label: "Liquid Leaders", tab: "watchlist", mode: "leadership", view: "stocks", views: ["stocks", "super"] },   // Liquid | Super Liquid switch sits on the page
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
                 { label: "Gap-Ups", tab: "watchlist", mode: "earningsGap" },
                 { label: "Custom Screener", tab: "watchlist", mode: "highScreen" },
@@ -17580,12 +17585,12 @@ const appScreenerMap = useMemo(() => {
                 { label: "Trade Journal", tab: "journal" },
               ] },
             ];
-            const isActive = it => tab === it.tab && (!it.mode || watchMode === it.mode) && (!it.view || leadView === it.view);
+            const isActive = it => tab === it.tab && (!it.mode || watchMode === it.mode) && (!it.view || leadView === it.view || !!it.views?.includes(leadView));
             const go = (sec, it) => {
               lastNavItem.current[sec.key] = it.label + "|" + (it.mode || "") + "|" + (it.view || "");
               setTab(it.tab);
               if (it.mode) setWatchMode(it.mode);
-              if (it.view) setLeadView(it.view);
+              if (it.view) setLeadView(it.views?.includes(leadView) ? leadView : it.view);
             };
             const section = NAV.find(sec => sec.items.some(isActive)) || NAV[0];
             const visibleItems = sec => sec.items.filter(it => !it.hidden || showHiddenNav || isActive(it));
