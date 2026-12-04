@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-04T11:38:25.941018+00:00",
+  "generated_at": "2026-12-04T23:11:08.587546+00:00",
   "data_source": "fallback",
   "power_themes": [
     {
       "name": "Cybersecurity",
-      "theme_rs": 95.0,
-      "perf_1d": 12.87,
+      "theme_rs": 98.0,
+      "perf_1d": 11.93,
       "leaders": [
         {
           "ticker": "S",
-          "price": 30.0,
-          "rs_52w": 95,
-          "adr_pct": 5.4,
-          "vol_surge": 0.02,
-          "mkt_cap": 9251145503,
+          "price": 31.89,
+          "rs_52w": 98,
+          "adr_pct": 5.52,
+          "vol_surge": 3.93,
+          "mkt_cap": 11099286128,
           "gates_passed": 5,
           "gates_detail": {
             "rs_52w > 85": true,
@@ -25,6 +25,32 @@
           "primary_theme": "Cybersecurity",
           "secondary_themes": [],
           "setup_label": "Flag"
+        }
+      ]
+    },
+    {
+      "name": "Other",
+      "theme_rs": 97.0,
+      "perf_1d": 13.84,
+      "leaders": [
+        {
+          "ticker": "DOCU",
+          "price": 88.28,
+          "rs_52w": 97,
+          "adr_pct": 4.84,
+          "vol_surge": 3.55,
+          "mkt_cap": 16499748234,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Other",
+          "secondary_themes": [],
+          "setup_label": "Base"
         }
       ]
     }
