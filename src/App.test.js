@@ -16,7 +16,7 @@ beforeEach(() => {
 test("renders the dashboard shell with its main menu", async () => {
   await act(async () => { render(<App />); });      // lets the startup fetches settle inside act()
   expect(screen.getByText("Power Theme")).toBeInTheDocument();
-  for (const name of ["Stocks", "Themes", "Sectors", "Breadth", "Tools"]) {
+  for (const name of ["Stocks", "Themes", "Breadth", "Tools"]) {
     expect(screen.getByRole("button", { name })).toBeInTheDocument();
   }
 });

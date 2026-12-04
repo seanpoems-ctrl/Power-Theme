@@ -2980,7 +2980,7 @@ const CHECKLIST_SECTIONS = [
         section: "Step 3 — Scanner Refresh: Theme Leaderboard + Industry Matrix (after nightly scrape, ~4:30–5:30 PM ET) (10 min)",
         items: [
           "Reload after the nightly scrape lands — fresh theme rankings, RS scores, and rotation deltas",
-          "Themes → Theme Leaders: did the 1M/3M top 10 change? A new theme entering the top 10 with Confirmed n/n = rotation confirming. Sectors → Sector Leadership: did the top-3 sectors change, and does the Leadership Over Time chart show a flip?",
+          "Themes → Theme Leaders: did the 1M/3M top 10 change? A new theme entering the top 10 with Confirmed n/n = rotation confirming. Themes → Sector Leadership: did the top-3 sectors change, and does the Leadership Over Time chart show a flip?",
           "Stocks → Liquid Leaders (LL → NEL → T-NEL): new T-NEL names today go on the list for tomorrow — Copy the tickers into TradingView",
           "Theme Leaderboard: did the #1 row by Score change? New theme entering with a ⚡ flip = rotation confirming — build tomorrow's list from it",
           "Track ⚡ flips day over day: accelerating 2–3 sessions in a row = real rotation; one-day blips fade",
@@ -3068,7 +3068,7 @@ const CHECKLIST_SECTIONS = [
         items: [
           "Stocks → Liquid Leaders: which industries hold the most leaders on 1M / 3M / 6M / 1Y (snapshot cards)? An industry that appears on all four is the market's real leadership",
           "Themes → Theme Leaders → ETF Performance: switch 1 Week → 1 Month → 3 Months — is leadership broadening (many themes green) or narrowing (a handful of themes carrying it)?",
-          "Sectors → Sector Leadership: Leadership Over Time lines — has the top-3 sector set changed in the last month?",
+          "Themes → Sector Leadership: Leadership Over Time lines — has the top-3 sector set changed in the last month?",
           "Breadth → Breadth Cycle: pick Max range for Strength vs S&P — where are we in the cycle, and what do the 3M/6M odds say compared with the base rate?",
           "Re-check the Narrow / Fading flag history this week: how many days did green Pulse and weak breadth disagree, and did that cost you on entries?",
         ],
@@ -17565,8 +17565,6 @@ const appScreenerMap = useMemo(() => {
               { key: "themes", label: "Themes", items: [
                 { label: "Theme Tracker", tab: "watchlist", mode: "etf" },
                 { label: "Theme Leaders", tab: "watchlist", mode: "leadership", view: "themes" },
-              ] },
-              { key: "sectors", label: "Sectors", items: [
                 { label: "Sector Leadership", tab: "watchlist", mode: "leadership", view: "sectors" },
               ] },
               { key: "breadth", label: "Breadth", items: [
