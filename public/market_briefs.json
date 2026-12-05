@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-04 19:53 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Tech Sell-Off And Crypto Rout",
+    "spy_price": 728.08,
+    "spy_change_pct": -1.5,
+    "vix": 21.67,
+    "hy_oas": 3.48,
+    "yield_curve": 0.22,
+    "credit_status": "Complacent",
+    "s5fi": 58.0,
+    "mmth": 57.2,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "S",
+          "company": "SentinelOne, Inc.",
+          "reason": "Featured as a high-conviction gapper following a strong beat-and-raise earnings report despite broader market headwinds."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Under intense selling pressure and high liquidity following news regarding a regulatory filing delay that sparked tech-sector distribution."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "Recycled megacap name experiencing general sector drag alongside the broader Nasdaq 100 pullback without a fresh fundamental catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-04 15:46 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "Continued to see strong institutional buying following yesterday's positive analyst commentary, driving further price appreciation without fresh news."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-12 15:45 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "VIX Spike / Defensive Tone",
-    "spy_price": 756.76,
-    "spy_change_pct": -0.4,
-    "vix": 18.76,
-    "hy_oas": 3.3,
-    "yield_curve": 0.25,
-    "credit_status": "Complacent",
-    "s5fi": 67.1,
-    "mmth": 64.8,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA unveiled a groundbreaking new AI superchip series, significantly boosting its market leadership in high-performance computing."
-        },
-        {
-          "ticker": "LLY",
-          "company": "Eli Lilly and Company",
-          "reason": "Eli Lilly announced positive Phase 3 trial results for its highly anticipated next-generation obesity treatment, exceeding efficacy expectations."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "AAPL",
-          "company": "Apple Inc.",
-          "reason": "Apple continues to navigate ongoing geopolitical supply chain concerns, leading to minor technical adjustments in its valuation."
         }
       ]
     }

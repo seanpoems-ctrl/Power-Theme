@@ -1,55 +1,79 @@
 {
-  "generated_at": "2026-12-04 15:46 ET",
+  "generated_at": "2026-12-04 19:53 ET",
   "phase": "POST",
   "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 727.9,
+      "price": 728.08,
       "open": 734.11,
       "high": 736.2,
       "low": 725.66,
-      "close": 727.9,
+      "close": 728.08,
       "prev_open": 733.1,
       "prev_close": 739.18,
-      "volume": 41625270,
-      "change_pct": -1.53
+      "volume": 52721220,
+      "change_pct": -1.5
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 654.35,
+      "price": 654.41,
       "open": 660.78,
       "high": 663.9,
       "low": 652.06,
-      "close": 654.35,
+      "close": 654.41,
       "prev_open": 663.53,
       "prev_close": 672.16,
-      "volume": 41825841,
-      "change_pct": -2.65
+      "volume": 51937276,
+      "change_pct": -2.64
     },
     "^VIX": {
       "label": "VIX",
-      "price": 22.04,
+      "price": 21.67,
       "open": 21.49,
       "high": 22.42,
       "low": 18.98,
-      "close": 22.04,
+      "close": 21.67,
       "prev_open": 18.61,
       "prev_close": 18.46,
       "volume": 0,
-      "change_pct": 19.39
+      "change_pct": 17.39
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 83.2,
+      "price": 83.07,
       "open": 84.39,
       "high": 84.58,
       "low": 81.7,
-      "close": 83.2,
+      "close": 83.07,
       "prev_open": 87.44,
       "prev_close": 84.36,
-      "volume": 186684,
-      "change_pct": -1.38
+      "volume": 192158,
+      "change_pct": -1.53
+    },
+    "BTC-USD": {
+      "label": "Bitcoin",
+      "price": 44552.26,
+      "open": 45419.41,
+      "high": 45419.41,
+      "low": 44487.18,
+      "close": 44552.26,
+      "prev_open": 58867.99,
+      "prev_close": 52760.89,
+      "volume": 96684015616,
+      "change_pct": -15.56
+    },
+    "DX-Y.NYB": {
+      "label": "US Dollar (DXY)",
+      "price": 104.94,
+      "open": 105.12,
+      "high": 105.31,
+      "low": 104.65,
+      "close": 104.94,
+      "prev_open": 104.84,
+      "prev_close": 105.04,
+      "volume": 0,
+      "change_pct": -0.09
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -65,15 +89,15 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25917.05,
-      "open": 25721.39,
-      "high": 25996.25,
-      "low": 25683.29,
-      "close": 25917.05,
-      "prev_open": 25882.19,
-      "prev_close": 25812.68,
-      "volume": 0,
-      "change_pct": 0.4
+      "price": 25812.68,
+      "open": 25882.19,
+      "high": 25940.45,
+      "low": 25716.14,
+      "close": 25812.68,
+      "prev_open": 25617.93,
+      "prev_close": 25801.24,
+      "volume": 55870800,
+      "change_pct": 0.04
     }
   },
   "fred": {
@@ -83,8 +107,8 @@
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 56.1,
-    "mmth": 54.7
+    "s5fi": 58.0,
+    "mmth": 57.2
   },
   "regime": {
     "credit_status": "Complacent",
@@ -97,35 +121,62 @@
       "patterns": {}
     }
   },
+  "situation": {
+    "breadth_cycle": {
+      "date": "2026-12-04",
+      "strength": 53.1,
+      "change_5d": 10.5,
+      "phase": "Repair",
+      "regime": "Recovery",
+      "confirmed": "Expansion",
+      "confirmed_regime": "Risk-on",
+      "days_in_regime": 4,
+      "t2108": 42.3
+    },
+    "conditions": {
+      "signal": "red",
+      "above_50d_pct": 40.6,
+      "above_200d_pct": 35.4,
+      "short_term": {
+        "label": "Bearish",
+        "detail": "Breadth contracting, avoid new longs"
+      },
+      "quarterly": {
+        "label": "Stage 4 Downtrend",
+        "detail": "Broad distribution, cash preservation"
+      },
+      "as_of": "2026-12-04"
+    }
+  },
   "analysis": {
     "title": "Post-Market Brief: December 04, 2026",
-    "mood_emoji": "🛡️",
-    "mood": "Aggressive Risk-Off Flushing",
-    "narrative": "U.S. equities suffered a sharp tech-led selloff today as growth sectors compressed under rising volatility. Safe-haven demand surged while crude oil softened, reflecting mounting macro caution.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 727.90 | -1.53% | 📉 |\n| Nasdaq 100 ETF | 654.35 | -2.65% | 📉 |\n| VIX | 22.04 | +19.39% | 📈 |\n| Crude Oil | 83.20 | -1.38% | 📉 |\n| Nikkei 225 | 61609.90 | +1.61% | 📈 |\n| DAX | 25917.05 | +0.40% | ➡️ |",
-    "macro_section": "The BAMLH0A0HYM2 high-yield credit spread sits at 3.48%, maintaining a Complacent regime, while the 10Y-2Y yield curve reading is +0.220, indicating a flat configuration. Despite the calm in credit markets, institutional risk appetite for equities experienced a severe contraction today as participation breadth narrowed, with S&P 500 stocks above SMA50 at 56.1% and S&P stocks above SMA200 at 54.7%.",
-    "analysis_para1": "International markets showed resilience earlier in the session, with the Nikkei 225 advancing +1.61% to 61,609.90 and the DAX edging up +0.40% to 25,917.05, while Crude Oil drifted lower by -1.38% to $83.20. However, this global stability failed to anchor domestic risk assets, as high-yield credit spreads remained remarkably tight at 3.48% despite the aggressive -2.65% plunge in the Nasdaq 100 ETF. This divergence suggests that while credit investors are pricing in zero near-term default risk, equity market participants are aggressively re-pricing duration and mega-cap tech valuations.",
-    "analysis_para2": "The primary mechanical catalyst behind today's severe drawdown was a violent positioning squeeze driven by surging volatility, with the VIX spiking +19.39% to 22.04. As the index breached key psychological thresholds, systematic risk parity models and delta-hedging flows forced aggressive liquidation across high-beta growth stocks. This wave of selling overwhelmed underlying market breadth, dragging the S&P 500 ETF down -1.53% to 727.90 as institutional portfolios rapidly de-risked.",
-    "analysis_para3": "For tomorrow's session, traders should monitor the S&P 500 ETF at the 720.00 level as critical macro support to hold against further downside. Look for long entries only if breadth indicators stabilize and the VIX drops below the 20.00 handle, signaling exhaustion in the current risk-off flush. Risk-off thresholds remain active if the Nasdaq 100 ETF breaks below 650.00, which would trigger secondary stop-losses and demand defensive positioning.",
-    "technical_signal": "No reversal pattern confirmed yet. Price action remains heavily biased toward distribution, with moving average spreads contracting as short-term momentum tests key multi-week supports. Watch for volume exhaustion candles near primary moving averages before attempting any counter-trend long positions.",
+    "mood_emoji": "📉",
+    "mood": "Tech Sell-Off And Crypto Rout",
+    "narrative": "U.S. equities suffered a steep decline led by technology shares and a severe crypto rout driven by quantum computing fears. Volatility spiked aggressively as investors digested weak payrolls data and potential Nvidia filing delays.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 728.08 | -1.50% | 📉 |\n| Nasdaq 100 ETF | 654.41 | -2.64% | 📉 |\n| VIX | 21.67 | +17.39% | 📈 |\n| Crude Oil | 83.07 | -1.53% | 📉 |\n| Bitcoin | 44552.26 | -15.56% | 📉 |\n| US Dollar (DXY) | 104.94 | -0.09% | ➡️ |\n| Nikkei 225 | 61609.90 | +1.61% | 📈 |\n| DAX | 25812.68 | +0.04% | ➡️ |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.48%, indicating a Complacent credit regime despite underlying equity turbulence. Meanwhile, the 10-Year to 2-Year Treasury yield curve is flat at +0.220, suggesting that institutional risk appetite remains constrained by looming monetary policy tests.",
+    "analysis_para1": "While international markets showed resilience with the Nikkei 225 gaining 1.61% and the DAX edging up 0.04%, domestic risk sentiment crumbled under heavy selling pressure. Crude oil slipped 1.53% to $83.07, and Bitcoin plunged an alarming 15.56% to $44,552.26, heavily diverging from equities by leading a severe risk-off cascade. The US Dollar (DXY) remained virtually flat at 104.94 (-0.09%), meaning the equity and crypto liquidations were driven primarily by sector-specific catalysts rather than broad currency tightening.",
+    "analysis_para2": "The dominant mechanical catalyst behind today's sharp risk-off flow was a combination of tech sector worries, a massive crypto sell-off, and weak payrolls data. Bloomberg and Yahoo Finance reported that stocks slid due to tech worries, Nvidia filing delays, and disappointing employment figures. Simultaneously, Bitcoin crashed below $50,000 as severe fears regarding quantum computing vulnerabilities rattled crypto markets and pressured broader risk sentiment, as highlighted by reports from Fox Business and Reuters.",
+    "analysis_para3": "With short-term breadth contracting and only 40.6% of stocks above their 50-day average, traders must maintain a strict cash-preservation stance in line with the Stage 4 Downtrend. Avoid initiating new long positions and monitor key support on the S&P 500 ETF near the 720 level. If volatility (VIX) sustains above 21.67, prepare for extended downside continuation across high-beta growth sectors.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth cycle indicators remain in a repair phase, but short-term momentum is decisively bearish with broad distribution across major indices. Traders should wait for a sustained recovery in the percentage of S&P 500 stocks above SMA50 before considering risk exposure.",
     "ticker_intel": {
       "a_grade": [
         {
           "ticker": "S",
           "company": "SentinelOne, Inc.",
-          "reason": "Demonstrated exceptional relative strength and high liquidity following a robust beat-and-raise earnings report."
+          "reason": "Featured as a high-conviction gapper following a strong beat-and-raise earnings report despite broader market headwinds."
         },
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
-          "reason": "Suffered heavy institutional distribution amid the broader tech rout, offering prime liquidity for momentum short strategies."
+          "reason": "Under intense selling pressure and high liquidity following news regarding a regulatory filing delay that sparked tech-sector distribution."
         }
       ],
       "c_grade": [
         {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Recycled flow name tracking general index weakness without any fresh fundamental catalysts driving today's tape."
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "Recycled megacap name experiencing general sector drag alongside the broader Nasdaq 100 pullback without a fresh fundamental catalyst."
         }
       ]
     }
