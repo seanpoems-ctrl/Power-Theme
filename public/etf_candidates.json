@@ -1,5 +1,735 @@
 {
-  "generated_at": "2026-11-28T20:48:54.368510+00:00",
+  "generated_at": "2026-12-05T21:13:02.086196+00:00",
   "note": "Review these, then paste accepted entries into etf_master.json and run build_etf_metadata.py.",
-  "candidates": []
+  "candidates": [
+    {
+      "ticker": "EFA",
+      "name": "iShares MSCI EAFE ETF",
+      "avg_dollar_vol": 1879652706,
+      "category": "Geographic / Country Specific",
+      "label": "Developed Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IEFA",
+      "name": "iShares Core MSCI EAFE ETF",
+      "avg_dollar_vol": 1264777716,
+      "category": "Geographic / Country Specific",
+      "label": "Core EAFE",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IEMG",
+      "name": "iShares Core MSCI Emerging Markets ETF",
+      "avg_dollar_vol": 1228266691,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EWT",
+      "name": "iShares MSCI Taiwan ETF",
+      "avg_dollar_vol": 1217601799,
+      "category": "Geographic / Country Specific",
+      "label": "Taiwan",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VEA",
+      "name": "Vanguard FTSE Developed Markets ETF",
+      "avg_dollar_vol": 1037154432,
+      "category": "Geographic / Country Specific",
+      "label": "Developed Markets ex-US",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VWO",
+      "name": "Vanguard FTSE Emerging Markets ETF",
+      "avg_dollar_vol": 826282337,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VGT",
+      "name": "Vanguard Information Tech ETF",
+      "avg_dollar_vol": 753280651,
+      "category": "Technology & Digital Disruption",
+      "label": "Information Technology",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IAU",
+      "name": "iShares Gold Trust Shares",
+      "avg_dollar_vol": 650445966,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "ACWI",
+      "name": "iShares MSCI ACWI ETF",
+      "avg_dollar_vol": 624230992,
+      "category": "Geographic / Country Specific",
+      "label": "All Country World",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VXUS",
+      "name": "Vanguard Total International Stock ETF",
+      "avg_dollar_vol": 622674936,
+      "category": "Geographic / Country Specific",
+      "label": "Total International",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "URTH",
+      "name": "iShares MSCI World ETF",
+      "avg_dollar_vol": 562651303,
+      "category": "Geographic / Country Specific",
+      "label": "MSCI World",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VT",
+      "name": "Vanguard Total World Stock Index ETF",
+      "avg_dollar_vol": 514884426,
+      "category": "Geographic / Country Specific",
+      "label": "Total World Stock",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EWJ",
+      "name": "iShares MSCI Japan Index Fund",
+      "avg_dollar_vol": 488302323,
+      "category": "Geographic / Country Specific",
+      "label": "Japan",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "GLDM",
+      "name": "SPDR Gold MiniShares Trust",
+      "avg_dollar_vol": 480333471,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold MiniShares",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IYR",
+      "name": "iShares U.S. Real Estate ETF",
+      "avg_dollar_vol": 478789472,
+      "category": "Real Estate & Utilities",
+      "label": "U.S. Real Estate",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IXUS",
+      "name": "iShares Core MSCI Total International Stock ETF",
+      "avg_dollar_vol": 459826882,
+      "category": "Geographic / Country Specific",
+      "label": "Total International",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IDEV",
+      "name": "iShares Core MSCI International Developed Markets ETF",
+      "avg_dollar_vol": 424185923,
+      "category": "Geographic / Country Specific",
+      "label": "International Developed",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SCHF",
+      "name": "Schwab International Equity ETF",
+      "avg_dollar_vol": 419829282,
+      "category": "Geographic / Country Specific",
+      "label": "International Developed",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "INDA",
+      "name": "iShares MSCI India ETF",
+      "avg_dollar_vol": 406036599,
+      "category": "Geographic / Country Specific",
+      "label": "India",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "PSQ",
+      "name": "ProShares Short QQQ",
+      "avg_dollar_vol": 399820091,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Short Nasdaq",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "SH",
+      "name": "ProShares Short S&P500",
+      "avg_dollar_vol": 386599155,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Short S&P 500",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "VNQ",
+      "name": "Vanguard Real Estate ETF",
+      "avg_dollar_vol": 386054080,
+      "category": "Real Estate & Utilities",
+      "label": "Vanguard Real Estate",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SPDW",
+      "name": "State Street SPDR Portfolio Developed World ex-US ETF",
+      "avg_dollar_vol": 362187556,
+      "category": "Geographic / Country Specific",
+      "label": "Developed World ex-US",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "FBTC",
+      "name": "Fidelity Wise Origin Bitcoin Fund",
+      "avg_dollar_vol": 349941417,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "QUAL",
+      "name": "iShares MSCI USA Quality Factor ETF",
+      "avg_dollar_vol": 310897616,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Quality Factor",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EMXC",
+      "name": "iShares MSCI Emerging Markets ex China ETF",
+      "avg_dollar_vol": 309954927,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets ex-China",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "AVEM",
+      "name": "Avantis Emerging Markets Equity ETF",
+      "avg_dollar_vol": 301158521,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VEU",
+      "name": "Vanguard FTSE All World Ex US ETF",
+      "avg_dollar_vol": 277725817,
+      "category": "Geographic / Country Specific",
+      "label": "All World ex-US",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "ACWX",
+      "name": "iShares MSCI ACWI ex U.S. ETF",
+      "avg_dollar_vol": 250111716,
+      "category": "Geographic / Country Specific",
+      "label": "ACWI ex-US",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "USMV",
+      "name": "iShares MSCI USA Min Vol Factor ETF",
+      "avg_dollar_vol": 243883658,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Minimum Volatility",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "KBWB",
+      "name": "Invesco KBW Bank ETF",
+      "avg_dollar_vol": 223507124,
+      "category": "Finance & Capital Markets",
+      "label": "KBW Bank",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VGK",
+      "name": "Vanguard FTSEEuropean ETF",
+      "avg_dollar_vol": 206448216,
+      "category": "Geographic / Country Specific",
+      "label": "Europe",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "DYNF",
+      "name": "iShares U.S. Equity Factor Rotation Active ETF",
+      "avg_dollar_vol": 204720533,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Equity Factor Rotation",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EWC",
+      "name": "iShares MSCI Canada Index Fund",
+      "avg_dollar_vol": 201621871,
+      "category": "Geographic / Country Specific",
+      "label": "Canada",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SOXQ",
+      "name": "Invesco PHLX Semiconductor ETF",
+      "avg_dollar_vol": 200406035,
+      "category": "Technology & Digital Disruption",
+      "label": "Semiconductors",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "DOG",
+      "name": "ProShares Short Dow30",
+      "avg_dollar_vol": 194029374,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Short Dow 30",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "BITO",
+      "name": "ProShares Bitcoin ETF",
+      "avg_dollar_vol": 180666182,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin Strategy",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "EFV",
+      "name": "iShares MSCI EAFE Value ETF",
+      "avg_dollar_vol": 173021971,
+      "category": "Geographic / Country Specific",
+      "label": "EAFE Value",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IEUR",
+      "name": "iShares Core MSCI Europe ETF",
+      "avg_dollar_vol": 167577382,
+      "category": "Geographic / Country Specific",
+      "label": "Europe",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SPEM",
+      "name": "State Street SPDR Portfolio Emerging Markets ETF",
+      "avg_dollar_vol": 159689976,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "AVDE",
+      "name": "Avantis International Equity ETF",
+      "avg_dollar_vol": 155711723,
+      "category": "Geographic / Country Specific",
+      "label": "International Equity",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SCHE",
+      "name": "Schwab Emerging Markets Equity ETF",
+      "avg_dollar_vol": 149451397,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "MCHI",
+      "name": "iShares MSCI China ETF",
+      "avg_dollar_vol": 146181506,
+      "category": "Geographic / Country Specific",
+      "label": "China",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "PHYS",
+      "name": "Sprott Physical Gold Trust ETV",
+      "avg_dollar_vol": 144156650,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "PDBC",
+      "name": "Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF",
+      "avg_dollar_vol": 139620618,
+      "category": "Energy, Metals & Commodities",
+      "label": "Broad Commodities",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "DFIV",
+      "name": "Dimensional International Value ETF",
+      "avg_dollar_vol": 137242955,
+      "category": "Geographic / Country Specific",
+      "label": "International Value",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EFG",
+      "name": "iShares MSCI EAFE Growth ETF",
+      "avg_dollar_vol": 136916809,
+      "category": "Geographic / Country Specific",
+      "label": "EAFE Growth",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "PSLV",
+      "name": "Sprott Physical Silver Trust ETV",
+      "avg_dollar_vol": 136553368,
+      "category": "Energy, Metals & Commodities",
+      "label": "Silver",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "IAUM",
+      "name": "iShares Gold Trust Micro Shares",
+      "avg_dollar_vol": 135237014,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold Micro",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SGOL",
+      "name": "abrdn Physical Gold Shares ETF",
+      "avg_dollar_vol": 134594846,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "SIVR",
+      "name": "abrdn Physical Silver Shares ETF",
+      "avg_dollar_vol": 132673232,
+      "category": "Energy, Metals & Commodities",
+      "label": "Silver",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "DFAI",
+      "name": "Dimensional International Core Equity Market ETF",
+      "avg_dollar_vol": 124104755,
+      "category": "Geographic / Country Specific",
+      "label": "International Core Equity",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "CORO",
+      "name": "iShares International Country Rotation Active ETF",
+      "avg_dollar_vol": 110524821,
+      "category": "Geographic / Country Specific",
+      "label": "International Rotation",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "FENI",
+      "name": "Fidelity Enhanced International ETF",
+      "avg_dollar_vol": 106797210,
+      "category": "Geographic / Country Specific",
+      "label": "Enhanced International",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "DFAE",
+      "name": "Dimensional Emerging Core Equity Market ETF",
+      "avg_dollar_vol": 102342779,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Core Equity",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "FNDE",
+      "name": "Schwab Fundamental Emerging Markets Equity ETF",
+      "avg_dollar_vol": 98427645,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets Fundamental",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "DFIC",
+      "name": "Dimensional International Core Equity 2 ETF",
+      "avg_dollar_vol": 98421318,
+      "category": "Geographic / Country Specific",
+      "label": "International Core Equity",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "BITB",
+      "name": "Bitwise Bitcoin ETF",
+      "avg_dollar_vol": 93149206,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "VIXY",
+      "name": "VIX Short-Term Futures ETF",
+      "avg_dollar_vol": 91996689,
+      "category": "Quantitative Factors & Volatility",
+      "label": "VIX Futures",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "RWM",
+      "name": "ProShares Short Russell2000",
+      "avg_dollar_vol": 91253623,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Short Russell 2000",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "IQLT",
+      "name": "iShares MSCI Intl Quality Factor ETF",
+      "avg_dollar_vol": 90074754,
+      "category": "Quantitative Factors & Volatility",
+      "label": "International Quality Factor",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "EWH",
+      "name": "iShares MSCI Hong Kong Index Fund",
+      "avg_dollar_vol": 89563045,
+      "category": "Geographic / Country Specific",
+      "label": "Hong Kong",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "DFEM",
+      "name": "Dimensional Emerging Markets Core Equity 2 ETF",
+      "avg_dollar_vol": 86133392,
+      "category": "Geographic / Country Specific",
+      "label": "Emerging Markets Core",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "AAAU",
+      "name": "Goldman Sachs Physical Gold ETF Shares",
+      "avg_dollar_vol": 82591677,
+      "category": "Energy, Metals & Commodities",
+      "label": "Gold",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "REET",
+      "name": "iShares Global REIT ETF",
+      "avg_dollar_vol": 82280657,
+      "category": "Real Estate & Utilities",
+      "label": "Global REIT",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "EWA",
+      "name": "iShares MSCI Australia Index Fund",
+      "avg_dollar_vol": 81811551,
+      "category": "Geographic / Country Specific",
+      "label": "Australia",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "BTC",
+      "name": "Grayscale Bitcoin Mini Trust (BTC)",
+      "avg_dollar_vol": 81541471,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin Mini",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "CGXU",
+      "name": "Capital Group International Focus Equity ETF",
+      "avg_dollar_vol": 74742389,
+      "category": "Geographic / Country Specific",
+      "label": "International Focus",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "DFAX",
+      "name": "Dimensional World ex U.S. Core Equity 2 ETF",
+      "avg_dollar_vol": 71974698,
+      "category": "Geographic / Country Specific",
+      "label": "World ex-US Core Equity",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "CGGO",
+      "name": "Capital Group Global Growth Equity ETF",
+      "avg_dollar_vol": 66255638,
+      "category": "Geographic / Country Specific",
+      "label": "Global Growth",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "ARKB",
+      "name": "ARK 21Shares Bitcoin ETF",
+      "avg_dollar_vol": 62705712,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "UUP",
+      "name": "Invesco DB USD Index Bullish Fund ETF",
+      "avg_dollar_vol": 62474551,
+      "category": "Energy, Metals & Commodities",
+      "label": "US Dollar Bullish",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "EWS",
+      "name": "iShares MSCI Singapore ETF",
+      "avg_dollar_vol": 57273238,
+      "category": "Geographic / Country Specific",
+      "label": "Singapore",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "WCMI",
+      "name": "First Trust WCM International Equity ETF",
+      "avg_dollar_vol": 47556157,
+      "category": "Geographic / Country Specific",
+      "label": "International Equity",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "ETH",
+      "name": "Grayscale Ethereum Staking Mini ETF Shares",
+      "avg_dollar_vol": 41606642,
+      "category": "Crypto & Digital Assets",
+      "label": "Ethereum Staking Mini",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "AIPO",
+      "name": "Defiance AI & Power Infrastructure ETF",
+      "avg_dollar_vol": 41222185,
+      "category": "Technology & Digital Disruption",
+      "label": "AI & Power Infrastructure",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "PPLT",
+      "name": "abrdn Physical Platinum Shares ETF",
+      "avg_dollar_vol": 41046410,
+      "category": "Energy, Metals & Commodities",
+      "label": "Platinum",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "FETH",
+      "name": "Fidelity Ethereum Fund",
+      "avg_dollar_vol": 34599521,
+      "category": "Crypto & Digital Assets",
+      "label": "Ethereum",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "BTAL",
+      "name": "AGF U.S. Market Neutral Anti-Beta Fund",
+      "avg_dollar_vol": 34316275,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Market Neutral Anti-Beta",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "ETHE",
+      "name": "Grayscale Ethereum Staking ETF Shares",
+      "avg_dollar_vol": 29797045,
+      "category": "Crypto & Digital Assets",
+      "label": "Ethereum Staking",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "BSOL",
+      "name": "Bitwise Solana Staking ETF",
+      "avg_dollar_vol": 28563312,
+      "category": "Crypto & Digital Assets",
+      "label": "Solana Staking",
+      "type": "beta_booster",
+      "liquid": false
+    }
+  ]
 }
