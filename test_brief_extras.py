@@ -96,3 +96,19 @@ def test_message_one_carries_btc_breadth_cycle_and_conditions():
     assert r"Short\-term" in first and "Quarterly" in first and "Stage 4 Downtrend" in first
     # no unescaped MarkdownV2 specials outside code spans in the new lines
     assert "(" not in first.replace(r"\(", "").replace(r"\)", "").replace("`", "")
+
+
+def test_vix_colour_is_inverted_and_global_tape_is_not_cut_short():
+    import market_briefing_engine as eng
+    assets = {sym: {"label": lab, "price": 100.0, "change_pct": 1.0} for sym, lab in eng.SNAPSHOT_ASSETS}
+    pulse = {"assets": assets, "fred": {}, "breadth": {}}
+    regime = {"credit_status": "x", "yc_status": "x", "reversal": {"signal_detected": False}}
+    tape = " ".join(["word"] * 150)                                  # ~750 characters
+    msgs = eng.build_telegram_messages({"title": "t", "mood": "m", "narrative": "n", "analysis_para1": tape, "macro_section": "m"},
+                                       pulse, regime, "POST")
+    lines = msgs[0].splitlines()
+    assert next(l for l in lines if "VIX" in l).startswith("🔴")      # VIX up = bad
+    assert next(l for l in lines if "S&P 500 ETF" in l).startswith("🟢")
+    assert tape in msgs[1].replace("\\", "") and "…" not in msgs[1]
+    pulse["assets"]["^VIX"]["change_pct"] = -3.0
+    assert next(l for l in eng.build_telegram_messages({"title": "t"}, pulse, regime, "POST")[0].splitlines() if "VIX" in l).startswith("🟢")

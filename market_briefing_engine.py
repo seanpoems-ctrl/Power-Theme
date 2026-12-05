@@ -899,7 +899,9 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
         if not d:
             continue
         chg  = d.get("change_pct")
-        icon = "🟢" if (chg or 0) >= 0 else "🔴"
+        # the VIX is a fear gauge: up is bad news, so its colour is inverted
+        good = (chg or 0) <= 0 if sym == "^VIX" else (chg or 0) >= 0
+        icon = "🟢" if good else "🔴"
         chg_s = f"{chg:+.2f}%" if chg is not None else "—"
         p1.append(f"{icon} *{_esc(label)}* `{d['price']:,.2f}` `{chg_s}`")
     p1.append("")
@@ -943,7 +945,7 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
         p2 += ["*📊 Macro:*", _esc(_trim(analysis["macro_section"], 550)), ""]
 
     if analysis.get("analysis_para1"):
-        p2 += ["*🌐 Global Tape:*", _esc(_trim(analysis["analysis_para1"], 500)), ""]
+        p2 += ["*🌐 Global Tape:*", _esc(_trim(analysis["analysis_para1"], 800)), ""]
 
     if analysis.get("analysis_para2"):
         p2 += ["*⚙️ Mechanical Catalyst:*", _esc(_trim(analysis["analysis_para2"], 550)), ""]
