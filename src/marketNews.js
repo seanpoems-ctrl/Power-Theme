@@ -46,9 +46,21 @@ export function isUsMarketNews(headline) {
   return US.test(h) || US_BY_DEFAULT.test(h);
 }
 
-/** The newest relevant headlines of the last 48 hours, without repeats (Finnhub article objects in, strings out). */
-export function pickMarketNews(articles, nowSec = Date.now() / 1000, max = 6) {
+/**
+ * The newest relevant headlines of the last 48 hours, without repeats (Finnhub article objects in, strings out).
+ * `extra` (optional RegExp) also lets through headlines about instruments that had a big move today (Bitcoin, gold, the dollar ...), wherever the
+ * story happens; it is built from the moved assets only (src/crossAsset.js), so quiet assets never crowd the list. Listicles stay out.
+ */
+export function pickMarketNews(articles, nowSec = Date.now() / 1000, max = 6, extra = null) {
   const cutoff = nowSec - 48 * 3600;
-  const picked = (Array.isArray(articles) ? articles : []).filter(a => a?.datetime > cutoff && isUsMarketNews(a.headline)).map(a => a.headline.trim());
+  const wanted = h => isUsMarketNews(h) || (extra && !LISTICLE.test(h) && extra.test(h));
+  const picked = (Array.isArray(articles) ? articles : []).filter(a => a?.datetime > cutoff && wanted(String(a.headline || ""))).map(a => a.headline.trim());
+  return [...new Set(picked)].slice(0, extra ? max + 2 : max);
+}
+
+/** Finnhub "crypto" category: the newest few headlines of the last 48 hours (only asked for on a day Bitcoin or Ethereum made a big move). */
+export function pickCryptoNews(articles, nowSec = Date.now() / 1000, max = 3) {
+  const cutoff = nowSec - 48 * 3600;
+  const picked = (Array.isArray(articles) ? articles : []).filter(a => a?.datetime > cutoff && a.headline && !LISTICLE.test(a.headline)).map(a => a.headline.trim());
   return [...new Set(picked)].slice(0, max);
 }

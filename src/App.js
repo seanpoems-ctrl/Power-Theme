@@ -26,7 +26,8 @@ import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
 import { loadPendingDeals, withoutDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
-import { pickMarketNews } from "./marketNews";
+import { pickMarketNews, pickCryptoNews } from "./marketNews";
+import { crossAssetMoves, movedAssetNews, loadEtfRsEtfs } from "./crossAsset";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
 
 // ── Language context (ZH / EN toggle) ────────────────────────────────────────
@@ -7254,20 +7255,25 @@ const CalendarTab = ({ econData, earningsData, thematicData, categoryThemeMap = 
 // ── Market Breadth Tab ────────────────────────────────────────────────────────
 
 const MARKET_SITUATION_FINNHUB_KEY = process.env.REACT_APP_FINNHUB_KEY   || "";
-const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v16"; // v16 2026-11-29: US-market headlines only; COT extremes as finished sentences (Treasuries were called "large specs"); v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
+const MARKET_SITUATION_CACHE_KEY   = "gemini_market_situation_v17"; // v17 2026-12-05: big cross-asset moves (Bitcoin, gold, oil, dollar ...) reach the write-up; v16 2026-11-29: US-market headlines only; COT extremes as finished sentences (Treasuries were called "large specs"); v15 2026-11-29: adv/dec, new high/low and SMA50/200 counts cover NASDAQ+NYSE again (NYSE only since 10-18); v14 2026-10-16 (10-week MA break counts); v13 recent stage-change counts; v12 stages also need the 200-day MA; v11 range-position hint; v10 first stage_analysis version: brief now uses the Weinstein stage_analysis. Earlier: bumped 2026-10-07 (v9: v8 briefs quoted raw field names like pulse_breadth_divergence; v8 added the breadth-cycle / divergence read (v6→v7 2026-10-02: COT paragraph)
                                                                      // (v6 note, 2026-09-22: invalidate briefs
                                                                      // cached before the extra manual re-scrapes
                                                                      // (today's SPX/NDX/DJI fix) — v5 briefs cite
                                                                      // stale SPY/QQQ vs SMA50/200 that no longer
                                                                      // match the on-screen tiles)
 
-async function fetchMajorMarketNews() {
+// moves = crossAssetMoves(...): when Bitcoin / gold / oil / the dollar ... made a big move, headlines about them are let through too
+// (and the Finnhub crypto feed is asked when Bitcoin or Ether moved), so the write-up can say why instead of guessing.
+async function fetchMajorMarketNews(moves = []) {
   if (!MARKET_SITUATION_FINNHUB_KEY) return [];
   try {
-    const res = await fetch(`https://finnhub.io/api/v1/news?category=general&token=${MARKET_SITUATION_FINNHUB_KEY}`);
-    if (!res.ok) return [];
-    const articles = await res.json();
-    return pickMarketNews(articles);          // US-market stories only (src/marketNews.js)
+    const extra = movedAssetNews(moves);
+    const wantCrypto = moves.some(m => m.key === "btc" || m.key === "ether");
+    const get = cat => fetch(`https://finnhub.io/api/v1/news?category=${cat}&token=${MARKET_SITUATION_FINNHUB_KEY}`)
+      .then(r => (r.ok ? r.json() : [])).catch(() => []);
+    const [general, crypto] = await Promise.all([get("general"), wantCrypto ? get("crypto") : Promise.resolve([])]);
+    const news = pickMarketNews(general, Date.now() / 1000, 6, extra);   // US-market stories (+ the moved assets), src/marketNews.js
+    return [...new Set([...news, ...pickCryptoNews(crypto)])];
   } catch { return []; }
 }
 
@@ -7368,7 +7374,11 @@ async function fetchMarketSituation(payload, newsItems = [], marketMove = null, 
     `give the share of stocks in S2 and in S4, whether they are rising or falling over the last week and four weeks (the *_pts fields are percentage-point changes), where S2 sits in its historical range (use current_position_0_to_100: 0 = the low of the period, 100 = the high; under 25 is near the low, over 75 near the high, otherwise mid-range), ` +
     `and name the strongest and weakest sectors by S2 share; if recent_stage_changes is present, add the count of stocks that entered Stage 2 in the last four weeks and how many of those did so on at least twice average volume (a high-volume breakout is the better-quality signal), plus the count that entered Stage 4, and how many Stage 2 stocks slipped below their 10-week average in the last four weeks (and how many of those on heavy volume) as an early Stage 3 warning. It is a slow weekly trend-structure view, so say whether it confirms or contradicts the daily breadth readings above; keep it to about 2 sentences. ` +
     `Never quote JSON field names (breadth_cycle, pulse_breadth_divergence, stage_analysis, s2_pct, up4_pct ...) in the text - say "the breadth cycle", "the breadth divergence" or "the stage analysis" in plain English.\n` +
-    `Paragraph 3 (Tactical Stance): Synthesize VIX, SPY/QQQ vs their SMAs, and the breadth picture into a single clear trading stance. If pulse_breadth_divergence is not null, state that divergence in one sentence and let it temper the stance (e.g. index uptrend with narrow breadth = selective, not aggressive). State whether to be aggressive, selective, or defensive, and name the exact condition(s) to watch for a regime change.\n` +
+    `Paragraph 3 (Tactical Stance): Synthesize VIX, SPY/QQQ vs their SMAs, and the breadth picture into a single clear trading stance. ` +
+    (payload.cross_asset_moves
+      ? `Market data also lists cross_asset_moves: assets OUTSIDE US stocks (Bitcoin, gold, oil, the dollar ...) that made a big one-day move today. Work them into this paragraph in 1-2 sentences: name each asset and its move, and say whether it confirms or contradicts the equity tape (for example a crypto sell-off alongside weak tech, or gold rising while stocks fall). Name a cause only if one of the headlines below plausibly explains it; otherwise do not guess. `
+      : `Outside the COT paragraph, do not mention Bitcoin, crypto, gold, oil, the dollar or other non-stock assets: none of them made a big move today. `) +
+    `If pulse_breadth_divergence is not null, state that divergence in one sentence and let it temper the stance (e.g. index uptrend with narrow breadth = selective, not aggressive). State whether to be aggressive, selective, or defensive, and name the exact condition(s) to watch for a regime change.\n` +
     para4Instruction +
     cotInstruction +
     `\nBe direct, cite specific numbers, avoid generic phrases. Write for a professional swing trader making real trading decisions.\n\n` +
@@ -7403,7 +7413,8 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
     setLoading(true); setFailed(false);
 
     // Parallel: fetch news + compute market move trigger from today's SPY/QQQ change
-    const [newsItems, cot, cyc, stageRaw, stageStocks] = await Promise.all([fetchMajorMarketNews(), getCot(), loadBreadthCycle(), loadStageAnalysis(), loadStageStocks()]);
+    const crossMoves = crossAssetMoves(mc, await loadEtfRsEtfs());   // Bitcoin / gold / oil / dollar ... only when they moved big
+    const [newsItems, cot, cyc, stageRaw, stageStocks] = await Promise.all([fetchMajorMarketNews(crossMoves), getCot(), loadBreadthCycle(), loadStageAnalysis(), loadStageStocks()]);
     setNewsCount(newsItems.length);
 
     const spyPct = mc.spy?.change_pct ?? 0;
@@ -7441,6 +7452,7 @@ const MarketSituationBlock = ({ mc, internalsData, bmLatest, onOpenCot, onOpenBr
       qqq_vs_sma200:    mc.qqq?.sma200_pct,
       breadth_cycle:    cyc ? { phase: cyc.phase, strength_0_100: +cyc.strength.toFixed(0), change_5_sessions: +cyc.change.toFixed(1), date: cyc.date } : null,
       pulse_breadth_divergence: cyc ? (breadthDivergence(mc.signal, cyc)?.text ?? null) : null,
+      cross_asset_moves: crossMoves.length ? crossMoves.map(m => ({ asset: m.name, change_1d_pct: m.change_pct })) : null,
       stage_analysis:   (() => { const b = buildStageBrief(stageRaw); return b ? { ...b, recent_stage_changes: buildMoversBrief(stageStocks) } : null; })(),
     };
     fetchMarketSituation(payload, newsItems, move, cot)
