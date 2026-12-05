@@ -4,7 +4,7 @@ from __future__ import annotations
 market_briefing_engine.py — Market Intelligence Briefing Engine
 
 Dual-phase (PRE/POST) automated pipeline:
-  • Aggregates FRED (BAMLH0A0HYM2 + T10Y2Y), yfinance (SPY/QQQ/VIX/CL=F/BTC-USD/^N225/^GDAXI),
+  • Aggregates FRED (BAMLH0A0HYM2 + T10Y2Y), yfinance (SPY/QQQ/VIX/CL=F/BTC-USD/DX-Y.NYB/^N225/^GDAXI),
     and TradingView breadth (S&P 500 stocks above SMA50/S&P stocks above SMA200) via asyncio — target < 10 seconds
   • Tags market state: credit regime, yield curve, reversal signals
     (Hammer / Bullish Engulfing / Undercut & Reclaim vs. 20-day low)
@@ -75,6 +75,7 @@ SNAPSHOT_ASSETS = [
     ("^VIX",   "VIX"),
     ("CL=F",   "Crude Oil"),
     ("BTC-USD", "Bitcoin"),
+    ("DX-Y.NYB", "US Dollar (DXY)"),
     ("^N225",  "Nikkei 225"),
     ("^GDAXI", "DAX"),
 ]
@@ -701,7 +702,7 @@ FRED Macro Data:
 {"  - FRED data unavailable today. Write exactly one sentence: 'FRED macro data (HY Credit Spread, Yield Curve) was unavailable at publication time.' Do NOT speculate or discuss uncertainty further." if hy_oas is None and yield_curve is None else f"  - 2-3 sentences explicitly naming the BAMLH0A0HYM2 value, the identified regime ({regime['credit_status']}), the yield curve reading ({regime['yc_status']}), and what this implies for institutional risk appetite."}
 
 **Analysis Para 1 — Global Tape → Credit**
-  - 3-5 sentences connecting Nikkei / DAX / Oil / Bitcoin performance to US HY credit spreads.
+  - 3-5 sentences connecting Nikkei / DAX / Oil / Bitcoin / US Dollar (DXY) performance to US HY credit spreads.
     Cite specific numbers. What does the global tape imply for US risk appetite?
     Bitcoin trades around the clock and often leads risk sentiment: say whether it is confirming or diverging from equities.
 
@@ -709,6 +710,8 @@ FRED Macro Data:
   - 3-5 sentences identifying the single dominant 'Why' behind today's primary flow.
     Name the mechanical catalyst (policy decision, macro data, positioning squeeze, etc.)
     and explain why it drives the observed price action.
+    Also weigh the US Dollar (DXY): a rising dollar tightens financial conditions and weighs on equities, commodities and Bitcoin,
+    but cite it as a driver only if it actually moved meaningfully (roughly 0.4% or more in the session, or a clear multi-day run).
     Also consider crypto-led selling: when Bitcoin falls hard (for example on worries that quantum computers could break
     its cryptography) it can pull Bitcoin-linked and high-beta stocks and wider risk appetite down with it.
     Name a headline from the list above as the driver ONLY if it plausibly explains the move; never invent news.
