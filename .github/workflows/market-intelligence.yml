@@ -1,7 +1,13 @@
 name: Market Intelligence Engine
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Brief type. auto = by the clock (before noon ET = Pre-Market, which is NOT sent to Telegram on its own; after noon = Post-Market). Pick post to get the Post-Market brief at any hour."
+        type: choice
+        options: [auto, post, pre]
+        default: auto
   schedule:
     - cron: "5 11 * * 1-5"   # 7:05 AM ET — AM brief (Malaysia 7:05 PM)
     # PM brief: two crons so one always lands AFTER the 4 PM ET close in both clock periods - 20:45 UTC is 4:45 PM in
@@ -55,8 +61,10 @@ jobs:
       - name: Run Market Briefing Engine
         id: engine
         if: steps.trading_day.outputs.is_trading_day == 'true'
-        run: python market_briefing_engine.py auto
+        run: python market_briefing_engine.py "$BRIEF_PHASE"
         env:
+          # scheduled runs have no input and stay "auto"; a manual run can choose pre / post
+          BRIEF_PHASE: ${{ github.event.inputs.phase || 'auto' }}
           # a manual "Run workflow" always sends (also before 4:15 PM ET); scheduled runs follow the after-the-close rule
           BRIEF_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
