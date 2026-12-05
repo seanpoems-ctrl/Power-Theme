@@ -27,6 +27,7 @@ import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries,
 import { loadPendingDeals, withoutDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
 import DraftNumber from "./DraftNumber";
+import { ScreenerClipboard } from "./screenerClipboard";
 import { pickMarketNews, pickCryptoNews } from "./marketNews";
 import { crossAssetMoves, movedAssetNews, loadEtfRsEtfs } from "./crossAsset";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
@@ -14949,6 +14950,19 @@ const PresetBar = ({ storeKey, current, onApply, base = {}, builtIn = [] }) => {
     </div>
   );
 };
+// Heading for a screen added to the Screener clipboard: the name of the saved / built-in preset that is lit (the green chip), else a short summary of the
+// performance and off-high filters ("1D ≥ 5%"). `prefix` marks the IPO / ETF screens so they don't collide with the stock ones.
+const hsAutoLabel = f => {
+  const parts = [];
+  if (f.pmin > -100) parts.push(`${HS_PERF_PICK.find(([k]) => k === f.pk)?.[1] || ""} ≥ ${f.pmin}%`);
+  if (f.offMin > 0 || f.offMax < 100) parts.push(`off high ${f.offMin}-${f.offMax}%`);
+  return parts.join(" · ") || "No performance filter";
+};
+const hsClipLabel = ({ storeKey, builtIn = [], current, base = {}, prefix = "" }) => {
+  const saved = readLs(storeKey, []);
+  const hit = [...builtIn, ...(Array.isArray(saved) ? saved : [])].find(p => p && p.f && hsSameScreen(p, current, base));
+  return prefix + (hit?.name || hsAutoLabel(current.f));
+};
 const HS_PRESETS = [
   { k: "all", label: "All", tip: "No distance-from-high filter", f: { offMin: 0, offMax: 100, w1off: 100 } },
   { k: "near", label: "Near highs", tip: "Within 10% of the 52-week high", f: { offMin: 0, offMax: 10, w1off: 100 } },
@@ -15214,6 +15228,9 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
               className="pl-6 pr-3 py-1 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50 w-60" />
             <span className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-600 text-[10px]">⌕</span>
           </div>
+          <ScreenerClipboard tickers={sort.rows.map(r => r.ticker)} dataStamp={file.generatedAt ? `data ${file.generatedAt}` : ""}
+            getLabel={() => hsClipLabel({ storeKey: ipo ? "high_screen_presets_ipo_v1" : "high_screen_presets_stock_v1", builtIn: ipo ? [] : HS_BUILTIN_STOCK, base: dflt, prefix: ipo ? "IPO · " : "",
+              current: { f, nel: nelF.on, view, extra: ipo ? { maxAge, withNew } : {} } })} />
           <ScreenerExport tickers={sort.rows.map(r => r.ticker)} onExcel={exportCsv} name={ipo ? "custom-screener-ipos" : "custom-screener"} />
           {onMiniCharts && rows.length > 0 && (
             <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.industry })), ipo ? "Custom Screener — IPOs" : "Custom Screener")}
@@ -15444,6 +15461,8 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
               className="pl-6 pr-3 py-1 text-[11px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-blue-500/50 w-52" />
             <span className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-600 text-[10px]">⌕</span>
           </div>
+          <ScreenerClipboard tickers={sort.rows.map(r => r.ticker)} dataStamp={etfRsData?.generated_at ? `ETF data ${String(etfRsData.generated_at).slice(0, 16).replace("T", " ")}` : ""}
+            getLabel={() => hsClipLabel({ storeKey: "high_screen_presets_etf_v1", prefix: "ETF · ", current: { f, nel: nelF.on, view, extra: { nasdaq: nq.minPct } } })} />
           <ScreenerExport tickers={sort.rows.map(r => r.ticker)} onExcel={exportCsv} name="custom-screener-etfs" />
           {onMiniCharts && rows.length > 0 && (
             <button onClick={() => onMiniCharts(sort.rows.map(r => ({ ticker: r.ticker, category: r.theme, name: r.name, etf: true })), "Custom Screener — ETFs")}
