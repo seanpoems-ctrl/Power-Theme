@@ -1,3 +1,4 @@
+import DraftNumber from "./DraftNumber";
 import React from "react";
 import { _emaSeries, _smaSeries } from "./chartTheme";
 import { stagedReentryExposure, slowReentryExposure } from "./breadthCycle";
@@ -99,7 +100,7 @@ export default function BreadthBacktest({ enriched, hist, selDate }) {
         </div>
         <div className="ml-auto flex items-center gap-3 flex-wrap text-[11px] text-zinc-400">
           <label className="flex items-center gap-1.5" title="Round-trip cost in basis points for a full in↔out switch (partial changes are charged pro rata). 0 = ignore costs.">Cost per switch
-            <input type="number" min="0" step="1" value={cost} onChange={e => setCost(Math.max(0, parseFloat(e.target.value) || 0))}
+            <DraftNumber min="0" step="1" value={cost} onValue={x => setCost(Math.max(0, x || 0))}
               className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" /><span className="text-zinc-600">bps</span></label>
           <div className="flex items-center gap-1.5">Detail window
             <div className="flex bg-zinc-800/60 rounded-lg p-0.5 border border-zinc-700/40">

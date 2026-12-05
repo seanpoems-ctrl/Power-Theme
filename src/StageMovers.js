@@ -1,3 +1,4 @@
+import DraftNumber from "./DraftNumber";
 import React from "react";
 import { STAGES, loadStageStocks } from "./stageDefs";
 import { ScreenerExport, downloadCsv } from "./screenerExport";
@@ -103,9 +104,9 @@ export default function StageMovers({ group, StockCell = null, onMiniCharts = nu
           <select value={f.below} onChange={e => set({ below: +e.target.value })} className={field}>
             <option value={0}>any</option><option value={1}>1 week</option><option value={2}>≤ 2 weeks</option><option value={4}>≤ 4 weeks</option><option value={8}>≤ 8 weeks</option></select></label>
         <label className="flex items-center gap-1.5" title={warn ? "Highest daily volume since the stock slipped below the 10-week MA ÷ the 30-day average before it" : "Highest daily volume since the stage began ÷ the 30-day average before it"}>Volume ≥
-          <input type="number" min="0" step="0.5" value={f.minVx} onChange={e => set({ minVx: Math.max(0, parseFloat(e.target.value) || 0) })} className={`${field} w-14 text-right`} /><span className="text-zinc-600">×</span></label>
+          <DraftNumber min="0" step="0.5" value={f.minVx} onValue={x => set({ minVx: Math.max(0, x || 0) })} className={`${field} w-14 text-right`} /><span className="text-zinc-600">×</span></label>
         <label className="flex items-center gap-1.5">Avg $ Vol ≥
-          <input type="number" min="0" step="5" value={f.minDvM} onChange={e => set({ minDvM: Math.max(0, parseFloat(e.target.value) || 0) })} className={`${field} w-14 text-right`} /><span className="text-zinc-600">M</span></label>
+          <DraftNumber min="0" step="5" value={f.minDvM} onValue={x => set({ minDvM: Math.max(0, x || 0) })} className={`${field} w-14 text-right`} /><span className="text-zinc-600">M</span></label>
       </div>
       {rows.length === 0 ? (
         <p className="text-[12px] text-zinc-600 italic py-3">No stocks match these filters.</p>

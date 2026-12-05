@@ -26,6 +26,7 @@ import { buildDataset, scenarioReport } from "./breadthScenario";
 import { MINI_CHART_THEME, MINI_EMA_CONFIG, _emaSeries, _smaSeries, _rvolSeries, candleOptions, candleData, rvolHistogram, rvolSeriesOptions, tdvData, tdvSeriesOptions, _fmtDollarVol } from "./chartTheme";
 import { loadPendingDeals, withoutDeals, dropFromGroups, isDeal, stripList, stripThematic, stripFocus, stripLeadership, stripEarningsGaps, stripQqqMovers } from "./pendingDeals";
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
+import DraftNumber from "./DraftNumber";
 import { pickMarketNews, pickCryptoNews } from "./marketNews";
 import { crossAssetMoves, movedAssetNews, loadEtfRsEtfs } from "./crossAsset";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
@@ -11254,8 +11255,8 @@ const ThemeHighAdrStocks = ({ theme, industryRankings = [], etfTickers = [], etf
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
   const num = (v, set) => (
-    <input type="number" min="0" step="1" value={v} onClick={e => e.stopPropagation()}
-      onChange={e => { const x = parseFloat(e.target.value); set(Number.isFinite(x) && x >= 0 ? x : 0); }}
+    <DraftNumber min="0" step="1" value={v} onClick={e => e.stopPropagation()}
+      onValue={x => set(Number.isFinite(x) && x >= 0 ? x : 0)}
       className="w-12 bg-zinc-900 border border-zinc-700 rounded px-1 py-0.5 text-center text-zinc-200 font-mono text-[11px]" />
   );
   return (
@@ -14573,7 +14574,7 @@ const PullbackScreen = ({ onMiniCharts = null }) => {
   };
   const input = (label, key, step, suffix) => (
     <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">{label}
-      <input type="number" step={step} value={crit[key]} onChange={e => num(key, parseFloat(e.target.value))}
+      <DraftNumber step={step} value={crit[key]} onValue={x => num(key, x)}
         className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" />
       <span className="text-zinc-600">{suffix}</span>
     </label>
@@ -14738,7 +14739,7 @@ const EarningsGapScreen = ({ onMiniCharts = null }) => {
   const pc = v => v == null ? <span className="text-zinc-700">—</span> : <span className={v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-zinc-400"}>{v > 0 ? "+" : ""}{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
   const num = (v, key, step = 1) => (
-    <input type="number" min="0" step={step} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
+    <DraftNumber min="0" step={step} value={v} onValue={x => setF(key, x)}
       className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" />
   );
   const exportCsv = () => {
@@ -15119,7 +15120,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
   const gap = v => v == null ? <span className="text-zinc-700">—</span> : <span className={hsOffCls(v)}>{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
   const num = (v, key, step = 1, w = "w-14", min = undefined, max = undefined) => (
-    <input type="number" step={step} min={min} max={max} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
+    <DraftNumber step={step} min={min} max={max} value={v} onValue={x => setF(key, x)}
       className={`${w} px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right`} />
   );
   const exportCsv = () => {
@@ -15160,7 +15161,7 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
       <div className="flex items-center gap-4 flex-wrap">
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title={ADR_DVOL_TIP}>{ADR_DVOL_LABEL} ≥ {num(f.dv, "dv", 100, "w-16")}<span className="text-zinc-600">M</span></label>
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">ADR ≥ {num(f.adr, "adr", 0.5)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 1)}<span className="text-zinc-600">B</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Mkt Cap ≥ {num(f.cap, "cap", 0.5)}<span className="text-zinc-600">B</span></label>
         {!ipo && <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="10-day average dollar volume (shares x price), on its own. 0 = no filter.">Avg $ Vol ≥ {num(f.dvol, "dvol", 50, "w-16")}<span className="text-zinc-600">M</span></label>}
         {!ipo && <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Average daily volume in shares (about Avg $ Vol ÷ price). 0 = no filter.">Avg Vol ≥ {num(f.vol, "vol", 0.5)}<span className="text-zinc-600">M sh</span></label>}
         {!ipo && (
@@ -15173,9 +15174,9 @@ const CustomScreenerScreen = ({ data, etfRsData, onMiniCharts = null, onOpenList
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum return over the period you pick: Intraday (open to now), 1D, 1W, 1M, 3M, 6M, YTD or 1Y. Type the minimum % (−100 = no filter).">
           <select value={f.pk} onChange={e => setFState(prev => saveF({ ...prev, pk: e.target.value }))} className="px-1 py-0.5 text-[12px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50">
             {HS_PERF_PICK.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-          </select> ≥ {num(f.pmin, "pmin", 10)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
+          </select> ≥ {num(f.pmin, "pmin", 0.5)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. Type 40 (or −40) for 40% below the high. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
         <NelButton nel={nelF} />
         {!isDefault && <button onClick={() => { setFState(dflt); saveF(dflt); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
       </div>
@@ -15369,7 +15370,7 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
   const gap = v => v == null ? <span className="text-zinc-700">—</span> : <span className={hsOffCls(v)}>{v.toFixed(1)}%</span>;
   const money = v => v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
   const num = (v, key, step = 1, w = "w-14", min = undefined, max = undefined) => (
-    <input type="number" step={step} min={min} max={max} value={v} onChange={e => setF(key, parseFloat(e.target.value))}
+    <DraftNumber step={step} min={min} max={max} value={v} onValue={x => setF(key, x)}
       className={`${w} px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right`} />
   );
   const openEtf = (ev, r) => {
@@ -15413,9 +15414,9 @@ const CustomEtfScreener = ({ data, etfRsData, onMiniCharts = null, onOpenList = 
         <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="Minimum return over the period you pick: Intraday (open to now), 1D, 1W, 1M, 3M, 6M, YTD or 1Y. Type the minimum % (−100 = no filter).">
           <select value={f.pk} onChange={e => setFState(prev => saveF({ ...prev, pk: e.target.value }))} className="px-1 py-0.5 text-[12px] bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50">
             {HS_PERF_PICK.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-          </select> ≥ {num(f.pmin, "pmin", 10)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
-        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
+          </select> ≥ {num(f.pmin, "pmin", 0.5)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below the 52-week high, from … to …. 0 to 100 = no filter.">Off high {num(f.offMin, "offMin", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">to</span>{num(f.offMax, "offMax", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">%</span></label>
+        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400" title="How far below today's 52-week high the price was a week ago. Type 10 for 'within 10% of the high a week ago'. 100 = no filter.">1W ago ≤ {num(f.w1off, "w1off", 0.5, "w-14", 0, 100)}<span className="text-zinc-600">% off high</span></label>
         <NelButton nel={nelF} />
         <NasdaqFilter minPct={nq.minPct} setMinPct={nq.setMinPct} />
         {!isDefault && <button onClick={() => { setFState(HS_ETF_DEFAULTS); saveF(HS_ETF_DEFAULTS); }} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
@@ -16030,7 +16031,7 @@ const LeadershipStocksView = ({ onMiniCharts = null, pool = "liquid" }) => {
   const numInput = (label, key, step, suffix) => (
     <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">
       {label}
-      <input type="number" step={step} value={crit[key]} onChange={e => setField(key, parseFloat(e.target.value))}
+      <DraftNumber step={step} value={crit[key]} onValue={x => setField(key, x)}
         className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" />
       <span className="text-zinc-600">{suffix}</span>
     </label>
@@ -16724,10 +16725,10 @@ const ThemeLeadersView = ({ etfRsData = null, etfHoldings = {}, onMiniCharts = n
         </div>
         <div className="flex items-center gap-4 flex-wrap">
           <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Extension &lt;
-            <input type="number" step="0.5" value={nelCrit.maxExt} onChange={e => setNelCrit(c => ({ ...c, maxExt: Number.isFinite(parseFloat(e.target.value)) ? parseFloat(e.target.value) : 0 }))}
+            <DraftNumber step="0.5" value={nelCrit.maxExt} onValue={x => setNelCrit(c => ({ ...c, maxExt: Number.isFinite(x) ? x : 0 }))}
               className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" /><span className="text-zinc-600">×</span></label>
           <label className="flex items-center gap-1.5 text-[11px] text-zinc-400">Avg $ Vol ≥
-            <input type="number" step="5" min="0" value={nelCrit.minDvolM} onChange={e => setNelCrit(c => ({ ...c, minDvolM: Number.isFinite(parseFloat(e.target.value)) ? parseFloat(e.target.value) : 0 }))}
+            <DraftNumber step="5" min="0" value={nelCrit.minDvolM} onValue={x => setNelCrit(c => ({ ...c, minDvolM: Number.isFinite(x) ? x : 0 }))}
               className="w-14 px-1.5 py-0.5 text-[12px] font-mono bg-zinc-800/60 border border-zinc-700/50 rounded text-zinc-200 focus:outline-none focus:border-blue-500/50 text-right" /><span className="text-zinc-600">M</span></label>
           <NasdaqFilter minPct={nq.minPct} setMinPct={nq.setMinPct} />
           {(nelCrit.maxExt !== 4 || nelCrit.minDvolM !== 10) && <button onClick={() => setNelCrit({ maxExt: 4, minDvolM: 10 })} className="text-[11px] text-blue-400 hover:text-blue-300">Reset</button>}
