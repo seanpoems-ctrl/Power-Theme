@@ -114,6 +114,27 @@ def test_vix_colour_is_inverted_and_global_tape_is_not_cut_short():
     assert next(l for l in eng.build_telegram_messages({"title": "t"}, pulse, regime, "POST")[0].splitlines() if "VIX" in l).startswith("🟢")
 
 
+def test_long_catalyst_is_not_cut_and_overflow_goes_to_a_third_message():
+    """2026-12-05: Mechanical Catalyst ended in '...' at 550 characters."""
+    import market_briefing_engine as eng
+    assets = {sym: {"label": lab, "price": 100.0, "change_pct": 1.0} for sym, lab in eng.SNAPSHOT_ASSETS}
+    pulse = {"assets": assets, "fred": {}, "breadth": {}}
+    regime = {"credit_status": "x", "yc_status": "x", "reversal": {"signal_detected": False}}
+    cat = " ".join(["catalyst"] * 85)                                  # ~760 characters
+    msgs = eng.build_telegram_messages({"title": "t", "mood": "m", "narrative": "n", "macro_section": "m", "analysis_para2": cat},
+                                       pulse, regime, "POST")
+    assert cat in msgs[1] and "…" not in msgs[1]
+    # worst case: every section at its limit plus ticker intel -> split between sections, nothing cut mid-text
+    big = " ".join(["word"] * 220)
+    a = {"title": "t", "mood": "m", "narrative": "n", "macro_section": big, "analysis_para1": big, "analysis_para2": big,
+         "analysis_para3": big, "technical_signal": big,
+         "ticker_intel": {"a_grade": [{"ticker": "A", "company": "A", "reason": "r"}] * 2,
+                          "c_grade": [{"ticker": "C", "company": "C", "reason": "r"}]}}
+    msgs = eng.build_telegram_messages(a, pulse, regime, "POST")
+    assert len(msgs) == 3 and all(len(m) <= 4096 for m in msgs)
+    assert "Ticker Intel" in msgs[-1] and "Technical Signal" in "".join(msgs)
+
+
 def test_dashboard_breadth_is_labelled_as_all_stocks_not_the_sp500():
     """2026-12-05: the brief quoted the all-NASDAQ+NYSE 40.6% as 'S&P 500 stocks' next to the real S&P 58.0%."""
     import market_briefing_engine as eng

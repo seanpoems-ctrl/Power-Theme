@@ -862,6 +862,34 @@ def _situation_lines(situation: dict) -> list[str]:
     return out
 
 
+def _split_sections(lines: list[str], limit: int = 4090) -> list[str]:
+    """Join `lines` into messages of at most `limit` characters, starting a new message BETWEEN sections
+    (blocks separated by an empty line) instead of cutting text off: 2026-12-05 the Mechanical Catalyst was
+    clipped at 550 characters, and a worst-case brief would have lost the end of the Ticker Intel."""
+    blocks: list[list[str]] = [[]]
+    for ln in lines:
+        if ln == "" and blocks[-1]:
+            blocks.append([])
+        elif ln != "":
+            blocks[-1].append(ln)
+    out: list[str] = []
+    cur = ""
+    for b in blocks:
+        if not b:
+            continue
+        text = "\n".join(b)
+        joined = f"{cur}\n\n{text}" if cur else text
+        if len(joined) <= limit:
+            cur = joined
+            continue
+        if cur:
+            out.append(cur)
+        cur = text[:limit]
+    if cur:
+        out.append(cur)
+    return out
+
+
 def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: str, situation: dict | None = None) -> list[str]:
     """
     Build Telegram MarkdownV2 messages split into two parts to stay well under
@@ -945,19 +973,19 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
 
     if analysis.get("macro_section"):
         p2 += [f"*{phase_icon} {_esc(phase_label.upper())} ANALYSIS*", ""]
-        p2 += ["*📊 Macro:*", _esc(_trim(analysis["macro_section"], 550)), ""]
+        p2 += ["*📊 Macro:*", _esc(_trim(analysis["macro_section"], 700)), ""]
 
     if analysis.get("analysis_para1"):
-        p2 += ["*🌐 Global Tape:*", _esc(_trim(analysis["analysis_para1"], 800)), ""]
+        p2 += ["*🌐 Global Tape:*", _esc(_trim(analysis["analysis_para1"], 900)), ""]
 
     if analysis.get("analysis_para2"):
-        p2 += ["*⚙️ Mechanical Catalyst:*", _esc(_trim(analysis["analysis_para2"], 550)), ""]
+        p2 += ["*⚙️ Mechanical Catalyst:*", _esc(_trim(analysis["analysis_para2"], 900)), ""]
 
     if analysis.get("analysis_para3"):
-        p2 += ["*🗺️ Mechanical Plan:*", _esc(_trim(analysis["analysis_para3"], 550)), ""]
+        p2 += ["*🗺️ Mechanical Plan:*", _esc(_trim(analysis["analysis_para3"], 800)), ""]
 
     if analysis.get("technical_signal"):
-        p2 += ["*🔍 Technical Signal:*", _esc(_trim(analysis["technical_signal"], 380)), ""]
+        p2 += ["*🔍 Technical Signal:*", _esc(_trim(analysis["technical_signal"], 600)), ""]
 
     # Ticker intel
     ti     = analysis.get("ticker_intel", {})
@@ -977,8 +1005,7 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
             )
 
     messages = ["\n".join(p1)[:4090]]
-    if p2:
-        messages.append("\n".join(p2)[:4090])
+    messages += _split_sections(p2)
     return messages
 
 
