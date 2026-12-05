@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-05 08:40 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Risk-Off Tech and Crypto Sell-off",
+    "spy_price": 728.08,
+    "spy_change_pct": -1.5,
+    "vix": 21.67,
+    "hy_oas": 3.48,
+    "yield_curve": 0.22,
+    "credit_status": "Complacent",
+    "s5fi": 58.0,
+    "mmth": 57.2,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Experienced heavy selling pressure and a sharp share price tumble following a filing delay and ongoing artificial intelligence sector growth concerns."
+        },
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Suffered severe downside momentum as Bitcoin crashed below $43,000 amid escalating market-wide crypto sell-offs and quantum computing fears."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla, Inc.",
+          "reason": "Recycled name sliding alongside broader technology sector distribution and general risk-off equity liquidations without a fresh company-specific catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-05 08:30 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1417,44 +1455,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "NVIDIA continued its upward trend on strong demand for its AI processing units, without specific new catalysts today, driven by ongoing sector momentum."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-13 15:45 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Risk-Off Retreat",
-    "spy_price": 752.89,
-    "spy_change_pct": -0.56,
-    "vix": 19.09,
-    "hy_oas": 3.2,
-    "yield_curve": 0.24,
-    "credit_status": "Complacent",
-    "s5fi": 65.7,
-    "mmth": 64.2,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "LLY",
-          "company": "Eli Lilly and Company",
-          "reason": "Announced positive Phase 3 trial results for a new metabolic disease treatment, showing superior efficacy that could expand its market share."
-        },
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Unveiled its next-generation data center GPU architecture, demonstrating significant performance leaps crucial for AI workloads and market leadership."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Experiencing continued pressure from increased competition in the EV market and recent production outlook concerns, fueling technical selling pressure."
         }
       ]
     }
