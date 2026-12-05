@@ -12343,6 +12343,11 @@ const _chartStats = (data, marketCapB) => {
   };
 };
 const _kFmt = v => v == null ? "—" : v >= 1e9 ? `${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : v.toFixed(0);
+// A leveraged fund's ticker as a link to its TradingView chart (opens in a new tab); the stats overlay itself ignores the mouse, so callers add pointer-events-auto.
+const LevFundLink = ({ fund, className = "" }) => (
+  <a href={`https://www.tradingview.com/chart/?symbol=${fund.ticker}`} target="_blank" rel="noreferrer" className={className}
+    onClick={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()} title={`${fund.description || fund.ticker}${fund.ratio ? ` · ${fund.ratio}x` : ""} — open on TradingView`}>{fund.ticker}</a>
+);
 const ChartStatsOverlay = ({ st, axisH = 28, lev = null, symbol = "" }) => {
   const row = (k, v, cls = "") => <div className="flex justify-between gap-2"><span className="font-medium">{k}</span><span className={`font-bold tabular-nums ${cls}`}>{v}</span></div>;
   const num = (v, d = 2) => v == null ? "—" : v.toFixed(d);
@@ -12361,7 +12366,7 @@ const ChartStatsOverlay = ({ st, axisH = 28, lev = null, symbol = "" }) => {
           </div>
           {[["Long", lev.bull, "#4caf50"], ["Short", lev.inverse, "#ef5350"]].filter(([, e]) => e).map(([k, e, col]) => (
             <div key={k} className="flex" style={{ background: "#4a4a4a" }} title={`${e.description || e.ticker}${e.ratio ? ` · ${e.ratio}x` : ""}`}>
-              <div className="w-[46px] px-1 font-medium" style={{ color: col }}>{k}</div><div className="flex-1 px-1 border-l border-white/20 font-bold">{e.ticker}</div>
+              <div className="w-[46px] px-1 font-medium" style={{ color: col }}>{k}</div><div className="flex-1 px-1 border-l border-white/20 font-bold"><LevFundLink fund={e} className="pointer-events-auto hover:underline text-white" /></div>
               <div className="px-1 border-l border-white/20 w-[104px] text-right tabular-nums">{_kFmt(e.avg_volume)} (${_fmtDollarVol(e.avg_dollar_volume)})</div>
             </div>
           ))}
@@ -12399,8 +12404,8 @@ const ChartStatsStrip = ({ st, lev = null }) => {
       {cell("Avg $ Vol", `$${_kFmt(st.avgDvol)}`)}
       {cell(st.pacing ? "RVOL (Pace)" : "RVOL", st.rvol != null ? `${(st.rvol * 100).toFixed(2)}%` : "—")}
       {cell("Vol vs Avg", st.volVsAvg != null ? `${st.volVsAvg > 0 ? "+" : ""}${st.volVsAvg.toFixed(2)}%` : "—", st.volVsAvg == null ? "" : st.volVsAvg >= 0 ? "text-emerald-400" : "text-red-400")}
-      {lev?.bull && cell("Long ETF", `${lev.bull.ticker} ${_kFmt(lev.bull.avg_volume)}`, "text-emerald-400")}
-      {lev?.inverse && cell("Short ETF", `${lev.inverse.ticker} ${_kFmt(lev.inverse.avg_volume)}`, "text-red-400")}
+      {lev?.bull && cell("Long ETF", <><LevFundLink fund={lev.bull} className="underline decoration-dotted" /> {_kFmt(lev.bull.avg_volume)}</>, "text-emerald-400")}
+      {lev?.inverse && cell("Short ETF", <><LevFundLink fund={lev.inverse} className="underline decoration-dotted" /> {_kFmt(lev.inverse.avg_volume)}</>, "text-red-400")}
     </div>
   );
 };
