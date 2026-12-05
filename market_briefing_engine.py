@@ -4,7 +4,7 @@ from __future__ import annotations
 market_briefing_engine.py — Market Intelligence Briefing Engine
 
 Dual-phase (PRE/POST) automated pipeline:
-  • Aggregates FRED (BAMLH0A0HYM2 + T10Y2Y), yfinance (SPY/QQQ/VIX/CL=F/^N225/^GDAXI),
+  • Aggregates FRED (BAMLH0A0HYM2 + T10Y2Y), yfinance (SPY/QQQ/VIX/CL=F/BTC-USD/^N225/^GDAXI),
     and TradingView breadth (S&P 500 stocks above SMA50/S&P stocks above SMA200) via asyncio — target < 10 seconds
   • Tags market state: credit regime, yield curve, reversal signals
     (Hammer / Bullish Engulfing / Undercut & Reclaim vs. 20-day low)
@@ -17,6 +17,7 @@ Usage:
     python market_briefing_engine.py pre    # Pre-Market  (07:30 ET)
     python market_briefing_engine.py post   # Post-Market (16:30 ET)
     python market_briefing_engine.py auto   # Auto-detect from current hour
+    (add --force to send a Post-Market brief before 4:15 PM ET / a second one the same day)
 
 Required env vars:
     GEMINI_API_KEY       — Google Gemini API key
@@ -50,6 +51,8 @@ try:
 except ImportError:
     from backports.zoneinfo import ZoneInfo  # type: ignore[no-redef]
 
+import brief_extras as extras
+
 load_dotenv()
 
 # ── Config ─────────────────────────────────────────────────────────────────────
@@ -71,6 +74,7 @@ SNAPSHOT_ASSETS = [
     ("QQQ",    "Nasdaq 100 ETF"),
     ("^VIX",   "VIX"),
     ("CL=F",   "Crude Oil"),
+    ("BTC-USD", "Bitcoin"),
     ("^N225",  "Nikkei 225"),
     ("^GDAXI", "DAX"),
 ]
@@ -575,6 +579,36 @@ def _build_snapshot_table(assets: dict) -> str:
     return "\n".join(rows)
 
 
+def _situation_prompt(situation: dict) -> str:
+    """Prompt lines for the Breadth Cycle reading and the Short-term / Quarterly market condition."""
+    lines: list[str] = []
+    bc = situation.get("breadth_cycle")
+    if bc:
+        lines.append(
+            f"  Breadth Cycle (Stockbee breadth, as of {bc['date']}): strength {bc['strength']:.0f}/100, phase {bc['phase']} "
+            f"= {bc['regime']}, {bc['change_5d']:+.1f} pts over 5 sessions; confirmed regime {bc['confirmed_regime']} "
+            f"(session {bc['days_in_regime']}); T2108 {bc['t2108'] if bc.get('t2108') is not None else 'n/a'}"
+        )
+    cond = situation.get("conditions")
+    if cond:
+        lines.append(
+            f"  Short-term market condition: {cond['short_term']['label']} - {cond['short_term']['detail']} "
+            f"(trend signal {cond.get('signal')}, {cond.get('above_50d_pct')}% of stocks above their 50-day average)"
+        )
+        lines.append(
+            f"  Quarterly market condition: {cond['quarterly']['label']} - {cond['quarterly']['detail']} "
+            f"({cond.get('above_200d_pct')}% of stocks above their 200-day average)"
+        )
+    return ("\nDashboard readings:\n" + "\n".join(lines)) if lines else ""
+
+
+def _headlines_prompt(headlines: list) -> str:
+    if not headlines:
+        return "\nRecent headlines: none could be fetched - do not cite any news."
+    rows = "\n".join(f"  - [{h['topic']}] {h['title']} ({h['published']})" for h in headlines[:12])
+    return f"\nRecent headlines (last ~24h; the only news you may cite):\n{rows}"
+
+
 def _generate_brief_sync(
     phase: str,
     pulse: dict,
@@ -582,6 +616,8 @@ def _generate_brief_sync(
     recycled_tickers: set,
     gappers: list,
     now_et: datetime,
+    situation: dict | None = None,
+    headlines: list | None = None,
 ) -> dict:
     """Synchronous Gemini call (wrapped in asyncio.to_thread by the caller)."""
     if not GEMINI_API_KEY:
@@ -633,6 +669,10 @@ def _generate_brief_sync(
             f"use for A-Grade candidates: {g_list}"
         )
 
+    # Dashboard readings (Breadth Cycle + Short-term / Quarterly condition) and recent headlines
+    situation_note = _situation_prompt(situation or {})
+    headline_note  = _headlines_prompt(headlines or [])
+
     prompt = f"""You are writing the {phase_label} Market Intelligence Brief for {date_str}.
 
 ═══ SNAPSHOT DATA ═══
@@ -644,6 +684,8 @@ FRED Macro Data:
   S&P 500 stocks above SMA50 (% stocks > 50DMA):  {f"{s5fi:.1f}%" if s5fi is not None else "N/A"}
   S&P stocks above SMA200 (% stocks > 200DMA):    {f"{mmth:.1f}%" if mmth is not None else "N/A"}
 {recycled_note}{gapper_note}
+{situation_note}
+{headline_note}
 
 ═══ CONTENT ARCHITECTURE — follow exactly ═══
 
@@ -659,13 +701,18 @@ FRED Macro Data:
 {"  - FRED data unavailable today. Write exactly one sentence: 'FRED macro data (HY Credit Spread, Yield Curve) was unavailable at publication time.' Do NOT speculate or discuss uncertainty further." if hy_oas is None and yield_curve is None else f"  - 2-3 sentences explicitly naming the BAMLH0A0HYM2 value, the identified regime ({regime['credit_status']}), the yield curve reading ({regime['yc_status']}), and what this implies for institutional risk appetite."}
 
 **Analysis Para 1 — Global Tape → Credit**
-  - 3-5 sentences connecting Nikkei / DAX / Oil performance to US HY credit spreads.
+  - 3-5 sentences connecting Nikkei / DAX / Oil / Bitcoin performance to US HY credit spreads.
     Cite specific numbers. What does the global tape imply for US risk appetite?
+    Bitcoin trades around the clock and often leads risk sentiment: say whether it is confirming or diverging from equities.
 
 **Analysis Para 2 — Mechanical Catalyst**
   - 3-5 sentences identifying the single dominant 'Why' behind today's primary flow.
     Name the mechanical catalyst (policy decision, macro data, positioning squeeze, etc.)
     and explain why it drives the observed price action.
+    Also consider crypto-led selling: when Bitcoin falls hard (for example on worries that quantum computers could break
+    its cryptography) it can pull Bitcoin-linked and high-beta stocks and wider risk appetite down with it.
+    Name a headline from the list above as the driver ONLY if it plausibly explains the move; never invent news.
+    If no headline explains it, say the headlines do not explain the move.
 
 **Analysis Para 3 — Mechanical Plan**
   - 3-5 sentences giving the actionable trading plan: specific price levels to watch (e.g. SPY 540 as support),
@@ -679,6 +726,10 @@ FRED Macro Data:
     (avg $ vol ≥ $100M, ADR ≥ 4%). Well-known S&P 500 names preferred.
   - 1× C-Grade: Recycled headline OR pure technical/flow — no new fundamental catalyst.
     If recycled tickers are available, prefer those.{f" Recycled list: {', '.join(sorted(recycled_tickers))}" if recycled_tickers else ""}
+
+═══ SITUATIONAL AWARENESS ═══
+  Use the dashboard readings above (Breadth Cycle, Short-term and Quarterly condition) in the Mechanical Plan: say how
+  aggressive or defensive to be. They are mechanical readings, not predictions.
 
 ═══ TERMINOLOGY (MANDATORY — never use abbreviations in output) ═══
   "S&P 500 stocks above SMA50" — never "S5FI"
@@ -748,6 +799,8 @@ async def generate_brief(
     recycled_tickers: set,
     gappers: list,
     now_et: datetime,
+    situation: dict | None = None,
+    headlines: list | None = None,
 ) -> dict:
     """
     Async entry point for brief generation.
@@ -755,7 +808,7 @@ async def generate_brief(
     """
     return await asyncio.to_thread(
         _generate_brief_sync,
-        phase, pulse, regime, recycled_tickers, gappers, now_et,
+        phase, pulse, regime, recycled_tickers, gappers, now_et, situation, headlines,
     )
 
 
@@ -779,7 +832,31 @@ def _trim(text: str, limit: int) -> str:
     return cut + "…"
 
 
-def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: str) -> list[str]:
+def _situation_lines(situation: dict) -> list[str]:
+    """MarkdownV2 lines: Breadth Cycle number + Short-term and Quarterly market condition (each dated, as the source files are nightly)."""
+    out: list[str] = []
+    bc = situation.get("breadth_cycle")
+    if bc:
+        icon = {"Expansion": "🟢", "Repair": "🔵", "Distribution": "🟡", "Contraction": "🔴"}.get(bc["phase"], "⚪")
+        confirmed = ""
+        if bc["confirmed"] != bc["phase"]:
+            confirmed = f" \\(confirmed {_esc(bc['confirmed_regime'])}\\)"
+        out.append(
+            f"{icon} *Breadth Cycle:* `{bc['strength']:.0f}/100` {_esc(bc['regime'])}{confirmed} "
+            f"`{bc['change_5d']:+.1f}` 5d _\\({_esc(bc['date'][5:])}\\)_"
+        )
+    cond = situation.get("conditions")
+    if cond:
+        tone = {"Bullish": "🟢", "Neutral": "🟡", "Bearish": "🔴",
+                "Stage 2 Uptrend": "🟢", "Transition Zone": "🟡", "Stage 4 Downtrend": "🔴"}
+        st, q = cond["short_term"], cond["quarterly"]
+        asof = f" _\\({_esc(str(cond['as_of'])[5:])}\\)_" if cond.get("as_of") else ""
+        out.append(f"{tone.get(st['label'], '⚪')} *Short\\-term:* {_esc(st['label'])} — {_esc(st['detail'])}{asof}")
+        out.append(f"{tone.get(q['label'], '⚪')} *Quarterly:* {_esc(q['label'])} — {_esc(q['detail'])}{asof}")
+    return out
+
+
+def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: str, situation: dict | None = None) -> list[str]:
     """
     Build Telegram MarkdownV2 messages split into two parts to stay well under
     the 4096-character limit per message.
@@ -821,7 +898,7 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
         chg  = d.get("change_pct")
         icon = "🟢" if (chg or 0) >= 0 else "🔴"
         chg_s = f"{chg:+.2f}%" if chg is not None else "—"
-        p1.append(f"{icon} *{_esc(label)}* `{d['price']:.2f}` `{chg_s}`")
+        p1.append(f"{icon} *{_esc(label)}* `{d['price']:,.2f}` `{chg_s}`")
     p1.append("")
 
     # FRED + breadth rows (with ⚠️ cached warning)
@@ -844,6 +921,7 @@ def build_telegram_messages(analysis: dict, pulse: dict, regime: dict, phase: st
             parts.append(f"S&P stocks above SMA200 `{mmth:.1f}%`")
         p1.append(f"{b_icon} *Breadth:* " + " \\| ".join(parts))
 
+    p1 += _situation_lines(situation or {})
     p1.append("")
 
     # Reversal alert
@@ -933,7 +1011,7 @@ async def send_telegram(messages: "str | list[str]") -> bool:
 # PERSISTENCE — JSON + Optional PostgreSQL
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def _save_json(phase: str, pulse: dict, regime: dict, analysis: dict, now_et: datetime) -> None:
+def _save_json(phase: str, pulse: dict, regime: dict, analysis: dict, now_et: datetime, situation: dict | None = None) -> None:
     """
     Save full snapshot to public/market_intelligence.json (latest run only).
     Append compact entry to public/market_briefs.json (rolling history, max 60).
@@ -952,6 +1030,7 @@ def _save_json(phase: str, pulse: dict, regime: dict, analysis: dict, now_et: da
         "fred":         pulse["fred"],
         "breadth":      pulse["breadth"],
         "regime":       regime,
+        "situation":    situation or {},
         "analysis":     analysis,
     }
 
@@ -1060,11 +1139,36 @@ async def _save_postgres(phase: str, pulse: dict, analysis: dict, now_et: dateti
 # MAIN PIPELINE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-async def run_brief(phase: Literal["PRE", "POST"]) -> None:
+def _load_briefs() -> list:
+    try:
+        data = json.loads(BRIEFS_FILE.read_text(encoding="utf-8")) if BRIEFS_FILE.exists() else []
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _report_ran(ran: bool) -> None:
+    """Tell the workflow whether a brief was produced (it skips the site rebuild when not)."""
+    out = os.getenv("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write("brief_ran=" + ("1" if ran else "0") + chr(10))
+
+
+async def run_brief(phase: Literal["PRE", "POST"], force: bool = False) -> None:
     """Execute the full dual-phase briefing pipeline."""
     now_et      = datetime.now(ET)
     phase_label = "Pre-Market" if phase == "PRE" else "Post-Market"
     log.info(f"Market Briefing Engine — {now_et.strftime('%Y-%m-%d %H:%M ET')} [{phase_label}]")
+
+    # The Post-Market brief only goes out after the close, once a day. The schedule is in UTC, so in winter the "4:45 PM"
+    # run fires at 3:45 PM ET (before the close), and GitHub has also started extra runs an hour early.
+    if phase == "POST":
+        ok, why = extras.post_close_ok(now_et, _load_briefs(), force)
+        if not ok:
+            log.info(f"Post-Market brief skipped: {why}")
+            _report_ran(False)
+            return
 
     # [1] Fetch all market data concurrently (< 10s target)
     pulse = await fetch_market_pulse()
@@ -1080,9 +1184,15 @@ async def run_brief(phase: Literal["PRE", "POST"]) -> None:
     if recycled_tickers:
         log.info(f"Recycled tickers (48h): {', '.join(sorted(recycled_tickers))}")
 
+    # [3b] Dashboard readings (Breadth Cycle, Short-term / Quarterly condition) + recent market / Bitcoin headlines
+    situation = extras.load_situation()
+    headlines = await asyncio.to_thread(extras.fetch_headlines)
+    log.info(f"Situation: breadth_cycle={'yes' if situation['breadth_cycle'] else 'no'} "
+             f"conditions={'yes' if situation['conditions'] else 'no'}; {len(headlines)} headlines")
+
     # [4] Generate Gemini brief
     log.info(f"Generating {phase_label} brief via Gemini…")
-    analysis = await generate_brief(phase, pulse, regime, recycled_tickers, gappers, now_et)
+    analysis = await generate_brief(phase, pulse, regime, recycled_tickers, gappers, now_et, situation, headlines)
     if analysis.get("error"):
         log.error(f"Gemini error: {analysis['error']}")
 
@@ -1091,13 +1201,14 @@ async def run_brief(phase: Literal["PRE", "POST"]) -> None:
     if phase == "PRE" and os.getenv("PRE_BRIEF_OWN_MESSAGE", "0") != "1":
         log.info("PRE brief goes out inside the morning digest - no separate Telegram message")
     else:
-        tg_msgs = build_telegram_messages(analysis, pulse, regime, phase)
+        tg_msgs = build_telegram_messages(analysis, pulse, regime, phase, situation)
         await send_telegram(tg_msgs)
 
     # [6] Persist (JSON always; PostgreSQL if DATABASE_URL is set)
-    _save_json(phase, pulse, regime, analysis, now_et)
+    _save_json(phase, pulse, regime, analysis, now_et, situation)
     await _save_postgres(phase, pulse, analysis, now_et)
 
+    _report_ran(True)
     log.info("Done.")
 
 
@@ -1107,10 +1218,12 @@ def _detect_phase() -> Literal["PRE", "POST"]:
 
 
 if __name__ == "__main__":
-    phase_arg = (sys.argv[1].upper() if len(sys.argv) > 1 else "auto").upper()
+    _args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    _force = "--force" in sys.argv[1:] or os.getenv("BRIEF_FORCE", "0") == "1"
+    phase_arg = (_args[0] if _args else "auto").upper()
     if phase_arg == "AUTO":
         phase_arg = _detect_phase()
     if phase_arg not in ("PRE", "POST"):
         print("Usage: python market_briefing_engine.py [pre|post|auto]")
         sys.exit(1)
-    asyncio.run(run_brief(phase_arg))  # type: ignore[arg-type]
+    asyncio.run(run_brief(phase_arg, _force))  # type: ignore[arg-type]

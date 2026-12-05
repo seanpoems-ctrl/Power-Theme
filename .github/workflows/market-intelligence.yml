@@ -4,7 +4,15 @@ on:
   workflow_dispatch: {}
   schedule:
     - cron: "5 11 * * 1-5"   # 7:05 AM ET — AM brief (Malaysia 7:05 PM)
-    - cron: "45 20 * * 1-5"  # 4:45 PM ET — PM brief (Malaysia 4:45 AM next day)
+    # PM brief: two crons so one always lands AFTER the 4 PM ET close in both clock periods - 20:45 UTC is 4:45 PM in
+    # summer (EDT) but 3:45 PM in winter (EST), before the close (that sent a "post-market" brief at 3:46 PM on 2026-12-04).
+    # The engine skips a run before 4:15 PM ET or when today's PM brief is already out, so only one of them sends.
+    - cron: "45 20 * * 1-5"  # 4:45 PM EDT / 3:45 PM EST (skipped in winter)
+    - cron: "45 21 * * 1-5"  # 5:45 PM EDT (skipped, already sent) / 4:45 PM EST
+
+concurrency:
+  group: market-intelligence
+  cancel-in-progress: false
 
 jobs:
   market-intel:
@@ -14,6 +22,7 @@ jobs:
       contents: write
     outputs:
       is_trading_day: ${{ steps.trading_day.outputs.is_trading_day }}
+      brief_ran: ${{ steps.engine.outputs.brief_ran }}
 
     steps:
       - uses: actions/checkout@v7
@@ -44,9 +53,12 @@ jobs:
           EOF
 
       - name: Run Market Briefing Engine
+        id: engine
         if: steps.trading_day.outputs.is_trading_day == 'true'
         run: python market_briefing_engine.py auto
         env:
+          # a manual "Run workflow" always sends (also before 4:15 PM ET); scheduled runs follow the after-the-close rule
+          BRIEF_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -62,7 +74,8 @@ jobs:
 
   deploy:
     needs: market-intel
-    if: needs.market-intel.outputs.is_trading_day == 'true'
+    # no brief produced (a skipped early / duplicate PM run) = nothing new to publish
+    if: needs.market-intel.outputs.is_trading_day == 'true' && needs.market-intel.outputs.brief_ran == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
