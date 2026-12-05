@@ -594,11 +594,11 @@ def _situation_prompt(situation: dict) -> str:
     if cond:
         lines.append(
             f"  Short-term market condition: {cond['short_term']['label']} - {cond['short_term']['detail']} "
-            f"(trend signal {cond.get('signal')}, {cond.get('above_50d_pct')}% of stocks above their 50-day average)"
+            f"(trend signal {cond.get('signal')}, {cond.get('above_50d_pct')}% of ALL NASDAQ + NYSE stocks - not the S&P 500 - above their 50-day average)"
         )
         lines.append(
             f"  Quarterly market condition: {cond['quarterly']['label']} - {cond['quarterly']['detail']} "
-            f"({cond.get('above_200d_pct')}% of stocks above their 200-day average)"
+            f"({cond.get('above_200d_pct')}% of ALL NASDAQ + NYSE stocks - not the S&P 500 - above their 200-day average)"
         )
     return ("\nDashboard readings:\n" + "\n".join(lines)) if lines else ""
 
@@ -738,6 +738,9 @@ FRED Macro Data:
   "S&P 500 stocks above SMA50" — never "S5FI"
   "S&P stocks above SMA200"    — never "MMTH"
   "Trading Index"              — never "TRIN"
+  TWO DIFFERENT BREADTH SETS - never mix them: (1) "S&P 500 stocks above SMA50 / SMA200" = the two S&P lines in the data above;
+  (2) "% of all NASDAQ and NYSE stocks above their 50-day / 200-day average" = the percentages in the Dashboard readings.
+  Never call set (2) "S&P 500 stocks". If you quote both, name each set, and never put them side by side as if they were one figure.
 
 ═══ OUTPUT FORMAT ═══
 Return ONLY a single valid JSON object — no markdown wrapping, no code blocks:

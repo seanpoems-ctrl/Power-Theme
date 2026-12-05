@@ -112,3 +112,12 @@ def test_vix_colour_is_inverted_and_global_tape_is_not_cut_short():
     assert tape in msgs[1].replace("\\", "") and "…" not in msgs[1]
     pulse["assets"]["^VIX"]["change_pct"] = -3.0
     assert next(l for l in eng.build_telegram_messages({"title": "t"}, pulse, regime, "POST")[0].splitlines() if "VIX" in l).startswith("🟢")
+
+
+def test_dashboard_breadth_is_labelled_as_all_stocks_not_the_sp500():
+    """2026-12-05: the brief quoted the all-NASDAQ+NYSE 40.6% as 'S&P 500 stocks' next to the real S&P 58.0%."""
+    import market_briefing_engine as eng
+    text = eng._situation_prompt({"conditions": {"signal": "red", "above_50d_pct": 40.6, "above_200d_pct": 35.4,
+                                                 "short_term": {"label": "Bearish", "detail": "d"}, "quarterly": {"label": "Stage 4 Downtrend", "detail": "d"}}})
+    assert text.count("ALL NASDAQ + NYSE stocks - not the S&P 500") == 2
+    assert "40.6%" in text and "35.4%" in text
