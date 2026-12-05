@@ -40,6 +40,52 @@ _NAME_ALIASES = {"spacex": "SPCX", "google": "GOOGL", "alphabet": "GOOGL", "face
 _NAME_STOP = {"daily", "target", "etf", "index", "the", "bull", "bear", "short", "inverse", "leveraged", "long", "2x", "3x", "1x", "2", "3"}
 
 
+# Funds on an index / commodity / sector / crypto have no single `underlying` stock, but the enlarged chart of the matching UNLEVERAGED ETF (GLD, SOXX, QQQ ...)
+# shows its most liquid long and inverse fund. `tracks` lists the unleveraged ETFs a fund is the leveraged version of, matched on the fund's name (curated:
+# a wrong guess here would put the wrong fund on a chart, so only well-known pairs are listed). Checked against the real fund names on 2026-12-05.
+ETF_TRACKS = [
+    (r"\bGold\b(?!.*Miners)", ["GLD", "IAU", "GLDM"]),
+    (r"(?<!Junior )Gold Miners", ["GDX"]),
+    (r"Junior Gold Miners", ["GDXJ"]),
+    (r"\bSilver\b", ["SLV", "SIVR"]),
+    (r"Crude Oil", ["USO", "BNO"]),
+    (r"Natural Gas", ["UNG"]),
+    (r"S&P ?500", ["SPY", "VOO", "IVV", "SPLG"]),
+    (r"QQQ|Nasdaq[- ]?100", ["QQQ", "QQQM"]),
+    (r"Russell ?2000|Small Cap", ["IWM", "VTWO"]),
+    (r"Dow ?30", ["DIA"]),
+    (r"Semiconductor", ["SOXX", "SMH", "XSD"]),
+    (r"\bTechnology\b", ["XLK", "VGT", "IYW"]),
+    (r"\bFinancial", ["XLF", "VFH"]),
+    (r"Regional Banks", ["KRE", "KBE"]),
+    (r"\bEnergy (?:Bull|Bear)", ["XLE", "VDE"]),
+    (r"Oil & Gas Exp", ["XOP"]),
+    (r"Biotech", ["XBI", "IBB"]),
+    (r"20[- ]Y(?:ea)?r Treasury", ["TLT"]),
+    (r"China", ["FXI", "MCHI"]),
+    (r"South Korea", ["EWY"]),
+    (r"Homebuilders", ["ITB", "XHB"]),
+    (r"Emerging", ["EEM", "VWO", "IEMG"]),
+    (r"Bitcoin", ["IBIT", "FBTC", "BITO", "ARKB", "GBTC", "BITB"]),
+    (r"\bEther\b", ["ETHA", "ETHE", "FETH"]),
+]
+# TradingView does not flag some inverse funds as inverse (the Bitcoin / Ether short funds read "Leveraged"); the name says so. "Short Term" (UVXY) is not a short fund.
+_INVERSE_NAME = re.compile(r"UltraShort|Ultra Short|\bInverse\b|\bBear\b|\bShort\b(?! Term)|\bShort[A-Z0-9]", re.I)
+
+
+def etf_tracks(desc: str) -> list[str]:
+    for pat, etfs in ETF_TRACKS:
+        if re.search(pat, desc or "", re.I):
+            return list(etfs)
+    return []
+
+
+def fund_direction(desc: str, flag) -> str:
+    if flag == "Inverse" or _INVERSE_NAME.search(desc or ""):
+        return "inverse"
+    return "bull"
+
+
 def _num(v):
     try:
         f = float(v)
@@ -115,12 +161,13 @@ def build() -> list[dict]:
         out.append({
             "ticker": str(r["name"]),
             "description": str(r.get("description") or ""),
-            "direction": "inverse" if r.get("leveraged_flag") == "Inverse" else "bull",
+            "direction": fund_direction(str(r.get("description") or ""), r.get("leveraged_flag")),
             "ratio": float(ratio),
             "adr_pct": round(atr / close * 100, 2),
             "avg_dollar_volume": round(dvol),
             "avg_volume": int(vol),
             "underlying": resolve_underlying(str(r.get("description") or ""), tickers, names),
+            "tracks": etf_tracks(str(r.get("description") or "")),
         })
     out.sort(key=lambda e: -e["avg_dollar_volume"])
     return out

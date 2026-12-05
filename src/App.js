@@ -12343,7 +12343,7 @@ const _chartStats = (data, marketCapB) => {
   };
 };
 const _kFmt = v => v == null ? "—" : v >= 1e9 ? `${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : v.toFixed(0);
-const ChartStatsOverlay = ({ st, axisH = 28 }) => {
+const ChartStatsOverlay = ({ st, axisH = 28, lev = null, symbol = "" }) => {
   const row = (k, v, cls = "") => <div className="flex justify-between gap-2"><span className="font-medium">{k}</span><span className={`font-bold tabular-nums ${cls}`}>{v}</span></div>;
   const num = (v, d = 2) => v == null ? "—" : v.toFixed(d);
   const cell = (k, v, cls = "text-zinc-100", first = false) => (
@@ -12352,11 +12352,27 @@ const ChartStatsOverlay = ({ st, axisH = 28 }) => {
   return (
     <div className="hidden sm:block absolute top-0 left-0 pointer-events-none select-none text-[10px] leading-[13px]" style={{ right: 78, bottom: axisH, color: "#000000", zIndex: 20 }}>
       {/* "Swing Data" (the user's TradingView indicator): top-right of the candle pane */}
-      <div className="absolute right-2 w-[150px]" style={{ top: 6 }}>
+      <div className="absolute right-2 flex items-start gap-3" style={{ top: 6 }}>
+      {lev && (
+        // Leveraged-ETF table (the user's TradingView indicator): chart symbol | "Leveraged ETF" | average volume ($ volume), long fund then short fund. Sits LEFT of the Swing Data block.
+        <div className="w-[232px] shrink-0 rounded-sm overflow-hidden text-white" style={{ fontSize: 10, lineHeight: "13px" }}>
+          <div className="flex font-bold" style={{ background: "#2962ff" }}>
+            <div className="w-[46px] px-1 truncate" title={symbol}>{symbol}</div><div className="flex-1 px-1 border-l border-white/30">Leveraged ETF</div><div className="px-1 border-l border-white/30 w-[104px] text-right" title="Average daily volume over the last 10 sessions (TradingView), and in brackets its dollar value">10D Vol ($)</div>
+          </div>
+          {[["Long", lev.bull, "#4caf50"], ["Short", lev.inverse, "#ef5350"]].filter(([, e]) => e).map(([k, e, col]) => (
+            <div key={k} className="flex" style={{ background: "#4a4a4a" }} title={`${e.description || e.ticker}${e.ratio ? ` · ${e.ratio}x` : ""}`}>
+              <div className="w-[46px] px-1 font-medium" style={{ color: col }}>{k}</div><div className="flex-1 px-1 border-l border-white/20 font-bold">{e.ticker}</div>
+              <div className="px-1 border-l border-white/20 w-[104px] text-right tabular-nums">{_kFmt(e.avg_volume)} (${_fmtDollarVol(e.avg_dollar_volume)})</div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="w-[150px] shrink-0">
         {row("Market Cap", st.marketCapB != null ? `${st.marketCapB.toFixed(2)}B` : "—")}
         {row("ADR%", `${num(st.adr)}%`)}
         {row("LoD dist.", st.lod != null ? `${st.lod.toFixed(0)}%` : "—", st.lod != null && st.lod <= 40 ? "text-green-800" : "")}
         {row("ATR% Mult. From MA", num(st.extension), st.extension != null && st.extension >= 7 ? "text-red-800" : st.extension != null && st.extension >= 4 ? "text-amber-800" : "")}
+      </div>
       </div>
       {/* "PT RVOL" stats strip: top-right of the volume pane */}
       <div className="absolute right-2 flex items-center rounded border border-zinc-600" style={{ top: "calc(80% + 3px)", background: "#18181bf2" }}>
@@ -12370,7 +12386,7 @@ const ChartStatsOverlay = ({ st, axisH = 28 }) => {
 };
 
 // Same numbers as the corner overlay, laid out as a compact grid under the chart on narrow screens.
-const ChartStatsStrip = ({ st }) => {
+const ChartStatsStrip = ({ st, lev = null }) => {
   const num = (v, d = 2) => v == null ? "—" : v.toFixed(d);
   const cell = (k, v, cls = "") => <div className="flex justify-between gap-2 px-2 py-0.5"><span className="text-zinc-500">{k}</span><span className={`font-mono font-semibold ${cls}`}>{v}</span></div>;
   return (
@@ -12383,6 +12399,8 @@ const ChartStatsStrip = ({ st }) => {
       {cell("Avg $ Vol", `$${_kFmt(st.avgDvol)}`)}
       {cell(st.pacing ? "RVOL (Pace)" : "RVOL", st.rvol != null ? `${(st.rvol * 100).toFixed(2)}%` : "—")}
       {cell("Vol vs Avg", st.volVsAvg != null ? `${st.volVsAvg > 0 ? "+" : ""}${st.volVsAvg.toFixed(2)}%` : "—", st.volVsAvg == null ? "" : st.volVsAvg >= 0 ? "text-emerald-400" : "text-red-400")}
+      {lev?.bull && cell("Long ETF", `${lev.bull.ticker} ${_kFmt(lev.bull.avg_volume)}`, "text-emerald-400")}
+      {lev?.inverse && cell("Short ETF", `${lev.inverse.ticker} ${_kFmt(lev.inverse.avg_volume)}`, "text-red-400")}
     </div>
   );
 };
@@ -12421,6 +12439,8 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
     return () => { dead = true; };
   }, [ticker, showStats]);
   const companyName = showStats ? (screenerMap?.[ticker]?.company || indName || null) : null;
+  const levFunds = useLevState();
+  const levPair = showStats ? pickLevPair(levFunds, ticker) : null;   // enlarged chart only: the long / short leveraged funds for this symbol
   const evRef = useRef([]);          // raw events [{kind, date, ...}]
   const layoutRef = useRef(null);    // recomputes marker x-positions for the current visible range
   const [strip, setStrip] = useState([]);   // positioned markers [{..., x, row}]
@@ -12686,7 +12706,7 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
         onPointerDown={() => { touchedRef.current = true; }}
         onTouchEnd={onExpand ? () => { const now = Date.now(); if (now - lastTapRef.current < 350) { lastTapRef.current = 0; onExpand(); } else lastTapRef.current = now; } : undefined}>
         <div ref={containerRef} style={{ width: "100%", height: "100%" }}/>
-        {status === "ready" && statsView && <ChartStatsOverlay st={statsView} axisH={axisH} />}
+        {status === "ready" && statsView && <ChartStatsOverlay st={statsView} axisH={axisH} lev={levPair} symbol={ticker} />}
         {status === "ready" && legend && legend.vol != null && (
           // "TDV 23.16M": traded dollar volume of the hovered (or latest) bar, top-left of the volume pane - like the user's TradingView layout
           <div className="absolute left-0 top-0 pointer-events-none select-none" style={{ right: 78, bottom: axisH, zIndex: 20 }}>
@@ -12711,7 +12731,7 @@ const MiniChartCard = ({ ticker, category, name = null, timeframe, height = 260,
         {status === "error" && <div className="absolute inset-0 flex items-center justify-center text-zinc-600 text-[14px]">Failed to load</div>}
         {status === "no-proxy" && <div className="absolute inset-0 flex items-center justify-center text-zinc-600 text-[14px] px-3 text-center">Bar-data proxy not configured</div>}
       </div>
-      {status === "ready" && statsView && <ChartStatsStrip st={statsView} />}
+      {status === "ready" && statsView && <ChartStatsStrip st={statsView} lev={levPair} />}
     </div>
   );
 };
@@ -15592,20 +15612,29 @@ const _loadLevMap = () => {
   _levStarted = true;
   fetch(`${process.env.PUBLIC_URL}/leveraged_stock_etfs.json?v=${Date.now()}`).then(r => r.ok ? r.json() : null).then(d => {
     if (!d?.etfs) return;
-    const all = {}, best = {};
+    const all = {}, best = {}, byEtf = {};
     for (const e of d.etfs) {
+      for (const t of e.tracks || []) (byEtf[t] ||= []).push(e);   // index / commodity / sector / crypto funds, found from the unleveraged ETF's chart (GLD -> UGL / GLL)
       if (!e.underlying) continue;
       (all[e.underlying] ||= []).push(e);
       if (e.direction === "bull" && (!best[e.underlying] || (e.avg_dollar_volume || 0) > (best[e.underlying].avg_dollar_volume || 0))) best[e.underlying] = e.ticker;
     }
     for (const k of Object.keys(all)) all[k].sort((a, b) => (b.avg_dollar_volume || 0) - (a.avg_dollar_volume || 0));
-    _levState = { best, all };
+    _levState = { best, all, byEtf };
     _levSubs.forEach(f => f());
   }).catch(() => {});
 };
 const _levSubscribe = cb => { _levSubs.add(cb); _loadLevMap(); return () => _levSubs.delete(cb); };
 const _levSnapshot = () => _levState;
 const useLevState = () => React.useSyncExternalStore(_levSubscribe, _levSnapshot);
+// The most liquid LONG and INVERSE leveraged fund for a chart symbol: funds on a single stock (`all`) or on the unleveraged ETF / index it tracks (`byEtf`).
+const pickLevPair = (st, ticker) => {
+  if (!st || !ticker) return null;
+  const list = [...(st.all?.[ticker] || []), ...(st.byEtf?.[ticker] || [])];
+  const top = dir => list.filter(e => e.direction === dir).sort((a, b) => (b.avg_dollar_volume || 0) - (a.avg_dollar_volume || 0))[0] || null;
+  const bull = top("bull"), inverse = top("inverse");
+  return bull || inverse ? { bull, inverse } : null;
+};
 const LevEtfTag = ({ ticker, etf = null, plain = false }) => {
   const st = useLevState();
   const e = etf ?? st?.best?.[ticker];
