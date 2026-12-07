@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-07 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Defensive Risk-Off Positioning",
+    "spy_price": 728.08,
+    "spy_change_pct": -1.5,
+    "vix": 22.07,
+    "hy_oas": 3.48,
+    "yield_curve": 0.22,
+    "credit_status": "Complacent",
+    "s5fi": 58.5,
+    "mmth": 57.5,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "BN",
+          "company": "Binance Holdings",
+          "reason": "High liquidity and intense market focus following massive cold wallet transfers to mitigate quantum computing threats."
+        },
+        {
+          "ticker": "IBKR",
+          "company": "Interactive Brokers Group Inc.",
+          "reason": "High volume catalyst as global brokerages adapt to the newly launched 23-hour-a-day Wall Street trading era."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global Inc.",
+          "reason": "Recycled ticker facing ongoing volatility driven by quantum computing security panic and choppy crypto sector recovery."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-05 08:40 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1420,43 +1458,5 @@
     "reversal": false,
     "reversal_description": "",
     "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-13 20:01 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Wary Indecision",
-    "spy_price": 757.12,
-    "spy_change_pct": -0.35,
-    "vix": 19.3,
-    "hy_oas": 3.2,
-    "yield_curve": 0.27,
-    "credit_status": "Complacent",
-    "s5fi": 66.9,
-    "mmth": 64.8,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "AMZN",
-          "company": "Amazon.com Inc.",
-          "reason": "Shares surged after the company announced a significant expansion of its cloud computing services into a high-growth emerging market."
-        },
-        {
-          "ticker": "JPM",
-          "company": "JPMorgan Chase & Co.",
-          "reason": "The financial giant saw strong buying interest following revised guidance for dividend increases next year, citing robust capital ratios."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "NVIDIA continued its upward trend on strong demand for its AI processing units, without specific new catalysts today, driven by ongoing sector momentum."
-        }
-      ]
-    }
   }
 ]
