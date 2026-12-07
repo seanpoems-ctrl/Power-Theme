@@ -1,15 +1,15 @@
 """Weekly wrap -> Telegram, Sunday 8 AM Malaysia time (Sunday 00:00 UTC, i.e. Saturday evening in New York).
 
-Looks BACK at the week that just closed and AHEAD to the next one, from the files the dashboard already produces:
+Looks BACK at last week and AHEAD to this week (the reader's Sunday view: "last week" / "this week"), from the files the dashboard already produces:
 
   * indices / VIX / Bitcoin / gold / oil / dollar over the week     Yahoo daily closes (the only market-data download)
   * breadth, stage analysis, COT extremes                           breadth_monitor / stage_analysis / cot_data.json
   * best and worst themes and sectors                               etf_rs.json (1-week returns)
   * biggest weekly movers among stocks held by theme ETFs           industry_stocks.json + the theme-ETF universe
   * gappers of the week (up at the open, down in extended hours)    earnings_gaps.json / theme_gap_alerts.json
-  * theme-ETF stocks that reported, and who reports next week       earnings_history / earnings_calendar.json
-  * next week's key US releases (New York and Malaysia time)        econ_calendar.json
-  * news on the biggest movers and next week's reporters            Google News; Gemini writes one line each from those headlines
+  * theme-ETF stocks that reported, and who reports this week       earnings_history / earnings_calendar.json
+  * this week's key US releases (New York and Malaysia time)        econ_calendar.json
+  * news on the biggest movers and rates / crypto / commodities     Google News; Gemini writes one line each from those headlines
 
 Every number is computed here; Gemini only words a short summary and the per-stock lines, and without it the raw headlines are shown.
 A section whose data is missing or older than the week is left out. Sent once per week (public/weekly_wrap.json).
@@ -26,6 +26,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote_plus
@@ -52,7 +53,11 @@ NEWS_DAYS = 7
 FILLER = re.compile(r"stock price|price forecast|should you buy|stock forecast|quote|fair value|(over|under)valued|"
                     r"looks (pricey|reasonable|cheap)|better value stock", re.I)
 INDEXES = [("SPY", "S&P 500 ETF"), ("QQQ", "Nasdaq 100 ETF"), ("IWM", "Russell 2000 ETF"), ("DIA", "Dow ETF")]
-OTHER = [("^VIX", "VIX"), ("BTC-USD", "Bitcoin"), ("GLD", "Gold ETF"), ("CL=F", "Crude oil"), ("DX-Y.NYB", "US Dollar (DXY)")]
+OTHER = [("^VIX", "VIX"), ("TLT", "Long Treasuries ETF"), ("BTC-USD", "Bitcoin"), ("ETH-USD", "Ether"), ("GLD", "Gold ETF"),
+         ("SLV", "Silver ETF"), ("CL=F", "Crude oil"), ("DX-Y.NYB", "US Dollar (DXY)")]
+# the ground the market briefs cover; each is a Google News query for the week
+MACRO_TOPICS = {"Interest rates": "Federal Reserve interest rates Treasury yields", "Crypto": "bitcoin crypto market",
+                "Commodities": "oil gold prices commodities", "Dollar and trade": "US dollar tariffs markets"}
 SECTORS = {"XLK": "Technology", "XLE": "Energy", "XLV": "Health Care", "XLF": "Financials", "XLI": "Industrials", "XLP": "Staples",
            "XLY": "Discretionary", "XLU": "Utilities", "XLRE": "Real Estate", "XLB": "Materials", "XLC": "Communication"}
 
@@ -189,14 +194,15 @@ def both_times(day: str, time_et: str) -> str:
 
 # ── news + wording ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def fetch_news(tickers: list[str], now: datetime, limit: int = 5) -> dict[str, list[str]]:
+def fetch_news(queries: dict[str, str], now: datetime, limit: int = 5) -> dict[str, list[str]]:
+    """{key: this week's headlines} for each Google News query (a ticker or a macro topic)."""
     import requests
     cutoff = now - timedelta(days=NEWS_DAYS)
     out: dict[str, list[str]] = {}
-    for t in tickers:
+    for key, query in queries.items():
         heads: list[str] = []
         try:
-            url = f"https://news.google.com/rss/search?q={quote_plus(t + ' stock')}+when:{NEWS_DAYS}d&hl=en-US&gl=US&ceid=US:en"
+            url = f"https://news.google.com/rss/search?q={quote_plus(query)}+when:{NEWS_DAYS}d&hl=en-US&gl=US&ceid=US:en"
             r = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
             r.raise_for_status()
             for item in ElementTree.fromstring(r.content).findall(".//item"):
@@ -211,43 +217,50 @@ def fetch_news(tickers: list[str], now: datetime, limit: int = 5) -> dict[str, l
                 if len(heads) >= limit:
                     break
         except Exception as exc:  # noqa: BLE001
-            logger.warning("news for %s failed: %s", t, exc)
-        out[t] = heads
+            logger.warning("news for %s failed: %s", key, exc)
+        out[key] = heads
     return out
 
 
-def ai_words(facts: str, movers: list[dict], reporters: list[dict], news: dict) -> dict:
-    """{"summary": str, "why": {T: str}, "watch": {T: str}} from Gemini; {} when there is no key or the call fails."""
+def ai_words(facts: str, movers: list[dict], news: dict) -> dict:
+    """{"summary": str, "why": {T: str}, "macro": {topic: str}} from Gemini, or {"error": why} (tried twice)."""
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
-        return {}
-    def block(t, note):
-        heads = "\n".join(f"  - {h}" for h in news.get(t, [])) or "  (no headlines found)"
-        return f"{t} {note}\n{heads}"
+        return {"error": "no GEMINI_API_KEY in this run"}
+    def block(k, note=""):
+        heads = "\n".join(f"  - {h}" for h in news.get(k, [])) or "  (no headlines found)"
+        return f"{k} {note}\n{heads}"
     prompt = (
         "You write the weekly wrap for a US swing trader. Use ONLY the facts and headlines below; never invent a number or an event.\n"
-        'Reply with JSON only: {"summary": "...", "why": {"TICKER": "..."}, "watch": {"TICKER": "..."}}\n'
-        "summary: 3-4 plain sentences on what mattered this week and what to be alert for next week.\n"
+        'Reply with JSON only: {"summary": "...", "why": {"TICKER": "..."}, "macro": {"TOPIC": "..."}}\n'
+        "summary: 3-4 plain sentences on what mattered last week and what to be alert for this week (the wrap is read on Sunday, so call them last week and this week).\n"
         "why: for each MOVER, one sentence (max 25 words) on why it moved; if the headlines do not explain it, answer exactly: No clear news found.\n"
-        "watch: for each UPCOMING REPORTER, one sentence (max 25 words) on what the headlines say investors are looking at; "
-        "if they say nothing useful, answer exactly: No clear news found.\n\n"
-        f"FACTS\n{facts}\n\nMOVERS\n" + "\n".join(block(m["t"], f"moved {m['w']:+.1f}% this week") for m in movers)
-        + "\n\nUPCOMING REPORTERS\n" + "\n".join(block(r["ticker"], f"reports {r['date']}") for r in reporters))
-    try:
-        from google import genai
-        resp = genai.Client(api_key=key).models.generate_content(model="gemini-2.5-flash", contents=prompt)
-        data = tga._json_from(resp.text)
-        return data if isinstance(data, dict) else {}
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Gemini unavailable: %s", tga._short_error(exc, key))
-        return {}
+        "macro: for each TOPIC (use its exact name), 1-2 sentences (max 45 words) on last week's relevant news, consistent with the numbers "
+        "in FACTS; if the headlines hold nothing relevant, answer exactly: No clear news found.\n\n"
+        f"FACTS\n{facts}\n\nMOVERS\n" + "\n".join(block(m["t"], f"moved {m['w']:+.1f}% last week") for m in movers)
+        + "\n\nTOPICS\n" + "\n".join(block(t) for t in MACRO_TOPICS))
+    error = ""
+    for attempt in (1, 2):
+        try:
+            from google import genai
+            resp = genai.Client(api_key=key).models.generate_content(
+                model="gemini-2.5-flash", contents=prompt, config={"response_mime_type": "application/json"})
+            data = tga._json_from(resp.text)
+            if data.get("summary"):
+                return data
+            error = "empty answer"
+        except Exception as exc:  # noqa: BLE001
+            error = tga._short_error(exc, key)
+        logger.warning("Gemini attempt %d failed: %s", attempt, error)
+        if attempt == 1:
+            time.sleep(30)
+    return {"error": error}
 
 
-def _line(words: dict, kind: str, ticker: str, news: dict) -> str:
-    text = str((words.get(kind) or {}).get(ticker) or "").strip()
-    if text:
-        return "" if text.startswith("No clear news") else text
-    return news.get(ticker, [""])[0] if news.get(ticker) else ""
+def _said(words: dict, kind: str, key: str) -> str:
+    """Gemini's line for `key`, or "" - raw article titles are never shown after a ticker."""
+    text = str((words.get(kind) or {}).get(key) or "").strip()
+    return "" if text.startswith("No clear news") else text
 
 
 def _short(text: str, n: int) -> str:
@@ -265,7 +278,7 @@ def section_market(prices: dict) -> list[str]:
         last, chg = prices[s]
         good = chg <= 0 if s == "^VIX" else chg >= 0
         lines.append(f"{'🟢' if good else '🔴'} {_e(label)} {last:,.2f} ({chg:+.2f}%)")
-    return ["<b>📈 The week in markets</b>"] + lines if lines else []
+    return ["<b>📈 Last week in markets</b>"] + lines if lines else []
 
 
 def section_breadth(breadth: dict, start: date, end: date) -> list[str]:
@@ -280,7 +293,7 @@ def section_breadth(breadth: dict, start: date, end: date) -> list[str]:
         was = f" (was {before['strength']:.0f} {_e(before['regime'])})" if before else ""
         lines.append(f"Breadth Cycle {now['strength']:.0f}/100 {_e(now['regime'])}{was} · confirmed {_e(now['confirmed_regime'])}")
     up, dn = sum(r.get("up_4_pct") or 0 for r in week), sum(r.get("down_4_pct") or 0 for r in week)
-    lines.append(f"4% movers this week: {up} up / {dn} down over {len(week)} sessions")
+    lines.append(f"4% movers last week: {up} up / {dn} down over {len(week)} sessions")
     return lines
 
 
@@ -298,12 +311,34 @@ def section_themes(etf_rs: dict) -> list[str]:
     return lines
 
 
-def section_movers(up: list, down: list, words: dict, news: dict) -> list[str]:
+def section_macro(words: dict, news: dict, mi: dict, now: datetime) -> list[str]:
+    """Rates / crypto / commodities / dollar, the ground the market briefs cover: credit and curve readings, then the week's news."""
+    lines = []
+    fred = (mi or {}).get("fred") or {}
+    age = md._age_days((mi or {}).get("generated_at"), now)
+    if age is not None and age <= 8:
+        bits = []
+        if fred.get("hy_oas") is not None:
+            bits.append(f"High-yield spread {fred['hy_oas']:.2f}%")
+        if fred.get("yield_curve") is not None:
+            bits.append(f"10Y-2Y curve {fred['yield_curve']:+.2f}")
+        if bits:
+            lines.append(" · ".join(bits))
+    for topic in MACRO_TOPICS:
+        text = _said(words, "macro", topic)
+        if not text and words.get("error"):          # no AI at all: this section is news, so the top headlines stand in
+            text = " | ".join(news.get(topic, [])[:2])
+        if text:
+            lines.append(f"• <b>{_e(topic)}:</b> {_e(_short(text, 300))}")
+    return ["<b>🌍 Rates, crypto and commodities</b>"] + lines if lines else []
+
+
+def section_movers(up: list, down: list, words: dict) -> list[str]:
     if not up and not down:
         return []
-    lines = [f"<b>🚀 Biggest weekly movers in theme-ETF stocks</b> (≥ ${MIN_DOLLAR_VOL / 1e6:.0f}M a day)"]
+    lines = [f"<b>🚀 Last week's biggest movers in theme-ETF stocks</b> (≥ ${MIN_DOLLAR_VOL / 1e6:.0f}M a day)"]
     for m in up + down:
-        why = _line(words, "why", m["t"], news)
+        why = _said(words, "why", m["t"])
         theme = ", ".join(m.get("themes", [])[:1])
         lines.append(f"{'🟢' if m['w'] > 0 else '🔴'} <b>{_e(m['t'])}</b> {m['w']:+.1f}% · {_e(theme)}" + (f"\n   <i>{_e(_short(why, 160))}</i>" if why else ""))
     return lines
@@ -312,14 +347,16 @@ def section_movers(up: list, down: list, words: dict, news: dict) -> list[str]:
 def section_gappers(ups: list, downs: list) -> list[str]:
     lines = []
     if ups:
-        lines.append("<b>⚡ Gap-ups this week</b> (at the open)")
+        lines.append("<b>⚡ Gap-ups last week</b> (at the open)")
         for e in ups:
             tag = "earnings" if e.get("k") == "e" else "news"
             lines.append(f"• <b>{_e(e['t'])}</b> {e['g']:+.0f}% {_e(e['d'][5:])} ({tag})" + (f" - {_e(_short(e.get('cat'), 130))}" if e.get("cat") else ""))
     if downs:
-        lines.append("<b>⚠️ Gap-downs this week</b> (pre-market / after hours)")
+        lines.append("<b>⚠️ Gap-downs last week</b> (pre-market / after hours)")
         for a in downs:
-            reason = str(a.get("reason") or "").replace("Headlines: ", "")
+            reason = str(a.get("reason") or "")
+            if reason.startswith(("Headlines:", "No clear news")):
+                reason = ""
             lines.append(f"• <b>{_e(a['ticker'])}</b> {a['change']:+.0f}% {_e(a['day'][5:])}" + (f" - {_e(_short(reason, 130))}" if reason else ""))
     return lines
 
@@ -338,7 +375,7 @@ def section_reported(rows: list) -> list[str]:
 def section_calendar_ahead(releases: list, start: date, end: date) -> list[str]:
     if not releases:
         return []
-    lines, last = [f"<b>📅 Week ahead {start:%b %d} - {end:%b %d}: key US releases</b>"], None
+    lines, last = [f"<b>📅 This week {start:%b %d} - {end:%b %d}: key US releases</b>"], None
     for e in releases[:N_RELEASES]:
         if e["date"] != last:
             last = e["date"]
@@ -350,22 +387,19 @@ def section_calendar_ahead(releases: list, start: date, end: date) -> list[str]:
     return lines
 
 
-def section_earnings_ahead(rows: list, words: dict, news: dict) -> list[str]:
+def section_earnings_ahead(rows: list) -> list[str]:
+    """Tickers only, one line per day."""
     if not rows:
         return []
-    lines, last = ["<b>🔎 Next week: theme-ETF stocks reporting</b>"], None
+    days: dict[str, list[str]] = {}
     for r in rows:
-        if r["date"] != last:
-            last = r["date"]
-            lines.append(f"<u>{_day(last):%a %b %d}</u>")
-        note = _line(words, "watch", r["ticker"], news)
-        lines.append(f"• <b>{_e(r['ticker'])}</b> ({_e(r.get('time_of_day') or '?')})" + (f" <i>{_e(_short(note, 150))}</i>" if note else ""))
-    return lines
+        days.setdefault(r["date"], []).append(f"<b>{_e(r['ticker'])}</b> ({_e(r.get('time_of_day') or '?')})")
+    return ["<b>🔎 This week: theme-ETF stocks reporting</b>"] + [f"<u>{_day(d):%a %b %d}</u>: {' · '.join(t)}" for d, t in days.items()]
 
 
 # ── assembly ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def build_wrap(now_et: datetime, prices: dict | None = None, news_fn=fetch_news, words_fn=ai_words) -> list[str]:
+def build_wrap(now_et: datetime, prices: dict | None = None, news_fn=fetch_news, words_fn=ai_words, info: dict | None = None) -> list[str]:
     start, end = week_bounds(now_et)
     nstart, nend = start + timedelta(days=7), end + timedelta(days=7)
     etf_rs, thematic = md._read("etf_rs.json"), md._read("thematic_data.json")
@@ -379,29 +413,34 @@ def build_wrap(now_et: datetime, prices: dict | None = None, news_fn=fetch_news,
     prices = fetch_index_week(start, end) if prices is None else prices
 
     movers = up + down
-    ahead_top = sorted(reports, key=lambda x: -(x.get("mkt_cap") or 0))[:12]
-    news = news_fn([m["t"] for m in movers] + [r["ticker"] for r in ahead_top], now_et) if (movers or ahead_top) else {}
+    news = news_fn({**{m["t"]: f"{m['t']} stock" for m in movers}, **MACRO_TOPICS}, now_et)
+    mi = md._read("market_intelligence.json")
 
     releases = key_releases(md._read("econ_calendar.json"), nstart, nend)
     market, breadth = section_market(prices), section_breadth(md._read("breadth_monitor.json"), start, end)
     themes = section_themes(etf_rs) if fresh else []
     facts = "\n".join(re.sub(r"<[^>]+>", "", ln) for s in (market, breadth, themes) for ln in s)
-    facts += "\nNext week's releases: " + "; ".join(f"{e['date']} {e['event']}" for e in releases[:12])
-    words = words_fn(facts, movers, ahead_top, news) if facts.strip() else {}
+    facts += "\nThis week's releases: " + "; ".join(f"{e['date']} {e['event']}" for e in releases[:12])
+    words = words_fn(facts, movers, news) if facts.strip() else {}
+    if info is not None:
+        info["ai_error"] = words.get("error", "")
 
     summary = str(words.get("summary") or "").strip()
     sections = [
         ["<b>📝 In short</b>", _e(_short(summary, 900))] if summary else [],
-        market, breadth,
+        market,
+        section_macro(words, news, mi, now_et),
+        breadth,
         md.section_stage(md._read("stage_analysis.json"), now_et),
         md.cot_extremes(md._read("cot_data.json"), now_et),
         themes,
-        section_movers(up, down, words, news),
+        section_movers(up, down, words),
         section_gappers(gap_ups(md._read("earnings_gaps.json"), stocks, start, end),
                         gap_downs(md._read("theme_gap_alerts.json"), stocks, start, end)),
         section_reported(reported(md._read("earnings_history.json"), stocks, start, end)),
         section_calendar_ahead(releases, nstart, nend),
-        section_earnings_ahead(reports, words, news),
+        section_earnings_ahead(reports),
+        [f"<i>AI summary and reasons unavailable ({_e(words['error'])}).</i>"] if words.get("error") else [],
     ]
     blocks = ["\n".join(s) for s in sections if s]
     if not blocks:
@@ -428,7 +467,8 @@ def main(argv=None) -> int:
     if not args.force and not args.dry_run and state.get("last_sent") == week:
         logger.info("The wrap for the week to %s was already sent - nothing to do", week)
         return 0
-    messages = build_wrap(now_et)
+    info: dict = {}
+    messages = build_wrap(now_et, info=info)
     if not messages:
         logger.warning("Nothing to report (every data file missing or stale)")
         return 1
@@ -439,7 +479,7 @@ def main(argv=None) -> int:
     if not md.send_telegram(messages):
         return 1
     STATE_FILE.write_text(json.dumps({"last_sent": week, "sent_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-                                      "messages": len(messages)}, indent=1), encoding="utf-8")
+                                      "messages": len(messages), "ai_error": info.get("ai_error", "")}, indent=1), encoding="utf-8")
     logger.info("Sent %d message(s)", len(messages))
     return 0
 

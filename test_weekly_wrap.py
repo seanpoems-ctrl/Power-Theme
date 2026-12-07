@@ -48,16 +48,29 @@ def test_releases_are_next_weeks_key_us_ones_and_show_malaysia_time():
     assert ww.both_times("2026-12-09", "08:30") == "08:30 ET (21:30 MYT)"
 
 
-def test_ai_line_falls_back_to_the_headline_and_stays_silent_on_no_news():
-    news = {"A": ["A beats estimates"]}
-    assert ww._line({}, "why", "A", news) == "A beats estimates"
-    assert ww._line({"why": {"A": "No clear news found."}}, "why", "A", news) == ""
-    assert ww._line({"why": {"A": "Guidance raised."}}, "why", "A", news) == "Guidance raised."
+def test_no_article_titles_after_a_ticker():
+    assert ww._said({}, "why", "A") == ""
+    assert ww._said({"why": {"A": "No clear news found."}}, "why", "A") == ""
+    assert ww._said({"why": {"A": "Guidance raised."}}, "why", "A") == "Guidance raised."
+    ahead = ww.section_earnings_ahead([{"date": "2026-12-08", "ticker": "AZO", "time_of_day": "BMO"},
+                                       {"date": "2026-12-08", "ticker": "SNPS", "time_of_day": "AMC"}])
+    assert ahead[1:] == ["<u>Tue Dec 08</u>: <b>AZO</b> (BMO) · <b>SNPS</b> (AMC)"]
+    drop = ww.section_gappers([], [{"ticker": "A", "change": -9, "day": "2026-12-04", "reason": "Headlines: Why A fell"}])
+    assert "Why A fell" not in drop[1]
+
+
+def test_macro_section_uses_ai_lines_and_headlines_only_when_ai_failed():
+    mi = {"generated_at": "2026-12-05 08:40 ET", "fred": {"hy_oas": 3.48, "yield_curve": 0.22}}
+    news = {"Crypto": ["Bitcoin slides", "Ether follows"]}
+    ok = ww.section_macro({"macro": {"Crypto": "Bitcoin fell."}}, news, mi, _et(2026, 12, 6, 0, 0))
+    assert "High-yield spread 3.48%" in ok[1] and "Bitcoin fell." in ok[2] and "slides" not in " ".join(ok)
+    failed = ww.section_macro({"error": "boom"}, news, mi, _et(2026, 12, 6, 0, 0))
+    assert "Bitcoin slides | Ether follows" in failed[2]
 
 
 def test_whole_wrap_builds_from_the_repo_files_within_telegram_limits():
     msgs = ww.build_wrap(_et(2026, 12, 5, 19, 0), prices={"SPY": (700.0, -1.2), "^VIX": (20.0, 8.0)},
-                         news_fn=lambda t, now: {}, words_fn=lambda *a: {})
+                         news_fn=lambda q, now: {}, words_fn=lambda *a: {})
     assert msgs and "Weekly wrap" in msgs[0]
     assert all(len(m) <= 4096 for m in msgs)
 
