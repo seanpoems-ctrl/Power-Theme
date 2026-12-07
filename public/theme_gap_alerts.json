@@ -15,6 +15,12 @@
     "S": 10.94,
     "DOCU": 8.11
    }
+  },
+  "2026-12-07": {
+   "pre": {
+    "MOD": 47.31,
+    "BHF": -15.19
+   }
   }
  },
  "alerts": [
@@ -193,8 +199,42 @@
     "Real Estate & REITs"
    ],
    "reason": "MOD soared after-hours on a report that Samsung is nearing a $15 billion cash buyout deal."
+  },
+  {
+   "day": "2026-12-07",
+   "session": "pre",
+   "time": "2026-12-07 07:57 ET",
+   "ticker": "MOD",
+   "name": "Modexus Solutions, Inc.",
+   "change": 47.31,
+   "price": 142.59,
+   "volume": 285229,
+   "etfs": [
+    "XHB"
+   ],
+   "themes": [
+    "Real Estate & REITs"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-07",
+   "session": "pre",
+   "time": "2026-12-07 07:57 ET",
+   "ticker": "BHF",
+   "name": "Brighthouse Financial, Inc.",
+   "change": -15.19,
+   "price": 43.78,
+   "volume": 164847,
+   "etfs": [
+    "KIE"
+   ],
+   "themes": [
+    "Insurance"
+   ],
+   "reason": "Brighthouse Financial terminated its $4.1 billion Aquarian buyout after the buyer missed the funding deadline."
   }
  ],
- "updated": "2026-12-04 22:15 ET",
+ "updated": "2026-12-07 07:57 ET",
  "gemini_error": ""
 }
