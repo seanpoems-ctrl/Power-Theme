@@ -321,6 +321,12 @@ Limits: a deal announced today isn't auto-detected until a few sessions of flat 
 
 ---
 
+## Weekly wrap (Telegram, Sunday 8 AM Malaysia, 2026-12-07)
+
+`weekly_wrap.py` + `.github/workflows/weekly-wrap.yml`. Sunday 00:00 UTC; GitHub cron runs late, so the first cron is Saturday 21:00 UTC and the job sleeps until 00:00 (fallback cron Sunday 01:30 UTC); once per week via `public/weekly_wrap.json`. Contents: AI "In short" summary, week's index / VIX / BTC / gold / oil / dollar moves (Yahoo), breadth cycle + 4% movers, stage, COT extremes, best / worst themes and sectors, biggest weekly movers among theme-ETF holdings (avg $ vol >= $100M, pending deals left out), gap-ups (`earnings_gaps.json`) and extended-hours gap-downs (`theme_gap_alerts.json`), theme stocks that reported, next week's key US releases (ET + MYT), next week's reporters with a news line. Universe = `theme_gap_alerts.build_universe`. Gemini only words the summary and per-stock lines from supplied headlines; without it the headlines show (`FILLER` drops quote-page / valuation filler). Run workflow button sends at any time (`force` default on). Tests: `test_weekly_wrap.py` (9). **Checked only by `--dry-run` without a Gemini key; no Telegram send and no CI run yet.** The same change fixed a miss in BOTH digests: the calendar names the FOMC decision just "Interest Rate" (`morning_digest.is_key_release`).
+
+---
+
 ## Post-Market brief (Telegram, 2026-12-05)
 
 `market_briefing_engine.py` (workflow `market-intelligence.yml`) - the 2-message Telegram brief. Changes made on the user's request after two briefs arrived in one evening (03:41 and 04:46 MYT):

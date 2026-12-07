@@ -41,7 +41,9 @@ COT_YEARS_BARS = 156                                               # 3 years of 
 KEY_RELEASES = ("cpi", "nonfarm", "non farm", "payroll", "unemployment rate", "pce", "fomc", "fed interest", "gdp",
                 "retail sales", "ppi", "producer price", "ism ", "jobless claims", "core inflation", "powell",
                 "consumer confidence", "michigan", "jolts", "adp")
-SKIP_RELEASES = ("government", "manufacturing payrolls", "private", "u6", "5 year")
+SKIP_RELEASES = ("government", "manufacturing payrolls", "private", "u6", "5 year", "cpi-w", "cpi seasonally", "cleveland",
+                 "4-week", "employment change weekly")
+FED_DECISION = "interest rate"                                    # the calendar names the FOMC rate decision just "Interest Rate"
 
 EMOJI = {"green": "🟢", "yellow": "🟡", "orange": "🟠", "red": "🔴"}
 
@@ -69,6 +71,13 @@ def _pct(v, digits=1, sign=True):
         return f"{float(v):{'+' if sign else ''}.{digits}f}%"
     except (TypeError, ValueError):
         return "n/a"
+
+
+def is_key_release(name) -> bool:
+    n = str(name or "").strip().lower()
+    if n == FED_DECISION:
+        return True
+    return n != "cpi" and any(k in n for k in KEY_RELEASES) and not any(k in n for k in SKIP_RELEASES)
 
 
 # ── sections: each returns a list of lines, or [] to be skipped ─────────────────────────────────────────────────────────────────
@@ -219,9 +228,7 @@ def section_gaps(movers: list[dict], gemini_error: str = "", cap_chars: int = 26
 def section_calendar(econ, earnings, today_str) -> list[str]:
     lines = []
     events = [e for e in (econ or {}).get("events") or []
-              if e.get("date") == today_str and e.get("currency", "USD") == "USD"
-              and any(k in str(e.get("event", "")).lower() for k in KEY_RELEASES)
-              and not any(k in str(e.get("event", "")).lower() for k in SKIP_RELEASES)]
+              if e.get("date") == today_str and e.get("currency", "USD") == "USD" and is_key_release(e.get("event"))]
     events.sort(key=lambda e: e.get("time_et") or "")
     if events:
         lines.append("<b>Key releases today (ET)</b>")

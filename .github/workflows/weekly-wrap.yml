@@ -1,0 +1,74 @@
+# Weekly wrap - Telegram, Sunday 8:00 AM Malaysia time (= Sunday 00:00 UTC, Saturday evening in New York). weekly_wrap.py.
+# GitHub often starts scheduled runs hours late, so the first cron fires early (Saturday 21:00 UTC) and the job WAITS until
+# Sunday 00:00 UTC; the second cron is a fallback. public/weekly_wrap.json makes sure only one wrap goes out per week.
+name: Weekly Wrap
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if this week's wrap was already sent"
+        type: boolean
+        default: true
+  schedule:
+    - cron: '0 21 * * 6'    # Saturday 21:00 UTC, waits for 00:00 UTC
+    - cron: '30 1 * * 0'    # Sunday 01:30 UTC (9:30 AM Malaysia), only sends if the first one did not
+
+concurrency:
+  group: weekly-wrap
+  cancel-in-progress: false
+
+jobs:
+  wrap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      - name: Wait until Sunday 8 AM Malaysia time
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u)" = "6" ]; then
+            target=$(date -u -d "$(date -u -d '+1 day' +%F) 00:00:00" +%s)
+            wait=$(( target - $(date -u +%s) ))
+            echo "waiting ${wait}s"
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          fi
+
+      # checked out AFTER the wait, so Friday night's late data commits are included
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests yfinance pandas google-genai==2.34.0
+
+      - name: Send the weekly wrap (Telegram)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then python weekly_wrap.py --force; else python weekly_wrap.py; fi
+
+      - name: Commit the sent-this-week marker
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f public/weekly_wrap.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "data: weekly_wrap $(date -u +%Y-%m-%dT%H:%M) [skip ci]"
+          pushed=false
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --autostash || true
+            if git push; then pushed=true; break; fi
+            echo "Push attempt $i failed - retrying in 15s..."
+            sleep 15
+          done
+          if [ "$pushed" = "false" ]; then
+            echo "::warning::could not push weekly_wrap.json - the fallback run may send the wrap twice"
+          fi
