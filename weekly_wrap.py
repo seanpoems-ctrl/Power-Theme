@@ -9,7 +9,7 @@ Looks BACK at last week and AHEAD to this week (the reader's Sunday view: "last 
   * gappers of the week (up at the open, down in extended hours)    earnings_gaps.json / theme_gap_alerts.json
   * theme-ETF stocks that reported, and who reports this week       earnings_history / earnings_calendar.json
   * this week's key US releases (New York and Malaysia time)        econ_calendar.json
-  * news on the biggest movers and rates / crypto / commodities     Google News; Gemini writes one line each from those headlines
+  * news on the biggest movers and rates / crypto / commodities     Google News; Gemini writes one line each; no article titles or links are shown
 
 Every number is computed here; Gemini only words a short summary and the per-stock lines, and without it the raw headlines are shown.
 A section whose data is missing or older than the week is left out. Sent once per week (public/weekly_wrap.json).
@@ -231,7 +231,8 @@ def ai_words(facts: str, movers: list[dict], news: dict) -> dict:
         heads = "\n".join(f"  - {h}" for h in news.get(k, [])) or "  (no headlines found)"
         return f"{k} {note}\n{heads}"
     prompt = (
-        "You write the weekly wrap for a US swing trader. Use ONLY the facts and headlines below; never invent a number or an event.\n"
+        "You write the weekly wrap for a US swing trader. Use ONLY the facts and headlines below; never invent a number or an event. "
+        "Write in your own words: never copy a headline, name a news outlet or include a link.\n"
         'Reply with JSON only: {"summary": "...", "why": {"TICKER": "..."}, "macro": {"TOPIC": "..."}}\n'
         "summary: 3-4 plain sentences on what mattered last week and what to be alert for this week (the wrap is read on Sunday, so call them last week and this week).\n"
         "why: for each MOVER, one sentence (max 25 words) on why it moved; if the headlines do not explain it, answer exactly: No clear news found.\n"
@@ -243,7 +244,10 @@ def ai_words(facts: str, movers: list[dict], news: dict) -> dict:
     for attempt in (1, 2):
         try:
             from google import genai
-            resp = genai.Client(api_key=key).models.generate_content(
+            # keep the client in a variable: an inline Client(...) is discarded mid-request and closes itself
+            # ("Cannot send a request, as the client has been closed", first two sends on 2026-12-07)
+            client = genai.Client(api_key=key)
+            resp = client.models.generate_content(
                 model="gemini-2.5-flash", contents=prompt, config={"response_mime_type": "application/json"})
             data = tga._json_from(resp.text)
             if data.get("summary"):
@@ -311,8 +315,8 @@ def section_themes(etf_rs: dict) -> list[str]:
     return lines
 
 
-def section_macro(words: dict, news: dict, mi: dict, now: datetime) -> list[str]:
-    """Rates / crypto / commodities / dollar, the ground the market briefs cover: credit and curve readings, then the week's news."""
+def section_macro(words: dict, mi: dict, now: datetime) -> list[str]:
+    """Rates / crypto / commodities / dollar, the ground the market briefs cover: credit and curve readings, then last week's news in the AI's words."""
     lines = []
     fred = (mi or {}).get("fred") or {}
     age = md._age_days((mi or {}).get("generated_at"), now)
@@ -324,10 +328,8 @@ def section_macro(words: dict, news: dict, mi: dict, now: datetime) -> list[str]
             bits.append(f"10Y-2Y curve {fred['yield_curve']:+.2f}")
         if bits:
             lines.append(" · ".join(bits))
-    for topic in MACRO_TOPICS:
+    for topic in MACRO_TOPICS:                       # written summaries only: no article titles or links, even if the AI failed
         text = _said(words, "macro", topic)
-        if not text and words.get("error"):          # no AI at all: this section is news, so the top headlines stand in
-            text = " | ".join(news.get(topic, [])[:2])
         if text:
             lines.append(f"• <b>{_e(topic)}:</b> {_e(_short(text, 300))}")
     return ["<b>🌍 Rates, crypto and commodities</b>"] + lines if lines else []
@@ -349,6 +351,8 @@ def section_gappers(ups: list, downs: list) -> list[str]:
     if ups:
         lines.append("<b>⚡ Gap-ups last week</b> (at the open)")
         for e in ups:
+            if str(e.get("cat") or "").startswith("No clear driver"):
+                e = {**e, "cat": ""}
             tag = "earnings" if e.get("k") == "e" else "news"
             lines.append(f"• <b>{_e(e['t'])}</b> {e['g']:+.0f}% {_e(e['d'][5:])} ({tag})" + (f" - {_e(_short(e.get('cat'), 130))}" if e.get("cat") else ""))
     if downs:
@@ -429,7 +433,7 @@ def build_wrap(now_et: datetime, prices: dict | None = None, news_fn=fetch_news,
     sections = [
         ["<b>📝 In short</b>", _e(_short(summary, 900))] if summary else [],
         market,
-        section_macro(words, news, mi, now_et),
+        section_macro(words, mi, now_et),
         breadth,
         md.section_stage(md._read("stage_analysis.json"), now_et),
         md.cot_extremes(md._read("cot_data.json"), now_et),

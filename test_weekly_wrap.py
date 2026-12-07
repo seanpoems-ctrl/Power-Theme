@@ -59,13 +59,12 @@ def test_no_article_titles_after_a_ticker():
     assert "Why A fell" not in drop[1]
 
 
-def test_macro_section_uses_ai_lines_and_headlines_only_when_ai_failed():
+def test_macro_section_shows_written_summaries_and_never_article_titles():
     mi = {"generated_at": "2026-12-05 08:40 ET", "fred": {"hy_oas": 3.48, "yield_curve": 0.22}}
-    news = {"Crypto": ["Bitcoin slides", "Ether follows"]}
-    ok = ww.section_macro({"macro": {"Crypto": "Bitcoin fell."}}, news, mi, _et(2026, 12, 6, 0, 0))
-    assert "High-yield spread 3.48%" in ok[1] and "Bitcoin fell." in ok[2] and "slides" not in " ".join(ok)
-    failed = ww.section_macro({"error": "boom"}, news, mi, _et(2026, 12, 6, 0, 0))
-    assert "Bitcoin slides | Ether follows" in failed[2]
+    ok = ww.section_macro({"macro": {"Crypto": "Bitcoin fell."}}, mi, _et(2026, 12, 6, 0, 0))
+    assert "High-yield spread 3.48%" in ok[1] and "Bitcoin fell." in ok[2]
+    failed = ww.section_macro({"error": "boom"}, mi, _et(2026, 12, 6, 0, 0))
+    assert len(failed) == 2                                   # heading + the credit / curve readings only
 
 
 def test_whole_wrap_builds_from_the_repo_files_within_telegram_limits():
@@ -85,3 +84,33 @@ def test_the_fed_decision_counts_even_though_the_calendar_calls_it_interest_rate
 def test_filler_headlines_are_dropped():
     assert ww.FILLER.search("Coinbase Stock Price Forecast. Should You Buy COIN?")
     assert not ww.FILLER.search("UiPath Stock Crumbles After Q3 Earnings")
+
+
+def test_the_gemini_client_stays_alive_during_the_request(monkeypatch):
+    """The real client closes itself when discarded; an inline Client(...).models call failed that way in CI."""
+    import sys
+    import types
+
+    class Models:
+        def __init__(self, state):
+            self.state = state
+
+        def generate_content(self, **kw):
+            if self.state["closed"]:
+                raise RuntimeError("Cannot send a request, as the client has been closed.")
+            return types.SimpleNamespace(text='{"summary": "ok"}')
+
+    class Client:
+        def __init__(self, api_key):
+            self.state = {"closed": False}
+            self.models = Models(self.state)
+
+        def __del__(self):
+            self.state["closed"] = True
+
+    genai = types.SimpleNamespace(Client=Client)
+    monkeypatch.setitem(sys.modules, "google", types.SimpleNamespace(genai=genai))
+    monkeypatch.setitem(sys.modules, "google.genai", genai)
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(ww.time, "sleep", lambda s: None)
+    assert ww.ai_words("facts", [], {}) == {"summary": "ok"}
