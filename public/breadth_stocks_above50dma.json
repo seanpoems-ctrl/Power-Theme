@@ -2,76 +2,64 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 5,
+  "count": 4,
   "stocks": [
     {
       "ticker": "SMMT",
       "company": "Summit Therapeutics Inc.",
       "industry": "Biotechnology",
-      "price": 29.05,
-      "change_pct": 2.58,
-      "adr_pct": 7.3,
-      "dollar_volume": "$486.6M",
-      "market_cap_b": 23.233,
-      "rs_ibd": 88,
-      "above50dma_pct": 81.0
-    },
-    {
-      "ticker": "NTSK",
-      "company": "Netskope, Inc.",
-      "industry": "Packaged Software",
-      "price": 36.91,
-      "change_pct": -0.32,
-      "adr_pct": 6.6,
-      "dollar_volume": "$429.0M",
-      "market_cap_b": 15.376,
-      "rs_ibd": 96,
-      "above50dma_pct": 61.8
+      "price": 28.49,
+      "change_pct": -1.93,
+      "adr_pct": 7.5,
+      "dollar_volume": "$487.2M",
+      "market_cap_b": 22.785,
+      "rs_ibd": 87,
+      "above50dma_pct": 74.7
     },
     {
       "ticker": "BRBR",
       "company": "BellRing Brands, Inc.",
       "industry": "Beverages: Non-Alcoholic",
-      "price": 16.78,
-      "change_pct": -1.0,
-      "adr_pct": 5.3,
-      "dollar_volume": "$71.2M",
-      "market_cap_b": 1.953,
-      "rs_ibd": 43,
-      "above50dma_pct": 57.9
+      "price": 17.48,
+      "change_pct": 4.17,
+      "adr_pct": 5.1,
+      "dollar_volume": "$70.0M",
+      "market_cap_b": 2.034,
+      "rs_ibd": 55,
+      "above50dma_pct": 61.5
     },
     {
       "ticker": "REPL",
       "company": "Replimune Group, Inc.",
       "industry": "Biotechnology",
-      "price": 26.62,
-      "change_pct": 3.62,
-      "adr_pct": 5.0,
-      "dollar_volume": "$68.3M",
-      "market_cap_b": 2.524,
+      "price": 26.9,
+      "change_pct": 1.05,
+      "adr_pct": 4.9,
+      "dollar_volume": "$70.2M",
+      "market_cap_b": 2.55,
       "rs_ibd": 95,
-      "above50dma_pct": 53.9
+      "above50dma_pct": 52.9
     },
     {
-      "ticker": "SLS",
-      "company": "SELLAS Life Sciences Group, Inc.",
-      "industry": "Pharmaceuticals: Major",
-      "price": 18.08,
-      "change_pct": 2.38,
-      "adr_pct": 10.8,
-      "dollar_volume": "$192.5M",
-      "market_cap_b": 3.686,
-      "rs_ibd": 99,
-      "above50dma_pct": 53.3
+      "ticker": "NTSK",
+      "company": "Netskope, Inc.",
+      "industry": "Packaged Software",
+      "price": 34.96,
+      "change_pct": -5.28,
+      "adr_pct": 7.0,
+      "dollar_volume": "$434.1M",
+      "market_cap_b": 14.564,
+      "rs_ibd": 97,
+      "above50dma_pct": 51.0
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": -1.47,
-    "spx_1m": -0.77,
-    "spx_3m": -4.91,
-    "spx_34d": -5.12,
-    "spx_qtd": -4.82,
-    "spx_mtd": -1.45
+    "spx_1d": null,
+    "spx_1m": null,
+    "spx_3m": null,
+    "spx_34d": null,
+    "spx_qtd": null,
+    "spx_mtd": null
   },
-  "fetched_at_utc": "2026-12-07T04:13:49+00:00"
+  "fetched_at_utc": "2026-12-07T23:11:33+00:00"
 }

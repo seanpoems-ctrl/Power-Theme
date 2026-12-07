@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-07T04:13:39.046693+00:00",
+  "generated_at": "2026-12-07T23:11:30.347083+00:00",
   "data_source": "fallback",
   "power_themes": [
     {
-      "name": "Cybersecurity",
-      "theme_rs": 98.0,
-      "perf_1d": 11.93,
+      "name": "Other",
+      "theme_rs": 90.0,
+      "perf_1d": 8.08,
       "leaders": [
         {
-          "ticker": "S",
-          "price": 31.89,
-          "rs_52w": 98,
-          "adr_pct": 5.52,
-          "vol_surge": 3.94,
-          "mkt_cap": 11063169907,
+          "ticker": "RBLX",
+          "price": 64.5,
+          "rs_52w": 94,
+          "adr_pct": 5.46,
+          "vol_surge": 2.3,
+          "mkt_cap": 46163510946,
           "gates_passed": 5,
           "gates_detail": {
             "rs_52w > 85": true,
@@ -22,24 +22,17 @@
             "mkt_cap > 2B": true,
             "adr_pct >= 4.0": true
           },
-          "primary_theme": "Cybersecurity",
+          "primary_theme": "Other",
           "secondary_themes": [],
           "setup_label": "Flag"
-        }
-      ]
-    },
-    {
-      "name": "Other",
-      "theme_rs": 97.0,
-      "perf_1d": 13.84,
-      "leaders": [
+        },
         {
-          "ticker": "DOCU",
-          "price": 88.28,
-          "rs_52w": 97,
-          "adr_pct": 4.84,
-          "vol_surge": 3.55,
-          "mkt_cap": 16499748234,
+          "ticker": "SHOP",
+          "price": 147.02,
+          "rs_52w": 86,
+          "adr_pct": 5.74,
+          "vol_surge": 1.63,
+          "mkt_cap": 189144471700,
           "gates_passed": 5,
           "gates_detail": {
             "rs_52w > 85": true,
