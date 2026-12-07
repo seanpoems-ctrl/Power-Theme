@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-07 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Risk-Off / Credit Stress",
+    "spy_price": 720.47,
+    "spy_change_pct": -1.05,
+    "vix": 23.54,
+    "hy_oas": 3.55,
+    "yield_curve": 0.22,
+    "credit_status": "Yellow Flag",
+    "s5fi": 53.3,
+    "mmth": 53.5,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "High-liquidity mega-cap tech face heavy distribution flows amid the broader Nasdaq 100 retreat."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Massive institutional turnover makes this semiconductor leader a primary vehicle for risk-off hedging today."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto-sector exposure tracking the recent volatility and quantum computing headlines surrounding Bitcoin without fresh fundamental company catalysts."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-07 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1436,24 +1474,6 @@
     "credit_status": "Complacent",
     "s5fi": 60.6,
     "mmth": 60.2,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-16 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "",
-    "spy_price": 754.37,
-    "spy_change_pct": -0.36,
-    "vix": 20.03,
-    "hy_oas": 3.2,
-    "yield_curve": 0.27,
-    "credit_status": "Complacent",
-    "s5fi": 66.9,
-    "mmth": 64.8,
     "generational_buy_zone": false,
     "reversal": false,
     "reversal_description": "",

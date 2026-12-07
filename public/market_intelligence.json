@@ -1,117 +1,117 @@
 {
-  "generated_at": "2026-12-07 06:05 ET",
-  "phase": "PRE",
-  "session": "Pre-Market",
+  "generated_at": "2026-12-07 15:45 ET",
+  "phase": "POST",
+  "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 728.08,
-      "open": 734.11,
-      "high": 736.2,
-      "low": 725.67,
-      "close": 728.08,
-      "prev_open": 733.1,
-      "prev_close": 739.18,
-      "volume": 53833000,
-      "change_pct": -1.5
+      "price": 720.47,
+      "open": 724.86,
+      "high": 725.64,
+      "low": 718.92,
+      "close": 720.47,
+      "prev_open": 734.11,
+      "prev_close": 728.08,
+      "volume": 29126457,
+      "change_pct": -1.05
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 654.41,
-      "open": 660.76,
-      "high": 663.93,
-      "low": 652.06,
-      "close": 654.41,
-      "prev_open": 663.53,
-      "prev_close": 672.16,
-      "volume": 53018200,
-      "change_pct": -2.64
+      "price": 643.63,
+      "open": 646.8,
+      "high": 648.66,
+      "low": 641.28,
+      "close": 643.63,
+      "prev_open": 660.76,
+      "prev_close": 654.41,
+      "volume": 31394848,
+      "change_pct": -1.65
     },
     "^VIX": {
       "label": "VIX",
-      "price": 22.07,
+      "price": 23.54,
       "open": 22.24,
-      "high": 22.29,
+      "high": 24.71,
       "low": 21.33,
-      "close": 22.07,
+      "close": 23.54,
       "prev_open": 21.49,
       "prev_close": 21.67,
       "volume": 0,
-      "change_pct": 1.85
+      "change_pct": 8.63
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 83.57,
+      "price": 81.29,
       "open": 83.37,
       "high": 84.86,
-      "low": 82.83,
-      "close": 83.57,
+      "low": 81.19,
+      "close": 81.29,
       "prev_open": 84.39,
       "prev_close": 83.15,
-      "volume": 48194,
-      "change_pct": 0.51
+      "volume": 196276,
+      "change_pct": -2.24
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 47695.84,
+      "price": 47605.87,
       "open": 46394.64,
       "high": 48650.57,
       "low": 45856.26,
-      "close": 47695.84,
+      "close": 47605.87,
       "prev_open": 43018.34,
       "prev_close": 46408.95,
-      "volume": 46585851904,
-      "change_pct": 2.77
+      "volume": 44944736256,
+      "change_pct": 2.58
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 104.65,
+      "price": 104.64,
       "open": 104.94,
       "high": 105.06,
-      "low": 104.64,
-      "close": 104.65,
+      "low": 104.56,
+      "close": 104.64,
       "prev_open": 105.12,
       "prev_close": 104.9,
       "volume": 0,
-      "change_pct": -0.23
+      "change_pct": -0.25
     },
     "^N225": {
       "label": "Nikkei 225",
-      "price": 59623.36,
-      "open": 60407.23,
-      "high": 60737.57,
-      "low": 59328.76,
-      "close": 59623.36,
-      "prev_open": 61662.66,
-      "prev_close": 59944.73,
-      "volume": 0,
-      "change_pct": -0.54
+      "price": 59944.73,
+      "open": 61662.66,
+      "high": 62157.84,
+      "low": 59748.54,
+      "close": 59944.73,
+      "prev_open": 60832.9,
+      "prev_close": 61609.9,
+      "volume": 243300000,
+      "change_pct": -2.7
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25912.17,
+      "price": 25799.36,
       "open": 25824.97,
-      "high": 25930.75,
+      "high": 25936.01,
       "low": 25781.76,
-      "close": 25912.17,
+      "close": 25799.36,
       "prev_open": 25721.39,
       "prev_close": 25917.05,
       "volume": 0,
-      "change_pct": -0.02
+      "change_pct": -0.45
     }
   },
   "fred": {
-    "hy_oas": 3.48,
+    "hy_oas": 3.55,
     "yield_curve": 0.22,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 58.5,
-    "mmth": 57.5
+    "s5fi": 53.3,
+    "mmth": 53.5
   },
   "regime": {
-    "credit_status": "Complacent",
+    "credit_status": "Yellow Flag",
     "yc_status": "Flat",
     "breadth_flush": false,
     "generational_buy_zone": false,
@@ -149,34 +149,34 @@
     }
   },
   "analysis": {
-    "title": "Pre-Market Brief: December 07, 2026",
+    "title": "Post-Market Brief: December 07, 2026",
     "mood_emoji": "📉",
-    "mood": "Defensive Risk-Off Positioning",
-    "narrative": "Equities slide amid aggressive tech and index selling while Bitcoin stages a fragile relief rebound. Institutional credit remains complacent, but underlying market breadth dictates extreme caution.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 728.08 | -1.50% | 📉 |\n| Nasdaq 100 ETF | 654.41 | -2.64% | 📉 |\n| VIX | 22.07 | +1.85% | 📈 |\n| Crude Oil | 83.57 | +0.51% | 📈 |\n| Bitcoin | 47695.84 | +2.77% | 📈 |\n| US Dollar (DXY) | 104.65 | -0.23% | ➡️ |\n| Nikkei 225 | 59623.36 | -0.54% | 📉 |\n| DAX | 25912.17 | -0.02% | ➡️ |",
-    "macro_section": "The Intercontinental Exchange Bank of America Merrill Lynch High Yield Credit Spread sits at 3.48%, marking a Complacent credit regime, while the 10-Year to 2-Year Yield Curve is flat at +0.220. Despite this underlying credit complacency, institutional risk appetite in equities is sharply contracting as safe-haven demand ticks higher.",
-    "analysis_para1": "Global equity tapes show mild weakness with the Nikkei 225 dropping 0.54% and the DAX flat at -0.02%, while Crude Oil edges up 0.51% to 83.57 and the US Dollar Index slips 0.23% to 104.65. Bitcoin gains 2.77% to $47,695.84, attempting a relief rally that diverges from the heavy sell-off seen in US equities like the Nasdaq 100 ETF sliding 2.64%. This divergence suggests crypto-specific technical flows rather than broader macroeconomic risk-on participation.",
-    "analysis_para2": "The dominant catalyst behind today's severe equity pullback stems from growing market anxieties regarding existential security threats from artificial intelligence and quantum computing on digital assets, alongside the historic rollout of round-the-clock trading infrastructure. While the US Dollar did not move enough to be a primary driver, the crypto-led panic and subsequent infrastructure pressures have rippled through high-beta segments. Headlines confirm that quantum computing security threats and Binance moving $15 billion to cold wallets have heavily dominated trader focus.",
-    "analysis_para3": "With the short-term market condition flashing bearish and breadth contracting where only 40.5% of all Nasdaq and NYSE stocks sit above their 50-day average, traders must avoid new long positions. The quarterly market condition remains in a Stage 4 Downtrend with just 35.4% of all Nasdaq and NYSE stocks above their 200-day average, dictating strict cash preservation. Watch the S&P 500 ETF at 728.08 as a crucial threshold, prioritizing capital defense over aggressive exposure today.",
-    "technical_signal": "No reversal pattern confirmed yet. S&P 500 stocks above SMA50 stand at 58.5% and S&P stocks above SMA200 at 57.5%, contrasting sharply with broader exchange breadth to signal ongoing internal index divergence. Watch for stabilization above key moving averages before attempting any tactical entries.",
+    "mood": "Risk-Off / Credit Stress",
+    "narrative": "Equities slid alongside global markets today as investors digested lingering tech and crypto-related risk concerns. Safe havens saw selective bidding while high-beta sectors faced broad selling pressure.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 720.47 | -1.05% | 📉 |\n| Nasdaq 100 ETF | 643.63 | -1.65% | 📉 |\n| VIX | 23.54 | +8.63% | 📈 |\n| Crude Oil | 81.29 | -2.24% | 📉 |\n| Bitcoin | 47605.87 | +2.58% | 📈 |\n| US Dollar (DXY) | 104.64 | -0.25% | ➡️ |\n| Nikkei 225 | 59944.73 | -2.70% | 📉 |\n| DAX | 25799.36 | -0.45% | ➡️ |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.55%, registering a Yellow Flag regime reading. Meanwhile, the 10Y-2Y yield curve sits flat at +0.220, signaling continued caution in institutional risk appetite. These credit and curve dynamics reflect underlying defensive positioning as market participants monitor widening stress points.",
+    "analysis_para1": "International equities traded sharply lower today, with the Nikkei 225 dropping 2.70% and the DAX easing 0.45%, while crude oil retreated 2.24% to $81.29. The US Dollar Index remained relatively muted down 0.25% at 104.64, yet broader risk appetite compressed as reflected in the high yield credit spread of 3.55%. Bitcoin staged a partial relief bounce up 2.58% to $47,605.87 following heavy selling pressure, though it largely mirrors the cautious tone seen across risk assets.",
+    "analysis_para2": "Today's mechanical selling was heavily catalyzed by lingering anxieties surrounding cryptographic vulnerabilities and quantum computing threats to digital assets, alongside the broader rollout of round-the-clock Wall Street trading infrastructures. Bitcoin's recent dip below $47,000 driven by quantum concerns and massive wallet activity dragged high-beta sentiment lower. The US Dollar moved down 0.25%, meaning currency fluctuations were not the primary driver of today's equity retreat.",
+    "analysis_para3": "With short-term breadth contracting severely and only 40.5% of all Nasdaq and NYSE stocks trading above their 50-day moving average, traders must maintain a strictly defensive posture. Avoid establishing new long positions while the market remains in a Stage 4 Downtrend where only 35.4% of all Nasdaq and NYSE stocks sit above their 200-day average. Watch key support levels on major index exchange-traded funds closely and prioritize capital preservation over aggressive exposure.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth indicators remain deeply oversold with the short-term trend signal firmly red, indicating that any near-term bounces should be viewed skeptically until broad market participation improves.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "BN",
-          "company": "Binance Holdings",
-          "reason": "High liquidity and intense market focus following massive cold wallet transfers to mitigate quantum computing threats."
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "High-liquidity mega-cap tech face heavy distribution flows amid the broader Nasdaq 100 retreat."
         },
         {
-          "ticker": "IBKR",
-          "company": "Interactive Brokers Group Inc.",
-          "reason": "High volume catalyst as global brokerages adapt to the newly launched 23-hour-a-day Wall Street trading era."
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Massive institutional turnover makes this semiconductor leader a primary vehicle for risk-off hedging today."
         }
       ],
       "c_grade": [
         {
           "ticker": "COIN",
-          "company": "Coinbase Global Inc.",
-          "reason": "Recycled ticker facing ongoing volatility driven by quantum computing security panic and choppy crypto sector recovery."
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto-sector exposure tracking the recent volatility and quantum computing headlines surrounding Bitcoin without fresh fundamental company catalysts."
         }
       ]
     }
