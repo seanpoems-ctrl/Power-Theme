@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:16:32.393319+00:00",
+  "generated_at": "2026-12-08T23:07:30.151864+00:00",
   "data_source": "tradingview",
   "events": [
     {
@@ -5537,9 +5537,19 @@
       "time_et": "06:00",
       "event": "NFIB Business Optimism Index",
       "impact": "Low",
-      "actual": null,
+      "actual": "95.2",
       "forecast": null,
       "previous": "97.8",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-08",
+      "time_et": "07:15",
+      "event": "ADP Employment Change Weekly",
+      "impact": "Low",
+      "actual": "16500",
+      "forecast": null,
+      "previous": "21000",
       "currency": "USD"
     },
     {
@@ -5547,9 +5557,9 @@
       "time_et": "08:15",
       "event": "ADP Employment Change Weekly",
       "impact": "Low",
-      "actual": null,
+      "actual": "9000",
       "forecast": null,
-      "previous": "21000",
+      "previous": "16500",
       "currency": "USD"
     },
     {
@@ -5557,7 +5567,7 @@
       "time_et": "08:30",
       "event": "Unit Labour Costs QoQ Revised",
       "impact": "Low",
-      "actual": null,
+      "actual": "-2",
       "forecast": "-1.5",
       "previous": "1.9",
       "currency": "USD"
@@ -5567,7 +5577,7 @@
       "time_et": "08:30",
       "event": "Nonfarm Productivity QoQ Revised",
       "impact": "Low",
-      "actual": null,
+      "actual": "4.9",
       "forecast": "4.5",
       "previous": "2.1",
       "currency": "USD"
@@ -5577,7 +5587,7 @@
       "time_et": "08:30",
       "event": "Goods Trade Balance",
       "impact": "Low",
-      "actual": null,
+      "actual": "-149.68",
       "forecast": null,
       "previous": "-135.08",
       "currency": "USD"
@@ -5587,9 +5597,9 @@
       "time_et": "08:30",
       "event": "Balance of Trade",
       "impact": "Low",
-      "actual": null,
-      "forecast": "-119.3",
-      "previous": "-105",
+      "actual": "-120.3",
+      "forecast": "-119.4",
+      "previous": "-104.5",
       "currency": "USD"
     },
     {
@@ -5597,7 +5607,7 @@
       "time_et": "08:30",
       "event": "Exports",
       "impact": "Low",
-      "actual": null,
+      "actual": "331.355",
       "forecast": null,
       "previous": "321.511",
       "currency": "USD"
@@ -5607,7 +5617,7 @@
       "time_et": "08:55",
       "event": "Redbook YoY",
       "impact": "Low",
-      "actual": null,
+      "actual": "9.6",
       "forecast": null,
       "previous": "13",
       "currency": "USD"
@@ -5617,9 +5627,9 @@
       "time_et": "13:00",
       "event": "10-Year Note Auction Allotted at High",
       "impact": "Low",
-      "actual": null,
+      "actual": "14.77",
       "forecast": null,
-      "previous": null,
+      "previous": "95.17",
       "currency": "USD"
     },
     {
@@ -5627,9 +5637,9 @@
       "time_et": "13:00",
       "event": "10-Year Note Auction Bid-to-Cover",
       "impact": "Low",
-      "actual": null,
+      "actual": "2.64",
       "forecast": null,
-      "previous": null,
+      "previous": "2.46",
       "currency": "USD"
     },
     {
@@ -5637,9 +5647,9 @@
       "time_et": "13:00",
       "event": "10-Year Note Auction",
       "impact": "Low",
-      "actual": null,
+      "actual": "4.977",
       "forecast": null,
-      "previous": null,
+      "previous": "5.02",
       "currency": "USD"
     },
     {
@@ -5647,9 +5657,9 @@
       "time_et": "13:00",
       "event": "10-Year Note Auction Total Accepted",
       "impact": "Low",
-      "actual": null,
+      "actual": "39.0001",
       "forecast": null,
-      "previous": null,
+      "previous": "42.0001",
       "currency": "USD"
     },
     {
@@ -5657,7 +5667,7 @@
       "time_et": "16:30",
       "event": "API Cushing Number",
       "impact": "Low",
-      "actual": null,
+      "actual": "-0.42",
       "forecast": null,
       "previous": "-0.775",
       "currency": "USD"
@@ -5667,7 +5677,7 @@
       "time_et": "16:30",
       "event": "API Crude Oil Stock Change",
       "impact": "Low",
-      "actual": null,
+      "actual": "2.231",
       "forecast": "1.5",
       "previous": "-1.191",
       "currency": "USD"
@@ -5677,8 +5687,8 @@
       "time_et": "16:30",
       "event": "API Distillate Stocks",
       "impact": "Low",
-      "actual": null,
-      "forecast": "1.62",
+      "actual": "5.064",
+      "forecast": "1.753",
       "previous": "1.6",
       "currency": "USD"
     },
@@ -5687,7 +5697,7 @@
       "time_et": "16:30",
       "event": "API Gasoline Stocks",
       "impact": "Low",
-      "actual": null,
+      "actual": "5.146",
       "forecast": "1.681",
       "previous": "2.908",
       "currency": "USD"
@@ -5697,7 +5707,7 @@
       "time_et": "16:30",
       "event": "API Heating Oil",
       "impact": "Low",
-      "actual": null,
+      "actual": "-0.646",
       "forecast": null,
       "previous": "0.109",
       "currency": "USD"
@@ -5707,7 +5717,7 @@
       "time_et": "16:30",
       "event": "API Crude Imports",
       "impact": "Low",
-      "actual": null,
+      "actual": "1.199",
       "forecast": null,
       "previous": "-0.842",
       "currency": "USD"
@@ -5717,7 +5727,7 @@
       "time_et": "16:30",
       "event": "API Product Imports",
       "impact": "Low",
-      "actual": null,
+      "actual": "-0.187",
       "forecast": null,
       "previous": "0.062",
       "currency": "USD"
@@ -5727,7 +5737,7 @@
       "time_et": "16:30",
       "event": "API Crude Runs",
       "impact": "Low",
-      "actual": null,
+      "actual": "0.082",
       "forecast": null,
       "previous": "-0.129",
       "currency": "USD"
@@ -5868,7 +5878,7 @@
       "event": "Wholesale Sales MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "2.4",
       "previous": "2.8",
       "currency": "USD"
     },
@@ -5968,7 +5978,7 @@
       "event": "EIA Distillate Stocks Change",
       "impact": "Low",
       "actual": null,
-      "forecast": "1.62",
+      "forecast": "1.753",
       "previous": "1.193",
       "currency": "USD"
     },
@@ -6168,7 +6178,7 @@
       "event": "CPI",
       "impact": "Low",
       "actual": null,
-      "forecast": "335.892",
+      "forecast": "335.947",
       "previous": "337.511",
       "currency": "USD"
     },
@@ -6808,7 +6818,7 @@
       "event": "Monthly Budget Statement",
       "impact": "Low",
       "actual": null,
-      "forecast": "-257.5",
+      "forecast": "-250",
       "previous": "-404",
       "currency": "USD"
     },
@@ -6957,9 +6967,9 @@
       "time_et": "08:15",
       "event": "ADP Employment Change Weekly",
       "impact": "Low",
-      "actual": null,
+      "actual": "9000",
       "forecast": null,
-      "previous": null,
+      "previous": "9000",
       "currency": "USD"
     },
     {
@@ -7059,7 +7069,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "9.6",
       "currency": "USD"
     },
     {
@@ -7119,7 +7129,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "-0.42",
       "currency": "USD"
     },
     {
@@ -7129,7 +7139,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "2.231",
       "currency": "USD"
     },
     {
@@ -7139,7 +7149,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "5.064",
       "currency": "USD"
     },
     {
@@ -7149,7 +7159,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "5.146",
       "currency": "USD"
     },
     {
@@ -7159,7 +7169,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "-0.646",
       "currency": "USD"
     },
     {
@@ -7169,7 +7179,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "1.199",
       "currency": "USD"
     },
     {
@@ -7179,7 +7189,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "-0.187",
       "currency": "USD"
     },
     {
@@ -7189,7 +7199,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "0.082",
       "currency": "USD"
     },
     {
@@ -8379,7 +8389,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "9000",
       "currency": "USD"
     },
     {

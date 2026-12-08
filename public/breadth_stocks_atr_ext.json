@@ -2,78 +2,42 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 5,
+  "count": 2,
   "stocks": [
     {
       "ticker": "BRBR",
       "company": "BellRing Brands, Inc.",
       "industry": "Beverages: Non-Alcoholic",
-      "price": 17.48,
-      "change_pct": 4.17,
-      "adr_pct": 5.1,
-      "dollar_volume": "$70.0M",
-      "market_cap_b": 2.034,
-      "rs_ibd": 55,
-      "atr_ext_val": 12.0
+      "price": 17.67,
+      "change_pct": 1.09,
+      "adr_pct": 4.9,
+      "dollar_volume": "$65.6M",
+      "market_cap_b": 2.057,
+      "rs_ibd": 66,
+      "atr_ext_val": 12.19
     },
     {
       "ticker": "XERS",
       "company": "Xeris Biopharma Holdings, Inc.",
       "industry": "Biotechnology",
-      "price": 18.84,
-      "change_pct": -0.53,
+      "price": 18.53,
+      "change_pct": -1.65,
       "adr_pct": 3.6,
-      "dollar_volume": "$49.5M",
-      "market_cap_b": 3.442,
+      "dollar_volume": "$44.9M",
+      "market_cap_b": 3.385,
       "rs_ibd": 97,
-      "atr_ext_val": 11.72
-    },
-    {
-      "ticker": "UPBD",
-      "company": "Upbound Group, Inc.",
-      "industry": "Finance/Rental/Leasing",
-      "price": 30.3,
-      "change_pct": -0.03,
-      "adr_pct": 3.8,
-      "dollar_volume": "$42.0M",
-      "market_cap_b": 1.767,
-      "rs_ibd": 90,
-      "atr_ext_val": 11.22
-    },
-    {
-      "ticker": "REPL",
-      "company": "Replimune Group, Inc.",
-      "industry": "Biotechnology",
-      "price": 26.9,
-      "change_pct": 1.05,
-      "adr_pct": 4.9,
-      "dollar_volume": "$70.2M",
-      "market_cap_b": 2.55,
-      "rs_ibd": 95,
-      "atr_ext_val": 10.82
-    },
-    {
-      "ticker": "VRDN",
-      "company": "Viridian Therapeutics, Inc.",
-      "industry": "Pharmaceuticals: Major",
-      "price": 38.99,
-      "change_pct": 1.14,
-      "adr_pct": 4.4,
-      "dollar_volume": "$102.6M",
-      "market_cap_b": 4.428,
-      "rs_ibd": 84,
-      "atr_ext_val": 10.39
+      "atr_ext_val": 10.59
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": null,
-    "spx_1m": null,
-    "spx_3m": null,
-    "spx_34d": null,
-    "spx_qtd": null,
-    "spx_mtd": null
+    "spx_1d": 0.48,
+    "spx_1m": -3.88,
+    "spx_3m": -4.41,
+    "spx_34d": -6.45,
+    "spx_qtd": -5.34,
+    "spx_mtd": -1.99
   },
-  "fetched_at_utc": "2026-12-08T08:17:22+00:00",
+  "fetched_at_utc": "2026-12-08T23:08:29+00:00",
   "pending_deals_hidden": [
     "ADT",
     "BRZE",

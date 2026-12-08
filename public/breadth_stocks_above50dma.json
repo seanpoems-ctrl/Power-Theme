@@ -2,64 +2,52 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 4,
+  "count": 3,
   "stocks": [
-    {
-      "ticker": "SMMT",
-      "company": "Summit Therapeutics Inc.",
-      "industry": "Biotechnology",
-      "price": 28.49,
-      "change_pct": -1.93,
-      "adr_pct": 7.5,
-      "dollar_volume": "$487.2M",
-      "market_cap_b": 22.785,
-      "rs_ibd": 87,
-      "above50dma_pct": 74.7
-    },
     {
       "ticker": "BRBR",
       "company": "BellRing Brands, Inc.",
       "industry": "Beverages: Non-Alcoholic",
-      "price": 17.48,
-      "change_pct": 4.17,
-      "adr_pct": 5.1,
-      "dollar_volume": "$70.0M",
-      "market_cap_b": 2.034,
-      "rs_ibd": 55,
-      "above50dma_pct": 61.5
-    },
-    {
-      "ticker": "REPL",
-      "company": "Replimune Group, Inc.",
-      "industry": "Biotechnology",
-      "price": 26.9,
-      "change_pct": 1.05,
+      "price": 17.67,
+      "change_pct": 1.09,
       "adr_pct": 4.9,
-      "dollar_volume": "$70.2M",
-      "market_cap_b": 2.55,
-      "rs_ibd": 95,
-      "above50dma_pct": 52.9
+      "dollar_volume": "$65.6M",
+      "market_cap_b": 2.057,
+      "rs_ibd": 66,
+      "above50dma_pct": 60.4
     },
     {
       "ticker": "NTSK",
       "company": "Netskope, Inc.",
       "industry": "Packaged Software",
-      "price": 34.96,
-      "change_pct": -5.28,
-      "adr_pct": 7.0,
-      "dollar_volume": "$434.2M",
-      "market_cap_b": 14.564,
+      "price": 37.21,
+      "change_pct": 6.44,
+      "adr_pct": 6.7,
+      "dollar_volume": "$483.0M",
+      "market_cap_b": 15.501,
       "rs_ibd": 97,
-      "above50dma_pct": 51.0
+      "above50dma_pct": 58.1
+    },
+    {
+      "ticker": "SMMT",
+      "company": "Summit Therapeutics Inc.",
+      "industry": "Biotechnology",
+      "price": 25.54,
+      "change_pct": -10.35,
+      "adr_pct": 8.7,
+      "dollar_volume": "$442.3M",
+      "market_cap_b": 20.426,
+      "rs_ibd": 77,
+      "above50dma_pct": 54.7
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": null,
-    "spx_1m": null,
-    "spx_3m": null,
-    "spx_34d": null,
-    "spx_qtd": null,
-    "spx_mtd": null
+    "spx_1d": 0.48,
+    "spx_1m": -3.88,
+    "spx_3m": -4.41,
+    "spx_34d": -6.45,
+    "spx_qtd": -5.34,
+    "spx_mtd": -1.99
   },
-  "fetched_at_utc": "2026-12-08T08:17:22+00:00"
+  "fetched_at_utc": "2026-12-08T23:08:29+00:00"
 }
