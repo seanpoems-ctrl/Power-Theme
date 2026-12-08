@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 02:17 ET",
+  "generated_at": "2026-12-08 06:05 ET",
   "phase": "PRE",
   "session": "Pre-Market",
   "assets": {
@@ -29,51 +29,51 @@
     },
     "^VIX": {
       "label": "VIX",
-      "price": 23.26,
-      "open": 22.24,
-      "high": 24.71,
-      "low": 21.33,
-      "close": 23.26,
-      "prev_open": 21.49,
-      "prev_close": 21.67,
+      "price": 22.49,
+      "open": 22.39,
+      "high": 22.54,
+      "low": 21.87,
+      "close": 22.49,
+      "prev_open": 22.24,
+      "prev_close": 23.26,
       "volume": 0,
-      "change_pct": 7.34
+      "change_pct": -3.31
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 81.04,
+      "price": 82.36,
       "open": 83.37,
-      "high": 81.55,
+      "high": 82.38,
       "low": 80.8,
-      "close": 81.04,
+      "close": 82.36,
       "prev_open": 83.37,
       "prev_close": 81.59,
-      "volume": 15104,
-      "change_pct": -0.67
+      "volume": 41123,
+      "change_pct": 0.94
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 47311.12,
+      "price": 47649.36,
       "open": 47401.73,
-      "high": 47627.95,
+      "high": 47939.36,
       "low": 46555.21,
-      "close": 47311.12,
+      "close": 47649.36,
       "prev_open": 46408.95,
       "prev_close": 47403.43,
-      "volume": 39839535104,
-      "change_pct": -0.19
+      "volume": 35725778944,
+      "change_pct": 0.52
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 104.65,
+      "price": 104.8,
       "open": 104.65,
-      "high": 104.77,
+      "high": 104.85,
       "low": 104.61,
-      "close": 104.65,
+      "close": 104.8,
       "prev_open": 104.95,
       "prev_close": 104.64,
       "volume": 0,
-      "change_pct": 0.01
+      "change_pct": 0.16
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -89,15 +89,15 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25799.36,
-      "open": 25824.97,
-      "high": 25936.01,
-      "low": 25781.76,
-      "close": 25799.36,
-      "prev_open": 25721.39,
-      "prev_close": 25917.05,
-      "volume": 46806400,
-      "change_pct": -0.45
+      "price": 25795.08,
+      "open": 25913.19,
+      "high": 25984.54,
+      "low": 25794.83,
+      "close": 25795.08,
+      "prev_open": 25824.97,
+      "prev_close": 25799.36,
+      "volume": 0,
+      "change_pct": -0.02
     }
   },
   "fred": {
@@ -145,38 +145,38 @@
         "label": "Stage 4 Downtrend",
         "detail": "Broad distribution, cash preservation"
       },
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-08"
     }
   },
   "analysis": {
     "title": "Pre-Market Brief: December 08, 2026",
     "mood_emoji": "📉",
-    "mood": "Risk-Off / Quantum Sell-Off",
-    "narrative": "Wall Street faces intense selling pressure as tech stocks tumble amid Nvidia CEO controversy and Anthropic AI slowdown warnings. Meanwhile, a severe crypto crash driven by quantum computing fears weighs heavily on broader risk sentiment.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 721.14 | -0.95% | 📉 |\n| Nasdaq 100 ETF | 644.16 | -1.57% | 📉 |\n| VIX | 23.26 | +7.34% | 📈 |\n| Crude Oil | 81.04 | -0.67% | 📉 |\n| Bitcoin | 47311.12 | -0.19% | ➡️ |\n| US Dollar (DXY) | 104.65 | +0.01% | ➡️ |\n| Nikkei 225 | 60012.33 | +0.65% | 📈 |\n| DAX | 25799.36 | -0.45% | ➡️ |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread sits at 3.55%, registering a Yellow Flag that signals nascent stress in corporate credit markets. Simultaneously, the 10-year to 2-year yield curve spread rests at +0.220, remaining relatively flat. These readings indicate that institutional risk appetite is waning as credit conditions tighten and growth momentum slows.",
-    "analysis_para1": "Global equity indices present a mixed picture with the Nikkei 225 gaining 0.65% while the DAX dipped 0.45%, but domestic risk assets are feeling the pinch as crude oil slips 0.67% to $81.04 and the US Dollar index holds flat near 104.65. Bitcoin has plunged below the crucial $50,000 threshold to trade around $47,311.12, reflecting severe crypto-specific liquidations. This sharp contraction in the cryptocurrency market acts as a leading indicator of risk aversion, confirming the broader defensive posture seen in domestic equities.",
-    "analysis_para2": "The dominant catalyst behind today's severe risk-off flow is a combination of tech sector jitters and escalating fears surrounding quantum computing vulnerabilities in the cryptocurrency ecosystem. Recent reports highlight massive bitcoin sell-offs by whales and early miners shifting funds amid mounting quantum threats as the January deadline nears. Additionally, high-growth technology shares are buckling under pressure from Nvidia CEO controversy headlines and Anthropic's AI slowdown warnings, dragging the Nasdaq 100 down by 1.57% and pushing the VIX volatility index up 7.34% to 23.26.",
-    "analysis_para3": "With short-term breadth contracting severely—showing only 37.3% of all Nasdaq and NYSE stocks above their 50-day average—traders must prioritize cash preservation and avoid initiating new long positions. In this Stage 4 Downtrend where only 33.5% of all Nasdaq and NYSE stocks sit above their 200-day average, market participants should watch the S&P 500 ETF support levels closely near 720. Any breakdown below this threshold should trigger aggressive risk-off defensive measures and short exposure setups.",
-    "technical_signal": "No reversal pattern confirmed yet. The market remains entrenched in a broader Stage 4 Downtrend with contracting breadth and rising volatility, indicating that any intraday bounces are likely bear market rallies until broader accumulation metrics improve.",
+    "mood": "Risk-Off / Quantum Fears",
+    "narrative": "Global markets face intense selling pressure as tech stocks tumble and heavy liquidations hit the cryptocurrency space. Investors are retreating to cash as quantum computing fears and regulatory controversies rattle risk appetite.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 721.14 | -0.95% | 📉 |\n| Nasdaq 100 ETF | 644.16 | -1.57% | 📉 |\n| VIX | 22.49 | -3.31% | 📉 |\n| Crude Oil | 82.36 | +0.94% | 📈 |\n| Bitcoin | 47649.36 | +0.52% | 📈 |\n| US Dollar (DXY) | 104.80 | +0.16% | ➡️ |\n| Nikkei 225 | 60012.33 | +0.65% | 📈 |\n| DAX | 25795.08 | -0.02% | ➡️ |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.55%, registering a Yellow Flag regime reading. Meanwhile, the 10-year minus 2-year yield curve spread is flat at +0.220, signaling muted term-premion expansion. This combination implies a fragile institutional risk appetite where credit markets are starting to show subtle warning signs beneath the surface.",
+    "analysis_para1": "The global tape presents a fractured picture as the Nikkei 225 gained +0.65% while the DAX hovered flat at -0.02% and US equity futures pulled back sharply. Crude oil ticked up +0.94% to $82.36, while Bitcoin crashed below the $50,000 threshold amid heavy whale sell-offs and lingering quantum computing fears. The US Dollar Index (DXY) remained relatively flat at 104.80, up just +0.16%, meaning currency appreciation was not the primary driver of today's risk-off tone. Instead, the severe crypto liquidation event and tech-led sell-offs are diverging aggressively from resilient international indices, pointing to localized US growth and tech positioning stress.",
+    "analysis_para2": "The dominant mechanical catalyst behind today's primary flow is a combination of severe crypto de-risking and tech sector controversy. Headlines highlight a massive Bitcoin crash driven by whales shedding 220,000 tokens alongside escalating fears that quantum computing could compromise existing blockchain cryptography. This crypto-led liquidity drain compounded broader equity weakness driven by Nvidia's chief executive controversy and Anthropic's artificial intelligence slowdown warning. With the US Dollar moving only slightly (+0.16%), the pressure stems directly from internal asset-class liquidations rather than an external foreign exchange shock.",
+    "analysis_para3": "With the short-term market condition in a bearish breadth contraction and the quarterly condition stuck in a Stage 4 downtrend, traders must practice strict cash preservation. Only 37.3% of all Nasdaq and NYSE stocks sit above their 50-day moving average, while just 33.5% trade above their 200-day moving average. Avoid establishing new long positions today, and wait for confirmed reversal patterns before engaging with the broader equity indices. Keep risk thresholds tight and prioritize capital preservation over catch-up trades.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth remains firmly in a contraction phase with only 55.6% of S&P 500 stocks above their 50-day moving average and 56.2% above their 200-day average. Wait for breadth thrusts to clear before attempting counter-trend bounces.",
     "ticker_intel": {
       "a_grade": [
         {
           "ticker": "RBLX",
           "company": "Roblox Corporation",
-          "reason": "Gapping higher following fresh analyst upgrades from both Bank of America and Morgan Stanley, showing relative strength despite broader market turbulence."
+          "reason": "Gapping up following fresh analyst upgrades from both Bank of America and Morgan Stanley."
         },
         {
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
-          "reason": "Experiencing heavy volume and heightened volatility following recent executive controversy headlines and broader semiconductor sector weakness."
+          "reason": "Experiencing high-volume institutional selling amid ongoing executive controversy and broader artificial intelligence slowdown concerns."
         }
       ],
       "c_grade": [
         {
           "ticker": "COIN",
-          "company": "Coinbase Global Inc.",
-          "reason": "Recycled crypto-linked ticker facing intense downward pressure as Bitcoin crashes below $47,000 amid mounting quantum computing fears and whale liquidations."
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto-proxy play suffering alongside the broader digital asset crash below the $50,000 Bitcoin threshold."
         }
       ]
     }
