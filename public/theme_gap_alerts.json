@@ -21,6 +21,15 @@
     "MOD": 47.31,
     "BHF": -15.19
    }
+  },
+  "2026-12-08": {
+   "pre": {
+    "MOD": 45.53,
+    "BHF": -15.6,
+    "RBLX": 10.65,
+    "TSLA": -9.73,
+    "SNDK": -8.56
+   }
   }
  },
  "alerts": [
@@ -233,8 +242,130 @@
     "Insurance"
    ],
    "reason": "Brighthouse Financial terminated its $4.1 billion Aquarian buyout after the buyer missed the funding deadline."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 00:22 ET",
+   "ticker": "MOD",
+   "name": "Modexus Solutions, Inc.",
+   "change": 45.53,
+   "price": 189.06,
+   "volume": 625135,
+   "etfs": [
+    "XHB"
+   ],
+   "themes": [
+    "Real Estate & REITs"
+   ],
+   "reason": "Modexus surged because Samsung is nearing a $15 billion acquisition deal."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 00:22 ET",
+   "ticker": "BHF",
+   "name": "Brighthouse Financial, Inc.",
+   "change": -15.6,
+   "price": 35.76,
+   "volume": 304004,
+   "etfs": [
+    "KIE"
+   ],
+   "themes": [
+    "Insurance"
+   ],
+   "reason": "Brighthouse Financial sank after its merger agreement with Aquarian was terminated."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 00:22 ET",
+   "ticker": "RBLX",
+   "name": "Roblox Corporation",
+   "change": 10.65,
+   "price": 64.5,
+   "volume": 478725,
+   "etfs": [
+    "ESPO",
+    "GENZ",
+    "METV",
+    "NERD",
+    "XSW"
+   ],
+   "themes": [
+    "Digital Entertainment",
+    "Quantitative Factors & Volatility",
+    "Software"
+   ],
+   "reason": "Roblox shares jumped following an upgrade by BofA driven by AI growth prospects."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 00:22 ET",
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "change": -9.73,
+   "price": 368.12,
+   "volume": 6533571,
+   "etfs": [
+    "AIQ",
+    "ARKK",
+    "ARKQ",
+    "ARKW",
+    "ARKX",
+    "BOTZ",
+    "BUZZ",
+    "CABZ",
+    "DRIV",
+    "ERTH",
+    "ESGU",
+    "FDRV",
+    "GRID",
+    "HLAL",
+    "HUMN",
+    "IYC",
+    "LIT",
+    "MAGS",
+    "PBW",
+    "USCA"
+   ],
+   "themes": [
+    "Artificial Intelligence",
+    "Cloud Computing",
+    "Consumer Goods",
+    "Electric Vehicles",
+    "Energy Renewable",
+    "Environmental Sustainability",
+    "Industrial Automation",
+    "Quantitative Factors & Volatility",
+    "Software",
+    "Space Exploration",
+    "Utilities"
+   ],
+   "reason": "Tesla shares plummeted as talks regarding a merger with SpaceX collapsed."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 00:22 ET",
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "change": -8.56,
+   "price": 90.83,
+   "volume": 7641725,
+   "etfs": [
+    "DRAM",
+    "MEME"
+   ],
+   "themes": [
+    "Quantitative Factors & Volatility",
+    "Semiconductors"
+   ],
+   "reason": "No clear news found."
   }
  ],
- "updated": "2026-12-07 07:57 ET",
+ "updated": "2026-12-08 00:22 ET",
  "gemini_error": ""
 }

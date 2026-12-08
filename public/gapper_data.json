@@ -1,55 +1,142 @@
 {
-  "scan_time": "2026-12-07 07:56 ET",
+  "scan_time": "2026-12-08 00:20 ET",
   "earnings_today": [],
   "gappers": [
     {
       "ticker": "MOD",
-      "price": 211.07,
-      "gap_pct": 48.03,
-      "pm_volume": 285009,
-      "avg_vol_10d": 1810817,
-      "avg_dollar_vol": 382209144,
-      "mkt_cap": 7585348412,
-      "rvol": 0.77,
-      "adr_pct": 6.66,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found for Modexus Solutions; likely technical breakout or institutional flow driving the price action.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "C",
-      "finviz_theme": "Others",
+      "price": 207.51,
+      "gap_pct": 45.53,
+      "pm_volume": 625135,
+      "avg_vol_10d": 2475047,
+      "avg_dollar_vol": 513597003,
+      "mkt_cap": 10057409150,
+      "rvol": 6.16,
+      "adr_pct": 6.86,
+      "category": "Thematic Narratives",
+      "theme": "Samsung $15B Takeover Rumor",
+      "reasoning": "Modexus soared following reports that Samsung Electronics is nearing a $15 billion acquisition of the HVAC company to capitalize on AI data center cooling demand.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 72,
+      "grade": "B",
+      "finviz_theme": "Cloud Data Centers",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "Reports emerged that **Samsung Electronics** is nearing a **$15 billion purchase** of HVAC company **Modexus (MOD)**, causing the stock to surge **+33.78% to +53% in overnight trading**. The potential buyout is heavily driven by the **AI boom**, which has made data center cooling infrastructure a critical and highly sought-after asset.",
+        "impact": "While a **$15B deal** represents a massive valuation re-rating, rumor-driven spikes carry severe **gap-and-trap risks** until an official definitive agreement is confirmed by both parties."
       },
-      "analysis_details": "• **What Happened**\nModexus Solutions (**MOD**) is seeing chart activity and price movement with **no fundamental news** reported in the last **24 hours**. Given the lack of earnings, regulatory filings, or corporate press releases, the current price action is purely driven by technical factors or order flow.\n\n• **Key Consideration**\nTrading without a fundamental catalyst carries a **high risk of a gap and trap** for momentum participants. Traders should monitor volume confirmation and key support levels to avoid buying into a potential liquidity vacuum.",
+      "analysis_details": "• **What Happened**\nModexus shares exploded after reports indicated that **Samsung Electronics** is in advanced talks to acquire the heating, ventilation, and air conditioning company for approximately **$15 billion**. The explosive price action drove the stock up **+33.78%** during the regular session and up to **+53%** in overnight trading as investors priced in the massive buyout premium.\n\n• **Key Consideration**\nM&A rumors of this scale create immense short-term volatility, backed by heavy volume with a **6.2x RVOL**. Traders must monitor for an official company confirmation or denial, as unverified buyout reports expose longs to severe downside risk if deal talks stall or fall through.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Modexus Solutions (MOD) Stock Chart - Stock Titan",
+          "title": "Modexus stock soars on report that Samsung is nearing a $15B purchase of the HVAC company",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/article/modexus-stock-soars-on-report-that-samsung-is-nearing-a-15b-purchase-of-the-hvac-company-164418279.html"
+        },
+        {
+          "title": "Modexus shares surge 37% on report of $15 billion Samsung takeover talks",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/modexus-shares-surge-37-report-152200370.html"
+        },
+        {
+          "title": "Modexus shares jump 53% in overnight trading on reported $15 billion Samsung deal - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBvS3o0aEhJeHpKdW1Cb295dlpnN3U3ZVNSWER3NjVaemIycDRJbFFNeTFna2FFNVJqWEFUM1hmdzlnaV9fVXRySk5EWkx4NW8?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT2ZWNzFNV1dyYVRaU2hXZ09nNXlyLWFYMEJBdW5SNHZQTGlTbHp1MjdrTEFsQWo5elZWZjBTMndOWHdiaU5XdHJNVEV1cUxWT1FseElscHF2cUhfSlRSYmpOMEFNSjFpOElwT3Y2YWJNYlBjRXpxbENJQzc3cmpkSHFPWUdnc3BZVFotNUw0eld0R1Ixbl9LdWZwd2J1QQ?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "51.98M",
       "short_float": "7.36%",
-      "daily_pct": -3.66,
-      "prev_close": 142.59,
-      "industry": "Others",
+      "daily_pct": 32.59,
+      "prev_close": 189.06,
+      "industry": "Cloud Data Centers",
       "technical_status": "Pass",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 85,
+        "status": "Verified",
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found for Modexus Solutions; likely technical breakout or institutional flow driving the price action.",
+        "primary_claim": "Samsung is nearing a $15 billion acquisition of Modexus",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "RBLX",
+      "price": 66.1,
+      "gap_pct": 10.65,
+      "pm_volume": 478725,
+      "avg_vol_10d": 10585357,
+      "avg_dollar_vol": 699692098,
+      "mkt_cap": 46163511488,
+      "rvol": 2.52,
+      "adr_pct": 5.76,
+      "category": "Upgrade",
+      "theme": "BofA & Morgan Stanley Upgrades",
+      "reasoning": "Roblox surged after Bank of America upgraded the stock on AI growth prospects alongside a price target raise from Morgan Stanley.",
+      "hypothesis": "Caution (Fade Candidate) — Low institutional conviction; likely gap-fill.",
+      "conviction": 36,
+      "grade": "A",
+      "finviz_theme": "Consumer - Gaming",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Roblox shares soared **11%** following a Bank of America upgrade highlighting an AI-driven supply-side boom, complemented by Morgan Stanley raising its price target to **$68** with an **Overweight** rating.",
+        "impact": "Platform safety measures and accelerating game development tools are expected to drive a bookings recovery heading into **2027**."
+      },
+      "analysis_details": "• **The Firm & Rating**\nBank of America upgraded Roblox shares, citing a **'TikTok moment'** driven by AI tools speeding up game development and sparking a **major supply-side boom**. Simultaneously, Morgan Stanley analyst Matthew Cost raised his price target to **$68** while reaffirming an **Overweight** rating.\n\n• **The Thesis**\nAnalysts emphasize that new platform safety measures, including **age verification**, alongside AI-accelerated content creation, will serve as critical catalysts for a **2027 bookings recovery**. This fundamental re-rating helps offset headwinds from the stock heading toward its **first annual decline since 2022**.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "RBLX Stock Heads For First Annual Decline Since 2022  But Morgan Stanley Sees Platform Changes Driving 2027 Bookings Recovery",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-heads-first-annual-015121996.html"
+        },
+        {
+          "title": "Roblox stock gains as BofA sees 'TikTok moment' coming with AI speeding up game development - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxORkxhcVlINXprSlJiV1gxTHFpYl8taVQxS2U3b1FXNENQeGxkZGl2Zng1RXBGbElIMmFjRElOTlM3QjVTOWFQRWlhWFh4UDJhZ1J3NS11SzFEa29KeENWMEhQMFo1a241UXJVUnJnZVlDZW9nUXllZXFVaW1adWc3WURneWNsTFpmRXpVa0R4V3BaVlVvUFY4aTRvSWF2cTNoOTRsU0tVTG5na1Z6M3A0TTVuQkFFa1pfOGVUWGlsN0NzVTIxOWs1YmNtM3QzNkNFUlQ1N3l1eEpZYmFvR1ZnWmR6T0J6MzFU?oc=5"
+        },
+        {
+          "title": "Roblox shares jump as BofA upgrades stock on AI growth prospects - Proactive financial news",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPNl9zSzBMU19DblE2VUg5bkp2TGdGSUFjc1dEdlFJcmVvczEtUlJxVjhELTVCN2lPOUtTWUlnckd5d0dlSVdkQTdOX1pIQml5RFYxY2dWYVR1dUJZRXIxa0JQZXJtZUsxMEE3NnF2RXB0N2FNQV9FVjU4VmpCUW1rTndScXYySkdxLS1DUnlPWGV6WFYzbXd3a3lEQlU4NkE3a0I3SUhXS2c2Qm5mQWdBbklfZEI4LUhFOTlzeHVUNmNFTHFYczZuOG9pSnV3VlQ1?oc=5"
+        },
+        {
+          "title": "Roblox Soars 11% as BofA Upgrade Sees AI Tools Sparking “A Major Supply-Side Boom” - TIKR.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTV9ZUVR5RVpscDRKV3JsS1VSb25iWVY5MlFCd1hySTRxcHRkVVN1a1BGMVFVSjd2TWtROXVRVjljTEh4aXRSc04tXzYwUTVXT0xNSUtUM05GbjFkRDdQZlUwSGM0NFR6ZTJGQzN3eGMxd2ozOF9Mc2NZWjZYdlVEUm1iODR5VFJtSXVIYUVmUW5yMG5JZDd5TEEwLXRFbU1BSG1Bc0xkc184YUoyM3lTenlTd05VUTU1WVpYUVY4WXRsdllhcXZiWUJIZXZMLUtRc1VtSEsxU2JDczZIcGlF?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "634.93M",
+      "short_float": "2.69%",
+      "daily_pct": 7.97,
+      "prev_close": 64.5,
+      "industry": "Consumer - Gaming",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Roblox surged after Bank of America upgraded the stock on AI growth prospects alongside a price target raise from Morgan Stanley.",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -66,48 +153,48 @@
     },
     {
       "ticker": "LAES",
-      "price": 3.63,
-      "gap_pct": 7.72,
-      "pm_volume": 3921228,
-      "avg_vol_10d": 55933445,
-      "avg_dollar_vol": 203038405,
-      "mkt_cap": 782041521,
-      "rvol": 1.25,
-      "adr_pct": 15.16,
+      "price": 3.61,
+      "gap_pct": 7.12,
+      "pm_volume": 6177899,
+      "avg_vol_10d": 61366645,
+      "avg_dollar_vol": 221533588,
+      "mkt_cap": 863262450,
+      "rvol": 1.29,
+      "adr_pct": 15.6,
       "category": "Others",
       "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; options activity for Dec 2026 indicates speculative positioning rather than company-specific fundamental news.",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
       "conviction": 57,
       "grade": "C",
-      "finviz_theme": "Others",
+      "finviz_theme": "Semiconductors - Compute",
       "analysis_source": "gemini",
       "analysis_detail": {
         "catalyst": "Unknown",
-        "impact": "Speculative. Significant options volume for **Dec 2026** contracts, including **1.000 calls** and **2.500 puts**, suggests heavy derivatives positioning. High risk of volatility and technical-driven momentum."
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
       },
-      "analysis_details": "• **What Happened**\nRecent market data highlights heavy options activity for **LAES** expiring in **December 2026**, specifically centered around **1.000 call** and **2.500 put** strikes. There is a total absence of company-specific fundamental press releases or regulatory filings in the last **24 hours**. Price and volume fluctuations are entirely derivative-driven rather than tied to operational updates.\n\n• **Key Consideration**\nTrading heavily based on options positioning without fundamental catalysts introduces extreme volatility and gamma risk. Market participants should monitor for sudden unwinding of derivative structures or broader small-cap technical momentum shifts.",
+      "analysis_details": "• **What Happened**\nTrading activity in LAES spiked significantly on **December 7, 2026**, characterized by **heavy volume and sharp swings**, alongside notable options interest such as the **Jun 2027 4.000 put**. However, no company-specific fundamental news, earnings releases, or corporate filings were reported in the last 24 hours.\n\n• **Key Consideration**\nGiven the absence of underlying catalysts alongside an **Average Dollar Volume of $222M** and an **ADR% of 15.6%**, the price action is heavily driven by **technical momentum and derivative flow**. Traders should exercise extreme caution, as moves disconnected from fundamentals carry a high risk of sharp reversals.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "LAES261211C00001000 Interactive Stock Chart | LAES Dec 2026 1.000 call Stock - Yahoo Finance",
+          "title": "LAES Jun 2027 4.000 put (LAES270617P00004000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE15UEp3TDFtQ3U2ZmVjcXFJVHRxS2FaMFhwN2d4R1dtNWhFZUhLdGRMTFdDb1k0LVVGUmxOX25KRThENmpINEFNa0xwTDJteGIxRzhKZmx5blNDTmVqX2Fvdg?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ubEsyc2FTYnoxZlo1dy1ZRXBMRVZySjN3WnlTY3NxLTNpVFJfdnVlb0UyU2dta2FYbnBNYTNHTjhFbkxFemZFZThPWWl3aUJNS0x6ZUZEb0Zia19RVUNOdFV6OTBuNWNfNzRTVW9n?oc=5"
         },
         {
-          "title": "LAES Dec 2026 2.500 put (LAES261231P00002500) Stock Historical Prices & Data - Yahoo Finance - Yahoo! Finance Canada",
+          "title": "Most Active Stocks: Heavy Volume and Sharp Swings on December 7, 2026 - ChartMill",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmdnRUeTg4NnhVa1lDdGdIemUyOVQ4N2M1WnRmWm00TUNDYlRsNTZudjRmU0FNdF8xRWV4Vml1NnZacDRBVFN1a0hIYkRuM0dvZFNHVTFkUUNWNU9yeDJoQjM3a28yam9JY0V4WWMtMko?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYzk3M0FSVTc1VExXdXRVSldqR3JGRFdmNnkzYlRlM3lGSTFISFFCNHJXMkp2ai1tOGcxUW5VbTk2R3lpTWQ5YUs4VjFVcXQ1ZUlGZEF2dFhqTndYNVAwSjhEaEFsTWFpX0U4TUhRckpmYzg3RVNNcktzT2h0VFJERXluaUZJX2d2MHYybkNydm1KSFo4YnhEbFdfMDF3UXpTQkNzTzA2OVBULXl4MGVfMktGWGVTUHViaUNF?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "217.00M",
       "short_float": "4.48%",
-      "daily_pct": -4.53,
-      "prev_close": 3.37,
-      "industry": "Others",
+      "daily_pct": 10.39,
+      "prev_close": 3.72,
+      "industry": "Semiconductors - Compute",
       "technical_status": "Pass",
       "verification": {
         "status": "Unconfirmed",
@@ -116,8 +203,8 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Options activity for Dec 2026 indicates speculative positioning rather than company-specific fundamental news.",
-        "discrepancy_note": ""
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+        "discrepancy_note": "Neither source provides fundamental catalyst details; Google News highlights negative 'Fugazi' stock sale scrutiny rather than a positive catalyst."
       },
       "gates_passed": 3,
       "gates_detail": {
@@ -132,54 +219,64 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "RBLX",
-      "price": 63.56,
-      "gap_pct": 6.39,
-      "pm_volume": 158865,
-      "avg_vol_10d": 9737283,
-      "avg_dollar_vol": 618901707,
-      "mkt_cap": 42756715912,
-      "rvol": 0.91,
-      "adr_pct": 5.59,
-      "category": "Upgrade",
-      "theme": "BofA Upgrade to Buy",
-      "reasoning": "Roblox shares jumped after BofA Securities upgraded the stock to a Buy rating, driving strong institutional interest and upward momentum.",
-      "hypothesis": "Caution (Fade Candidate) — Low institutional conviction; likely gap-fill.",
-      "conviction": 31,
+      "ticker": "SHOP",
+      "price": 149.48,
+      "gap_pct": 5.51,
+      "pm_volume": 151785,
+      "avg_vol_10d": 8085840,
+      "avg_dollar_vol": 1208671363,
+      "mkt_cap": 189144460148,
+      "rvol": 1.91,
+      "adr_pct": 4.96,
+      "category": "Thematic Narratives",
+      "theme": "Meta Muse AI Expansion & Cyber Monday E-Commerce Tailwinds",
+      "reasoning": "Shopify rose after Meta expanded its Muse AI agent into the European Union, fueling optimism in AI-driven commerce alongside record Cyber Monday spending.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 59,
       "grade": "B",
-      "finviz_theme": "Consumer - Gaming",
+      "finviz_theme": "Consumer - E-Commerce",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "**BofA Securities** upgraded **Roblox Corp. (RBLX)** to **Buy**, prompting an immediate stock jump.",
-        "impact": "Signals renewed institutional confidence and potential multiple expansion heading into year-end."
+        "catalyst": "Shopify shares rose **around 5%** following Meta Platforms expanding the availability of its **Muse personal AI agent** into the European Union. This catalyst coincides with U.S. shoppers spending a **record $15.6 billion online** on Cyber Monday.",
+        "impact": "The integration of agentic AI into major social platforms expands the structural adoption of conversational commerce, positioning Shopify merchants to capture higher conversion rates and increased traffic during peak holiday retail cycles."
       },
-      "analysis_details": "• **The Firm & Rating**\n**BofA Securities** has officially upgraded **Roblox Corp. (RBLX)** to a **Buy** rating. This positive analyst action catalyzed an immediate **jump in Roblox stock** during morning trading hours.\n\n• **The Thesis**\nThe upgrade from a major financial institution improves market sentiment and can attract fresh institutional allocation. Sustained buying pressure above average volume thresholds will be necessary to confirm a lasting trend reversal.",
+      "analysis_details": "• **The Narrative**\nShopify shares climbed **approximately 5%** as Meta Platforms expanded its **Muse personal AI agent** into the European Union, driving strong market optimism toward agentic commerce. This technological tailwind was heavily reinforced by record-breaking retail data showing U.S. shoppers spent **$15.6 billion online** during Cyber Monday.\n\n• **Explosiveness**\nThe convergence of structural AI commerce integration and record seasonal transaction volumes creates a powerful near-term momentum catalyst. Elevated volume with an **RVOL of 1.9x** and a **5.0% ADR** indicates strong institutional participation as merchants leverage these new AI tools to maximize seasonal sales velocity.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "BofA Securities Upgrades Roblox Corp. (RBLX) to Buy - StreetInsider",
+          "title": "My Top 5 Stocks to Buy Before 2026 Ends - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV1ladlc2U21kTDNwaHk4WHlJTThHMFY2UU9XckRzTkFocmpqRmxCRl9FS2hNU2JWY0lOeU82WUZhUVN0TUdpOWFNYWVIa3c0em5idnZqelJZV2l4dGJIQjM0Um9VZk1aZC1QNmFudlJuTHl2eDZFOXN4ZFVlRGd1M0NhRVl2MVNBVk5DZ3c3V1lMVldrR3BiSFZGVjR2NlZPY3U1aVJFbWtHSkpQdG9aNnNPYUdlRE0?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMEQ3XzRIamQxQ0RpWEttbVc5RjdNdWFnbW5qbmE3Sy1iWmI3SWZZV0otMmVYeWtqRjViYjFXTkNDYVBlUS1zNkQtN3lPdm1LazFlR2dEdGdFWXRhZWV2Mk1rNHJnTGdWYzlrUWY2ZHhlN05vWE9TNEx2R1pMaTFUVDFlWXRGU3NNbVhrTDlDRQ?oc=5"
         },
         {
-          "title": "Roblox Corporation (RBLX) Stock Chart - Stock Titan",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JUWZod1NPN3p6SW50M0kyUHluLUJXVVBuS29UUUpkWm5QbE9leE91cXhMSVFST25JXzZiVjVEZDVBUGtWRS16ZzJaREpQNTNa?oc=5"
+          "title": "Kochavas Grant Cohen: CTV Budgets Follow Results",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/media-advertising/articles/kochava-grant-cohen-ctv-budgets-202452786.html"
         },
         {
-          "title": "Roblox stock jumps on BofA upgrade to Buy - Investing.com",
+          "title": "Shopify rises 5% as Metas Muse expansion fuels AI commerce optimism",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/technology/ai/articles/shopify-rises-5-meta-muse-150334789.html"
+        },
+        {
+          "title": "U.S. Shoppers Spent a Record $15.6 Billion Online on Cyber Monday",
+          "source": "Finviz",
+          "url": "/news/430707/us-shoppers-spent-a-record-156-billion-online-on-cyber-monday"
+        },
+        {
+          "title": "3 Stocks to Sell and 3 Stocks to Buy in December - Morningstar",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSV9CNlVUZjlxY1llbDNhUklXUmZESkJHZnAtM0JkR2ZMTFBGQlAtTmhJWWptWFFpNE9WRDFQcFlwdHNiZV9LNWN5S3BDeWdGeHduR2Faa1U0SEhIb1htWG12dWVGUW00WVF2TzFyX1UzUmV6SFVscFdkTndpNjJLOFpZZy1MSExkR0hRZVZxTFZ6d3JFVk1rWXYwQU94YVE?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOY1liYTBSUHQyWWw4TnJtUTl2QUVDa29ydlAyVUVEUmlMQlVaSDI1RzY2TTUzbVRMXzMwMktjalByVHU3Y3FIQ1pmbFN1Qlh2YktqZjZqRTBmV2I0Sm5OZUhPbFRuRjF1cVYwZlZVUnVXNkg4VDUxMkhZVmdHbi1kdUwtRk9sVmxUT2piU3hQem4xNTdUM1E?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "634.93M",
-      "short_float": "2.69%",
-      "daily_pct": 4.62,
-      "prev_close": 59.74,
-      "industry": "Consumer - Gaming",
+      "float_shares": "1.20B",
+      "short_float": "1.46%",
+      "daily_pct": 3.78,
+      "prev_close": 147.02,
+      "industry": "Consumer - E-Commerce",
       "technical_status": "Pass",
       "verification": {
         "status": "Verified",
@@ -188,7 +285,7 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "BofA Securities upgraded Roblox (RBLX) to a Buy rating, driving a jump in shares.",
+        "primary_claim": "Shopify rises 5% as Meta expands Muse AI agent into the European Union",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -202,169 +299,15 @@
       "meets_all_gates": true,
       "tier": "T3",
       "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "IONQ",
-      "price": 32.6,
-      "gap_pct": 5.2,
-      "pm_volume": 1450912,
-      "avg_vol_10d": 33736753,
-      "avg_dollar_vol": 1099818148,
-      "mkt_cap": 13402017316,
-      "rvol": 2.64,
-      "adr_pct": 9.77,
-      "category": "Government Policy",
-      "theme": "UK Government Contract Award",
-      "reasoning": "IonQ secured a **$16.7 million** contract from the **UK government** to develop its **256-qubit OCTET system**, driving overnight momentum.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 61,
-      "grade": "B",
-      "finviz_theme": "AI Compute",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "IonQ secured a **$16.7 million** contract from the **UK government** to develop its **256-qubit OCTET system**, sending the stock **+4.46%** overnight alongside peer Infleqtion.",
-        "impact": "Validates enterprise-grade quantum roadmaps and provides non-dilutive capital to accelerate hardware scaling."
-      },
-      "analysis_details": "• **The Policy**\nIonQ secured a **$16.7 million** contract from the **UK government** to develop its **256-qubit OCTET system**, contributing to a broader **$34 million** funding package distributed across quantum computing companies.\n\n• **Direct Impact**\nThis government backing provides non-dilutive capital and validates IonQ's hardware roadmap, reinforcing investor confidence in its commercial scaling capabilities and driving pre-market momentum.",
-      "peer_tickers": [],
-      "leverage_etfs": [
-        {
-          "ticker": "IONX",
-          "mult": "2x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "IONZ",
-          "mult": "1x"
-        }
-      ],
-      "headlines": [
-        {
-          "title": "INFQ, IONQ Stocks Rise Overnight: Two Quantum Computing Companies Won $34M In UK Government Contracts",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/infq-ionq-stocks-rise-overnight-031924731.html"
-        },
-        {
-          "title": "Is the NSA's Encryption Warning Really Good News for IonQ Stock? - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWnZjSk0wTXVmN2diU2tFOEpsRUd3dHhUaU9zNDZEeC1yNTNTaVh0eVFrQUxjWS04S1ZobmltUWhmY2RDWEZXNzZSdE5pWkxQZGFuN3VWZmhFQWExRTRPWWZpRXJybXFTLWlpbU5iYUtiazYwdHRDaVZ2YVhvX2Jzc3pLSi1VVkk5cm9TZC0xYU1Qa1k3anZvR2stQmt0Yk9IMEE?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "425.94M",
-      "short_float": "11.45%",
-      "daily_pct": -10.54,
-      "prev_close": 30.99,
-      "industry": "AI Compute",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 85,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "IonQ secured a $16.7 million contract from the UK government to develop its 256-qubit OCTET system",
-        "discrepancy_note": "Source A (Finviz) mentions that two quantum computing companies won a total of $34M in UK government contracts, but neither Source A nor the Google News headlines explicitly verify the exact $16.7 million figure or the 256-qubit OCTET system detail in the provided text snippets."
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "QBTS",
-      "price": 9.99,
-      "gap_pct": 5.05,
-      "pm_volume": 839886,
-      "avg_vol_10d": 25183987,
-      "avg_dollar_vol": 251588030,
-      "mkt_cap": 3614399197,
-      "rvol": 1.67,
-      "adr_pct": 10.27,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 59,
-      "grade": "C",
-      "finviz_theme": "AI Compute",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
-      },
-      "analysis_details": "• **What Happened**\nRecent news flow for **D-Wave Quantum (QBTS)** consists entirely of **stock chart references** and **option activity**, including the **QBTS Dec 2026 put contracts**, with **no fundamental announcements** or press releases in the past **24 hours**.\n\n• **Key Consideration**\nWith an **average dollar volume of $252M** and an **ADR% of 10.3%**, the stock is seeing elevated **RVOL of 1.7x** driven purely by technical or derivative positioning rather than company-specific news. Investors should treat current price action with caution, as moves lacking fundamental backing carry a **high risk of quick reversals**.",
-      "peer_tickers": [],
-      "leverage_etfs": [
-        {
-          "ticker": "QBTX",
-          "mult": "2x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "QBTZ",
-          "mult": "1x"
-        }
-      ],
-      "headlines": [
-        {
-          "title": "D-Wave Quantum (QBTS) Stock Chart - Stock Titan",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5SNWhDbGkxWTcwQVpCcjFnTHFkclZTT3FBSVpRLXdTbWgxa2JFeW1JVEptM3lqb1R3V3paaGg2V24tdmNUcHkyX2tyaVZRQUls?oc=5"
-        },
-        {
-          "title": "QBTS Dec 2026 1.000 put (QBTS261211P00001000) interactive stock chart - Yahoo Finance UK",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5CUGV3X2MtdVQ2ejdRWmN3QXJQUHN6ZjBPM3NHVkczX25PenRZaGZYVi02VFJOZkxIdUNLOEpRX0EzV0xHR0xKWGhvTDM3dm5vZFcyTTd4dTZ2OGRyOXVhRy1HOUFJeU1BakJVSGtB?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "366.65M",
-      "short_float": "26.16%",
-      "daily_pct": -10.62,
-      "prev_close": 9.51,
-      "industry": "AI Compute",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 4,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 4,
+    "small_gaps": 3,
     "large_gaps": 1,
-    "total_headlines": 10,
+    "total_headlines": 14,
     "monthly_cost_usd": 0.01
   }
 }
