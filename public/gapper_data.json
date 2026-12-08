@@ -1,313 +1,107 @@
 {
-  "scan_time": "2026-12-08 00:20 ET",
+  "scan_time": "2026-12-08 07:56 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "MOD",
-      "price": 207.51,
-      "gap_pct": 45.53,
-      "pm_volume": 625135,
-      "avg_vol_10d": 2475047,
-      "avg_dollar_vol": 513597003,
-      "mkt_cap": 10057409150,
-      "rvol": 6.16,
-      "adr_pct": 6.86,
-      "category": "Thematic Narratives",
-      "theme": "Samsung $15B Takeover Rumor",
-      "reasoning": "Modexus soared following reports that Samsung Electronics is nearing a $15 billion acquisition of the HVAC company to capitalize on AI data center cooling demand.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 72,
-      "grade": "B",
-      "finviz_theme": "Cloud Data Centers",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Reports emerged that **Samsung Electronics** is nearing a **$15 billion purchase** of HVAC company **Modexus (MOD)**, causing the stock to surge **+33.78% to +53% in overnight trading**. The potential buyout is heavily driven by the **AI boom**, which has made data center cooling infrastructure a critical and highly sought-after asset.",
-        "impact": "While a **$15B deal** represents a massive valuation re-rating, rumor-driven spikes carry severe **gap-and-trap risks** until an official definitive agreement is confirmed by both parties."
-      },
-      "analysis_details": "• **What Happened**\nModexus shares exploded after reports indicated that **Samsung Electronics** is in advanced talks to acquire the heating, ventilation, and air conditioning company for approximately **$15 billion**. The explosive price action drove the stock up **+33.78%** during the regular session and up to **+53%** in overnight trading as investors priced in the massive buyout premium.\n\n• **Key Consideration**\nM&A rumors of this scale create immense short-term volatility, backed by heavy volume with a **6.2x RVOL**. Traders must monitor for an official company confirmation or denial, as unverified buyout reports expose longs to severe downside risk if deal talks stall or fall through.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Modexus stock soars on report that Samsung is nearing a $15B purchase of the HVAC company",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/article/modexus-stock-soars-on-report-that-samsung-is-nearing-a-15b-purchase-of-the-hvac-company-164418279.html"
-        },
-        {
-          "title": "Modexus shares surge 37% on report of $15 billion Samsung takeover talks",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/modexus-shares-surge-37-report-152200370.html"
-        },
-        {
-          "title": "Modexus shares jump 53% in overnight trading on reported $15 billion Samsung deal - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT2ZWNzFNV1dyYVRaU2hXZ09nNXlyLWFYMEJBdW5SNHZQTGlTbHp1MjdrTEFsQWo5elZWZjBTMndOWHdiaU5XdHJNVEV1cUxWT1FseElscHF2cUhfSlRSYmpOMEFNSjFpOElwT3Y2YWJNYlBjRXpxbENJQzc3cmpkSHFPWUdnc3BZVFotNUw0eld0R1Ixbl9LdWZwd2J1QQ?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "51.98M",
-      "short_float": "7.36%",
-      "daily_pct": 32.59,
-      "prev_close": 189.06,
-      "industry": "Cloud Data Centers",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 95,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Samsung is nearing a $15 billion acquisition of Modexus",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "RBLX",
-      "price": 66.1,
-      "gap_pct": 10.65,
-      "pm_volume": 478725,
-      "avg_vol_10d": 10585357,
-      "avg_dollar_vol": 699692098,
-      "mkt_cap": 46163511488,
-      "rvol": 2.52,
-      "adr_pct": 5.76,
-      "category": "Upgrade",
-      "theme": "BofA & Morgan Stanley Upgrades",
-      "reasoning": "Roblox surged after Bank of America upgraded the stock on AI growth prospects alongside a price target raise from Morgan Stanley.",
-      "hypothesis": "Caution (Fade Candidate) — Low institutional conviction; likely gap-fill.",
-      "conviction": 36,
-      "grade": "A",
-      "finviz_theme": "Consumer - Gaming",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Roblox shares soared **11%** following a Bank of America upgrade highlighting an AI-driven supply-side boom, complemented by Morgan Stanley raising its price target to **$68** with an **Overweight** rating.",
-        "impact": "Platform safety measures and accelerating game development tools are expected to drive a bookings recovery heading into **2027**."
-      },
-      "analysis_details": "• **The Firm & Rating**\nBank of America upgraded Roblox shares, citing a **'TikTok moment'** driven by AI tools speeding up game development and sparking a **major supply-side boom**. Simultaneously, Morgan Stanley analyst Matthew Cost raised his price target to **$68** while reaffirming an **Overweight** rating.\n\n• **The Thesis**\nAnalysts emphasize that new platform safety measures, including **age verification**, alongside AI-accelerated content creation, will serve as critical catalysts for a **2027 bookings recovery**. This fundamental re-rating helps offset headwinds from the stock heading toward its **first annual decline since 2022**.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "RBLX Stock Heads For First Annual Decline Since 2022  But Morgan Stanley Sees Platform Changes Driving 2027 Bookings Recovery",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-heads-first-annual-015121996.html"
-        },
-        {
-          "title": "Roblox stock gains as BofA sees 'TikTok moment' coming with AI speeding up game development - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxORkxhcVlINXprSlJiV1gxTHFpYl8taVQxS2U3b1FXNENQeGxkZGl2Zng1RXBGbElIMmFjRElOTlM3QjVTOWFQRWlhWFh4UDJhZ1J3NS11SzFEa29KeENWMEhQMFo1a241UXJVUnJnZVlDZW9nUXllZXFVaW1adWc3WURneWNsTFpmRXpVa0R4V3BaVlVvUFY4aTRvSWF2cTNoOTRsU0tVTG5na1Z6M3A0TTVuQkFFa1pfOGVUWGlsN0NzVTIxOWs1YmNtM3QzNkNFUlQ1N3l1eEpZYmFvR1ZnWmR6T0J6MzFU?oc=5"
-        },
-        {
-          "title": "Roblox shares jump as BofA upgrades stock on AI growth prospects - Proactive financial news",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPNl9zSzBMU19DblE2VUg5bkp2TGdGSUFjc1dEdlFJcmVvczEtUlJxVjhELTVCN2lPOUtTWUlnckd5d0dlSVdkQTdOX1pIQml5RFYxY2dWYVR1dUJZRXIxa0JQZXJtZUsxMEE3NnF2RXB0N2FNQV9FVjU4VmpCUW1rTndScXYySkdxLS1DUnlPWGV6WFYzbXd3a3lEQlU4NkE3a0I3SUhXS2c2Qm5mQWdBbklfZEI4LUhFOTlzeHVUNmNFTHFYczZuOG9pSnV3VlQ1?oc=5"
-        },
-        {
-          "title": "Roblox Soars 11% as BofA Upgrade Sees AI Tools Sparking “A Major Supply-Side Boom” - TIKR.com",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTV9ZUVR5RVpscDRKV3JsS1VSb25iWVY5MlFCd1hySTRxcHRkVVN1a1BGMVFVSjd2TWtROXVRVjljTEh4aXRSc04tXzYwUTVXT0xNSUtUM05GbjFkRDdQZlUwSGM0NFR6ZTJGQzN3eGMxd2ozOF9Mc2NZWjZYdlVEUm1iODR5VFJtSXVIYUVmUW5yMG5JZDd5TEEwLXRFbU1BSG1Bc0xkc184YUoyM3lTenlTd05VUTU1WVpYUVY4WXRsdllhcXZiWUJIZXZMLUtRc1VtSEsxU2JDczZIcGlF?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "634.93M",
-      "short_float": "2.69%",
-      "daily_pct": 7.97,
-      "prev_close": 64.5,
-      "industry": "Consumer - Gaming",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 95,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Roblox surged after Bank of America upgraded the stock on AI growth prospects alongside a price target raise from Morgan Stanley.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "LAES",
-      "price": 3.61,
-      "gap_pct": 7.12,
-      "pm_volume": 6177899,
-      "avg_vol_10d": 61366645,
-      "avg_dollar_vol": 221533588,
-      "mkt_cap": 863262450,
-      "rvol": 1.29,
-      "adr_pct": 15.6,
+      "ticker": "BKV",
+      "price": 13.2,
+      "gap_pct": 15.38,
+      "pm_volume": 100677,
+      "avg_vol_10d": 2414732,
+      "avg_dollar_vol": 31874462,
+      "mkt_cap": 1235425081,
+      "rvol": 18.89,
+      "adr_pct": 5.22,
       "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+      "theme": "Withdrawal of Public Offering",
+      "reasoning": "BKV Corporation withdrew its $475 million public offering of common stock following its $2 billion acquisition agreement with SM Energy.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 57,
+      "conviction": 99,
       "grade": "C",
-      "finviz_theme": "Semiconductors - Compute",
-      "analysis_source": "gemini",
+      "finviz_theme": "Energy - Oil & Gas",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "BKV Corporation announced the **withdrawal of its public offering of common stock** after initially launching a **$475 million stock offering** to fund its **$2 billion cash deal** to acquire South Texas assets from **SM Energy**.",
+        "impact": "Removing the dilutive equity offering alleviates near-term downward pressure on the stock, allowing the market to focus directly on the asset acquisition's accretive potential."
       },
-      "analysis_details": "• **What Happened**\nTrading activity in LAES spiked significantly on **December 7, 2026**, characterized by **heavy volume and sharp swings**, alongside notable options interest such as the **Jun 2027 4.000 put**. However, no company-specific fundamental news, earnings releases, or corporate filings were reported in the last 24 hours.\n\n• **Key Consideration**\nGiven the absence of underlying catalysts alongside an **Average Dollar Volume of $222M** and an **ADR% of 15.6%**, the price action is heavily driven by **technical momentum and derivative flow**. Traders should exercise extreme caution, as moves disconnected from fundamentals carry a high risk of sharp reversals.",
+      "analysis_details": "• **What Happened**\nBKV Corporation officially announced the **withdrawal of its public offering of common stock**, scrapping plans for the **$475 million stock offering** that was initially launched to fund its **$2 billion cash acquisition** of South Texas oil and gas assets from **SM Energy**. The reversal follows intense market reaction where shares initially dropped upon the offering's launch before shifting focus back to the massive asset purchase.\n\n• **Key Consideration**\nThe removal of the equity offering eliminates immediate share dilution, changing the financial structure of the **$2 billion transaction**. Investors must now monitor how BKV intends to finance the SM Energy asset acquisition without the planned equity raise, as alternative funding structures could impact corporate leverage and near-term liquidity.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "LAES Jun 2027 4.000 put (LAES270617P00004000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
+          "title": "BKV Corporation Announces Withdrawal of Public Offering of Common Stock - Nasdaq",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ubEsyc2FTYnoxZlo1dy1ZRXBMRVZySjN3WnlTY3NxLTNpVFJfdnVlb0UyU2dta2FYbnBNYTNHTjhFbkxFemZFZThPWWl3aUJNS0x6ZUZEb0Zia19RVUNOdFV6OTBuNWNfNzRTVW9n?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNWJ2WkdhSV9zRWVPaUcyYzNPZzhHbU1COGtNYzdOaGR3NU1fTlptbjBLSUhvQTZPQTV0bU9XUjdaQ0JrbmFVLW1NcV95MVc2UmpObWR1S3hpZ1I4cm44UXFiMXdiRWstY21Nd1NyUDZ0Sk1icEFuaE9EUFVnVG9URkszMS1KVXVLdG5QTG5ieUF3d0oyNkxiOHIzUjBJZw?oc=5"
         },
         {
-          "title": "Most Active Stocks: Heavy Volume and Sharp Swings on December 7, 2026 - ChartMill",
+          "title": "BKV Corporation withdraws $475 million stock offering - Reuters",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYzk3M0FSVTc1VExXdXRVSldqR3JGRFdmNnkzYlRlM3lGSTFISFFCNHJXMkp2ai1tOGcxUW5VbTk2R3lpTWQ5YUs4VjFVcXQ1ZUlGZEF2dFhqTndYNVAwSjhEaEFsTWFpX0U4TUhRckpmYzg3RVNNcktzT2h0VFJERXluaUZJX2d2MHYybkNydm1KSFo4YnhEbFdfMDF3UXpTQkNzTzA2OVBULXl4MGVfMktGWGVTUHViaUNF?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZGIzWjVHWnFkYy0wUm5tSEh3aFRMMDRUTWdZM0FlUXVTck8xUFNRVEU3NGdwb1FMNDRYOHRTNUpTM016MC00LTBWSjNBX2Y2QkFBOGhYbTdpSldhS0N0SUZ2cXphQUFZampzTEpyY3BIRWNWaC1TZDJyWmhaRFVQbjAtZFE3MEZWRy00VE5xclFaeVdJdEdybVRxQ093aVdwVWNGOW40bUgtc2xB?oc=5"
+        },
+        {
+          "title": "SM Energy to Exit South Texas in $2 Billion Deal With BKV",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/energy/articles/sm-energy-exit-south-texas-015000357.html"
+        },
+        {
+          "title": "BKV shares drop after launching $475 million stock offering for SM Energy deal",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/bkv-shares-drop-launching-475-142829061.html"
+        },
+        {
+          "title": "BKV Corporation Announces Launch of Public Offering of Common Stock",
+          "source": "Finviz",
+          "url": "/news/430556/bkv-corporation-announces-launch-of-public-offering-of-common-stock"
         }
       ],
-      "edgar_filing": null,
-      "float_shares": "217.00M",
-      "short_float": "4.48%",
-      "daily_pct": 10.39,
-      "prev_close": 3.72,
-      "industry": "Semiconductors - Compute",
-      "technical_status": "Pass",
+      "edgar_filing": {
+        "filing_date": "2026-12-08",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1838406/000110465926135363/tm2631459d1_8k.htm"
+      },
+      "float_shares": "31.66M",
+      "short_float": "24.69%",
+      "daily_pct": -35.77,
+      "prev_close": 11.44,
+      "industry": "Energy - Oil & Gas",
+      "technical_status": "Fail (Avg $Vol $32M < $100M)",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
+        "status": "Verified",
+        "confidence_score": 100,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-        "discrepancy_note": "Neither source provides fundamental catalyst details; Google News highlights negative 'Fugazi' stock sale scrutiny rather than a positive catalyst."
+        "primary_claim": "BKV Corporation withdrew its $475 million public offering of common stock following its $2 billion acquisition agreement with SM Energy.",
+        "discrepancy_note": ""
       },
       "gates_passed": 3,
       "gates_detail": {
         "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
         "gate_mkt_cap": false,
         "gate_adr": true
       },
       "meets_all_gates": false,
       "tier": "Fail",
       "tier_label": "Excluded"
-    },
-    {
-      "ticker": "SHOP",
-      "price": 149.48,
-      "gap_pct": 5.51,
-      "pm_volume": 151785,
-      "avg_vol_10d": 8085840,
-      "avg_dollar_vol": 1208671363,
-      "mkt_cap": 189144460148,
-      "rvol": 1.91,
-      "adr_pct": 4.96,
-      "category": "Thematic Narratives",
-      "theme": "Meta Muse AI Expansion & Cyber Monday E-Commerce Tailwinds",
-      "reasoning": "Shopify rose after Meta expanded its Muse AI agent into the European Union, fueling optimism in AI-driven commerce alongside record Cyber Monday spending.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 59,
-      "grade": "B",
-      "finviz_theme": "Consumer - E-Commerce",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Shopify shares rose **around 5%** following Meta Platforms expanding the availability of its **Muse personal AI agent** into the European Union. This catalyst coincides with U.S. shoppers spending a **record $15.6 billion online** on Cyber Monday.",
-        "impact": "The integration of agentic AI into major social platforms expands the structural adoption of conversational commerce, positioning Shopify merchants to capture higher conversion rates and increased traffic during peak holiday retail cycles."
-      },
-      "analysis_details": "• **The Narrative**\nShopify shares climbed **approximately 5%** as Meta Platforms expanded its **Muse personal AI agent** into the European Union, driving strong market optimism toward agentic commerce. This technological tailwind was heavily reinforced by record-breaking retail data showing U.S. shoppers spent **$15.6 billion online** during Cyber Monday.\n\n• **Explosiveness**\nThe convergence of structural AI commerce integration and record seasonal transaction volumes creates a powerful near-term momentum catalyst. Elevated volume with an **RVOL of 1.9x** and a **5.0% ADR** indicates strong institutional participation as merchants leverage these new AI tools to maximize seasonal sales velocity.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "My Top 5 Stocks to Buy Before 2026 Ends - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMEQ3XzRIamQxQ0RpWEttbVc5RjdNdWFnbW5qbmE3Sy1iWmI3SWZZV0otMmVYeWtqRjViYjFXTkNDYVBlUS1zNkQtN3lPdm1LazFlR2dEdGdFWXRhZWV2Mk1rNHJnTGdWYzlrUWY2ZHhlN05vWE9TNEx2R1pMaTFUVDFlWXRGU3NNbVhrTDlDRQ?oc=5"
-        },
-        {
-          "title": "Kochavas Grant Cohen: CTV Budgets Follow Results",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/media-advertising/articles/kochava-grant-cohen-ctv-budgets-202452786.html"
-        },
-        {
-          "title": "Shopify rises 5% as Metas Muse expansion fuels AI commerce optimism",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/technology/ai/articles/shopify-rises-5-meta-muse-150334789.html"
-        },
-        {
-          "title": "U.S. Shoppers Spent a Record $15.6 Billion Online on Cyber Monday",
-          "source": "Finviz",
-          "url": "/news/430707/us-shoppers-spent-a-record-156-billion-online-on-cyber-monday"
-        },
-        {
-          "title": "3 Stocks to Sell and 3 Stocks to Buy in December - Morningstar",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOY1liYTBSUHQyWWw4TnJtUTl2QUVDa29ydlAyVUVEUmlMQlVaSDI1RzY2TTUzbVRMXzMwMktjalByVHU3Y3FIQ1pmbFN1Qlh2YktqZjZqRTBmV2I0Sm5OZUhPbFRuRjF1cVYwZlZVUnVXNkg4VDUxMkhZVmdHbi1kdUwtRk9sVmxUT2piU3hQem4xNTdUM1E?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "1.20B",
-      "short_float": "1.46%",
-      "daily_pct": 3.78,
-      "prev_close": 147.02,
-      "industry": "Consumer - E-Commerce",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 95,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Shopify rises 5% as Meta expands Muse AI agent into the European Union",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 3,
+    "small_gaps": 0,
     "large_gaps": 1,
-    "total_headlines": 14,
+    "total_headlines": 5,
     "monthly_cost_usd": 0.01
   }
 }

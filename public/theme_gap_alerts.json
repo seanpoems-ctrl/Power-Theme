@@ -28,7 +28,9 @@
     "BHF": -15.6,
     "RBLX": 10.65,
     "TSLA": -9.73,
-    "SNDK": -8.56
+    "SNDK": -8.56,
+    "COGT": -29.82,
+    "BKV": 15.38
    }
   }
  },
@@ -364,8 +366,43 @@
     "Semiconductors"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 07:56 ET",
+   "ticker": "COGT",
+   "name": "Cogent Biosciences, Inc.",
+   "change": -29.82,
+   "price": 38.47,
+   "volume": 520907,
+   "etfs": [
+    "CANC",
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "COGT dropped after the FDA raised safety concerns and sought additional safety measures for bezuclastinib, leading to a Stifel downgrade and a $500M hit to peak sales."
+  },
+  {
+   "day": "2026-12-08",
+   "session": "pre",
+   "time": "2026-12-08 07:56 ET",
+   "ticker": "BKV",
+   "name": "BKV Corporation",
+   "change": 15.38,
+   "price": 11.44,
+   "volume": 100677,
+   "etfs": [
+    "XOP"
+   ],
+   "themes": [
+    "Energy Traditional"
+   ],
+   "reason": "No clear news found."
   }
  ],
- "updated": "2026-12-08 00:22 ET",
+ "updated": "2026-12-08 07:56 ET",
  "gemini_error": ""
 }
