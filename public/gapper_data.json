@@ -1,77 +1,150 @@
 {
-  "scan_time": "2026-12-08 07:56 ET",
+  "scan_time": "2026-12-09 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "BKV",
-      "price": 13.2,
-      "gap_pct": 15.38,
-      "pm_volume": 100677,
-      "avg_vol_10d": 2414732,
-      "avg_dollar_vol": 31874462,
-      "mkt_cap": 1235425081,
-      "rvol": 18.89,
-      "adr_pct": 5.22,
-      "category": "Others",
-      "theme": "Withdrawal of Public Offering",
-      "reasoning": "BKV Corporation withdrew its $475 million public offering of common stock following its $2 billion acquisition agreement with SM Energy.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 99,
+      "ticker": "MBX",
+      "price": 65.44,
+      "gap_pct": 33.58,
+      "pm_volume": 206479,
+      "avg_vol_10d": 510743,
+      "avg_dollar_vol": 33423022,
+      "mkt_cap": 2432660518,
+      "rvol": 1.61,
+      "adr_pct": 7.69,
+      "category": "FDA",
+      "theme": "Positive Obesity Drug Trial Data",
+      "reasoning": "MBX Biosciences surged 30% after reporting positive topline 12-week results from its ongoing Phase 1 trial of MBX 4291 in adults with obesity.",
+      "hypothesis": "High Risk (Volatility Trap) — Expect 2nd-half mean reversion; avoid open chase.",
+      "conviction": 23,
       "grade": "C",
-      "finviz_theme": "Energy - Oil & Gas",
+      "finviz_theme": "Biotech - Rare Disease",
       "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "BKV Corporation announced the **withdrawal of its public offering of common stock** after initially launching a **$475 million stock offering** to fund its **$2 billion cash deal** to acquire South Texas assets from **SM Energy**.",
-        "impact": "Removing the dilutive equity offering alleviates near-term downward pressure on the stock, allowing the market to focus directly on the asset acquisition's accretive potential."
+        "catalyst": "MBX Biosciences released **positive topline 12-week results** from its ongoing **Phase 1 trial of MBX 4291** in adults with obesity, driving the stock up **30%**.",
+        "impact": "Validates the precision endocrinology platform and sets up a strong catalyst path for subsequent trial expansions in metabolic diseases."
       },
-      "analysis_details": "• **What Happened**\nBKV Corporation officially announced the **withdrawal of its public offering of common stock**, scrapping plans for the **$475 million stock offering** that was initially launched to fund its **$2 billion cash acquisition** of South Texas oil and gas assets from **SM Energy**. The reversal follows intense market reaction where shares initially dropped upon the offering's launch before shifting focus back to the massive asset purchase.\n\n• **Key Consideration**\nThe removal of the equity offering eliminates immediate share dilution, changing the financial structure of the **$2 billion transaction**. Investors must now monitor how BKV intends to finance the SM Energy asset acquisition without the planned equity raise, as alternative funding structures could impact corporate leverage and near-term liquidity.",
+      "analysis_details": "• **The Drug**\nMBX Biosciences reported **positive topline 12-week results** from its ongoing **Phase 1 trial of MBX 4291** in adults with obesity. The data release catalyzed a **30% jump** in the stock price as clinical validation of the pipeline bolsters confidence in its metabolic disease platform.\n\n• **The Significance**\nPositive early-stage clinical data de-risks the pipeline and strengthens the company's competitive positioning in the high-demand obesity therapeutic market. Sustained institutional interest will depend on subsequent safety and durability readouts as the program advances toward later-stage development.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "BKV Corporation Announces Withdrawal of Public Offering of Common Stock - Nasdaq",
+          "title": "MBX Biosciences stock jumps 30% on positive obesity drug trial data - Investing.com",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNWJ2WkdhSV9zRWVPaUcyYzNPZzhHbU1COGtNYzdOaGR3NU1fTlptbjBLSUhvQTZPQTV0bU9XUjdaQ0JrbmFVLW1NcV95MVc2UmpObWR1S3hpZ1I4cm44UXFiMXdiRWstY21Nd1NyUDZ0Sk1icEFuaE9EUFVnVG9URkszMS1KVXVLdG5QTG5ieUF3d0oyNkxiOHIzUjBJZw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0QwYWVBYVBYVDBRbk1DRU5kaGd3VDZKMzBSV0VUZktWdkZFV3lMLTgySlhwT1lmMkRzcnpXazU4ZHEtYy1uTHktdHU1RldUQmxtZ290emdvMmg0ZUVhOWQ4X3h0Q012SzU2QUZyWldJamxraURKb01OVDRycTB3MFhKdkVwRlItUkIxUERxdndwMk9raFhxczRrbHpGbnlfc0lZQU91Q1RNajNRdDFGT2twX2tDekhiVEw2OTFlNTU?oc=5"
         },
         {
-          "title": "BKV Corporation withdraws $475 million stock offering - Reuters",
+          "title": "MBX Biosciences to report 12-week trial data Dec. 9 | MBX Stock News - Stock Titan",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZGIzWjVHWnFkYy0wUm5tSEh3aFRMMDRUTWdZM0FlUXVTck8xUFNRVEU3NGdwb1FMNDRYOHRTNUpTM016MC00LTBWSjNBX2Y2QkFBOGhYbTdpSldhS0N0SUZ2cXphQUFZampzTEpyY3BIRWNWaC1TZDJyWmhaRFVQbjAtZFE3MEZWRy00VE5xclFaeVdJdEdybVRxQ093aVdwVWNGOW40bUgtc2xB?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazZadS15LVFfSlIwZHQzZ3NlUVR6b3NHdFNUOUx2MjhFS215N3BzMFItWVBmalJaMDB4cmZfSUNhWWlybjUyMHBVS3RBX0NNQk9IR2NPX2g3Mm1pMTIzRktSUUQ0ajRFWUlUY0tRWS1mNWQwREhYNDU5YkdiWVk4c2FaUElMVXFpUFpBd29jbXFVcDJmR0lLYlhxcGpfY3FuYldxWEpFMndvay04ZlZ0bzc3Z0U1bzE4QU1lczgwbw?oc=5"
         },
         {
-          "title": "SM Energy to Exit South Texas in $2 Billion Deal With BKV",
+          "title": "MBX Biosciences to Report Topline 12-Week Results from Ongoing Phase 1 Trial of MBX 4291 in Adults with Obesity on Wednesday, December 9",
           "source": "Finviz",
-          "url": "https://finance.yahoo.com/energy/articles/sm-energy-exit-south-texas-015000357.html"
-        },
-        {
-          "title": "BKV shares drop after launching $475 million stock offering for SM Energy deal",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/bkv-shares-drop-launching-475-142829061.html"
-        },
-        {
-          "title": "BKV Corporation Announces Launch of Public Offering of Common Stock",
-          "source": "Finviz",
-          "url": "/news/430556/bkv-corporation-announces-launch-of-public-offering-of-common-stock"
+          "url": "/news/431399/mbx-biosciences-to-report-topline-12-week-results-from-ongoing-phase-1-trial-of-mbx-4291-in-adults-with-obesity-on-wednesday-december-9"
         }
       ],
       "edgar_filing": {
-        "filing_date": "2026-12-08",
+        "filing_date": "2026-12-09",
         "form": "8-K",
         "items": [
           "7.01",
+          "8.01",
           "9.01"
         ],
         "category": "Others",
         "label": "Item 9.01",
-        "url": "https://www.sec.gov/Archives/edgar/data/1838406/000110465926135363/tm2631459d1_8k.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526491549/mbx-20261209.htm"
       },
-      "float_shares": "31.66M",
-      "short_float": "24.69%",
-      "daily_pct": -35.77,
-      "prev_close": 11.44,
-      "industry": "Energy - Oil & Gas",
-      "technical_status": "Fail (Avg $Vol $32M < $100M)",
+      "float_shares": "31.44M",
+      "short_float": "11.17%",
+      "daily_pct": -15.64,
+      "prev_close": 48.99,
+      "industry": "Biotech - Rare Disease",
+      "technical_status": "Fail (Avg $Vol $33M < $100M)",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "MBX Biosciences reported positive topline 12-week results from its ongoing Phase 1 trial of MBX 4291 in adults with obesity, showing up to 10.6% mean weight loss.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "MOD",
+      "price": 253.45,
+      "gap_pct": 23.89,
+      "pm_volume": 1300522,
+      "avg_vol_10d": 2917339,
+      "avg_dollar_vol": 739399570,
+      "mkt_cap": 10882494005,
+      "rvol": 2.37,
+      "adr_pct": 7.03,
+      "category": "New Contract/Partnership",
+      "theme": "Samsung Acquisition Deal",
+      "reasoning": "Modexus Solutions surged after agreeing to be acquired by tech giant Samsung in a massive $14.5 billion cash deal for AI cooling.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 81,
+      "grade": "A+",
+      "finviz_theme": "AI Data & Analytics",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Modexus Solutions announced a definitive agreement to be acquired by **Samsung Electronics** for **$14.5 billion in cash**, targeting the booming **AI cooling and HVAC sector**. The deal drove shares **up 23.95%** alongside heavy volume, though shareholder litigation is already being investigated by Halper Sadeh LLC.",
+        "impact": "The massive valuation premium validates the critical infrastructure bottleneck of AI data center thermal management, though arbitrage and regulatory clearance risks will dictate near-term price action."
+      },
+      "analysis_details": "• **Impact**\nWisconsin-based technology cooling and HVAC company **Modexus Solutions** agreed to be acquired by South Korea's **Samsung** for **$14.5 billion**, or roughly a **23.95% surge** in valuation. The transaction is heavily centered on capturing growth in the booming **AI data center cooling** and enterprise HVAC infrastructure market. Meanwhile, legal investigations from firms like Halper Sadeh LLC have emerged to scrutinize whether shareholders are receiving a fair price.\n\n• **Strategic Value**\nThis multi-billion-dollar tie-up underscores the extreme strategic importance of advanced thermal management and cooling solutions for next-gen **AI compute infrastructure**. For Samsung, the acquisition provides immediate scale and technological dominance in a mission-critical sector where high-density AI chips face severe heat constraints. Momentum will likely be dictated by deal-spread dynamics and potential competing bids rather than standalone fundamentals.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "MOD Stock Alert: Halper Sadeh LLC is Investigating Whether Modexus Solutions, Inc. is Obtaining a Fair Price for its Shareholders - Business Wire",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOalZKOHVBZkEwbUh5bUx2ZHNnZEtDYVdjYXVXTk0wR0UwbmVzcnQzekpRaU5Palc5SWZSQlREazFKU3pfbmRBTUg1Qkl2YlpfbTh3Y09OUnM2NVhUYTFaM3FkZkc4UmxKODZKR0p3T2FIdU12Zk53WFVTOGJsazd4NTBySlZ5N3dOeXpHT0xXNDIyVTZnTzFjRTZ5UWRhNngtVHBmUjRpaFZpMGIwcmxyeTVXVWRBanhHUllacno0QTZVVmFaeXA5UTRuVi1rRUdpS2pRVnJMY1Fyd1RQdUJVMjlfWTNGOXA4ZG1pOHVBV0p0Mk9rS2ZTM0g3SXRjWlJtdTRmTHlfWTdkUGlsZWgyZHlR?oc=5"
+        },
+        {
+          "title": "Modexus Solutions (MOD) Climbs 9% on Possible Multi-Billion-Dollar Deal - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONjFlS09WRmN3dGZPeDNxNTkwUlRYUmlaeFRiZXVhQTczdU1IMW4wREl6YWRjc3NMTFhXTUZIVVpUZlg4WkNobjd2TnUzUE1kZlFkRG1NS2tyU1lucDQ2RVdlMG95d3FIUjVTclQ2OGFyQThMZlBOQk13VDVKdW1Jak56UXRySGlkNW93Rm9xSEg0aWZGOVMwb3dVTQ?oc=5"
+        },
+        {
+          "title": "Racine company sold to tech giant Samsung for over $14 billion",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/technology/articles/racine-company-sold-tech-giant-022855389.html"
+        },
+        {
+          "title": "Samsung to acquire Modexus Solutions in $14.5 billion cash deal for AI cooling",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/technology/ai/articles/samsung-acquire-modexus-solutions-14-235310343.html"
+        },
+        {
+          "title": "Samsung to Buy Modexus Solutions",
+          "source": "Finviz",
+          "url": "https://www.wsj.com/business/deals/samsung-to-buy-modexus-solutions-9bd09d37?mod=wsj_FV"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "51.98M",
+      "short_float": "7.36%",
+      "daily_pct": 8.2,
+      "prev_close": 204.57,
+      "industry": "AI Data & Analytics",
+      "technical_status": "Pass",
       "verification": {
         "status": "Verified",
         "confidence_score": 100,
@@ -79,14 +152,422 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "BKV Corporation withdrew its $475 million public offering of common stock following its $2 billion acquisition agreement with SM Energy.",
+        "primary_claim": "Samsung to acquire Modexus Solutions in $14.5 billion cash deal for AI cooling at $267.35 per share",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    },
+    {
+      "ticker": "DNTH",
+      "price": 99.8,
+      "gap_pct": 23.08,
+      "pm_volume": 103350,
+      "avg_vol_10d": 1429381,
+      "avg_dollar_vol": 142652224,
+      "mkt_cap": 4566397432,
+      "rvol": 0.92,
+      "adr_pct": 6.06,
+      "category": "Others",
+      "theme": "Positive Phase 2 MoMeNtum Trial Data",
+      "reasoning": "Dianthus Therapeutics stock jumps 21% following positive Phase 2 MoMeNtum trial data of claseprubart in multifocal motor neuropathy.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "A",
+      "finviz_theme": "Biotech - Rare Disease",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Dianthus Therapeutics announced **positive Phase 2 MoMeNtum trial results** for **claseprubart in multifocal motor neuropathy**, driving the stock up **21%** alongside a scheduled conference call and webcast.",
+        "impact": "This strong clinical read-out de-risks the pipeline asset, expanding the addressable market potential and driving significant momentum and institutional attention."
+      },
+      "analysis_details": "• **What Happened**\nDianthus Therapeutics released **positive Phase 2 MoMeNtum trial results** for **claseprubart** in treating **multifocal motor neuropathy (MMN)**. The clinical data catalyst drove a **21% jump** in the stock price as management prepared to host a conference call and webcast to discuss the detailed findings.\n\n• **Key Consideration**\nPositive mid-stage clinical data significantly de-risks the pipeline candidate and provides a strong fundamental catalyst for sustained upside momentum. Investors will closely monitor upcoming regulatory pathways and potential partnership opportunities following this clinical milestone.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "DNTH: Dianthus Therapeutics Inc. filed SEC Form 8-K: Regulation FD... - Quantisnow",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWUVxanh5OWZKVVhFWFpjUnJRdHEwTy1KT0NQLVpfeG5jdFBsT2JwWnpfNUY0Y1ZuRzZVOThkYlZ6MVB0TFR5TC1rY0JLV3c0QmdvUGVGR1BFM1dzU05CWEJqSTZYdFAtaFdTUXZ1T3Q5dXg3M1Z6cjY4a3o1QTI5SEJpWWtmbV81S3dGbzM5N2lNend4MXJaSFllVG1uZDVoSlJVVjVkd0FMcm9J?oc=5"
+        },
+        {
+          "title": "Dianthus Therapeutics stock jumps 21% on positive MMN trial data By Investing.com - Investing.com South Africa",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbXlSNThiMkd4a3R2SzlsTTdlaWJXQ2l4VTk5LU0zREQyMGJWUW03QmI3QVZnNGlfaXNyQjZZZUZSV0o4TC1lQS0ybEtlb1BuTGdzVzlhOUh6ZVM3WFdSR3NFX2JVOVgzR3FsS1FPZlZISGt0R2dTMDY0dDRJdHR6dkZhVFBrQW80UEl0LUJOOTFDcEZ1bnR6V0NDSElkMlNZRllmVmNPbTRILWt6NXROWUd4dEQwRndNMjdF?oc=5"
+        },
+        {
+          "title": "Results from a motor-nerve disorder treatment trial are set for discussion Wednesday - Stock Titan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNHdTV0ZHZ3gwdHByYXhUYkZkQVVTeG5IZzlsMzk2UmlzcEdkMDJFX3JIRDdmQ3RocU9tVDVkYmQwV1NIQ3pKUkIzeWIwVGtUTzhRVHEwODZSMnpVdkNQdHdvZ1ZrMFBhRENpNy1YM1daSVptdTVJZndmNTB0QkJtZlYyUUVSUFQyb3IyYnl6Uk9ySDZjY0tVN1JZUWRTLVR4QTRybXp6RWdVSGplNVZQZ05VUzZ3cGlob2RONmtHWDI?oc=5"
+        },
+        {
+          "title": "Dianthus Therapeutics to Host Conference Call and Webcast to Discuss Results From the Phase 2 MoMeNtum Trial of Claseprubart in Multifocal Motor Neuropathy (MMN)",
+          "source": "Finviz",
+          "url": "/news/431400/dianthus-therapeutics-to-host-conference-call-and-webcast-to-discuss-results-from-the-phase-2-momentum-trial-of-claseprubart-in-multifocal-motor-neuropathy-mmn"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-09",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "8.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1690585/000169058526000051/dnth-20261209.htm"
+      },
+      "float_shares": "46.82M",
+      "short_float": "18.51%",
+      "daily_pct": -4.4,
+      "prev_close": 81.09,
+      "industry": "Biotech - Rare Disease",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Dianthus Therapeutics stock jumps 21% following positive Phase 2 MoMeNtum trial data of claseprubart in multifocal motor neuropathy.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "AVAV",
+      "price": 119.07,
+      "gap_pct": 13.79,
+      "pm_volume": 73013,
+      "avg_vol_10d": 1229150,
+      "avg_dollar_vol": 146354890,
+      "mkt_cap": 5317878184,
+      "rvol": 1.38,
+      "adr_pct": 6.15,
+      "category": "Earnings",
+      "theme": "Beat & Raise",
+      "reasoning": "AeroVironment reported solid Q2 earnings with 16% revenue growth, an 80% surge in funded backlog, and a raised FY27 outlook.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 78,
+      "grade": "A",
+      "finviz_theme": "Defense & Aerospace",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "AeroVironment reported **16% revenue growth** to **$549 million**, an **80% jump** in funded backlog to **$2 billion**, and raised its full-year adjusted EPS outlook.",
+        "impact": "Strong fundamental momentum and expanding backlog validate defense demand, driving institutional accumulation and a premarket surge."
+      },
+      "analysis_details": "• **The Beats (Surpresa Factor)**\nAeroVironment reported solid Q2 earnings, highlighted by **16% revenue growth** to **$549 million** and an impressive **80% jump** in funded backlog to **$2 billion**. The strong operational performance drove the stock up **+14.36%**, catching the attention of institutional buyers like Cathie Wood’s ARK Invest, which added **16,637 shares** worth approximately **$1.7 million** through its ARKX ETF.\n\n• **The Growth (Momentum)**\nThe dramatic expansion in funded backlog reinforces the company's dominant positioning in unmanned systems, aligning with broader government calls for \"drone dominance.\" This strong visibility into future revenue streams cements its leadership in the defense tech sector.\n\n• **The Guide**\nBolstered by surging demand and robust contract pipelines, the drone maker officially raised its **full-year adjusted EPS outlook**, signaling sustained margin expansion and operational tailwinds moving into FY27.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Cathie Wood’s ARK Invest Adds To AVAV Stake – Drone Maker Raises FY27 Outlook, Reports $2B Backlog - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUU43QmJ6NXJObGlLUkh2ZTQzdEJMY241T2t0VVFUcU1mZ3dNbmFocG51NW1WV2JXUEYxR1A3eUk5dnAtOW95MUp5LWhpeUlwWFZQR3hUZDNENWphb0dOWl9RTmR0YV9qeVpEYk1TaTRHc0tBOXJBV3pPWFV3dmRZTldKWjZGbGotQ0Joa1d1UDBoekVuVUtV?oc=5"
+        },
+        {
+          "title": "What AeroVironment (AVAV) Said on Its Q2 Earnings Call - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbERQc0lqWXhybW9yanB4YW1xdGp6OXdydTRDcTZJeFFaR091a1oyRF91dHRMek9yZFlIdlZkem1iWmJiZV9LR1A2c2FQSnhVZ1JJUUdZbEhGaTd3UDZXUjN5R3B6XzhZVE1sbFNwNm9XdVhjTFVCR0Y1dmVuSzBxa1VqMEl5WUl3SzcyQjhOSm5FMjN4X1J0dzhJY1IwOEptY3c?oc=5"
+        },
+        {
+          "title": "Cathie Woods ARK Invest Adds To AVAV Stake  Drone Maker Raises FY27 Outlook, Reports $2B Backlog",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-invest-adds-042207592.html"
+        },
+        {
+          "title": "AeroVironment Reports December 8 as the War Secretary Calls for “drone dominance.” Here’s What It Must Prove - TIKR.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTFVsc2JlNHM0WnhNZWRhUlpuUzhhcXRZYndSWmJOV0hLdWRqaVFkNWJNZXp4aFpiaTNacVc0cmNNazgwTHhQbUNDV3doM2lvSWVsQm93VWtwREF4dlhOc3VXNjI2VE92TXZEYVQ3WjJib2V0MkRWZVQtUTBWc183S0lTTjY3cS1uQkxOWHNYVF80VTl4cDB5Ql9ySzNyMnFkd2paLWUzWnFGQTdvdVZoX3dXZlIwZi1kZGxOOFVHd1lBOVVGNkxxUEtB?oc=5"
+        },
+        {
+          "title": "AeroVironment surges 10% on earnings beat and raised guidance",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/news/aerovironment-surges-10-earnings-beat-215757124.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-08",
+        "form": "8-K",
+        "items": [
+          "2.02",
+          "7.01",
+          "9.01"
+        ],
+        "category": "Earnings",
+        "label": "Earnings/Financial Results",
+        "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926135575/avav-20261208x8k.htm"
+      },
+      "float_shares": "38.10M",
+      "short_float": "14.54%",
+      "daily_pct": 5.07,
+      "prev_close": 104.64,
+      "industry": "Defense & Aerospace",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "AeroVironment reported solid Q2 earnings with 16% revenue growth, an 80% surge in funded backlog, and a raised FY27 outlook.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    },
+    {
+      "ticker": "NAVN",
+      "price": 32.33,
+      "gap_pct": 12.47,
+      "pm_volume": 109313,
+      "avg_vol_10d": 3311402,
+      "avg_dollar_vol": 107057627,
+      "mkt_cap": 7493270375,
+      "rvol": 2.1,
+      "adr_pct": 5.31,
+      "category": "Earnings",
+      "theme": "Fiscal Q3 Earnings Beat & GAAP Profit",
+      "reasoning": "Navan reaccelerated to 40% growth, posted its first GAAP operating profit, and reported an adjusted EPS of 16 cents.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 80,
+      "grade": "A",
+      "finviz_theme": "Fintech - Payments",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Navan reported **fiscal Q3 earnings** with revenue reaccelerating to **40% growth** and posting its **first GAAP operating profit**. Adjusted earnings came in at **16 cents per share**, beating the GAAP loss of **4 cents per share** or **$9.5 million** total loss.",
+        "impact": "Strong top-line reacceleration and positive GAAP operating income mark a major milestone, though a thin Q4 margin guide and a crowded stock could cap near-term multiple expansion."
+      },
+      "analysis_details": "• **The Beats (Surprise Factor)**\nNavan reported a GAAP net loss of **$9.5 million** or **4 cents per share** for its fiscal third quarter, while posting an adjusted earnings beat of **16 cents per share** when accounting for stock option expense and non-recurring costs.\n\n• **The Growth (Momentum)**\nThe corporate travel and expense platform successfully reaccelerated top-line growth to **40% year-over-year**, simultaneously achieving a major operational milestone by posting its **first-ever GAAP operating profit**.\n\n• **The Guide**\nDespite strong execution in the third quarter, a thin **Q4 margin guide** combined with a crowded valuation raises the hurdle for near-term momentum, even as top-line growth accelerates.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Navan: Fiscal Q3 Earnings Snapshot - kare11.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPMHA5WTZyLTBJYV9rdVA3MTJBdE0wcm9xcllkT09UdTlHQlloaDBscVFpQl9mY2JIRDZSTTVvQmNlbHBtTXl2TU1MUXdFNkRYUXZieHZUbENnQlhpenN4YVhBdUFrVDVDQXRjN2RHTXRFOFZCcUJhSU1nNnRXSHlaVFpFQVB1WW51MUQtcHU5VWZoZFVUU3pzMnJUNVNnenlUbVNabXA3UFdaMlp5dDFCSS1ueFphX3ozN1lDejlnVkNFUjQ2V3hSd0ozRENjQQ?oc=5"
+        },
+        {
+          "title": "Navan Reaccelerates To 40% Growth And Posts First GAAP Operating Profit, But A Thin Q4 Margin Guide And A Crowded Stock Raise The Bar",
+          "source": "Finviz",
+          "url": "/news/431543/navan-reaccelerates-to-40-growth-and-posts-first-gaap-operating-profit-but-a-thin-q4-margin-guide-and-a-crowded-stock-raise-the-bar"
+        },
+        {
+          "title": "Navan: Fiscal Q3 Earnings Snapshot",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/navan-fiscal-q3-earnings-snapshot-211316351.html"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-08",
+        "form": "8-K",
+        "items": [
+          "2.02",
+          "7.01",
+          "9.01"
+        ],
+        "category": "Earnings",
+        "label": "Earnings/Financial Results",
+        "url": "https://www.sec.gov/Archives/edgar/data/1639723/000162828026077939/navn-20261208.htm"
+      },
+      "float_shares": "126.06M",
+      "short_float": "28.01%",
+      "daily_pct": -1.57,
+      "prev_close": 28.75,
+      "industry": "Fintech - Payments",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Navan reaccelerated to 40% growth and posted its first GAAP operating profit.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    },
+    {
+      "ticker": "CHWY",
+      "price": 22.8,
+      "gap_pct": 10.84,
+      "pm_volume": 573655,
+      "avg_vol_10d": 8282406,
+      "avg_dollar_vol": 188838857,
+      "mkt_cap": 8267643396,
+      "rvol": 1.95,
+      "adr_pct": 3.82,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow driving unusual attention today.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 59,
+      "grade": "C",
+      "finviz_theme": "Consumer - E-Commerce",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+      },
+      "analysis_details": "• **What Happened**\nChewy (CHWY) is seeing heightened market attention and volume, trading with an **average 20-day dollar volume** of **$189M** and an **RVOL** of **1.9x**, despite a lack of recent fundamental news or earnings catalysts. The stock's recent price action reflects a **3.8% ADR (20d)**, pointing toward technical momentum rather than company-specific announcements.\n\n• **Key Consideration**\nWith no verified fundamental driver, this move carries a **high risk of a gap and trap**, making it heavily reliant on short-term institutional flow or speculative retail participation. Momentum traders should monitor key resistance levels closely, as moves driven purely by technical flow can reverse sharply without underlying fundamental support.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Chewy (CHWY), What Is Behind The Attention Now? - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPa1RCNHlSNC12eTlOUS1WYXkxRnZyY1hPblBva2FPRWRvbGxTS3VudjEyTnVyTnZqMUJOUEUzN2JUWkNaZmkyemVHcDhEd2szeWEyRzFXYW5YNkZhOWVEZE5xRlNESU8wRW5tUTRqTFFRMDR0X0xoZF9VaVkyUkwwbld4dHZWSktRczNKUWROLUNSUmNwOU1LMTRZX1A?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-09",
+        "form": "8-K",
+        "items": [
+          "2.02",
+          "8.01",
+          "9.01"
+        ],
+        "category": "Earnings",
+        "label": "Earnings/Financial Results",
+        "url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078019/chwy-20261208.htm"
+      },
+      "float_shares": "221.83M",
+      "short_float": "11.15%",
+      "daily_pct": 0.83,
+      "prev_close": 20.57,
+      "industry": "Consumer - E-Commerce",
+      "technical_status": "Fail (ADR 3.8% < 4%)",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow driving unusual attention today.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "ASST",
+      "price": 10.38,
+      "gap_pct": 6.1,
+      "pm_volume": 195129,
+      "avg_vol_10d": 11683736,
+      "avg_dollar_vol": 121277180,
+      "mkt_cap": 1260540516,
+      "rvol": 1.11,
+      "adr_pct": 9.91,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; options activity and technical positioning suggest low float momentum and speculative retail flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 57,
+      "grade": "C",
+      "finviz_theme": "Others",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+      },
+      "analysis_details": "• **What Happened**\nAsset Entities Inc. (ASST) filed an **8-K/A disclosure** with the SEC on **December 7, 2026**, following an earlier **November 6 earnings report** well outside the immediate trading window. Recent public data highlights heavy focus on **short-term call options activity**, specifically surrounding the **$13.00 strike expiring December 2026**, with minimal fundamental headlines driving the underlying equity.\n\n• **Key Consideration**\nWith an **average 20-day dollar volume of $121M**, a high **ADR% of 9.9%**, and a modest **RVOL of 1.1x**, the stock exhibits classic characteristics of a **low float technical mover**. Traders should treat this price action with extreme caution as a **purely technical or flow-driven event** lacking institutional fundamental backing, carrying a high risk of a rapid reversal.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "ASST Dec 2026 13.000 call (ASST261211C00013000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pQmNWeC0xMHphYmJEdERYYlBjTnN3THZucmR3RGM3dEZxRDI4bHQ5QkRHbC1jNlVKWmhWMTNvLTZrVFR1NmZhUWtHaGJieTRyQThKbi14MmRJU19reVJCREtnd3E4OGVIUS1VYl9n?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-07",
+        "form": "8-K/A",
+        "items": [
+          "8.01"
+        ],
+        "category": "Others",
+        "label": "Other Material Event",
+        "url": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026077662/asst-20261207.htm"
+      },
+      "float_shares": "116.02M",
+      "short_float": "8.79%",
+      "daily_pct": -5.05,
+      "prev_close": 9.78,
+      "industry": "Others",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "options activity and technical positioning suggest low float momentum and speculative retail flow",
         "discrepancy_note": ""
       },
       "gates_passed": 3,
       "gates_detail": {
         "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": false,
+        "gate_price": false,
+        "gate_dollar_vol": true,
         "gate_mkt_cap": false,
         "gate_adr": true
       },
@@ -99,9 +580,9 @@
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 0,
-    "large_gaps": 1,
-    "total_headlines": 5,
+    "small_gaps": 4,
+    "large_gaps": 3,
+    "total_headlines": 22,
     "monthly_cost_usd": 0.01
   }
 }

@@ -32,6 +32,18 @@
     "COGT": -29.82,
     "BKV": 15.38
    }
+  },
+  "2026-12-09": {
+   "pre": {
+    "MBX": 33.58,
+    "MOD": 23.89,
+    "DNTH": 21.47,
+    "PLAB": -14.31,
+    "AVAV": 13.72,
+    "NAVN": 12.42,
+    "CHWY": 11.04,
+    "ATEN": -8.01
+   }
   }
  },
  "alerts": [
@@ -401,8 +413,147 @@
     "Energy Traditional"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "MBX",
+   "name": "MBX Biosciences, Inc.",
+   "change": 33.58,
+   "price": 48.99,
+   "volume": 211099,
+   "etfs": [
+    "XPH"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "MBX Biosciences jumped due to positive obesity drug trial data showing up to 10.6% mean weight loss at 12 weeks."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "MOD",
+   "name": "Modexus Solutions, Inc.",
+   "change": 23.89,
+   "price": 204.57,
+   "volume": 1301122,
+   "etfs": [
+    "XHB"
+   ],
+   "themes": [
+    "Real Estate & REITs"
+   ],
+   "reason": "Modexus Solutions surged following Samsung's $14.5B buyout and a possible multi-billion-dollar deal."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "DNTH",
+   "name": "Dianthus Therapeutics, Inc.",
+   "change": 21.47,
+   "price": 81.09,
+   "volume": 103650,
+   "etfs": [
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "Dianthus Therapeutics jumped on positive Phase 2 MoMeNtum trial results for claseprubart in MMN."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "PLAB",
+   "name": "Photronics, Inc.",
+   "change": -14.31,
+   "price": 25.3,
+   "volume": 118618,
+   "etfs": [
+    "FOTO"
+   ],
+   "themes": [
+    "Semiconductors"
+   ],
+   "reason": "Photronics dropped after reporting a Q4 profit retreat and falling margins that clouded its near-term outlook."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "AVAV",
+   "name": "AeroVironment, Inc.",
+   "change": 13.72,
+   "price": 104.64,
+   "volume": 73155,
+   "etfs": [
+    "ARKX",
+    "XAR"
+   ],
+   "themes": [
+    "Defense & Aerospace",
+    "Space Exploration"
+   ],
+   "reason": "AeroVironment soared as the drone maker raised its FY27 outlook and reported a $2B backlog."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "NAVN",
+   "name": "Navan, Inc.",
+   "change": 12.42,
+   "price": 28.75,
+   "volume": 110313,
+   "etfs": [
+    "AWAY"
+   ],
+   "themes": [
+    "Consumer Goods"
+   ],
+   "reason": "Navan rose after beating Q3 estimates, posting its first GAAP operating profit, and raising guidance alongside a rating upgrade."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "CHWY",
+   "name": "Chewy, Inc.",
+   "change": 11.04,
+   "price": 20.57,
+   "volume": 575655,
+   "etfs": [
+    "PAWZ",
+    "XRT"
+   ],
+   "themes": [
+    "Consumer Goods"
+   ],
+   "reason": "Chewy rose after its Q3 sales and adjusted earnings beat estimates."
+  },
+  {
+   "day": "2026-12-09",
+   "session": "pre",
+   "time": "2026-12-09 07:57 ET",
+   "ticker": "ATEN",
+   "name": "A10 Networks, Inc.",
+   "change": -8.01,
+   "price": 40.22,
+   "volume": 53763,
+   "etfs": [
+    "XSW"
+   ],
+   "themes": [
+    "Software"
+   ],
+   "reason": "A10 Networks dropped after pricing a $100.0M common stock offering of 2.86M shares at $35.00 per share."
   }
  ],
- "updated": "2026-12-08 07:56 ET",
+ "updated": "2026-12-09 07:57 ET",
  "gemini_error": ""
 }
