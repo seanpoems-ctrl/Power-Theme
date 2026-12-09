@@ -1,33 +1,6 @@
 {
-  "generated_at": "2026-12-08T23:08:21.708663+00:00",
+  "generated_at": "2026-12-09T07:32:59.582160+00:00",
   "data_source": "fallback",
-  "power_themes": [
-    {
-      "name": "Cybersecurity",
-      "theme_rs": 96.0,
-      "perf_1d": 7.34,
-      "leaders": [
-        {
-          "ticker": "SAIL",
-          "price": 26.19,
-          "rs_52w": 96,
-          "adr_pct": 7.03,
-          "vol_surge": 4.93,
-          "mkt_cap": 14952175973,
-          "gates_passed": 5,
-          "gates_detail": {
-            "rs_52w > 85": true,
-            "price > 12": true,
-            "avg_dollar_vol_30d > 100M": true,
-            "mkt_cap > 2B": true,
-            "adr_pct >= 4.0": true
-          },
-          "primary_theme": "Cybersecurity",
-          "secondary_themes": [],
-          "setup_label": "Flag"
-        }
-      ]
-    }
-  ],
+  "power_themes": [],
   "account_equity": null
 }
