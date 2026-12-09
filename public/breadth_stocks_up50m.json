@@ -3,16 +3,36 @@
   "filter": "up50m",
   "label": "Up 50%+ Monthly",
   "min_cap_b": 1.0,
-  "count": 0,
-  "stocks": [],
+  "count": 1,
+  "stocks": [
+    {
+      "ticker": "MOD",
+      "company": "Modexus Solutions, Inc.",
+      "industry": "Industrial Machinery",
+      "market_cap_b": 13.352,
+      "price": 251.0,
+      "change_pct": 22.7,
+      "dollar_volume": "$1.11B",
+      "adr_pct": 6.3,
+      "perf_1m": 143.52,
+      "perf_3m": 32.59,
+      "perf_34d": 85.69,
+      "perf_qtd": 32.66,
+      "perf_mtd": 72.7,
+      "week52_high": 323.25,
+      "week52_low": 87.84,
+      "avg_dollar_volume": 1109247726,
+      "rs_ibd": 96
+    }
+  ],
   "spx_benchmarks": {
-    "spx_1d": 0.48,
-    "spx_1m": -3.88,
-    "spx_3m": -4.41,
-    "spx_34d": -6.45,
-    "spx_qtd": -5.34,
-    "spx_mtd": -1.99
+    "spx_1d": 0.01,
+    "spx_1m": -3.5,
+    "spx_3m": -5.21,
+    "spx_34d": -5.29,
+    "spx_qtd": -5.33,
+    "spx_mtd": -1.97
   },
-  "fetched_at_utc": "2026-12-09T07:33:41+00:00",
+  "fetched_at_utc": "2026-12-09T23:13:53+00:00",
   "source": "tradingview+yfinance"
 }
