@@ -2,66 +2,30 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 4,
+  "count": 1,
   "stocks": [
-    {
-      "ticker": "XERS",
-      "company": "Xeris Biopharma Holdings, Inc.",
-      "industry": "Biotechnology",
-      "price": 18.83,
-      "change_pct": 1.62,
-      "adr_pct": 3.5,
-      "dollar_volume": "$45.9M",
-      "market_cap_b": 3.44,
-      "rs_ibd": 97,
-      "atr_ext_val": 11.01
-    },
     {
       "ticker": "MOD",
       "company": "Modexus Solutions, Inc.",
       "industry": "Industrial Machinery",
-      "price": 251.0,
-      "change_pct": 22.7,
-      "adr_pct": 7.0,
-      "dollar_volume": "$1.47B",
-      "market_cap_b": 13.352,
+      "price": 253.0,
+      "change_pct": 0.8,
+      "adr_pct": 6.5,
+      "dollar_volume": "$1.67B",
+      "market_cap_b": 13.459,
       "rs_ibd": 96,
-      "atr_ext_val": 10.2
-    },
-    {
-      "ticker": "BRBR",
-      "company": "BellRing Brands, Inc.",
-      "industry": "Beverages: Non-Alcoholic",
-      "price": 16.98,
-      "change_pct": -3.9,
-      "adr_pct": 5.1,
-      "dollar_volume": "$60.0M",
-      "market_cap_b": 1.976,
-      "rs_ibd": 55,
-      "atr_ext_val": 10.08
-    },
-    {
-      "ticker": "UPBD",
-      "company": "Upbound Group, Inc.",
-      "industry": "Finance/Rental/Leasing",
-      "price": 30.66,
-      "change_pct": 4.32,
-      "adr_pct": 4.0,
-      "dollar_volume": "$43.0M",
-      "market_cap_b": 1.788,
-      "rs_ibd": 91,
-      "atr_ext_val": 10.03
+      "atr_ext_val": 10.9
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": null,
-    "spx_1m": null,
-    "spx_3m": null,
-    "spx_34d": null,
-    "spx_qtd": null,
-    "spx_mtd": null
+    "spx_1d": -2.91,
+    "spx_1m": -7.52,
+    "spx_3m": -7.53,
+    "spx_34d": -7.57,
+    "spx_qtd": -8.09,
+    "spx_mtd": -4.83
   },
-  "fetched_at_utc": "2026-12-10T11:14:52+00:00",
+  "fetched_at_utc": "2026-12-10T23:08:14+00:00",
   "pending_deals_hidden": [
     "ADT",
     "BRZE",
