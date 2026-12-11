@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 05:36 ET",
+  "generated_at": "2026-12-11 06:06 ET",
   "phase": "PRE",
   "session": "Pre-Market",
   "assets": {
@@ -29,51 +29,51 @@
     },
     "^VIX": {
       "label": "VIX",
-      "price": 26.09,
+      "price": 25.76,
       "open": 27.37,
       "high": 27.95,
-      "low": 26.05,
-      "close": 26.09,
+      "low": 25.75,
+      "close": 25.76,
       "prev_open": 21.7,
       "prev_close": 26.23,
       "volume": 0,
-      "change_pct": -0.53
+      "change_pct": -1.79
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 77.89,
+      "price": 77.26,
       "open": 81.37,
       "high": 81.39,
-      "low": 77.55,
-      "close": 77.89,
+      "low": 76.96,
+      "close": 77.26,
       "prev_open": 82.36,
       "prev_close": 81.91,
-      "volume": 59776,
-      "change_pct": -4.91
+      "volume": 67572,
+      "change_pct": -5.68
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 46751.86,
+      "price": 46778.42,
       "open": 46875.61,
       "high": 47393.34,
       "low": 46239.51,
-      "close": 46751.86,
+      "close": 46778.42,
       "prev_open": 50420.13,
       "prev_close": 46876.63,
-      "volume": 27860535296,
-      "change_pct": -0.27
+      "volume": 28099760128,
+      "change_pct": -0.21
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 105.1,
+      "price": 105.08,
       "open": 105.63,
       "high": 105.69,
       "low": 104.95,
-      "close": 105.1,
+      "close": 105.08,
       "prev_open": 104.7,
       "prev_close": 105.67,
       "volume": 0,
-      "change_pct": -0.54
+      "change_pct": -0.56
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -89,15 +89,15 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25052.17,
+      "price": 25143.4,
       "open": 25114.29,
-      "high": 25117.85,
+      "high": 25147.12,
       "low": 24890.77,
-      "close": 25052.17,
+      "close": 25143.4,
       "prev_open": 25913.44,
       "prev_close": 25605.05,
       "volume": 0,
-      "change_pct": -2.16
+      "change_pct": -1.8
     }
   },
   "fred": {
@@ -151,32 +151,32 @@
   "analysis": {
     "title": "Pre-Market Brief: December 11, 2026",
     "mood_emoji": "📉",
-    "mood": "Severe Risk-Off / AI Sell-Off",
-    "narrative": "Global equity markets are plunging aggressively as a brutal tech sell-off led by Nvidia wipes out trillions in market value. Macro conditions remain deeply defensive amid mounting artificial intelligence concerns and rate hike anxieties.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 703.50 | -2.93% | 📉 |\n| Nasdaq 100 ETF | 632.60 | -3.23% | 📉 |\n| VIX | 26.09 | -0.53% | 📉 |\n| Crude Oil | 77.89 | -4.91% | 📉 |\n| Bitcoin | 46751.86 | -0.27% | ➡️ |\n| US Dollar (DXY) | 105.10 | -0.54% | 📉 |\n| Nikkei 225 | 57564.61 | -3.76% | 📉 |\n| DAX | 25052.17 | -2.16% | 📉 |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.65%, holding at a Yellow Flag reading that signals rising credit stress. Meanwhile, the 10-Year to 2-Year Treasury yield spread is at +0.150, indicating a flat curve. Together, these indicators point toward a cautious institutional risk posture as credit markets begin to reflect broader equity volatility.",
-    "analysis_para1": "International equities saw severe liquidations overnight, with the Nikkei 225 tumbling 3.76% and the DAX dropping 2.16%. Crude oil retreated sharply by 4.91% to $77.89, while Bitcoin hovered near $46,751.86, showing relative resilience compared to equities despite ongoing quantum computing security fears. The US Dollar (DXY) dipped 0.54% to 105.10, yet the broader global tape confirms an aggressive flight from risk assets.",
-    "analysis_para2": "The dominant catalyst behind today's rout is a massive artificial intelligence-driven tech sell-off, with Nvidia leading a wave that wiped $1.9 trillion off Wall Street amid mounting fears over tech valuations and expectations of more rate hikes. Headlines confirm that Wall Street tumbled around 3% as AI concerns jolted the technology sector. Additionally, lingering quantum computing fears continue to pressure broader crypto and tech sentiment.",
-    "analysis_para3": "With the short-term market condition in a bearish contraction and only 30.6% of all NASDAQ and NYSE stocks trading above their 50-day average, capital preservation is paramount. The quarterly condition sits firmly in a Stage 4 Downtrend, with just 29.8% of all NASDAQ and NYSE stocks above their 200-day average. Traders must strictly avoid new long positions and wait for stabilization around key S&P 500 support levels.",
-    "technical_signal": "No reversal pattern confirmed yet. Breadth cycle metrics remain severely depressed in contraction territory, while S&P 500 stocks above SMA50 sit at 39.7% and those above SMA200 at 49.0%.",
+    "mood": "Severe Risk-Off / Tech Sell-Off",
+    "narrative": "Global equity markets plunge sharply as artificial intelligence fears and rate hike concerns trigger broad distribution across Wall Street. Major indices face heavy selling pressure while credit spreads flash yellow flags.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 703.50 | -2.93% | 📉 |\n| Nasdaq 100 ETF | 632.60 | -3.23% | 📉 |\n| VIX | 25.76 | -1.79% | 📉 |\n| Crude Oil | 77.26 | -5.68% | 📉 |\n| Bitcoin | 46778.42 | -0.21% | ➡️ |\n| US Dollar (DXY) | 105.08 | -0.56% | 📉 |\n| Nikkei 225 | 57564.61 | -3.76% | 📉 |\n| DAX | 25143.40 | -1.80% | 📉 |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.65%, registering a Yellow Flag that signals early caution in institutional credit markets. Meanwhile, the 10-Year to 2-Year Treasury yield curve is flat at +0.150, reflecting ongoing macro uncertainty and tightening financial conditions that restrain institutional risk appetite.",
+    "analysis_para1": "Global equity tape is flashing deep red across the board, with the Nikkei 225 plunging -3.76% and the DAX sliding -1.80% as international risk sentiment deteriorates. Crude oil tumbled -5.68% to $77.26, while the US Dollar Index (DXY) dropped -0.56% to 105.08. Bitcoin hovered near $46,778.42 down slightly by -0.21%, displaying relative resilience compared to equities despite growing quantum computing concerns.",
+    "analysis_para2": "Wall Street tumbled around 3% as artificial intelligence fears jolted the technology sector and sparked a massive market sell-off, wiping $1.9 trillion off valuations. Nvidia led the rout amidst mounting concerns over AI valuations and fears of more aggressive rate hikes. Headlines from Reuters and Bloomberg confirm that stocks plunged heavily while bonds rallied as AI concerns intensified across global markets.",
+    "analysis_para3": "With the short-term market condition in a bearish posture where only 30.6% of all NASDAQ and NYSE stocks trade above their 50-day average, traders must maintain a strict cash preservation stance. The broader quarterly market condition remains in a Stage 4 Downtrend with just 29.8% of all NASDAQ and NYSE stocks above their 200-day average. Avoid new long positions entirely and focus on risk-off capital preservation while monitoring the S&P 500 ETF near the 700 handle for further breakdown signals.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth remains heavily contracted with the S&P 500 stocks above SMA50 at 39.7% and S&P stocks above SMA200 at 49.0%, indicating that a sustainable market bottom is not yet in place. Traders should watch for capitulation volume spikes before attempting any counter-trend setups.",
     "ticker_intel": {
       "a_grade": [
         {
           "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Leading the broader market sell-off as AI concerns wipe out trillions in tech sector value."
+          "company": "Nvidia Corporation",
+          "reason": "Nvidia is leading the broader stock market sell-off and tech rout, wiping massive market value amid mounting AI fears."
         },
         {
           "ticker": "LAES",
-          "company": "SEALSQ Corp",
-          "reason": "Gapping on high conviction following a strategic partnership announcement with Texas Instruments."
+          "company": "SEALSQ Corp.",
+          "reason": "SEALSQ features a fresh high-conviction pre-market gapper catalyst via its strategic partnership with Texas Instruments."
         }
       ],
       "c_grade": [
         {
           "ticker": "COIN",
-          "company": "Coinbase Global Inc.",
-          "reason": "Recycled name experiencing elevated volatility alongside ongoing quantum-resistant cryptographic updates."
+          "company": "Coinbase Global, Inc.",
+          "reason": "Coinbase is recycled from recent coverage, navigating sector volatility tied to Bitcoin's recent tests and quantum resistance upgrades."
         }
       ]
     }
