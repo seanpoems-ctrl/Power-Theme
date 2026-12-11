@@ -2,28 +2,18 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 1,
-  "stocks": [
-    {
-      "ticker": "MOD",
-      "company": "Modexus Solutions, Inc.",
-      "industry": "Industrial Machinery",
-      "price": 253.0,
-      "change_pct": 0.8,
-      "adr_pct": 6.5,
-      "dollar_volume": "$1.67B",
-      "market_cap_b": 13.46,
-      "rs_ibd": 96,
-      "above50dma_pct": 71.1
-    }
-  ],
+  "count": 0,
+  "stocks": [],
   "spx_benchmarks": {
-    "spx_1d": -2.91,
-    "spx_1m": -7.52,
-    "spx_3m": -7.53,
-    "spx_34d": -7.57,
-    "spx_qtd": -8.09,
-    "spx_mtd": -4.83
+    "spx_1d": null,
+    "spx_1m": null,
+    "spx_3m": null,
+    "spx_34d": null,
+    "spx_qtd": null,
+    "spx_mtd": null
   },
-  "fetched_at_utc": "2026-12-11T12:14:08+00:00"
+  "fetched_at_utc": "2026-12-11T23:10:49+00:00",
+  "pending_deals_hidden": [
+    "MOD"
+  ]
 }
