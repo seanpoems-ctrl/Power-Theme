@@ -58,6 +58,13 @@
     "ATEN": -8.08,
     "PURR": 8.01
    }
+  },
+  "2026-12-11": {
+   "pre": {
+    "GME": -15.22,
+    "PL": -12.62,
+    "MITK": 8.43
+   }
   }
  },
  "alerts": [
@@ -739,8 +746,63 @@
     "Healthcare & Biotech"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-11",
+   "session": "pre",
+   "time": "2026-12-11 07:56 ET",
+   "ticker": "GME",
+   "name": "GameStop Corporation",
+   "change": -15.22,
+   "price": 25.23,
+   "volume": 470309,
+   "etfs": [
+    "BUZZ",
+    "ESPO",
+    "XRT"
+   ],
+   "themes": [
+    "Consumer Goods",
+    "Digital Entertainment",
+    "Quantitative Factors & Volatility"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-11",
+   "session": "pre",
+   "time": "2026-12-11 07:56 ET",
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "change": -12.62,
+   "price": 12.36,
+   "volume": 669504,
+   "etfs": [
+    "MARS"
+   ],
+   "themes": [
+    "Space Exploration"
+   ],
+   "reason": "Planet Labs stock tumbled despite Q3 beats and its largest contract win ever."
+  },
+  {
+   "day": "2026-12-11",
+   "session": "pre",
+   "time": "2026-12-11 07:56 ET",
+   "ticker": "MITK",
+   "name": "Mitek Systems, Inc.",
+   "change": 8.43,
+   "price": 16.6,
+   "volume": 21305,
+   "etfs": [
+    "XSW"
+   ],
+   "themes": [
+    "Software"
+   ],
+   "reason": "Mitek Systems surged because its Q4 earnings and revenues beat estimates."
   }
  ],
- "updated": "2026-12-10 00:10 ET",
+ "updated": "2026-12-11 07:56 ET",
  "gemini_error": ""
 }
