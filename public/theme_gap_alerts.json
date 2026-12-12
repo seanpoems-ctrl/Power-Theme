@@ -65,6 +65,13 @@
     "PL": -12.62,
     "MITK": 8.43
    }
+  },
+  "2026-12-12": {
+   "pre": {
+    "GME": -14.15,
+    "CORT": 10.99,
+    "PL": -10.08
+   }
   }
  },
  "alerts": [
@@ -801,8 +808,63 @@
     "Software"
    ],
    "reason": "Mitek Systems surged because its Q4 earnings and revenues beat estimates."
+  },
+  {
+   "day": "2026-12-12",
+   "session": "pre",
+   "time": "2026-12-12 02:10 ET",
+   "ticker": "GME",
+   "name": "GameStop Corporation",
+   "change": -14.15,
+   "price": 20.8,
+   "volume": 1678756,
+   "etfs": [
+    "BUZZ",
+    "ESPO",
+    "XRT"
+   ],
+   "themes": [
+    "Consumer Goods",
+    "Digital Entertainment",
+    "Quantitative Factors & Volatility"
+   ],
+   "reason": "GameStop fell due to dilution concerns following a plan to sell 600 million shares and double its share count."
+  },
+  {
+   "day": "2026-12-12",
+   "session": "pre",
+   "time": "2026-12-12 02:10 ET",
+   "ticker": "CORT",
+   "name": "Corcept Therapeutics Incorporated",
+   "change": 10.99,
+   "price": 74.55,
+   "volume": 125896,
+   "etfs": [
+    "XPH"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "Corcept surged after the FDA extended the PDUFA review date for its hormonal disorder therapy."
+  },
+  {
+   "day": "2026-12-12",
+   "session": "pre",
+   "time": "2026-12-12 02:10 ET",
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "change": -10.08,
+   "price": 11.85,
+   "volume": 1515935,
+   "etfs": [
+    "MARS"
+   ],
+   "themes": [
+    "Space Exploration"
+   ],
+   "reason": "Planet Labs dropped despite Q3 beats and a record contract win due to narrowed revenue guidance and a price target cut."
   }
  ],
- "updated": "2026-12-11 07:56 ET",
+ "updated": "2026-12-12 02:10 ET",
  "gemini_error": ""
 }
