@@ -1,5 +1,46 @@
 [
   {
+    "generated_at": "2026-12-12 05:44 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Cautious Rebound Amid Credit Caution",
+    "spy_price": 705.29,
+    "spy_change_pct": 0.25,
+    "vix": 23.25,
+    "hy_oas": 3.76,
+    "yield_curve": 0.14,
+    "credit_status": "Yellow Flag",
+    "s5fi": 39.8,
+    "mmth": 47.5,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "name": "Apple Inc.",
+          "reason": "High liquidity mega-cap anchor tracking the broader technology sector stabilization and rebound attempt."
+        },
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft Corporation",
+          "name": "Microsoft Corporation",
+          "reason": "Core artificial intelligence bellwether pivotal for gauging institutional sentiment as tech selling pauses."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global Inc.",
+          "name": "Coinbase Global Inc.",
+          "reason": "Recycled crypto-adjacent candidate navigating ongoing market volatility surrounding recent quantum computing fears and Bitcoin price swings."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-11 15:46 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -1776,24 +1817,6 @@
     "credit_status": "Yellow Flag",
     "s5fi": 41.6,
     "mmth": 46.3,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-20 14:01 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "",
-    "spy_price": 701.08,
-    "spy_change_pct": -2.07,
-    "vix": 31.9,
-    "hy_oas": 3.52,
-    "yield_curve": 0.28,
-    "credit_status": "Yellow Flag",
-    "s5fi": 44.1,
-    "mmth": 48.6,
     "generational_buy_zone": false,
     "reversal": false,
     "reversal_description": "",
