@@ -2,17 +2,30 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 0,
-  "stocks": [],
+  "count": 1,
+  "stocks": [
+    {
+      "ticker": "BRVE",
+      "company": "Braveheart Bio, Inc.",
+      "industry": "Pharmaceuticals: Major",
+      "price": 34.26,
+      "change_pct": 24.45,
+      "adr_pct": 7.0,
+      "dollar_volume": "$28.1M",
+      "market_cap_b": 3.079,
+      "rs_ibd": 74,
+      "above50dma_pct": 55.7
+    }
+  ],
   "spx_benchmarks": {
-    "spx_1d": 0.28,
-    "spx_1m": -6.93,
-    "spx_3m": -6.85,
-    "spx_34d": -7.95,
-    "spx_qtd": -7.83,
-    "spx_mtd": -4.57
+    "spx_1d": -1.15,
+    "spx_1m": -7.63,
+    "spx_3m": -7.51,
+    "spx_34d": -9.56,
+    "spx_qtd": -8.89,
+    "spx_mtd": -5.67
   },
-  "fetched_at_utc": "2026-12-14T10:39:18+00:00",
+  "fetched_at_utc": "2026-12-14T23:13:36+00:00",
   "pending_deals_hidden": [
     "MOD"
   ]
