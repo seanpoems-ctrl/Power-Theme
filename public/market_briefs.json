@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-14 15:46 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Risk-Off / Tech Selloff",
+    "spy_price": 700.25,
+    "spy_change_pct": -0.71,
+    "vix": 24.1,
+    "hy_oas": 3.8,
+    "yield_curve": 0.14,
+    "credit_status": "Yellow Flag",
+    "s5fi": 36.1,
+    "mmth": 44.4,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "ORCL",
+          "company": "Oracle Corporation",
+          "reason": "High liquidity and heavy focus ahead of its upcoming earnings report while broader technology stocks slide."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Massive volume execution as semiconductor shares face direct pressure from resurfaced artificial intelligence fears."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global Inc.",
+          "reason": "Recycled crypto-linked ticker suffering from ongoing Bitcoin liquidation and quantum computing FUD without a fresh fundamental catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-14 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -1839,24 +1877,6 @@
     "credit_status": "Yellow Flag",
     "s5fi": 49.7,
     "mmth": 52.2,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-23 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "",
-    "spy_price": 689.81,
-    "spy_change_pct": -3.64,
-    "vix": 29.81,
-    "hy_oas": 3.52,
-    "yield_curve": 0.29,
-    "credit_status": "Yellow Flag",
-    "s5fi": 39.6,
-    "mmth": 45.6,
     "generational_buy_zone": false,
     "reversal": false,
     "reversal_description": "",
