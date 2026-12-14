@@ -1,21 +1,5 @@
 {
  "sent": {
-  "2026-12-04": {
-   "post": {
-    "S": 13.81,
-    "PATH": -12.53,
-    "PD": 11.98,
-    "GWRE": -11.65,
-    "WLTH": 10.36,
-    "VEEV": -8.55,
-    "MOD": 63.76
-   },
-   "pre": {
-    "PATH": -11.22,
-    "S": 10.94,
-    "DOCU": 8.11
-   }
-  },
   "2026-12-07": {
    "pre": {
     "MOD": 47.31,
@@ -72,185 +56,16 @@
     "CORT": 10.99,
     "PL": -10.08
    }
+  },
+  "2026-12-14": {
+   "pre": {
+    "LEGN": 16.26,
+    "ORKA": 15.48,
+    "BMY": -8.13
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "S",
-   "name": "SentinelOne, Inc.",
-   "change": 13.81,
-   "price": 26.58,
-   "volume": 4589290,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "Headlines: Anthropic Stock‘s 6-Day Surge Puts ‘IPO Bust’ Narrative to Rest | SentinelOne, Inc. (S) Stock Forecasts"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "PATH",
-   "name": "UiPath, Inc.",
-   "change": -12.53,
-   "price": 11.41,
-   "volume": 15247411,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "Headlines: UiPath Stock Crumbles After Q3 Earnings — Here's Why | Anthropic Stock Is Following SpaceX's Path. Should Investors Be Concerned?"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "PD",
-   "name": "PagerDuty, Inc.",
-   "change": 11.98,
-   "price": 14.69,
-   "volume": 437902,
-   "etfs": [
-    "WCLD",
-    "XSW"
-   ],
-   "themes": [
-    "Cloud Computing",
-    "Software"
-   ],
-   "reason": "Headlines: PagerDuty Q3: No Major Progress | PagerDuty (NYSE:PD) Jumps After Q3 EPS Beat Despite Soft Revenue Guidance"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "GWRE",
-   "name": "Guidewire Software, Inc.",
-   "change": -11.65,
-   "price": 151.1,
-   "volume": 517122,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "Headlines: What Guidewire Software (GWRE) Said on Its Q1 Earnings Call | Guidewire Software (GWRE) Q1 Earnings and Revenues Top Estimates"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "WLTH",
-   "name": "Wealthfront Corporation",
-   "change": 10.36,
-   "price": 9.56,
-   "volume": 224846,
-   "etfs": [
-    "KCE"
-   ],
-   "themes": [
-    "Fintech"
-   ],
-   "reason": "Headlines: Wealthfront (NASDAQ:WLTH) Q3 2027 Earnings: EPS Beat Outweighs Revenue Miss as Shares Rise After Hours | What Wealthfront (WLTH) Said on Its Q3 Earnings Call"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 01:22 ET",
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "change": -8.55,
-   "price": 267.48,
-   "volume": 467309,
-   "etfs": [
-    "IHF",
-    "SHE"
-   ],
-   "themes": [
-    "Healthcare Services",
-    "Quantitative Factors & Volatility"
-   ],
-   "reason": "Headlines: Veeva Systems Inc. (VEEV) Stock Forecasts | Veeva Systems Beats Q3 Earnings, Revenue Estimates, But Q4 Profit Outlook Falls Short"
-  },
-  {
-   "day": "2026-12-04",
-   "session": "pre",
-   "time": "2026-12-04 07:56 ET",
-   "ticker": "PATH",
-   "name": "UiPath, Inc.",
-   "change": -11.22,
-   "price": 11.41,
-   "volume": 538765,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "PATH fell due to a soft forecast following Q3 earnings."
-  },
-  {
-   "day": "2026-12-04",
-   "session": "pre",
-   "time": "2026-12-04 07:56 ET",
-   "ticker": "S",
-   "name": "SentinelOne, Inc.",
-   "change": 10.94,
-   "price": 26.58,
-   "volume": 375893,
-   "etfs": [
-    "BUG",
-    "XSW"
-   ],
-   "themes": [
-    "Cybersecurity",
-    "Software"
-   ],
-   "reason": "S popped on solid earnings and renewed cybersecurity fears."
-  },
-  {
-   "day": "2026-12-04",
-   "session": "pre",
-   "time": "2026-12-04 07:56 ET",
-   "ticker": "DOCU",
-   "name": "DocuSign, Inc.",
-   "change": 8.11,
-   "price": 76.72,
-   "volume": 43723,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "DOCU soared due to a Q3 earnings and revenue beat alongside a raised FY2027 outlook."
-  },
-  {
-   "day": "2026-12-04",
-   "session": "post",
-   "time": "2026-12-04 22:15 ET",
-   "ticker": "MOD",
-   "name": "Modexus Solutions, Inc.",
-   "change": 63.76,
-   "price": 142.59,
-   "volume": 1499441,
-   "etfs": [
-    "XHB"
-   ],
-   "themes": [
-    "Real Estate & REITs"
-   ],
-   "reason": "MOD soared after-hours on a report that Samsung is nearing a $15 billion cash buyout deal."
-  },
   {
    "day": "2026-12-07",
    "session": "pre",
@@ -863,8 +678,60 @@
     "Space Exploration"
    ],
    "reason": "Planet Labs dropped despite Q3 beats and a record contract win due to narrowed revenue guidance and a price target cut."
+  },
+  {
+   "day": "2026-12-14",
+   "session": "pre",
+   "time": "2026-12-14 07:56 ET",
+   "ticker": "LEGN",
+   "name": "Legend Biotech Corporation",
+   "change": 16.26,
+   "price": 16.79,
+   "volume": 81580,
+   "etfs": [
+    "GXC"
+   ],
+   "themes": [
+    "Geographic / Country Specific"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-14",
+   "session": "pre",
+   "time": "2026-12-14 07:56 ET",
+   "ticker": "ORKA",
+   "name": "Oruka Therapeutics, Inc.",
+   "change": 15.48,
+   "price": 94.07,
+   "volume": 81417,
+   "etfs": [
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "Oruka Therapeutics reported 52-week Phase 2a results for ORKA-001 in plaque psoriasis with durable skin clearance and a planned Phase 3 start in 2027."
+  },
+  {
+   "day": "2026-12-14",
+   "session": "pre",
+   "time": "2026-12-14 07:56 ET",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "change": -8.13,
+   "price": 59.9,
+   "volume": 844788,
+   "etfs": [
+    "PPH",
+    "XPH"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "Bristol-Myers Squibb missed its Phase 3 stroke trial goal after a failure in a late-stage stroke trial."
   }
  ],
- "updated": "2026-12-12 02:10 ET",
+ "updated": "2026-12-14 07:56 ET",
  "gemini_error": ""
 }
