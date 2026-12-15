@@ -1,11 +1,5 @@
 {
  "sent": {
-  "2026-12-07": {
-   "pre": {
-    "MOD": 47.31,
-    "BHF": -15.19
-   }
-  },
   "2026-12-08": {
    "pre": {
     "MOD": 45.53,
@@ -63,43 +57,15 @@
     "ORKA": 15.48,
     "BMY": -8.13
    }
+  },
+  "2026-12-15": {
+   "pre": {
+    "ABSI": -38.0,
+    "KOD": 14.42
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-07",
-   "session": "pre",
-   "time": "2026-12-07 07:57 ET",
-   "ticker": "MOD",
-   "name": "Modexus Solutions, Inc.",
-   "change": 47.31,
-   "price": 142.59,
-   "volume": 285229,
-   "etfs": [
-    "XHB"
-   ],
-   "themes": [
-    "Real Estate & REITs"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-07",
-   "session": "pre",
-   "time": "2026-12-07 07:57 ET",
-   "ticker": "BHF",
-   "name": "Brighthouse Financial, Inc.",
-   "change": -15.19,
-   "price": 43.78,
-   "volume": 164847,
-   "etfs": [
-    "KIE"
-   ],
-   "themes": [
-    "Insurance"
-   ],
-   "reason": "Brighthouse Financial terminated its $4.1 billion Aquarian buyout after the buyer missed the funding deadline."
-  },
   {
    "day": "2026-12-08",
    "session": "pre",
@@ -730,8 +696,43 @@
     "Healthcare & Biotech"
    ],
    "reason": "Bristol-Myers Squibb missed its Phase 3 stroke trial goal after a failure in a late-stage stroke trial."
+  },
+  {
+   "day": "2026-12-15",
+   "session": "pre",
+   "time": "2026-12-15 07:55 ET",
+   "ticker": "ABSI",
+   "name": "Absci Corporation",
+   "change": -38.0,
+   "price": 10.28,
+   "volume": 9758097,
+   "etfs": [
+    "ARKG",
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-15",
+   "session": "pre",
+   "time": "2026-12-15 07:55 ET",
+   "ticker": "KOD",
+   "name": "Kodiak Sciences Inc",
+   "change": 14.42,
+   "price": 119.04,
+   "volume": 40314,
+   "etfs": [
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "Kodiak Sciences jumped 14% after Keyzelody met its Phase 3 trial goals."
   }
  ],
- "updated": "2026-12-14 07:56 ET",
+ "updated": "2026-12-15 07:55 ET",
  "gemini_error": ""
 }

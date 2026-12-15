@@ -1,14 +1,109 @@
 {
-  "scan_time": "2026-12-15 06:34 ET",
+  "scan_time": "2026-12-15 07:55 ET",
   "earnings_today": [],
-  "gappers": [],
+  "gappers": [
+    {
+      "ticker": "NET",
+      "price": 331.02,
+      "gap_pct": 6.25,
+      "pm_volume": 82260,
+      "avg_vol_10d": 7382402,
+      "avg_dollar_vol": 2443722710,
+      "mkt_cap": 100508723260,
+      "rvol": 1.22,
+      "adr_pct": 6.82,
+      "category": "New Contract/Partnership",
+      "theme": "Seven-Year AI Infrastructure Deal",
+      "reasoning": "Cloudflare signed a massive seven-year AI infrastructure deal worth more than US$8.6 billion, validating its cybersecurity platform for AI.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 77,
+      "grade": "A+",
+      "finviz_theme": "Cloud Security",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Cloudflare secured a **seven-year AI infrastructure contract** valued at **over US$8.6 billion**, highlighting unprecedented enterprise demand for its security platform. CEO Matthew Prince highlighted the extreme cyber threat environment, stating it is **'like Y2K every single day.'**",
+        "impact": "This monumental deal provides extraordinary multi-year revenue visibility, significantly expands Cloudflare's total addressable market in AI infrastructure, and validates its competitive positioning against legacy cybersecurity providers."
+      },
+      "analysis_details": "• **Impact**\nCloudflare announced a **seven-year AI infrastructure agreement** valued at **more than US$8.6 billion**, marking a transformative catalyst for the company. CEO Matthew Prince emphasized the escalating threat landscape during media appearances, describing the daily environment as **'like Y2K every single day'** as enterprises scramble for robust protection. This massive contract underscores the critical thirst for advanced cybersecurity solutions as businesses aggressively scale their artificial intelligence initiatives.\n\n• **Strategic Value**\nSecuring an **US$8.6+ billion infrastructure deal** fundamentally re-rates Cloudflare's growth trajectory and provides exceptional multi-year revenue visibility. This validation from a major AI customer cements the company's competitive moat in cloud security and AI networking, driving institutional accumulation and commanding a higher valuation multiple across the sector.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Cloudflare, Inc. (NET) Stock Forecasts - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQTMzbXNXa2RhaFc2NXYtU0lzR2djYXlMSHlOd3JmR2ZRSjdWQUZLcW4zcEVQczFYRHVGYUFuX2NmVkFRSUFKOW9URXZnWVNJSUdXNXNGQ1NwejFESVBsWnc0bmYwaUplWWltWFFxUk16Q3BFc2dnbmJxTTZIbko5RDZ5RkpHamZYbkd3Vw?oc=5"
+        },
+        {
+          "title": "Cloudflare signs seven-year AI infrastructure deal worth more than US$8.6 billion",
+          "source": "Finviz",
+          "url": "https://www.digitimes.com/news/a20261215VL203/infrastructure-outlook-cpu-2026.html"
+        },
+        {
+          "title": "'It's like Y2K every single day,' says Cloudflare CEO on AI cyber threats",
+          "source": "Finviz",
+          "url": "https://www.youtube.com/watch?v=E2QBhfkOXMM"
+        },
+        {
+          "title": "Mad Money: Cramer's exclusive with Cloudflare & his take on SpaceX vs. Tesla - Audio Only 12/14/26",
+          "source": "Finviz",
+          "url": "https://www.youtube.com/watch?v=8Cl28ZBOtWg"
+        },
+        {
+          "title": "Cloudflare's New AI Customer Shows Thirst for Cybersecurity",
+          "source": "Finviz",
+          "url": "https://www.barrons.com/articles/cloudflare-stock-cybersecurity-demand-ai-customer-012de115?mod=bar_FV"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-14",
+        "form": "8-K",
+        "items": [
+          "1.01",
+          "7.01",
+          "8.01",
+          "9.01"
+        ],
+        "category": "New Contract/Partnership",
+        "label": "Material Contract or Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm"
+      },
+      "float_shares": "319.57M",
+      "short_float": "3.09%",
+      "daily_pct": 0.68,
+      "prev_close": 311.54,
+      "industry": "Cloud Security",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Cloudflare signed a seven-year AI infrastructure deal worth more than US$8.6 billion",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T1",
+      "tier_label": "Major Catalyst"
+    }
+  ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 0,
+    "small_gaps": 1,
     "large_gaps": 0,
-    "total_headlines": 0,
+    "total_headlines": 5,
     "monthly_cost_usd": 0.01
   }
 }
