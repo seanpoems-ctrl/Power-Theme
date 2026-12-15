@@ -2,30 +2,42 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 1,
+  "count": 2,
   "stocks": [
+    {
+      "ticker": "LAES",
+      "company": "SEALSQ Corp",
+      "industry": "Semiconductors",
+      "price": 4.42,
+      "change_pct": 11.34,
+      "adr_pct": 11.0,
+      "dollar_volume": "$309.2M",
+      "market_cap_b": 1.026,
+      "rs_ibd": 87,
+      "above50dma_pct": 128.4
+    },
     {
       "ticker": "BRVE",
       "company": "Braveheart Bio, Inc.",
       "industry": "Pharmaceuticals: Major",
-      "price": 34.26,
-      "change_pct": 24.45,
+      "price": 34.22,
+      "change_pct": -0.12,
       "adr_pct": 7.0,
-      "dollar_volume": "$28.1M",
-      "market_cap_b": 3.079,
+      "dollar_volume": "$27.2M",
+      "market_cap_b": 3.075,
       "rs_ibd": 74,
-      "above50dma_pct": 55.7
+      "above50dma_pct": 53.7
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": -1.15,
-    "spx_1m": -7.63,
-    "spx_3m": -7.51,
-    "spx_34d": -9.56,
-    "spx_qtd": -8.89,
-    "spx_mtd": -5.67
+    "spx_1d": -0.5,
+    "spx_1m": -6.3,
+    "spx_3m": -9.01,
+    "spx_34d": -10.26,
+    "spx_qtd": -9.35,
+    "spx_mtd": -6.14
   },
-  "fetched_at_utc": "2026-12-14T23:13:36+00:00",
+  "fetched_at_utc": "2026-12-15T16:43:16+00:00",
   "pending_deals_hidden": [
     "MOD"
   ]
