@@ -2,42 +2,30 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 2,
+  "count": 1,
   "stocks": [
-    {
-      "ticker": "LAES",
-      "company": "SEALSQ Corp",
-      "industry": "Semiconductors",
-      "price": 4.42,
-      "change_pct": 11.34,
-      "adr_pct": 11.0,
-      "dollar_volume": "$309.2M",
-      "market_cap_b": 1.026,
-      "rs_ibd": 87,
-      "atr_ext_val": 11.69
-    },
     {
       "ticker": "XERS",
       "company": "Xeris Biopharma Holdings, Inc.",
       "industry": "Biotechnology",
-      "price": 20.1,
-      "change_pct": 4.8,
-      "adr_pct": 3.6,
-      "dollar_volume": "$46.7M",
-      "market_cap_b": 3.672,
+      "price": 20.24,
+      "change_pct": 5.53,
+      "adr_pct": 3.7,
+      "dollar_volume": "$53.2M",
+      "market_cap_b": 3.698,
       "rs_ibd": 97,
-      "atr_ext_val": 10.97
+      "atr_ext_val": 10.99
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": -0.5,
-    "spx_1m": -6.3,
-    "spx_3m": -9.01,
-    "spx_34d": -10.26,
-    "spx_qtd": -9.35,
-    "spx_mtd": -6.14
+    "spx_1d": -1.3,
+    "spx_1m": -7.05,
+    "spx_3m": -9.75,
+    "spx_34d": -10.98,
+    "spx_qtd": -10.08,
+    "spx_mtd": -6.9
   },
-  "fetched_at_utc": "2026-12-15T16:43:16+00:00",
+  "fetched_at_utc": "2026-12-15T23:06:31+00:00",
   "pending_deals_hidden": [
     "ADT",
     "BRZE",
