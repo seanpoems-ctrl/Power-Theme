@@ -1,247 +1,7 @@
 {
-  "generated_at": "2026-12-15T23:05:11.582575+00:00",
+  "generated_at": "2026-12-16T10:23:21.854664+00:00",
   "data_source": "tradingview",
   "events": [
-    {
-      "date": "2026-11-17",
-      "time_et": "08:15",
-      "event": "ADP Employment Change Weekly",
-      "impact": "Low",
-      "actual": "23000",
-      "forecast": null,
-      "previous": "19250",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Export Prices MoM",
-      "impact": "Low",
-      "actual": "1.1",
-      "forecast": "0.5",
-      "previous": "2.4",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Import Prices MoM",
-      "impact": "Low",
-      "actual": "1.1",
-      "forecast": "0.7",
-      "previous": "1.1",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Retail Sales Control Group",
-      "impact": "Low",
-      "actual": "0.6",
-      "forecast": "0.4",
-      "previous": "0.5",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Retail Sales Ex Autos MoM",
-      "impact": "Low",
-      "actual": "0.6",
-      "forecast": "0.4",
-      "previous": "1.1",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Retail Sales MoM",
-      "impact": "Low",
-      "actual": "0.2",
-      "forecast": "0.2",
-      "previous": "0.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Retail Sales Ex Gas/Autos MoM",
-      "impact": "Low",
-      "actual": "0.5",
-      "forecast": null,
-      "previous": "0.5",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:30",
-      "event": "Retail Sales YoY",
-      "impact": "Low",
-      "actual": "6.82",
-      "forecast": null,
-      "previous": "6.57",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "08:55",
-      "event": "Redbook YoY",
-      "impact": "Low",
-      "actual": "9.5",
-      "forecast": null,
-      "previous": "10.1",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "09:15",
-      "event": "Capacity Utilization",
-      "impact": "Low",
-      "actual": "76.4",
-      "forecast": "76.8",
-      "previous": "76.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "09:15",
-      "event": "Manufacturing Production MoM",
-      "impact": "Low",
-      "actual": "0.3",
-      "forecast": "0.2",
-      "previous": "0.3",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "09:15",
-      "event": "Industrial Production MoM",
-      "impact": "Low",
-      "actual": "-0.4",
-      "forecast": "0.1",
-      "previous": "0.7",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "09:15",
-      "event": "Industrial Production YoY",
-      "impact": "Low",
-      "actual": "1.7",
-      "forecast": null,
-      "previous": "1.67",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "10:00",
-      "event": "Business Inventories MoM",
-      "impact": "Low",
-      "actual": "0.5",
-      "forecast": "0.5",
-      "previous": "0.4",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "10:00",
-      "event": "Retail Inventories Ex Autos MoM",
-      "impact": "Low",
-      "actual": "0.7",
-      "forecast": null,
-      "previous": "0.1",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "10:00",
-      "event": "NAHB Housing Market Index",
-      "impact": "Low",
-      "actual": "25",
-      "forecast": "29",
-      "previous": "29",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Cushing Number",
-      "impact": "Low",
-      "actual": "-1.691",
-      "forecast": null,
-      "previous": "0.182",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Crude Oil Stock Change",
-      "impact": "Low",
-      "actual": "5.278",
-      "forecast": "-0.477",
-      "previous": "8.968",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Distillate Stocks",
-      "impact": "Low",
-      "actual": "0.351",
-      "forecast": "1.05",
-      "previous": "1.515",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Gasoline Stocks",
-      "impact": "Low",
-      "actual": "5.122",
-      "forecast": "1.7",
-      "previous": "0.004",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Heating Oil",
-      "impact": "Low",
-      "actual": "-0.273",
-      "forecast": null,
-      "previous": "0.433",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Crude Imports",
-      "impact": "Low",
-      "actual": "-0.178",
-      "forecast": null,
-      "previous": "0.241",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Product Imports",
-      "impact": "Low",
-      "actual": "0.147",
-      "forecast": null,
-      "previous": "0.05",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-17",
-      "time_et": "16:30",
-      "event": "API Crude Runs",
-      "impact": "Low",
-      "actual": "0.051",
-      "forecast": null,
-      "previous": "0.249",
-      "currency": "USD"
-    },
     {
       "date": "2026-11-18",
       "time_et": "07:00",
@@ -617,9 +377,9 @@
       "time_et": "16:00",
       "event": "Overall Net Capital Flows",
       "impact": "Low",
-      "actual": "261",
+      "actual": "265.6",
       "forecast": null,
-      "previous": "203",
+      "previous": "8",
       "currency": "USD"
     },
     {
@@ -627,9 +387,9 @@
       "time_et": "16:00",
       "event": "Net Long-term TIC Flows",
       "impact": "Low",
-      "actual": "155.3",
+      "actual": "160.1",
       "forecast": null,
-      "previous": "285",
+      "previous": "90",
       "currency": "USD"
     },
     {
@@ -4177,7 +3937,7 @@
       "time_et": "08:15",
       "event": "ADP Employment Change Weekly",
       "impact": "Low",
-      "actual": "9000",
+      "actual": "12000",
       "forecast": null,
       "previous": "16500",
       "currency": "USD"
@@ -5598,7 +5358,7 @@
       "event": "NY Empire State Manufacturing Index",
       "impact": "Low",
       "actual": "15.9",
-      "forecast": "9.5",
+      "forecast": "10",
       "previous": "7.8",
       "currency": "USD"
     },
@@ -5758,7 +5518,7 @@
       "event": "API Crude Oil Stock Change",
       "impact": "Low",
       "actual": "-1.432",
-      "forecast": null,
+      "forecast": "0.8",
       "previous": "2.231",
       "currency": "USD"
     },
@@ -5768,7 +5528,7 @@
       "event": "API Distillate Stocks",
       "impact": "Low",
       "actual": "0.255",
-      "forecast": null,
+      "forecast": "1.4",
       "previous": "5.064",
       "currency": "USD"
     },
@@ -5778,7 +5538,7 @@
       "event": "API Gasoline Stocks",
       "impact": "Low",
       "actual": "0.495",
-      "forecast": null,
+      "forecast": "2",
       "previous": "5.146",
       "currency": "USD"
     },
@@ -5988,7 +5748,7 @@
       "event": "Capacity Utilization",
       "impact": "Low",
       "actual": null,
-      "forecast": "76.7",
+      "forecast": "76.8",
       "previous": "76.4",
       "currency": "USD"
     },
@@ -5998,7 +5758,7 @@
       "event": "Manufacturing Production MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": "0.1",
+      "forecast": "0.2",
       "previous": "0.3",
       "currency": "USD"
     },
@@ -6028,7 +5788,7 @@
       "event": "S&P Global Services PMI Flash",
       "impact": "Low",
       "actual": null,
-      "forecast": "54.5",
+      "forecast": "54.4",
       "previous": null,
       "currency": "USD"
     },
@@ -6078,7 +5838,7 @@
       "event": "NAHB Housing Market Index",
       "impact": "Low",
       "actual": null,
-      "forecast": "26",
+      "forecast": "25",
       "previous": "25",
       "currency": "USD"
     },
@@ -6158,7 +5918,7 @@
       "event": "EIA Crude Oil Stocks Change",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.8",
       "previous": "2.36",
       "currency": "USD"
     },
@@ -6168,7 +5928,7 @@
       "event": "EIA Distillate Stocks Change",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "1.4",
       "previous": "5.89",
       "currency": "USD"
     },
@@ -6178,7 +5938,7 @@
       "event": "EIA Gasoline Stocks Change",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "2",
       "previous": "4.42",
       "currency": "USD"
     },
@@ -6218,7 +5978,7 @@
       "event": "EIA Refinery Utilization Change",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "-0.2",
       "previous": "-0.1",
       "currency": "USD"
     },
@@ -6278,7 +6038,7 @@
       "event": "Housing Starts",
       "impact": "Low",
       "actual": null,
-      "forecast": "1.253",
+      "forecast": "1.254",
       "previous": "1.309",
       "currency": "USD"
     },
@@ -6298,7 +6058,7 @@
       "event": "Building Permits Prel",
       "impact": "Low",
       "actual": null,
-      "forecast": "1.315",
+      "forecast": "1.31",
       "previous": "1.295",
       "currency": "USD"
     },
@@ -6628,7 +6388,7 @@
       "event": "Initial Jobless Claims",
       "impact": "Low",
       "actual": null,
-      "forecast": "194",
+      "forecast": "195",
       "previous": "193",
       "currency": "USD"
     },
@@ -6638,7 +6398,7 @@
       "event": "Continuing Jobless Claims",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "1690",
       "previous": "1661",
       "currency": "USD"
     },
@@ -6668,7 +6428,7 @@
       "event": "Pending Home Sales MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": "0.3",
+      "forecast": "-0.1",
       "previous": "-4.7",
       "currency": "USD"
     },
@@ -6768,7 +6528,7 @@
       "event": "Current Account",
       "impact": "Low",
       "actual": null,
-      "forecast": "-325",
+      "forecast": "-320",
       "previous": "-246",
       "currency": "USD"
     },
@@ -6798,7 +6558,7 @@
       "event": "Michigan Current Conditions Final",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "51.4",
       "previous": "49.4",
       "currency": "USD"
     },
@@ -6808,7 +6568,7 @@
       "event": "Michigan Consumer Expectations Final",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "58.2",
       "previous": "52.9",
       "currency": "USD"
     },
@@ -6818,7 +6578,7 @@
       "event": "Michigan Consumer Sentiment Final",
       "impact": "Low",
       "actual": null,
-      "forecast": "55.8",
+      "forecast": "55.7",
       "previous": "51.5",
       "currency": "USD"
     },
@@ -7028,7 +6788,7 @@
       "event": "CB Consumer Confidence",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "98.2",
       "previous": "103.3",
       "currency": "USD"
     },
@@ -7458,7 +7218,7 @@
       "event": "PCE Price Index MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.1",
       "previous": "0.3",
       "currency": "USD"
     },
@@ -7528,7 +7288,7 @@
       "event": "GDP Growth Rate QoQ Final",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "4.3",
       "previous": "2.2",
       "currency": "USD"
     },
@@ -7598,7 +7358,7 @@
       "event": "Durable Goods Orders MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "-0.3",
       "previous": "0.2",
       "currency": "USD"
     },
@@ -7608,7 +7368,7 @@
       "event": "Durable Goods Orders Ex Transp MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.5",
       "previous": "0.5",
       "currency": "USD"
     },
@@ -8676,6 +8436,296 @@
       "date": "2026-12-29",
       "time_et": "16:30",
       "event": "API Crude Runs",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 5/1 ARM Contract Rate",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 5/1 ARM Effective Rate",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 15-Year Mortgage Contract Rate",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 15-Year Mortgage Effective Rate",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 15-Year Mortgage Points",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA Mortgage Applications",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 30-Year Mortgage Rate",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA Mortgage Market Index",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA Purchase Index",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA Mortgage Refinance Index",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "07:00",
+      "event": "MBA 5/1 ARM Points",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "09:45",
+      "event": "Chicago PMI",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": "57.4",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Ethanol Production",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Ethanol Stocks",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Cushing Crude Oil Stocks Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Crude Oil Imports Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Refinery Crude Runs Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Distillate Fuel Production Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Gasoline Production Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Crude Oil Stocks Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Distillate Stocks Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Gasoline Stocks Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Heating Oil Stocks Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Product Imports Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Refinery Utilization Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "10:30",
+      "event": "EIA Crude Oil Exports Change",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "14:00",
+      "event": "Baker Hughes Gas Rig Count",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "14:00",
+      "event": "Baker Hughes Oil Rig Count",
       "impact": "Low",
       "actual": null,
       "forecast": null,

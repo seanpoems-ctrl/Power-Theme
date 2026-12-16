@@ -1,33 +1,6 @@
 {
-  "generated_at": "2026-12-15T23:06:24.736021+00:00",
+  "generated_at": "2026-12-16T10:24:44.040020+00:00",
   "data_source": "fallback",
-  "power_themes": [
-    {
-      "name": "Other",
-      "theme_rs": 95.0,
-      "perf_1d": 6.09,
-      "leaders": [
-        {
-          "ticker": "NET",
-          "price": 343.54,
-          "rs_52w": 95,
-          "adr_pct": 7.84,
-          "vol_surge": 2.91,
-          "mkt_cap": 123122078345,
-          "gates_passed": 5,
-          "gates_detail": {
-            "rs_52w > 85": true,
-            "price > 12": true,
-            "avg_dollar_vol_30d > 100M": true,
-            "mkt_cap > 2B": true,
-            "adr_pct >= 4.0": true
-          },
-          "primary_theme": "Other",
-          "secondary_themes": [],
-          "setup_label": "Flag"
-        }
-      ]
-    }
-  ],
+  "power_themes": [],
   "account_equity": null
 }
