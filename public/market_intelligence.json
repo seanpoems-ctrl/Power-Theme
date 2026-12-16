@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 04:38 ET",
+  "generated_at": "2026-12-16 06:05 ET",
   "phase": "PRE",
   "session": "Pre-Market",
   "assets": {
@@ -29,51 +29,51 @@
     },
     "^VIX": {
       "label": "VIX",
-      "price": 24.23,
+      "price": 24.64,
       "open": 24.42,
-      "high": 24.51,
-      "low": 24.23,
-      "close": 24.23,
+      "high": 24.7,
+      "low": 24.12,
+      "close": 24.64,
       "prev_open": 22.55,
       "prev_close": 24.61,
       "volume": 0,
-      "change_pct": -1.54
+      "change_pct": 0.12
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 76.19,
+      "price": 76.86,
       "open": 76.1,
-      "high": 76.74,
+      "high": 76.88,
       "low": 75.81,
-      "close": 76.19,
+      "close": 76.86,
       "prev_open": 77.4,
       "prev_close": 76.08,
-      "volume": 20616,
-      "change_pct": 0.14
+      "volume": 26432,
+      "change_pct": 1.03
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 43788.27,
+      "price": 43707.63,
       "open": 44238.89,
       "high": 45093.35,
       "low": 43568.59,
-      "close": 43788.27,
+      "close": 43707.63,
       "prev_open": 45696.64,
       "prev_close": 44234.39,
-      "volume": 31006863360,
-      "change_pct": -1.01
+      "volume": 30367135744,
+      "change_pct": -1.19
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 106.24,
+      "price": 106.29,
       "open": 105.82,
-      "high": 106.29,
+      "high": 106.31,
       "low": 105.8,
-      "close": 106.24,
+      "close": 106.29,
       "prev_open": 105.49,
       "prev_close": 105.92,
       "volume": 0,
-      "change_pct": 0.3
+      "change_pct": 0.35
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -89,15 +89,15 @@
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 25014.55,
+      "price": 24936.27,
       "open": 25048.47,
       "high": 25053.71,
-      "low": 24967.0,
-      "close": 25014.55,
+      "low": 24914.99,
+      "close": 24936.27,
       "prev_open": 25366.17,
       "prev_close": 25358.32,
       "volume": 0,
-      "change_pct": -1.36
+      "change_pct": -1.66
     }
   },
   "fred": {
@@ -124,14 +124,14 @@
   "situation": {
     "breadth_cycle": {
       "date": "2026-12-15",
-      "strength": 23.8,
-      "change_5d": -18.0,
+      "strength": 23.9,
+      "change_5d": -17.9,
       "phase": "Contraction",
       "regime": "Risk-off",
       "confirmed": "Contraction",
       "confirmed_regime": "Risk-off",
       "days_in_regime": 4,
-      "t2108": 19.16
+      "t2108": 19.72
     },
     "conditions": {
       "signal": "red",
@@ -145,38 +145,38 @@
         "label": "Stage 4 Downtrend",
         "detail": "Broad distribution, cash preservation"
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     }
   },
   "analysis": {
     "title": "Pre-Market Brief: December 16, 2026",
     "mood_emoji": "📉",
     "mood": "Risk-Off / Credit Stress",
-    "narrative": "Global equities and risk assets face severe downward pressure amid mounting quantum computing fears in crypto markets and broad distribution. Institutional risk appetite remains tightly constrained as credit spreads widen and technical breadth deteriorates.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 697.43 | -1.11% | 📉 |\n| Nasdaq 100 ETF | 631.80 | -1.37% | 📉 |\n| VIX | 24.23 | -1.54% | 📉 |\n| Crude Oil | 76.19 | +0.14% | ➡️ |\n| Bitcoin | 43788.27 | -1.01% | 📉 |\n| US Dollar (DXY) | 106.24 | +0.30% | ➡️ |\n| Nikkei 225 | 58033.11 | -1.11% | 📉 |\n| DAX | 25014.55 | -1.36% | 📉 |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread sits at 3.85%, flashing a Yellow Flag for credit markets. Meanwhile, the 10Y-2Y yield curve is flat at +0.170, signaling ongoing economic uncertainty. This combination reflects cautious institutional positioning and compressed risk appetite.",
-    "analysis_para1": "Global equity indices retreated overnight, with the Nikkei 225 down 1.11% and the DAX dropping 1.36%, mirroring weakness across United States futures. Crude oil held relatively steady at $76.19 (+0.14%), while the US Dollar Index edged up 0.30% to 106.24, tightening global financial conditions. Bitcoin traded down 1.01% to $43,788.27, continuing to confirm the broader risk-off posture seen in equities rather than diverging from traditional markets.",
-    "analysis_para2": "The dominant catalyst behind today's risk-off flow is an intensifying wave of crypto-led selling driven by anxiety over potential quantum computing vulnerabilities in legacy cryptography. Reports highlight that fears of quantum attacks are pushing Bitcoin holders toward safer addresses, spilling over into broader risk sentiment as big tech names and equities remain unsteady. While the US Dollar strength of 0.30% exerted mild additional pressure, the primary narrative centers on cybersecurity angst in digital assets bleeding into wider risk-asset liquidation. Headlines concerning quantum computing risks and falling public-key-exposed supply accurately map to this session's underlying anxiety.",
-    "analysis_para3": "With breadth severely depressed—showing only 27.8% of S&P 500 stocks above their 50-day average and a mere 26.5% of all NASDAQ and NYSE stocks above their 50-day average—traders must prioritize cash preservation. The market sits firmly in a Stage 4 Downtrend with a confirmed Risk-off breadth cycle strength of 24/100. Avoid new long entries entirely, monitor S&P 500 ETF support closely around the 690 level, and maintain strict risk thresholds as volatility remains elevated.",
-    "technical_signal": "No reversal pattern confirmed yet. Breadth contraction remains extreme, with S&P stocks above SMA200 at 42.8% and all NASDAQ and NYSE stocks above their 200-day average at 26.5%, confirming a persistent Stage 4 Downtrend. Watch for stabilization in breadth indicators before attempting any counter-trend setups.",
+    "narrative": "Global markets face intense selling pressure as tech and crypto weakness triggers broad risk aversion. Institutional capital retreats as high-yield credit spreads widen and breadth contracts sharply.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 697.43 | -1.11% | 📉 |\n| Nasdaq 100 ETF | 631.80 | -1.37% | 📉 |\n| VIX | 24.64 | +0.12% | ➡️ |\n| Crude Oil | 76.86 | +1.03% | 📈 |\n| Bitcoin | 43707.63 | -1.19% | 📉 |\n| US Dollar (DXY) | 106.29 | +0.35% | ➡️ |\n| Nikkei 225 | 58033.11 | -1.11% | 📉 |\n| DAX | 24936.27 | -1.66% | 📉 |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.85%, flashing a Yellow Flag for credit markets. Meanwhile, the 10-year to 2-year Treasury yield curve sits flat at +0.170, signaling ongoing economic uncertainty. This macro backdrop points to tightening financial conditions and diminished institutional risk appetite.",
+    "analysis_para1": "International equities tumbled overnight, with the Nikkei 225 dropping -1.11% and the DAX sliding -1.66% alongside a firmer US Dollar (DXY) at 106.29 (+0.35%). Crude oil managed a modest gain of +1.03% to $76.86, while Bitcoin extended its losses down -1.19% to $43,707.63 amid escalating quantum computing and cryptographic security fears. Bitcoin's persistent downside continues to lead risk sentiment lower, closely mirroring the broad risk-off tone across global equity indices and warning of further downside pressure in domestic markets.",
+    "analysis_para2": "The primary catalyst behind today's severe risk-off flow is an intense combination of Big Tech unsteadiness and crypto-led liquidation fears. Headlines highlighting quantum computing concerns and sharp drops in public-key-exposed Bitcoin supply have driven aggressive selling across digital assets, which in turn acts as a leading indicator for broader risk contagion. With only 27.8% of S&P 500 stocks above their 50-day moving average and the US Dollar gaining ground, financial conditions have tightened meaningfully and weighed heavily on equities and growth sectors.",
+    "analysis_para3": "With the short-term market condition in a bearish trend and the quarterly market condition entrenched in a Stage 4 Downtrend, traders must prioritize cash preservation and completely avoid new long positions. The breadth cycle reads a weak 24/100 in contraction phase, confirming a strict risk-off regime where only defensive stances are warranted. Monitor the S&P 500 ETF closely for breakdown levels below current support and treat any intraday bounce as a potential short-selling opportunity rather than a sustainable reversal.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth remains heavily compressed with only 26.5% of all NASDAQ and NYSE stocks trading above their 50-day moving average, signaling broad distribution. Market participants should wait for a definitive breadth expansion before attempting any counter-trend long entries.",
     "ticker_intel": {
       "a_grade": [
         {
           "ticker": "ABVX",
           "company": "Abivax SA",
-          "reason": "High-conviction gapper featuring active Q3 earnings and regulatory timeline developments driving heavy volume."
+          "reason": "Experiencing heavy volume and high volatility following Q3 earnings releases and shifting regulatory timeline updates."
         },
         {
           "ticker": "NET",
           "company": "Cloudflare, Inc.",
-          "reason": "Featured high-conviction gapper supported by a record $8.6 billion artificial intelligence deal catalyst."
+          "reason": "Gapping on high liquidity driven by the announcement of a massive, record-setting $8.6 billion artificial intelligence deal."
         }
       ],
       "c_grade": [
         {
           "ticker": "COIN",
           "company": "Coinbase Global, Inc.",
-          "reason": "Recycled crypto-linked ticker facing intense headwinds from ongoing Bitcoin sell-offs and quantum computing fears with no new fundamental catalyst."
+          "reason": "Recycled crypto-linked ticker sliding passively alongside the broader Bitcoin liquidation wave without any fresh fundamental catalysts."
         }
       ]
     }
