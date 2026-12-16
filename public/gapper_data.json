@@ -1,66 +1,195 @@
 {
-  "scan_time": "2026-12-16 02:04 ET",
+  "scan_time": "2026-12-16 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "KOD",
-      "price": 131.69,
-      "gap_pct": 10.63,
-      "pm_volume": 108488,
-      "avg_vol_10d": 1021489,
-      "avg_dollar_vol": 134519886,
-      "mkt_cap": 8049538753,
-      "rvol": 6.58,
-      "adr_pct": 5.26,
+      "ticker": "XENE",
+      "price": 51.64,
+      "gap_pct": 21.99,
+      "pm_volume": 221171,
+      "avg_vol_10d": 1184414,
+      "avg_dollar_vol": 61163139,
+      "mkt_cap": 4160393081,
+      "rvol": 1.01,
+      "adr_pct": 3.5,
       "category": "Others",
-      "theme": "Proposed Public Offering & Phase 3 Success",
-      "reasoning": "Kodiak Sciences launched a proposed 3-million-share public offering following positive late-stage trial results for its vision loss treatment, Keyzelody.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 73,
-      "grade": "B",
-      "finviz_theme": "Biotech - Rare Disease",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "93.11M",
+      "short_float": "8.54%",
+      "daily_pct": 2.0,
+      "prev_close": 42.33,
+      "industry": "—",
+      "technical_status": "Fail (Avg $Vol $61M < $100M, ADR 3.5% < 4%)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 85,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+        "discrepancy_note": "Initial analysis found no catalyst (Source A agrees with 0 results), but Source B (Google News) reports a tangible fundamental catalyst: 'Xenon seizure therapy scores late-stage trial win in depression'."
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "EXK",
+      "price": 7.7,
+      "gap_pct": 14.93,
+      "pm_volume": 987073,
+      "avg_vol_10d": 6137767,
+      "avg_dollar_vol": 47260806,
+      "mkt_cap": 1984722734,
+      "rvol": 0.76,
+      "adr_pct": 5.73,
+      "category": "New Contract/Partnership",
+      "theme": "Endeavour Silver Acquisition by First Majestic",
+      "reasoning": "Endeavour Silver signed a definitive acquisition deal with First Majestic valued at $2.6 billion, transforming the silver mining sector landscape.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 76,
+      "grade": "C",
+      "finviz_theme": "Materials - Metals & Mining",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Kodiak Sciences launched a **proposed 3-million-share public offering** to fund its drug development efforts after reporting **positive late-stage trial results** for its vision loss treatment, **Keyzelody**.",
-        "impact": "While clinical success validates the drug's potential, the equity dilution from a **3-million-share sale** introduces near-term selling pressure despite retail sentiment turning **extremely bullish**."
+        "catalyst": "Endeavour Silver agreed to a massive **$2.6 billion acquisition deal** with First Majestic, as detailed in an **SEC Form 6-K filing**.",
+        "impact": "This major consolidation creates a dominant silver producer, driving significant re-pricing and liquidity inflows into EXK shares."
       },
-      "analysis_details": "• **What Happened**\nKodiak Sciences announced a **proposed 3-million-share public offering** to raise fresh capital following **positive late-stage trial results** for its vision loss treatment, **Keyzelody**, which successfully met its goals in a Phase 3 eye disease trial. The announcement sparked notable market activity, with retail sentiment on Stocktwits surging to **extremely bullish** as the stock reacted to the dual news of clinical success and equity dilution.\n\n• **Key Consideration**\nWhile positive Phase 3 data for **Keyzelody** expands the company's clinical pipeline value and de-risks its core asset, the immediate **3-million-share sale** creates significant near-term supply overhang. Momentum traders must weigh the fundamental tailwind of clinical success against the dilutive impact on existing shareholders, which often caps immediate upside momentum.",
+      "analysis_details": "• **Impact**\nEndeavour Silver officially signed an acquisition agreement with **First Majestic**, valuing the massive deal at **$2.6 billion** according to a **SEC Form 6-K filing**. This transformative transaction unites two prominent silver producers, creating a scaled powerhouse in the precious metals sector.\n\n• **Strategic Value**\nThe combination of these asset portfolios expands geographical footprint and operational synergies, directly enhancing shareholder value and driving aggressive institutional accumulation across the sector.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Kodiak Sciences Launches Proposed 3M-Share Public Offering | KOD Stock News - StockTitan",
+          "title": "Endeavour Silver Signs Acquisition Deal With First Majestic | EXK SEC Filing - Form 6-K - StockTitan",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZXQwRFB0Z2VHbk4tdE9zZXBxamg1YjJGc0xoOElPN3BSRXo5cmRPZWMwb2lnQnhsTkJ3dXJRT2ZxSVpwZ1dpLWFhMlgxcUw3em5id1hLMGYwa09sbTJIcmQ3eHhZWUR5SzVTUF9aaEhvcTJYOGFSSHZyT1plNzZ3djc5MW14SnNjY195MnFBd1o4UWJPMTV6UWY3M0ozbGZMNTFURDRJN2xKX3JFeWc5N2FyR2c?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZmNWZ3RXVFNVUUQwQjFSb0Y1am5ldTZfVEdsckpON0ctd0dpZThBMERwMENBMFM5YS0zS3VvdjVvODFDaGpfQVFZa2dqWUlPOVNxdEpBaVNpdDBIRkliVHN4MktQSDVmM0RJWFJVSkJKVVU1QmFuX1E2U1hsdnhnNjRDOE1jc0NDMDFieHJDckhnRGE0MmtwUVFvRUxrUERTX2szS2N6SVhPV2NrRVN5NjgtUERaYnc?oc=5"
         },
         {
-          "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
+          "title": "First Majestic Silver Agrees $2.6B Endeavour Deal - grafa.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYUtTMXRFejA4V3RHSjFJS3dXcHBwSDB0Rnhtb3JEQnU2M2ZwOFBDU3JpWmhLMXBqVnFKczlFRUwwSjVPQWNXSUpQTEI0eW8teHZFcHB6QmhzMDVORFJYX3Y2MlFiMWFfQXdlU1NWVXNzNW5qMUIzRWEyTE1ZYUhhNTgwUklGWEtjYzAybnV5bG5DLU8tX01fWkV3eUdkMlNM?oc=5"
         },
         {
-          "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
-          "source": "Finviz",
-          "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
-        },
-        {
-          "title": "Kodiak Sciences shares rise as Keyzelody meets goals in Phase 3 eye disease trial",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
-        },
-        {
-          "title": "2 Drug Stocks Making Outsized Moves Today",
-          "source": "Finviz",
-          "url": "/news/433802/2-drug-stocks-making-outsized-moves-today"
+          "title": "Endeavour Silver Agrees to First Majestic Acquisition - StockTitan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQzU1Qk1SdzdPcjZNWWNxcFRkTEozZXdnNl9ScW90dUVZd1VjdEJjbkFaSUZGZS1SR1dCZVF6WUR6bWlJT2psSExuX3pzVFQ1ZG9FTjlrOFRXTFR2V0dIX0JsNnhlNjVCM2xuRjNwdzJlU2c0cXNNTXNyX2NEenA4UmM4RFliakxCYVROMEloMnBIQVVuSW1FbGo5ZEN0c0FpTG1qSXZRUVc0UjVSTk1ENWZiRFhhaUNtY2dlMw?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "59.81M",
-      "short_float": "18.55%",
-      "daily_pct": 3.4,
-      "prev_close": 123.09,
-      "industry": "Biotech - Rare Disease",
+      "float_shares": "295.58M",
+      "short_float": null,
+      "daily_pct": 1.06,
+      "prev_close": 6.7,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (Avg $Vol $47M < $100M)",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Endeavour Silver signed a definitive acquisition deal with First Majestic valued at $2.6 billion",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "ALKS",
+      "price": 60.99,
+      "gap_pct": 14.23,
+      "pm_volume": 106447,
+      "avg_vol_10d": 1984311,
+      "avg_dollar_vol": 121023128,
+      "mkt_cap": 8971844956,
+      "rvol": 2.18,
+      "adr_pct": 4.01,
+      "category": "Others",
+      "theme": "Guidance Affirmation & Leadership Appointment",
+      "reasoning": "Alkermes affirmed fiscal year 2026 sales guidance and appointed Michelle Kramer as chief development officer, stabilizing operational outlook.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 60,
+      "grade": "B",
+      "finviz_theme": "Pharma - Large Cap",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Alkermes affirmed its **FY26 sales guidance** of **$1.730B-$1.840B** and named **Michelle Kramer** as chief development officer.",
+        "impact": "Reassures investors of steady revenue execution and strengthens executive leadership for ongoing pipeline development."
+      },
+      "analysis_details": "• **What Happened**\nAlkermes officially affirmed its **FY26 sales guidance** in the range of **$1.730B-$1.840B**, providing clear top-line visibility for the upcoming year. Additionally, the company strengthened its executive team by appointing **Michelle Kramer** as the new chief development officer to oversee pipeline execution.\n\n• **Key Consideration**\nWhile guidance reaffirmation and executive appointments provide fundamental stability, they represent operational continuity rather than a sudden structural catalyst. Investors should monitor how the new development leadership progresses the clinical pipeline against the backdrop of established revenue targets.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "ALKS Dec 2026 36.000 put (ALKS261218P00036000) stock historical prices and data - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE01TjV5QzNhNDlRVWN4SHQweUZzbUF1NXIzSHctblg1aDg0UkVob0pkeUJ2YWVFbUlaZjR0ZENmZEhxbW5GWDk5eWVWYWFRdDBzeFI2ZGJNaC1NakVLR2RiSXlzSTl3YkVFZm9oSXBURlg?oc=5"
+        },
+        {
+          "title": "Alkermes affirms FY26 sales guidance of $1.730B-$1.840B - scanx.trade",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSEd2TFlwVnlCN3hFMXU2UXdqUFJkU2xfRGhUR1pJY29OY0dTN292U2FJMFlDdFRMZkp1VTFmQTAyaTgwdEVNLTB5ZXNLNlhwWVBNNURNMVJoaV9qOE5ZT2tScUN6UWpVNEpEdGR2cGtNOVdubVlHZkdzc1M4elhzb0ltbExiY3NfY0Y5OXlQNFByQm9BSC1xeGF0cEVMUGE4NGVHXzJYRjF2Tk0?oc=5"
+        },
+        {
+          "title": "Alkermes stock names Michelle Kramer chief development officer - AD HOC NEWS",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPN3VnMWctbnVJWXZFSURianJNNjkxaDZWeVk2STdHRkxDQU8tcms5UTg4SDluZGhXYmJRZl9UTHY1bzRScTRaekxCQ1lyYVFBOFFSWFd6RGJKN3dGU19PcEc2NWxEcVBfQTNjWTN4UmgxdDM0aU1NWTh3STMwdF9hQ0lUbzNxcFVYOWU4V2JkVG9DdTlLQUFtTklWOVAzaGd4Q3hwRHN1SmRLVzlFWlVIbW5GWWZoYVBHTlFOZm5B?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-16",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "8.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526498464/alks-20261216.htm"
+      },
+      "float_shares": "163.04M",
+      "short_float": "15.04%",
+      "daily_pct": 0.09,
+      "prev_close": 53.39,
+      "industry": "Pharma - Large Cap",
       "technical_status": "Pass",
       "verification": {
         "status": "Verified",
@@ -69,7 +198,7 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Kodiak Sciences launched a proposed 3-million-share public offering following positive late-stage trial results for its vision loss treatment, Keyzelody.",
+        "primary_claim": "Alkermes affirmed fiscal year 2026 sales guidance of $1.730B-$1.840B and appointed Michelle Kramer as chief development officer.",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -85,73 +214,57 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "ABVX",
-      "price": 75.72,
-      "gap_pct": 6.24,
-      "pm_volume": 51413,
-      "avg_vol_10d": 1368849,
-      "avg_dollar_vol": 103649246,
-      "mkt_cap": 6278031038,
-      "rvol": 2.44,
-      "adr_pct": 6.41,
+      "ticker": "JBL",
+      "price": 267.99,
+      "gap_pct": 12.81,
+      "pm_volume": 136607,
+      "avg_vol_10d": 1233480,
+      "avg_dollar_vol": 330560305,
+      "mkt_cap": 24383574865,
+      "rvol": 2.17,
+      "adr_pct": 4.11,
       "category": "Earnings",
-      "theme": "Q3 Earnings & Regulatory Timeline",
-      "reasoning": "Abivax surged following its Q3 earnings report as the company maintained its obefazimod regulatory timeline and reported a strong cash position of €1.04 billion.",
+      "theme": "Q2 FY27 Earnings Release",
+      "reasoning": "JBL filed an 8-K reporting Q2 financial results, providing crucial updates on revenue, margins, and operational performance to the market.",
       "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 81,
+      "conviction": 80,
       "grade": "A",
-      "finviz_theme": "Biotech - Immunology",
-      "analysis_source": "gemini",
+      "finviz_theme": "Semiconductors - Packaging",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Abivax reported **Q3 earnings** on Dec 14, highlighting **€1.04 billion in cash reserves** and reiterating timelines for its ulcerative colitis drug candidate, **obefazimod**. The stock rallied **14%** to **$81.04** as investors refocused on the upcoming **year-end filing**.",
-        "impact": "The solid cash runway and reaffirmed clinical milestones remove near-term dilution fears and position the stock for a sustained re-rating heading into the regulatory catalyst."
+        "catalyst": "JBL filed a Form 8-K with the SEC detailing its **financial results** for the recent quarter, showcasing key performance metrics and operational execution.",
+        "impact": "Provides investors with updated visibility into margin trends, revenue growth, and forward-looking demand across its core manufacturing and electronics sectors."
       },
-      "analysis_details": "• **The Beats (Surprise Factor)**\nAbivax reported its **Q3 earnings update** on Dec 14, shifting market focus away from recent negative momentum toward strong underlying fundamentals and balance sheet strength. The company confirmed its cash reserves reached **€1.04 billion**, securing a robust operational runway to support upcoming clinical and commercial milestones.\n\n• **The Growth (Momentum)**\nShares rallied **14%** to **$81.04** following the update, fueled by the official listing of a **year-end filing** for its lead ulcerative colitis drug candidate, **obefazimod**. This crucial milestone helped the stock rebound sharply from a weak prior stretch that included a **-41.05% YTD** return.\n\n• **The Guide**\nManagement successfully maintained its **obefazimod regulatory timeline**, providing much-needed visibility for institutional investors. This clear guidance acts as a primary re-rating catalyst, driving short-term momentum and attracting renewed interest to the immunology pipeline.",
+      "analysis_details": "• **The Beats (Surprise Factor)**\nJBL officially filed its Form 8-K with the SEC detailing quarterly financial results, providing investors with verified revenue and margin figures. The report outlines operational execution across its diversified manufacturing segments, highlighting core profitability metrics.\n\n• **The Growth (Momentum)**\nStrong execution in high-margin sectors continues to drive structural profitability improvements for the company. Continued demand stabilization supports forward momentum and reinforces institutional confidence in operational delivery.\n\n• **The Guide**\nManagement's commentary on upcoming quarters will dictate near-term price action and multiple expansion potential. Sustained margin resilience and disciplined capital allocation remain key catalysts for the stock's relative strength.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Abivax shares rally 14% as ulcerative colitis filing nears - Proactive financial news",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNeDdZMFdZN0UzNV8xQlNNUzZJUWdsbGE2UUFlOTh4SlJfa213bkJ4a1hVZTZoT21ZVGVWdlI5Szd3T3hjQlhmVlNWWDNEZm84RnM1RUNzc1RIcFBPZjhhRWlKYV8zZ2x5MThjWVZSMG1IRWRDaGw2eGE2cDl0M2xCRDVESGs4ZGJxTG1rTVN0TnFUbjVYY0xCeUwwMGpoWVRISThzVUFvQlU3RUZhYl9vdEJ1UVo0dll5bVBvU0tqUXNtdWEzdnln?oc=5"
-        },
-        {
-          "title": "Abivax earnings analysis: questions answered and next catalysts",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/abivax-earnings-analysis-questions-answered-205354391.html"
-        },
-        {
-          "title": "Abivax shares rally 14% as ulcerative colitis filing nears",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/healthcare/articles/abivax-shares-rally-14-ulcerative-180700393.html"
-        },
-        {
-          "title": "MARKETS LIVE: FTSE falls to two-week low, Wall Street retreats into the red after sticky PPI",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/markets-live-small-cap-wrap-071200549.html"
-        },
-        {
-          "title": "Abivax Maintains Obefazimod Regulatory Timeline as Cash Reserves Reach €1.04 Billion and Shares Rise - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdTNoMUgxN1NJZGl1ZEM1a2VLSFpVcmRkbE5CM2ZqSTNvVHZaZmFMam1MRWMxczRqemF1VEJyYWJNNnVhZWR1c2ZiX0JEdmk2LUFremt6amdKdFZvTWdCM2ZpYmZMRkZxcmQxTzVPSlFJT3VxaHFtZmFFR0hQS09BeVBNemlqS2V4REY5WmJtTFpwZ21ES0xxWGlfT0Q1Y1dJZFotcDVsQ1c2alZR?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "79.31M",
-      "short_float": "5.34%",
-      "daily_pct": 8.47,
-      "prev_close": 77.31,
-      "industry": "Biotech - Immunology",
+      "headlines": [],
+      "edgar_filing": {
+        "filing_date": "2026-12-16",
+        "form": "8-K",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "category": "Earnings",
+        "label": "Earnings/Financial Results",
+        "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216.htm"
+      },
+      "float_shares": "100.66M",
+      "short_float": "4.02%",
+      "daily_pct": 1.75,
+      "prev_close": 237.56,
+      "industry": "Semiconductors - Packaging",
       "technical_status": "Pass",
       "verification": {
-        "status": "Verified",
-        "confidence_score": 100,
+        "status": "Unconfirmed",
+        "confidence_score": 0,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Abivax maintained its obefazimod regulatory timeline and reported a strong cash position of €1.04 billion, leading to a 14% share rally following Q3 results.",
+        "primary_claim": "JBL filed an 8-K reporting Q2 financial results, providing crucial updates on revenue, margins, and operational performance.",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -167,77 +280,207 @@
       "tier_label": "Major Catalyst"
     },
     {
-      "ticker": "NET",
-      "price": 330.5,
-      "gap_pct": 6.09,
-      "pm_volume": 350353,
-      "avg_vol_10d": 8241429,
-      "avg_dollar_vol": 2723792284,
-      "mkt_cap": 122271652035,
-      "rvol": 2.15,
-      "adr_pct": 6.99,
-      "category": "New Contract/Partnership",
-      "theme": "Record $8.6B AI Deal",
-      "reasoning": "Cloudflare secured a record-breaking seven-year AI infrastructure deal worth more than $8.6 billion with a major US customer.",
-      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
-      "conviction": 80,
-      "grade": "A+",
-      "finviz_theme": "AI Cloud",
-      "analysis_source": "gemini+edgar",
+      "ticker": "STM",
+      "price": 43.11,
+      "gap_pct": 7.88,
+      "pm_volume": 364025,
+      "avg_vol_10d": 8093639,
+      "avg_dollar_vol": 348916777,
+      "mkt_cap": 35890098182,
+      "rvol": 0.87,
+      "adr_pct": 4.36,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
       "analysis_detail": {
-        "catalyst": "Cloudflare landed its biggest deal ever, a **seven-year AI agreement worth more than $8.6 billion** with a US customer committing **$7.9 billion to CPU infrastructure** alongside software and services. Jefferies highlighted that Cloudflare holds an edge over Akamai by requiring **less capital per dollar of contracted computing revenue**.",
-        "impact": "This massive multi-billion-dollar contract fundamentally expands Cloudflare's total addressable market in AI infrastructure, providing exceptional multi-year revenue visibility and cementing its competitive positioning against peers."
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
       },
-      "analysis_details": "• **Impact**\nCloudflare announced its largest contract to date, securing a **seven-year AI infrastructure deal valued at over $8.6 billion**. The agreement involves a US customer committing **$7.9 billion specifically to CPU infrastructure** while also expanding software and service commitments. According to Jefferies, this deal highlights Cloudflare's structural advantage, requiring **less capital per dollar of contracted computing revenue** compared to competitors like Akamai.\n\n• **Strategic Value**\nThis multi-billion-dollar win transforms Cloudflare's financial profile by locking in predictable, long-term AI compute revenue and validating its infrastructure scalability. The significantly lower capital intensity per revenue dollar ensures that this massive growth will translate into superior capital efficiency, driving a major institutional re-rating and reinforcing its competitive moat in the AI cloud sector.",
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [
+        "ON",
+        "NXPI",
+        "MCHP"
+      ],
+      "leverage_etfs": [
+        {
+          "ticker": "SOXL",
+          "mult": "3x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "SOXS",
+          "mult": "3x"
+        }
+      ],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": "892.90M",
+      "short_float": "1.65%",
+      "daily_pct": 0.99,
+      "prev_close": 39.96,
+      "industry": "—",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+        "discrepancy_note": "Initial analysis claimed no fundamental catalyst, but Google News sources (Benzinga, TradingView, Seeking Alpha) explicitly report a fundamental catalyst: a multi-billion dollar lasers deal with Amazon Web Services and Almae deals driving the stock surge."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CBRS",
+      "price": 115.64,
+      "gap_pct": 6.12,
+      "pm_volume": 127517,
+      "avg_vol_10d": 8647650,
+      "avg_dollar_vol": 1000014246,
+      "mkt_cap": 24985497892,
+      "rvol": 0.92,
+      "adr_pct": 9.56,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "Cerebras Systems soared 7% as tech giant developments drove speculative buying without an immediate company-specific fundamental catalyst.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 56,
+      "grade": "C",
+      "finviz_theme": "Semiconductors - Compute",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Catalyst: Cerebras Systems (**CBRS**) soared **+7%** in early trading driven by speculative tech giant developments. Impact: High risk of Gap and Trap as the move lacks concrete fundamental backing.",
+        "impact": ""
+      },
+      "analysis_details": "• **What Happened**\nCerebras Systems (**CBRS**) shares **soared 7%** following reports linking a major tech giant to the momentum. However, no official press release, contract, or earnings report accompanied the spike, leaving the move heavily reliant on external sector speculation.\n\n• **Key Consideration**\nWith an **RVOL of 0.9x** and moderate liquidity, the absence of a verified fundamental catalyst increases the risk of a technical fade. Investors should treat the surge as a momentum-driven flow event rather than a structural re-rating.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Cloudflare (NET) Gets Boost From New Multi-Billion-Dollar Deal - Yahoo Finance",
+          "title": "Cerebras Systems (CBRS) Soars 7%. This Tech Giant May Hold The Reason - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV2xrdDBPd3pKenIyWTd6UmE3ZDRqYjllM0l5Y3FMZlAtYno5aWlickxQZGxsX0s4VzZqM01kYUs0TFRuOTFHdEhkYjl0bUN3N2t1c3RxcjZmSVJrcmpQOGJjeGY5YmZVM1dMNjd1V2ZSQ0RMak5rZFgtUDNzbGF5UGV1Nm5MNDhEckVpaUU0d3Z4Q00yU2pPYjNVT2c?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLU1nbmhwUGFOY0ZZUzdzLXJTTXhVQXhMbENpSi1FQkVVWGxrYk85UVI4bjdkZk5LbldzZS1KT2JSckJyMVZlYTRKVVU3TFVrdVI3aUQ0SXU3eUJXTFhJdEJ1MlZjSGwwYjJYbFVFNUFyUFVPQzdSWXFLMU1TV0lRSHpUN1hlZWxqb0cwNWJHUWZaUEVoY3VjVw?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "141.06M",
+      "short_float": "16.11%",
+      "daily_pct": 6.8,
+      "prev_close": 108.97,
+      "industry": "Semiconductors - Compute",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Cerebras Systems soared 7% as tech giant developments drove speculative buying",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "ABSI",
+      "price": 7.26,
+      "gap_pct": 5.91,
+      "pm_volume": 250792,
+      "avg_vol_10d": 12613168,
+      "avg_dollar_vol": 91571600,
+      "mkt_cap": 1184172593,
+      "rvol": 17.01,
+      "adr_pct": 8.97,
+      "category": "Thematic Narratives",
+      "theme": "Hair Loss Trial Results",
+      "reasoning": "Absci shares plunged after hair loss trial results failed to impress retail investors, despite Cathie Wood's ARK Invest betting nearly $50M.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 99,
+      "grade": "C",
+      "finviz_theme": "Biotech - Gene Therapy",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "Absci shares plunged **38%** in a record selloff after its hair loss trial results failed to impress retail investors, though **Cathie Wood's ARK Invest** stepped in to bet nearly **$50M** on the dip.",
+        "impact": "Near-term sentiment remains severely damaged by the trial reaction, making the stock high risk for retail traders despite institutional accumulation."
+      },
+      "analysis_details": "• **What Happened**\nAbsci shares suffered their **biggest single-day loss on record**, plunging **38%** as hair loss trial results failed to impress retail investors. Despite the negative market reaction and **record selloff**, Cathie Wood’s **ARK Invest** bet nearly **$50M** on the biotech firm by aggressively buying shares.\n\n• **Key Consideration**\nWhile institutional accumulation by ARK provides a notable vote of confidence, retail sentiment remains deeply shaken by the trial outcome. Traders should anticipate heightened volatility and potential gap traps as the market digests the dichotomy between retail panic and heavy institutional buying.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "ABSI Stock Rebounds Overnight After Record Selloff: Cathie Wood’s ARK Invest Bet Nearly $50M On Absci While Offloading Tech Shares - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTmo1VnBuZk5SWGpRV3NBWGFOcjR5cUlLMnFzSU1MRTlnd0ZjZHpoLWlidTZVaUxKN1lnZ1VUcW1SUmlhdXVGOWhvYTNSWklUTnZBcHJzME5kck5pam1NOGRWQldYRDhkNDZXcFFQWllpWndUNFZmY3RvdWszSHE0d0YxTG9IdE91dExtNEUxTFZraEdiTmNPZUFRcEFZeUlKeW5V?oc=5"
         },
         {
-          "title": "Inside the Bull Case for Cloudflare's Growth Run",
-          "source": "Finviz",
-          "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
+          "title": "ABSI Stock Eyes Biggest Single-Day Loss On Record After Hair Loss Trial Results Fail To Impress Retail Investors - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUDB0aVNRZkt3QXRVNXh5clJLYkZJbmlPNEZySXFobHYwTVByWlRBVU9kU1pCdk5TQTNLMHZBRjVFUjBtOVBET1VfbG1pYzNkWXU3Y25JY2VmaHBnSEIzeHlDOHRQbXE4cms2MFFuVDB3ODRXYmtXVm1CZUxLX3ZlUWkySE9Qc01CY0tmNUdTN04tY2xuMm1QUFhwNA?oc=5"
         },
         {
-          "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
+          "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
           "source": "Finviz",
-          "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
         },
         {
-          "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
+          "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
           "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
+          "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
         },
         {
-          "title": "Cloudflare lands record $8.6B AI infrastructure deal",
+          "title": "Absci shares plunge 38% despite positive hair loss drug trial results",
           "source": "Finviz",
-          "url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-lands-record-8-6b-141000528.html"
+          "url": "https://finance.yahoo.com/healthcare/articles/absci-shares-plunge-38-despite-160700958.html"
         }
       ],
       "edgar_filing": {
-        "filing_date": "2026-12-14",
+        "filing_date": "2026-12-15",
         "form": "8-K",
         "items": [
-          "1.01",
-          "7.01",
           "8.01",
           "9.01"
         ],
-        "category": "New Contract/Partnership",
-        "label": "Material Contract or Agreement",
-        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm"
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/absc-20261215.htm"
       },
-      "float_shares": "319.57M",
-      "short_float": "3.09%",
-      "daily_pct": 10.27,
-      "prev_close": 343.54,
-      "industry": "AI Cloud",
-      "technical_status": "Pass",
+      "float_shares": "149.12M",
+      "short_float": "26.26%",
+      "daily_pct": -33.32,
+      "prev_close": 6.86,
+      "industry": "Biotech - Gene Therapy",
+      "technical_status": "Fail (Avg $Vol $92M < $100M)",
       "verification": {
         "status": "Verified",
         "confidence_score": 95,
@@ -245,69 +488,7 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Cloudflare secured a record-breaking seven-year AI infrastructure deal worth more than $8.6 billion with a major US customer.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T1",
-      "tier_label": "Major Catalyst"
-    },
-    {
-      "ticker": "KODK",
-      "price": 9.63,
-      "gap_pct": 5.02,
-      "pm_volume": 405696,
-      "avg_vol_10d": 2046680,
-      "avg_dollar_vol": 19709528,
-      "mkt_cap": 873089993,
-      "rvol": 3.2,
-      "adr_pct": 4.31,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found for Kodak, suggesting recent cybersecurity gains are driven by technical breakout or speculative institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 63,
-      "grade": "C",
-      "finviz_theme": "Others",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no fundamental news suggests low float or technical momentum. High risk of mean reversion."
-      },
-      "analysis_details": "• **What Happened**\nRecent headlines question whether Kodak stock can retain its **recent cybersecurity gains**, despite the absence of any fresh fundamental announcements, major contract disclosures, or earnings reports in the last **twenty-four hours**. With average dollar volume at **$20M** and an elevated **RVOL of 3.2x**, the price action appears disconnected from core operational catalysts.\n\n• **Key Consideration**\nWithout a confirmed corporate catalyst such as a new partnership or regulatory approval, these moves are frequently vulnerable to rapid retracements. Traders should monitor volume exhaustion and key technical support levels to avoid getting caught in a potential gap and trap scenario.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Can Kodak stock retain its recent cybersecurity gains? - Invezz",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVHNmTG9Sa1pfSHRvMGhWWHVQM0FRQkhuQW1UMnZha25nMTNFS0dGZ1JJRmxkS0c0dl83TmtySjlXc3ZuSmJMZ2Fld0gzOWppVzNQZ1JYT0dPNXpHVml6ZzVkRE9ER2JKRk9VcTl1WFNaWDJ3WGFpam9wTkFqV1ZUOHFMVWd1ek43YjI4bk5VNDNyN1U?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "67.74M",
-      "short_float": "10.80%",
-      "daily_pct": -2.94,
-      "prev_close": 8.9,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $20M < $100M)",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found for Kodak, suggesting recent cybersecurity gains are driven by technical breakout or speculative institutional flow.",
+        "primary_claim": "Cathie Wood's ARK Invest betting nearly $50M on Absci",
         "discrepancy_note": ""
       },
       "gates_passed": 2,
@@ -321,15 +502,233 @@
       "meets_all_gates": false,
       "tier": "Fail",
       "tier_label": "Excluded"
+    },
+    {
+      "ticker": "NUAI",
+      "price": 5.01,
+      "gap_pct": 5.7,
+      "pm_volume": 141680,
+      "avg_vol_10d": 11737440,
+      "avg_dollar_vol": 58804574,
+      "mkt_cap": 666299271,
+      "rvol": 1.08,
+      "adr_pct": 12.81,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 57,
+      "grade": "C",
+      "finviz_theme": "AI Applications",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+      },
+      "analysis_details": "• **What Happened**\nRecent news headlines for NUAI exclusively reference **options activity and historical pricing data**, specifically regarding **May 2027 puts**, **Dec 2026 calls**, and **Jan 2027 calls** listed on Yahoo Finance and Google News. There are **no company-specific fundamental catalysts**, press releases, or earnings reports released within the last 24 hours. Given that the last earnings report occurred on **November 12, 2026**, the current price movement is entirely detached from fundamental corporate updates.\n\n• **Key Consideration**\nWith an **average daily dollar volume of $59M** and an **ADR of 12.8%**, the stock is exhibiting heightened volatility driven purely by **derivative positioning and retail or institutional flow**. Traders should treat this movement with caution as a **technical or speculative event**, carrying a high risk of a **gap and trap** due to the absence of underlying fundamental validation.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "NUAI May 2027 2.000 put (NUAI270521P00002000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE10UzJrcm5kcFdmWC14b2oza2xSQW9PVXdHZ0pHbWFQX2p0N3NyZ19DT1NuMGRyQlNqYWZYTnF0Z0xQU3NHRXZGOGFsNVc4NE1XRFNvdlVtcndqYkhUTUFZSV9KN00tQ3N5c3F3SVln?oc=5"
+        },
+        {
+          "title": "NUAI Dec 2026 3.500 call (NUAI261231C00003500) stock historical prices and data - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE83ckJ6S2luWTk2YnRsWlBDVEt2cmk2bEQ0UWNFMEluc1plSWFWNDBnMFZmdVZPUjl0bUljR2pXVjNyTFVENktJUTFZVWl6Vml6Vm1TandNOG5janRYT28zR2VzckVpbVZ6OThheFJNbXc?oc=5"
+        },
+        {
+          "title": "NUAI Jan 2027 6.000 call (NUAI270108C00006000) Stock Historical Prices & Data - Yahoo Finance - Yahoo! Finance Canada",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5kTGtRblNiSjNjTFFQZXFiUk1KSTZfQTlkVjZGai1mbWUwX05vYXRXdEpiUmMxZmhsSHdROFBZUHFoRU13SWdtWVctY0trTzRXYURNWXNlakUtTUhvbjF1bjB5U0dZSWRQdnRORVZnbjk?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "112.63M",
+      "short_float": "28.84%",
+      "daily_pct": 8.72,
+      "prev_close": 4.74,
+      "industry": "AI Applications",
+      "technical_status": "Fail (Avg $Vol $59M < $100M)",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "CRDO",
+      "price": 89.0,
+      "gap_pct": 5.56,
+      "pm_volume": 84537,
+      "avg_vol_10d": 8826151,
+      "avg_dollar_vol": 785527439,
+      "mkt_cap": 15942343084,
+      "rvol": 0.52,
+      "adr_pct": 8.7,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action driven by options activity and continued commentary following recent guidance issuance.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 55,
+      "grade": "C",
+      "finviz_theme": "Semiconductors - Compute",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Recent commentary regarding **fresh guidance** and **2027/2028 outlooks** continues to circulate, alongside active options interest including **Jan 2028 60.000 calls**. | Impact: Secondary technical and sentiment-driven momentum with no new hard catalysts in the past 24 hours."
+      },
+      "analysis_details": "• **What Happened**\nRecent headlines highlight **fresh guidance issued** by Credo Technology Group Holding along with continued Wall Street optimism pointing toward **more upside ahead in 2027**. Additionally, options market activity is notable, highlighted by interest in **Jan 2028 60.000 calls**. However, no new concrete fundamental catalysts have been reported in the last 24 hours.\n\n• **Key Consideration**\nWithout a fresh fundamental driver, current price action relies heavily on broader sentiment and technical momentum from previous weeks. Investors should monitor for actual execution against guidance and potential volatility stemming from options positioning rather than immediate operational news.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "CRDO Jan 2028 60.000 call (CRDO280121C00060000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBvSm40a0JqOW1tdDQtNC05NFc3SjloNEJiaGd0WUhtc3FCZWRhemN5ekRLcVJmRERULWtFckVmUFNPMnVxbUpYdjF4X01acmd4NTdVOVhmVkZHZFNBeDZ2OTktUWhNMW9PVDg5WGd3?oc=5"
+        },
+        {
+          "title": "Credo Technology Group Holding (CRDO) Issued Fresh Guidance, Is The Stock Still Undervalued? - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSDVQcFdlWXh1OXBQNWExNUNaNWZ2MXlsVl96NjlHa2UtSzR2OHVkVEd1S1FYWktoTGhTb2RfUlJwU0ZhTEhhQlVCbFR5M204dGFGTmVqeWVjR1VCbFc4OVlFMWdTYTFvNWJYSzI1OEstYWFTcDRPVE5tV1JSdHJ2dDhkRm1ocFhKVmtMUTY2MzdKcGNQYkMtbTFLZndTazhnSWc?oc=5"
+        },
+        {
+          "title": "Credo Stock Price Prediction: Wall Street Sees More Upside Ahead in 2027 - 24/7 Wall St.",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYnFnZC1HbFNldmVEZGZmVlpXek85VXhJY21sT3Y3SV9FVFFYSUduTE52SkJwUC1ZN0NZcTJJM2VqVzFyQjdyUURPQ2JkV1ZjRElUYTQzM1pSNGpqX0hELUFuYTA5cmpvZ0tDWVRyQjU4U3JOQ1ZxN1hlY0RuQnI4Ym51RGcyUVY0bnpoMGV0eUJPd0VkXzZObEVvS2hEMkVwcnFVbHhBZm8tNG83a1NNRWJtZnZMQQ?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "170.41M",
+      "short_float": "5.87%",
+      "daily_pct": 0.73,
+      "prev_close": 84.31,
+      "industry": "Semiconductors - Compute",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 85,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; price action driven by options activity and continued commentary following recent guidance issuance.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "CRWV",
+      "price": 43.33,
+      "gap_pct": 5.07,
+      "pm_volume": 596586,
+      "avg_vol_10d": 49692951,
+      "avg_dollar_vol": 2153195567,
+      "mkt_cap": 23223305196,
+      "rvol": 1.07,
+      "adr_pct": 9.95,
+      "category": "New Contract/Partnership",
+      "theme": "SEC 8-K Material Contract",
+      "reasoning": "CoreWeave filed an 8-K disclosing a material contract or financial obligation, signaling corporate expansion and strategic infrastructure deployment.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 77,
+      "grade": "B",
+      "finviz_theme": "AI Cloud",
+      "analysis_source": "gemini+edgar",
+      "analysis_detail": {
+        "catalyst": "CoreWeave filed an **8-K form** with the SEC detailing a **material contract or agreement**, alongside financial obligations under items **1.01 and 2.03**. This official government disclosure underscores ongoing enterprise scaling and infrastructural commitments.",
+        "impact": "Material agreements for specialized AI cloud providers typically signal massive compute capacity deployment, driving long-term revenue visibility and reinforcing market positioning in high-performance GPU compute."
+      },
+      "analysis_details": "• **Impact**\nCoreWeave filed an **8-K with the SEC** disclosing a **material contract or agreement** under items **1.01 and 2.03**, highlighting significant corporate and financial developments. This official disclosure reflects the ongoing expansion of the company's AI cloud infrastructure and enterprise commitments.\n\n• **Strategic Value**\nOfficial material contracts from cloud hyperscalers validate enterprise demand for accelerated compute infrastructure. This filing reinforces CoreWeave's competitive positioning in the AI cloud ecosystem, supporting medium-term momentum and institutional investor confidence.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "CoreWeave Stock: My Price Target Reflects a Major Growth Opportunity - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQN0NaSlV0SUdKYWFqUTg3T0UzdkpWMG9Ub0tKM2tXd2dEV1ppNWxsNFBMVjlsTm5HT2xKUGtnazZFczY2czJEbWJob3pUc1A4ZEVjempqM3M0ekVVeUV1WHZhdjNiVkQ2U09LX3dNclZ1NjA1ZXdFMmtqQkNaZ0JLVDF4anhQWktPbEtRdUR4UEEwcEZ1OThJYVhlYlVUT0ZGMWdiTw?oc=5"
+        }
+      ],
+      "edgar_filing": {
+        "filing_date": "2026-12-14",
+        "form": "8-K",
+        "items": [
+          "1.01",
+          "2.03",
+          "7.01",
+          "9.01"
+        ],
+        "category": "New Contract/Partnership",
+        "label": "Material Contract or Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+      },
+      "float_shares": "359.95M",
+      "short_float": "30.63%",
+      "daily_pct": 4.27,
+      "prev_close": 41.24,
+      "industry": "AI Cloud",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "CoreWeave filed an 8-K disclosing a material contract or financial obligation",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T2",
+      "tier_label": "Strong Catalyst"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 4,
-    "large_gaps": 0,
-    "total_headlines": 16,
+    "small_gaps": 9,
+    "large_gaps": 1,
+    "total_headlines": 19,
     "monthly_cost_usd": 0.01
   }
 }
