@@ -1,6 +1,33 @@
 {
-  "generated_at": "2026-12-16T10:24:44.040020+00:00",
+  "generated_at": "2026-12-16T23:10:02.116486+00:00",
   "data_source": "fallback",
-  "power_themes": [],
+  "power_themes": [
+    {
+      "name": "Other",
+      "theme_rs": 95.0,
+      "perf_1d": 14.74,
+      "leaders": [
+        {
+          "ticker": "ALKS",
+          "price": 67.91,
+          "rs_52w": 95,
+          "adr_pct": 4.36,
+          "vol_surge": 5.78,
+          "mkt_cap": 11411837416,
+          "gates_passed": 5,
+          "gates_detail": {
+            "rs_52w > 85": true,
+            "price > 12": true,
+            "avg_dollar_vol_30d > 100M": true,
+            "mkt_cap > 2B": true,
+            "adr_pct >= 4.0": true
+          },
+          "primary_theme": "Other",
+          "secondary_themes": [],
+          "setup_label": "Base"
+        }
+      ]
+    }
+  ],
   "account_equity": null
 }

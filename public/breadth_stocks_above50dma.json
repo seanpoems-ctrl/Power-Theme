@@ -2,17 +2,54 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 0,
-  "stocks": [],
+  "count": 3,
+  "stocks": [
+    {
+      "ticker": "MAAS",
+      "company": "Maase Inc.",
+      "industry": "Packaged Software",
+      "price": 19.63,
+      "change_pct": 13.34,
+      "adr_pct": 8.2,
+      "dollar_volume": "$2.2M",
+      "market_cap_b": 8.681,
+      "rs_ibd": 99,
+      "above50dma_pct": 62.1
+    },
+    {
+      "ticker": "BRVE",
+      "company": "Braveheart Bio, Inc.",
+      "industry": "Pharmaceuticals: Major",
+      "price": 35.24,
+      "change_pct": 10.37,
+      "adr_pct": 7.7,
+      "dollar_volume": "$31.6M",
+      "market_cap_b": 3.167,
+      "rs_ibd": 74,
+      "above50dma_pct": 56.4
+    },
+    {
+      "ticker": "FRVO",
+      "company": "Fervo Energy Company",
+      "industry": "Alternative Power Generation",
+      "price": 16.55,
+      "change_pct": 22.59,
+      "adr_pct": 8.0,
+      "dollar_volume": "$150.2M",
+      "market_cap_b": 4.883,
+      "rs_ibd": 26,
+      "above50dma_pct": 52.4
+    }
+  ],
   "spx_benchmarks": {
-    "spx_1d": -1.15,
-    "spx_1m": -7.63,
-    "spx_3m": -7.51,
-    "spx_34d": -9.56,
-    "spx_qtd": -8.89,
-    "spx_mtd": -5.67
+    "spx_1d": 1.17,
+    "spx_1m": -4.99,
+    "spx_3m": -8.84,
+    "spx_34d": -9.67,
+    "spx_qtd": -9.03,
+    "spx_mtd": -5.81
   },
-  "fetched_at_utc": "2026-12-16T10:24:50+00:00",
+  "fetched_at_utc": "2026-12-16T23:10:09+00:00",
   "pending_deals_hidden": [
     "MOD"
   ]
