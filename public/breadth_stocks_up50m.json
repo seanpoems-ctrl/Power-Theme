@@ -3,17 +3,37 @@
   "filter": "up50m",
   "label": "Up 50%+ Monthly",
   "min_cap_b": 1.0,
-  "count": 0,
-  "stocks": [],
+  "count": 1,
+  "stocks": [
+    {
+      "ticker": "FRVO",
+      "company": "Fervo Energy Company",
+      "industry": "Alternative Power Generation",
+      "market_cap_b": 5.334,
+      "price": 18.08,
+      "change_pct": 9.24,
+      "dollar_volume": "$158.5M",
+      "adr_pct": 9.4,
+      "perf_1m": 58.6,
+      "perf_3m": 7.43,
+      "perf_34d": 118.36,
+      "perf_qtd": 25.03,
+      "perf_mtd": 51.04,
+      "week52_high": 42.65,
+      "week52_low": 7.64,
+      "avg_dollar_volume": 158486694,
+      "rs_ibd": 28
+    }
+  ],
   "spx_benchmarks": {
-    "spx_1d": 1.17,
-    "spx_1m": -4.99,
-    "spx_3m": -8.84,
-    "spx_34d": -9.67,
-    "spx_qtd": -9.03,
-    "spx_mtd": -5.81
+    "spx_1d": 3.19,
+    "spx_1m": -1.73,
+    "spx_3m": -7.32,
+    "spx_34d": -5.06,
+    "spx_qtd": -6.13,
+    "spx_mtd": -2.8
   },
-  "fetched_at_utc": "2026-12-17T03:12:41+00:00",
+  "fetched_at_utc": "2026-12-17T23:11:07+00:00",
   "source": "tradingview+yfinance",
   "pending_deals_hidden": [
     "MOD"
