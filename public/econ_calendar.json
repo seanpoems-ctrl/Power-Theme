@@ -1,477 +1,7 @@
 {
-  "generated_at": "2026-12-18T02:08:40.142232+00:00",
+  "generated_at": "2026-12-18T23:09:47.776863+00:00",
   "data_source": "tradingview",
   "events": [
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philly Fed Business Conditions",
-      "impact": "Low",
-      "actual": "33.6",
-      "forecast": null,
-      "previous": "33",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philly Fed CAPEX Index",
-      "impact": "Low",
-      "actual": "18.9",
-      "forecast": null,
-      "previous": "34.9",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philadelphia Fed Manufacturing Index",
-      "impact": "Low",
-      "actual": "6.3",
-      "forecast": "20",
-      "previous": "20.9",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philly Fed Employment",
-      "impact": "Low",
-      "actual": "11.6",
-      "forecast": null,
-      "previous": "9.1",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philly Fed New Orders",
-      "impact": "Low",
-      "actual": "-0.4",
-      "forecast": null,
-      "previous": "4.3",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Philly Fed Prices Paid",
-      "impact": "Low",
-      "actual": "58.2",
-      "forecast": null,
-      "previous": "43.2",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Beef Net Export Sales",
-      "impact": "Low",
-      "actual": "7.1",
-      "forecast": null,
-      "previous": "9.6",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Beef Gross Export Sales",
-      "impact": "Low",
-      "actual": "8.8",
-      "forecast": null,
-      "previous": "12.2",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Corn Net Export Sales Next Year",
-      "impact": "Low",
-      "actual": "41.9",
-      "forecast": null,
-      "previous": "594.4",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Corn Net Export Sales Total",
-      "impact": "Low",
-      "actual": "1630",
-      "forecast": null,
-      "previous": "3475.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Meal Net Export Sales Next Year",
-      "impact": "Low",
-      "actual": "1",
-      "forecast": null,
-      "previous": "-0.2",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Meal Net Export Sales",
-      "impact": "Low",
-      "actual": "198.1",
-      "forecast": null,
-      "previous": "360.9",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Meal Net Export Sales Total",
-      "impact": "Low",
-      "actual": "199.1",
-      "forecast": null,
-      "previous": "360.7",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Corn Net Export Sales",
-      "impact": "Low",
-      "actual": "1588.1",
-      "forecast": null,
-      "previous": "2881.4",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Corn Gross Export Sales",
-      "impact": "Low",
-      "actual": "1627",
-      "forecast": null,
-      "previous": "2922.3",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "United States-ExportSales-Soybn Oil Exp Sls Nxt Yr Net *",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": null,
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Oil Net Export Sales",
-      "impact": "Low",
-      "actual": "0.9",
-      "forecast": null,
-      "previous": "1.7",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Oil Net Export Sales Total",
-      "impact": "Low",
-      "actual": "0.9",
-      "forecast": null,
-      "previous": "1.7",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Pork Net Export Sales",
-      "impact": "Low",
-      "actual": "32.1",
-      "forecast": null,
-      "previous": "39.5",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Pork Gross Export Sales",
-      "impact": "Low",
-      "actual": "36.2",
-      "forecast": null,
-      "previous": "41.5",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Net Export Sales Next Year",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": "11.2",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Net Export Sales",
-      "impact": "Low",
-      "actual": "1501",
-      "forecast": null,
-      "previous": "1154.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Gross Export Sales",
-      "impact": "Low",
-      "actual": "1622.1",
-      "forecast": null,
-      "previous": "1388.2",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Soybean Net Export Sales Total",
-      "impact": "Low",
-      "actual": "1501",
-      "forecast": null,
-      "previous": "1166",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Upland Cotton Net Export Sales",
-      "impact": "Low",
-      "actual": "118.7",
-      "forecast": null,
-      "previous": "157.3",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Upland Cotton Gross Export Sales",
-      "impact": "Low",
-      "actual": "128.4",
-      "forecast": null,
-      "previous": "162.3",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Wheat Net Export Sales Next Year",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": null,
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Wheat Net Export Sales",
-      "impact": "Low",
-      "actual": "344.8",
-      "forecast": null,
-      "previous": "182.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Wheat Gross Export Sales",
-      "impact": "Low",
-      "actual": "408.7",
-      "forecast": null,
-      "previous": "198.7",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "USDA Wheat Net Export Sales Total",
-      "impact": "Low",
-      "actual": "344.8",
-      "forecast": null,
-      "previous": "182.8",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Jobless Claims 4-week Average",
-      "impact": "Low",
-      "actual": "197.5",
-      "forecast": null,
-      "previous": "195.75",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Initial Jobless Claims",
-      "impact": "Low",
-      "actual": "202",
-      "forecast": "197",
-      "previous": "202",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "08:30",
-      "event": "Continuing Jobless Claims",
-      "impact": "Low",
-      "actual": "1792",
-      "forecast": "1710",
-      "previous": "1693",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "10:00",
-      "event": "CB Leading Index MoM",
-      "impact": "Low",
-      "actual": "-0.3",
-      "forecast": null,
-      "previous": null,
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "10:30",
-      "event": "EIA Natural Gas Stocks Change",
-      "impact": "Low",
-      "actual": "20",
-      "forecast": null,
-      "previous": "61",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:00",
-      "event": "Kansas Fed Composite Index",
-      "impact": "Low",
-      "actual": "18",
-      "forecast": null,
-      "previous": "11",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:00",
-      "event": "Kansas Fed Manufacturing Index",
-      "impact": "Low",
-      "actual": "23",
-      "forecast": null,
-      "previous": "16",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:30",
-      "event": "4-Week Bill Auction Allotted at High",
-      "impact": "Low",
-      "actual": "57.47",
-      "forecast": null,
-      "previous": "26.54",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:30",
-      "event": "4-Week Bill Auction Bid-to-Cover",
-      "impact": "Low",
-      "actual": "2.55",
-      "forecast": null,
-      "previous": "2.94",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:30",
-      "event": "4-Week Bill Auction",
-      "impact": "Low",
-      "actual": "4.05",
-      "forecast": null,
-      "previous": "3.955",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "11:30",
-      "event": "4-Week Bill Auction Total Accepted",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": null,
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "12:00",
-      "event": "30-Year Mortgage Rate",
-      "impact": "Low",
-      "actual": "7.28",
-      "forecast": null,
-      "previous": "7.11",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "13:00",
-      "event": "10-Year TIPS Auction Allotted at High",
-      "impact": "Low",
-      "actual": "90.74",
-      "forecast": null,
-      "previous": "93.14",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "13:00",
-      "event": "10-Year TIPS Auction Bid-to-Cover",
-      "impact": "Low",
-      "actual": "2.43",
-      "forecast": null,
-      "previous": "2.24",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "13:00",
-      "event": "10-Year TIPS Auction",
-      "impact": "Low",
-      "actual": "2.903",
-      "forecast": null,
-      "previous": "2.653",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "13:00",
-      "event": "10-Year TIPS Auction Total Accepted",
-      "impact": "Low",
-      "actual": "19",
-      "forecast": null,
-      "previous": "19",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-11-19",
-      "time_et": "16:30",
-      "event": "Fed Balance Sheet",
-      "impact": "Low",
-      "actual": "6.74145",
-      "forecast": null,
-      "previous": "6.75887",
-      "currency": "USD"
-    },
     {
       "date": "2026-11-20",
       "time_et": "10:00",
@@ -4457,7 +3987,7 @@
       "time_et": "08:30",
       "event": "Jobless Claims 4-week Average",
       "impact": "Low",
-      "actual": "191.75",
+      "actual": "192.25",
       "forecast": null,
       "previous": "194",
       "currency": "USD"
@@ -4467,7 +3997,7 @@
       "time_et": "08:30",
       "event": "Initial Jobless Claims",
       "impact": "Low",
-      "actual": "193",
+      "actual": "195",
       "forecast": "191",
       "previous": "181",
       "currency": "USD"
@@ -4477,7 +4007,7 @@
       "time_et": "08:30",
       "event": "Continuing Jobless Claims",
       "impact": "Low",
-      "actual": "1661",
+      "actual": "1653",
       "forecast": "1715",
       "previous": "1712",
       "currency": "USD"
@@ -6137,9 +5667,9 @@
       "time_et": "08:30",
       "event": "Current Account",
       "impact": "Low",
-      "actual": null,
+      "actual": "-361.4",
       "forecast": "-320",
-      "previous": "-246",
+      "previous": "-260",
       "currency": "USD"
     },
     {
@@ -6147,7 +5677,7 @@
       "time_et": "10:00",
       "event": "Michigan Inflation Expectations Final",
       "impact": "Low",
-      "actual": null,
+      "actual": "3.5",
       "forecast": null,
       "previous": "3.7",
       "currency": "USD"
@@ -6157,7 +5687,7 @@
       "time_et": "10:00",
       "event": "Michigan 5 Year Inflation Expectations Final",
       "impact": "Low",
-      "actual": null,
+      "actual": "3.2",
       "forecast": null,
       "previous": "3.3",
       "currency": "USD"
@@ -6167,7 +5697,7 @@
       "time_et": "10:00",
       "event": "Michigan Current Conditions Final",
       "impact": "Low",
-      "actual": null,
+      "actual": "52.9",
       "forecast": "51.4",
       "previous": "49.4",
       "currency": "USD"
@@ -6177,7 +5707,7 @@
       "time_et": "10:00",
       "event": "Michigan Consumer Expectations Final",
       "impact": "Low",
-      "actual": null,
+      "actual": "58.7",
       "forecast": "58.2",
       "previous": "52.9",
       "currency": "USD"
@@ -6187,7 +5717,7 @@
       "time_et": "10:00",
       "event": "Michigan Consumer Sentiment Final",
       "impact": "Low",
-      "actual": null,
+      "actual": "56.4",
       "forecast": "55.7",
       "previous": "51.5",
       "currency": "USD"
@@ -6197,9 +5727,9 @@
       "time_et": "10:00",
       "event": "CB Leading Index MoM",
       "impact": "Low",
-      "actual": null,
+      "actual": "-0.5",
       "forecast": "-0.1",
-      "previous": "-0.3",
+      "previous": "-0.2",
       "currency": "USD"
     },
     {
@@ -6207,7 +5737,7 @@
       "time_et": "14:00",
       "event": "Baker Hughes Gas Rig Count",
       "impact": "Low",
-      "actual": null,
+      "actual": "126",
       "forecast": null,
       "previous": "126",
       "currency": "USD"
@@ -6217,7 +5747,7 @@
       "time_et": "14:00",
       "event": "Baker Hughes Oil Rig Count",
       "impact": "Low",
-      "actual": null,
+      "actual": "476",
       "forecast": null,
       "previous": "472",
       "currency": "USD"
@@ -6227,7 +5757,7 @@
       "time_et": "15:00",
       "event": "Cattle Marketed",
       "impact": "Low",
-      "actual": null,
+      "actual": "99",
       "forecast": "99.2",
       "previous": "95",
       "currency": "USD"
@@ -6237,7 +5767,7 @@
       "time_et": "15:00",
       "event": "Cattle Placed on Feed",
       "impact": "Low",
-      "actual": null,
+      "actual": "95",
       "forecast": "101.5",
       "previous": "93",
       "currency": "USD"
@@ -6247,7 +5777,7 @@
       "time_et": "15:00",
       "event": "Cattle on Feed",
       "impact": "Low",
-      "actual": null,
+      "actual": "98",
       "forecast": "99.4",
       "previous": "99",
       "currency": "USD"
@@ -6398,7 +5928,7 @@
       "event": "CB Consumer Confidence",
       "impact": "Low",
       "actual": null,
-      "forecast": "98.2",
+      "forecast": "101.9",
       "previous": "103.3",
       "currency": "USD"
     },
@@ -6788,7 +6318,7 @@
       "event": "Personal Spending MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.3",
       "previous": "0.3",
       "currency": "USD"
     },
@@ -6818,7 +6348,7 @@
       "event": "Core PCE Price Index YoY",
       "impact": "Low",
       "actual": null,
-      "forecast": "3.3",
+      "forecast": "3.4",
       "previous": "3.3",
       "currency": "USD"
     },
@@ -6848,7 +6378,7 @@
       "event": "PCE Price Index YoY",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "3.7",
       "previous": "3.8",
       "currency": "USD"
     },
@@ -6858,7 +6388,7 @@
       "event": "Personal Income MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.3",
       "previous": "0.7",
       "currency": "USD"
     },
@@ -6878,7 +6408,7 @@
       "event": "Core PCE Prices QoQ Final",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "2.5",
       "previous": "3.3",
       "currency": "USD"
     },
@@ -6888,7 +6418,7 @@
       "event": "GDP Price Index QoQ Final",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "1.9",
       "previous": "6.1",
       "currency": "USD"
     },
@@ -6968,7 +6498,7 @@
       "event": "Durable Goods Orders MoM",
       "impact": "Low",
       "actual": null,
-      "forecast": "-0.3",
+      "forecast": "-0.5",
       "previous": "0.2",
       "currency": "USD"
     },
@@ -6988,7 +6518,7 @@
       "event": "Non Defense Goods Orders Ex Air",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.8",
       "previous": "1.2",
       "currency": "USD"
     },
@@ -7234,6 +6764,36 @@
     },
     {
       "date": "2026-12-23",
+      "time_et": "08:30",
+      "event": "Jobless Claims 4-week Average",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": "187",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-23",
+      "time_et": "08:30",
+      "event": "Initial Jobless Claims",
+      "impact": "Low",
+      "actual": null,
+      "forecast": "190",
+      "previous": "181",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-23",
+      "time_et": "08:30",
+      "event": "Continuing Jobless Claims",
+      "impact": "Low",
+      "actual": null,
+      "forecast": "1681",
+      "previous": "1683",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-23",
       "time_et": "10:00",
       "event": "Dallas Fed Trimmed Mean PCE",
       "impact": "Low",
@@ -7248,7 +6808,7 @@
       "event": "New Home Sales",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.65",
       "previous": "0.701",
       "currency": "USD"
     },
@@ -7449,7 +7009,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "126",
       "currency": "USD"
     },
     {
@@ -7459,7 +7019,7 @@
       "impact": "Low",
       "actual": null,
       "forecast": null,
-      "previous": null,
+      "previous": "476",
       "currency": "USD"
     },
     {
@@ -7500,36 +7060,6 @@
       "actual": null,
       "forecast": null,
       "previous": "20.938",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-12-24",
-      "time_et": "08:30",
-      "event": "Jobless Claims 4-week Average",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": "187",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-12-24",
-      "time_et": "08:30",
-      "event": "Initial Jobless Claims",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": "181",
-      "currency": "USD"
-    },
-    {
-      "date": "2026-12-24",
-      "time_et": "08:30",
-      "event": "Continuing Jobless Claims",
-      "impact": "Low",
-      "actual": null,
-      "forecast": null,
-      "previous": "1683",
       "currency": "USD"
     },
     {
@@ -7608,7 +7138,7 @@
       "event": "Goods Trade Balance Adv",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "-145.6",
       "previous": "-149.5",
       "currency": "USD"
     },
@@ -7878,7 +7408,7 @@
       "event": "S&P/Case-Shiller 20-City Home Price MoM s.a",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "0.1",
       "previous": "0.1",
       "currency": "USD"
     },
@@ -7888,7 +7418,7 @@
       "event": "S&P/Case-Shiller Home Price YoY",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "2.4",
       "previous": "2.6",
       "currency": "USD"
     },
@@ -8148,7 +7678,7 @@
       "event": "Chicago PMI",
       "impact": "Low",
       "actual": null,
-      "forecast": null,
+      "forecast": "56.5",
       "previous": "57.4",
       "currency": "USD"
     },
@@ -8660,6 +8190,26 @@
       "actual": null,
       "forecast": null,
       "previous": "6.74968",
+      "currency": "USD"
+    },
+    {
+      "date": "2027-01-01",
+      "time_et": "10:00",
+      "event": "Truck Sales",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": "13.28",
+      "currency": "USD"
+    },
+    {
+      "date": "2027-01-01",
+      "time_et": "10:00",
+      "event": "Car Sales",
+      "impact": "Low",
+      "actual": null,
+      "forecast": null,
+      "previous": "2.43",
       "currency": "USD"
     }
   ]
