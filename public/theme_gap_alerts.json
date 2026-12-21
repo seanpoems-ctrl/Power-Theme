@@ -1,12 +1,5 @@
 {
  "sent": {
-  "2026-12-11": {
-   "pre": {
-    "GME": -15.22,
-    "PL": -12.62,
-    "MITK": 8.43
-   }
-  },
   "2026-12-12": {
    "pre": {
     "GME": -14.15,
@@ -57,64 +50,16 @@
    "post": {
     "DSGN": -11.1
    }
+  },
+  "2026-12-21": {
+   "pre": {
+    "VKTX": -14.96,
+    "MLYS": 10.05,
+    "TWST": 8.91
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-11",
-   "session": "pre",
-   "time": "2026-12-11 07:56 ET",
-   "ticker": "GME",
-   "name": "GameStop Corporation",
-   "change": -15.22,
-   "price": 25.23,
-   "volume": 470309,
-   "etfs": [
-    "BUZZ",
-    "ESPO",
-    "XRT"
-   ],
-   "themes": [
-    "Consumer Goods",
-    "Digital Entertainment",
-    "Quantitative Factors & Volatility"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-11",
-   "session": "pre",
-   "time": "2026-12-11 07:56 ET",
-   "ticker": "PL",
-   "name": "Planet Labs PBC",
-   "change": -12.62,
-   "price": 12.36,
-   "volume": 669504,
-   "etfs": [
-    "MARS"
-   ],
-   "themes": [
-    "Space Exploration"
-   ],
-   "reason": "Planet Labs stock tumbled despite Q3 beats and its largest contract win ever."
-  },
-  {
-   "day": "2026-12-11",
-   "session": "pre",
-   "time": "2026-12-11 07:56 ET",
-   "ticker": "MITK",
-   "name": "Mitek Systems, Inc.",
-   "change": 8.43,
-   "price": 16.6,
-   "volume": 21305,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "Mitek Systems surged because its Q4 earnings and revenues beat estimates."
-  },
   {
    "day": "2026-12-12",
    "session": "pre",
@@ -553,8 +498,64 @@
     "Healthcare & Biotech"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-21",
+   "session": "pre",
+   "time": "2026-12-21 07:56 ET",
+   "ticker": "VKTX",
+   "name": "Viking Therapeutics, Inc.",
+   "change": -14.96,
+   "price": 38.78,
+   "volume": 233000,
+   "etfs": [
+    "OZEM",
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-21",
+   "session": "pre",
+   "time": "2026-12-21 07:56 ET",
+   "ticker": "MLYS",
+   "name": "Mineralys Therapeutics, Inc.",
+   "change": 10.05,
+   "price": 12.64,
+   "volume": 497082,
+   "etfs": [
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "The FDA approved Mineralys Therapeutics' Lohypto (lorundrostat) for uncontrolled hypertension, with a U.S. launch expected in early January 2027."
+  },
+  {
+   "day": "2026-12-21",
+   "session": "pre",
+   "time": "2026-12-21 07:56 ET",
+   "ticker": "TWST",
+   "name": "Twist Bioscience Corporation",
+   "change": 8.91,
+   "price": 130.38,
+   "volume": 20199,
+   "etfs": [
+    "ARKG",
+    "ARKK",
+    "HELX",
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech",
+    "Software"
+   ],
+   "reason": "No clear news found."
   }
  ],
- "updated": "2026-12-18 19:59 ET",
+ "updated": "2026-12-21 07:56 ET",
  "gemini_error": ""
 }
