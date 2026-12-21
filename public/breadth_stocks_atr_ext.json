@@ -2,54 +2,42 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 3,
+  "count": 2,
   "stocks": [
-    {
-      "ticker": "ALKS",
-      "company": "Alkermes plc",
-      "industry": "Pharmaceuticals: Major",
-      "price": 69.58,
-      "change_pct": 0.83,
-      "adr_pct": 4.0,
-      "dollar_volume": "$251.8M",
-      "market_cap_b": 11.692,
-      "rs_ibd": 95,
-      "atr_ext_val": 11.04
-    },
     {
       "ticker": "LFTO",
       "company": "Liftoff Mobile, Inc.",
       "industry": "Packaged Software",
-      "price": 33.81,
-      "change_pct": 8.92,
-      "adr_pct": 5.4,
-      "dollar_volume": "$88.9M",
-      "market_cap_b": 5.729,
-      "rs_ibd": 91,
-      "atr_ext_val": 11.03
+      "price": 34.66,
+      "change_pct": 2.51,
+      "adr_pct": 5.3,
+      "dollar_volume": "$91.3M",
+      "market_cap_b": 5.873,
+      "rs_ibd": 92,
+      "atr_ext_val": 11.62
     },
     {
       "ticker": "XERS",
       "company": "Xeris Biopharma Holdings, Inc.",
       "industry": "Biotechnology",
-      "price": 20.6,
-      "change_pct": -0.19,
-      "adr_pct": 3.5,
-      "dollar_volume": "$58.4M",
-      "market_cap_b": 3.764,
-      "rs_ibd": 97,
-      "atr_ext_val": 10.81
+      "price": 20.74,
+      "change_pct": 0.68,
+      "adr_pct": 3.4,
+      "dollar_volume": "$57.6M",
+      "market_cap_b": 3.789,
+      "rs_ibd": 96,
+      "atr_ext_val": 10.78
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": 1.46,
-    "spx_1m": 1.75,
-    "spx_3m": -5.97,
-    "spx_34d": -3.18,
-    "spx_qtd": -4.76,
-    "spx_mtd": -1.39
+    "spx_1d": 0.66,
+    "spx_1m": 6.35,
+    "spx_3m": -4.63,
+    "spx_34d": -2.9,
+    "spx_qtd": -4.14,
+    "spx_mtd": -0.74
   },
-  "fetched_at_utc": "2026-12-21T01:56:56+00:00",
+  "fetched_at_utc": "2026-12-21T23:12:32+00:00",
   "pending_deals_hidden": [
     "ADT",
     "INSM",
