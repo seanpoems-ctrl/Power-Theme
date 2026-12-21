@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-21 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Divergent Risk and Credit Strain",
+    "spy_price": 731.12,
+    "spy_change_pct": 0.51,
+    "vix": 16.99,
+    "hy_oas": 3.65,
+    "yield_curve": 0.17,
+    "credit_status": "Yellow Flag",
+    "s5fi": 45.7,
+    "mmth": 49.4,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Capturing persistent institutional inflows driven by aggressive Wall Street AI analyst optimism and heavy capitalization demand."
+        },
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "Benefiting from broad index support as the S&P 500 eyes its longest winning run since October amid selective mega-cap rotation."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "MSTR",
+          "company": "Strategy Inc.",
+          "reason": "Recycled from recent sessions; continues to trade as a high-beta proxy for plunging Bitcoin prices and quantum computing fears."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-21 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -2162,24 +2200,6 @@
     "credit_status": "Yellow Flag",
     "s5fi": 57.7,
     "mmth": 57.7,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
-  },
-  {
-    "generated_at": "2026-11-27 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "",
-    "spy_price": 716.7,
-    "spy_change_pct": -0.29,
-    "vix": 24.6,
-    "hy_oas": 3.72,
-    "yield_curve": 0.24,
-    "credit_status": "Yellow Flag",
-    "s5fi": 54.2,
-    "mmth": 54.2,
     "generational_buy_zone": false,
     "reversal": false,
     "reversal_description": "",
