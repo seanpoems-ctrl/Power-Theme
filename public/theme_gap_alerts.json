@@ -1,12 +1,5 @@
 {
  "sent": {
-  "2026-12-12": {
-   "pre": {
-    "GME": -14.15,
-    "CORT": 10.99,
-    "PL": -10.08
-   }
-  },
   "2026-12-14": {
    "pre": {
     "LEGN": 16.26,
@@ -60,64 +53,16 @@
    "post": {
     "CGEM": 15.12
    }
+  },
+  "2026-12-22": {
+   "pre": {
+    "LEGN": -15.51,
+    "CGEM": -12.98,
+    "COHR": -8.06
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-12",
-   "session": "pre",
-   "time": "2026-12-12 02:10 ET",
-   "ticker": "GME",
-   "name": "GameStop Corporation",
-   "change": -14.15,
-   "price": 20.8,
-   "volume": 1678756,
-   "etfs": [
-    "BUZZ",
-    "ESPO",
-    "XRT"
-   ],
-   "themes": [
-    "Consumer Goods",
-    "Digital Entertainment",
-    "Quantitative Factors & Volatility"
-   ],
-   "reason": "GameStop fell due to dilution concerns following a plan to sell 600 million shares and double its share count."
-  },
-  {
-   "day": "2026-12-12",
-   "session": "pre",
-   "time": "2026-12-12 02:10 ET",
-   "ticker": "CORT",
-   "name": "Corcept Therapeutics Incorporated",
-   "change": 10.99,
-   "price": 74.55,
-   "volume": 125896,
-   "etfs": [
-    "XPH"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "Corcept surged after the FDA extended the PDUFA review date for its hormonal disorder therapy."
-  },
-  {
-   "day": "2026-12-12",
-   "session": "pre",
-   "time": "2026-12-12 02:10 ET",
-   "ticker": "PL",
-   "name": "Planet Labs PBC",
-   "change": -10.08,
-   "price": 11.85,
-   "volume": 1515935,
-   "etfs": [
-    "MARS"
-   ],
-   "themes": [
-    "Space Exploration"
-   ],
-   "reason": "Planet Labs dropped despite Q3 beats and a record contract win due to narrowed revenue guidance and a price target cut."
-  },
   {
    "day": "2026-12-14",
    "session": "pre",
@@ -574,8 +519,66 @@
     "Healthcare & Biotech"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-22",
+   "session": "pre",
+   "time": "2026-12-22 07:56 ET",
+   "ticker": "LEGN",
+   "name": "Legend Biotech Corporation",
+   "change": -15.51,
+   "price": 19.53,
+   "volume": 165943,
+   "etfs": [
+    "GXC"
+   ],
+   "themes": [
+    "Geographic / Country Specific"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-22",
+   "session": "pre",
+   "time": "2026-12-22 07:56 ET",
+   "ticker": "CGEM",
+   "name": "Cullinan Therapeutics, Inc.",
+   "change": -12.98,
+   "price": 8.86,
+   "volume": 388841,
+   "etfs": [
+    "XBI"
+   ],
+   "themes": [
+    "Healthcare & Biotech"
+   ],
+   "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-22",
+   "session": "pre",
+   "time": "2026-12-22 07:56 ET",
+   "ticker": "COHR",
+   "name": "Coherent Corp.",
+   "change": -8.06,
+   "price": 284.54,
+   "volume": 129022,
+   "etfs": [
+    "CHAT",
+    "EUV",
+    "FOTO",
+    "LYTE",
+    "MEME",
+    "SHE"
+   ],
+   "themes": [
+    "Artificial Intelligence",
+    "Quantitative Factors & Volatility",
+    "Semiconductors"
+   ],
+   "reason": "No clear news found."
   }
  ],
- "updated": "2026-12-21 21:58 ET",
+ "updated": "2026-12-22 07:56 ET",
  "gemini_error": ""
 }
