@@ -5,43 +5,42 @@
   "count": 2,
   "stocks": [
     {
-      "ticker": "LFTO",
-      "company": "Liftoff Mobile, Inc.",
-      "industry": "Packaged Software",
-      "price": 34.66,
-      "change_pct": 2.51,
-      "adr_pct": 5.3,
-      "dollar_volume": "$91.3M",
-      "market_cap_b": 5.873,
-      "rs_ibd": 92,
-      "atr_ext_val": 11.62
-    },
-    {
       "ticker": "XERS",
       "company": "Xeris Biopharma Holdings, Inc.",
       "industry": "Biotechnology",
-      "price": 20.74,
-      "change_pct": 0.68,
-      "adr_pct": 3.4,
-      "dollar_volume": "$57.6M",
+      "price": 20.93,
+      "change_pct": 0.92,
+      "adr_pct": 3.3,
+      "dollar_volume": "$57.9M",
       "market_cap_b": 3.789,
-      "rs_ibd": 96,
-      "atr_ext_val": 10.78
+      "rs_ibd": 97,
+      "atr_ext_val": 11.02
+    },
+    {
+      "ticker": "LFTO",
+      "company": "Liftoff Mobile, Inc.",
+      "industry": "Packaged Software",
+      "price": 34.2,
+      "change_pct": -1.33,
+      "adr_pct": 5.2,
+      "dollar_volume": "$88.4M",
+      "market_cap_b": 5.873,
+      "rs_ibd": 94,
+      "atr_ext_val": 10.75
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": 0.66,
-    "spx_1m": 6.35,
-    "spx_3m": -4.63,
-    "spx_34d": -2.9,
-    "spx_qtd": -4.14,
-    "spx_mtd": -0.74
+    "spx_1d": -0.42,
+    "spx_1m": 1.12,
+    "spx_3m": -5.01,
+    "spx_34d": -4.82,
+    "spx_qtd": -4.54,
+    "spx_mtd": -1.16
   },
-  "fetched_at_utc": "2026-12-22T03:53:58+00:00",
+  "fetched_at_utc": "2026-12-22T23:07:50+00:00",
   "pending_deals_hidden": [
     "ADT",
     "INSM",
-    "MOD",
-    "SLN"
+    "MOD"
   ]
 }
