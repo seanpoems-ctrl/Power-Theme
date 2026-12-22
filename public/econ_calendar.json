@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:10:43.528731+00:00",
+  "generated_at": "2026-12-22T03:52:34.216146+00:00",
   "data_source": "tradingview",
   "events": [
     {
@@ -7,9 +7,9 @@
       "time_et": "08:30",
       "event": "Chicago Fed National Activity Index",
       "impact": "Low",
-      "actual": "-0.06",
+      "actual": null,
       "forecast": null,
-      "previous": "0.05",
+      "previous": "0.01",
       "currency": "USD"
     },
     {
@@ -6720,6 +6720,26 @@
       "actual": null,
       "forecast": null,
       "previous": "14.2",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-23",
+      "time_et": "10:30",
+      "event": "EIA Ethanol Production",
+      "impact": "Low",
+      "actual": "1205",
+      "forecast": null,
+      "previous": "1205",
+      "currency": "USD"
+    },
+    {
+      "date": "2026-12-23",
+      "time_et": "10:30",
+      "event": "EIA Ethanol Stocks",
+      "impact": "Low",
+      "actual": "24121",
+      "forecast": null,
+      "previous": "24121",
       "currency": "USD"
     },
     {
