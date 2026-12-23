@@ -1,12 +1,5 @@
 {
  "sent": {
-  "2026-12-14": {
-   "pre": {
-    "LEGN": 16.26,
-    "ORKA": 15.48,
-    "BMY": -8.13
-   }
-  },
   "2026-12-15": {
    "pre": {
     "ABSI": -38.0,
@@ -64,61 +57,15 @@
     "HUBG": -9.98,
     "SPNT": -9.02
    }
+  },
+  "2026-12-23": {
+   "pre": {
+    "HUBG": -10.86,
+    "USAR": 8.78
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-14",
-   "session": "pre",
-   "time": "2026-12-14 07:56 ET",
-   "ticker": "LEGN",
-   "name": "Legend Biotech Corporation",
-   "change": 16.26,
-   "price": 16.79,
-   "volume": 81580,
-   "etfs": [
-    "GXC"
-   ],
-   "themes": [
-    "Geographic / Country Specific"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-14",
-   "session": "pre",
-   "time": "2026-12-14 07:56 ET",
-   "ticker": "ORKA",
-   "name": "Oruka Therapeutics, Inc.",
-   "change": 15.48,
-   "price": 94.07,
-   "volume": 81417,
-   "etfs": [
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "Oruka Therapeutics reported 52-week Phase 2a results for ORKA-001 in plaque psoriasis with durable skin clearance and a planned Phase 3 start in 2027."
-  },
-  {
-   "day": "2026-12-14",
-   "session": "pre",
-   "time": "2026-12-14 07:56 ET",
-   "ticker": "BMY",
-   "name": "Bristol-Myers Squibb Company",
-   "change": -8.13,
-   "price": 59.9,
-   "volume": 844788,
-   "etfs": [
-    "PPH",
-    "XPH"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "Bristol-Myers Squibb missed its Phase 3 stroke trial goal after a failure in a late-stage stroke trial."
-  },
   {
    "day": "2026-12-15",
    "session": "pre",
@@ -615,8 +562,42 @@
     "Insurance"
    ],
    "reason": "SiriusPoint was downgraded by Weiss Ratings to Buy (A-) and faces topline pressure according to RBC."
+  },
+  {
+   "day": "2026-12-23",
+   "session": "pre",
+   "time": "2026-12-23 07:56 ET",
+   "ticker": "HUBG",
+   "name": "Hub Group, Inc.",
+   "change": -10.86,
+   "price": 20.54,
+   "volume": 38789,
+   "etfs": [
+    "XTN"
+   ],
+   "themes": [
+    "Transportation & Logistics"
+   ],
+   "reason": "Hub Group was downgraded by Raymond James and announced its auditor EY will not seek reappointment for 2026."
+  },
+  {
+   "day": "2026-12-23",
+   "session": "pre",
+   "time": "2026-12-23 07:56 ET",
+   "ticker": "USAR",
+   "name": "USA Rare Earth, Inc.",
+   "change": 8.78,
+   "price": 5.58,
+   "volume": 3829852,
+   "etfs": [
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining"
+   ],
+   "reason": "USA Rare Earth rose as China reportedly weighs broader rare-earth curbs over the US chip bill, including a possible outright ban."
   }
  ],
- "updated": "2026-12-22 20:54 ET",
+ "updated": "2026-12-23 07:56 ET",
  "gemini_error": ""
 }
