@@ -131,6 +131,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: pip install pandas -q && python theme_gap_alerts.py --session pre --defer
 
+      # Stocks -> Scan Watchlist: add today's pre-market gappers (up 4%+) to the list. Non-fatal; the after-close run rebuilds everything else.
+      - name: Scan Watchlist pre-market gappers
+        if: steps.trading_day.outputs.is_trading_day == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scan_watchlist_builder.py --premarket
+
       - name: Run earnings calendar for gapper strip
         if: steps.trading_day.outputs.is_trading_day == 'true'
         run: python earnings_calendar.py
@@ -159,6 +166,7 @@ jobs:
           git add -f public/etf_extended_hours.json 2>/dev/null || true
           git add -f public/morning_digest.json 2>/dev/null || true
           git add -f public/theme_gap_alerts.json 2>/dev/null || true   # separate line: a missing file would make git skip the other path too
+          git add -f public/scan_watchlist.json 2>/dev/null || true
           git diff --staged --quiet || git commit -m "data: gapper_data $(date -u +%Y-%m-%dT%H:%M) [skip ci]"
           pushed=false
           for i in 1 2 3 4 5; do

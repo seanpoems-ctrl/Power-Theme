@@ -28,6 +28,7 @@ import { loadPendingDeals, withoutDeals, dropFromGroups, isDeal, stripList, stri
 import { GEMINI_ENABLED, GEMINI_SETUP_HINT, geminiFetch } from "./gemini";
 import DraftNumber from "./DraftNumber";
 import { ScreenerClipboard } from "./screenerClipboard";
+import ScanWatchlistPage from "./ScanWatchlistPage";
 import { pickMarketNews, pickCryptoNews } from "./marketNews";
 import { crossAssetMoves, movedAssetNews, loadEtfRsEtfs } from "./crossAsset";
 const CotTab = React.lazy(() => import("./CotTab"));   // loaded only when the COT tab opens
@@ -13783,6 +13784,9 @@ const DailyWatchlistTab = ({ data, categoryThemeMap = {}, livePricesRef = null, 
       {mode === "focus" && <FocusListTab data={focusListData}
         onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Focus List", tickers })} />}
 
+      {/* ── SCAN WATCHLIST (mode "scanWatch") — every stock the momentum / gap / leader scans caught, bucketed by trend ── */}
+      {mode === "scanWatch" && <ScanWatchlistPage StockCell={StockCell} onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Scan Watchlist", tickers })} />}
+
       {/* ── LEADERSHIP (mode "leadership") ── */}
       {mode === "leadership" && <LeadershipScreen view={leadView} onViewChange={onLeadViewChange} etfRsData={etfRsData} etfHoldings={data?.etf_holdings || {}} onMiniCharts={(tickers, title) => setMiniChartsFor({ title: title || "Leadership", tickers })} />}
 
@@ -17676,6 +17680,7 @@ const appScreenerMap = useMemo(() => {
                 { label: "Scanner", tab: "scanner" },
                 { label: "Long / Short", tab: "watchlist", mode: "long", modes: ["long", "short"] },   // Long | Short switch sits on the page
                 { label: "Focus List", tab: "watchlist", mode: "focus" },
+                { label: "Scan Watchlist", tab: "watchlist", mode: "scanWatch" },
                 { label: "Liquid Leaders", tab: "watchlist", mode: "leadership", view: "stocks", views: ["stocks", "super"] },   // Liquid | Super Liquid switch sits on the page
                 { label: "Pullback Watchlist", tab: "watchlist", mode: "pullback" },
                 { label: "Gap-Ups", tab: "watchlist", mode: "earningsGap" },
