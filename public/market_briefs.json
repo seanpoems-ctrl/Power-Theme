@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-23 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Choppy Recovery with Caution",
+    "spy_price": 733.49,
+    "spy_change_pct": 0.27,
+    "vix": 15.88,
+    "hy_oas": 3.58,
+    "yield_curve": 0.17,
+    "credit_status": "Yellow Flag",
+    "s5fi": 48.7,
+    "mmth": 51.7,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Outperformed and led the broader market higher during a choppy session amid sustained institutional demand and tech-sector leadership."
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "reason": "Active trading interest centered on the tech major as market participants navigated evolving quantum computing narratives and sector-wide sentiment."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled flow tracking broader crypto weakness and ongoing industry discussions regarding quantum preparedness without fresh fundamental catalysts."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-23 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -2246,23 +2284,5 @@
         }
       ]
     }
-  },
-  {
-    "generated_at": "2026-11-30 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "",
-    "spy_price": 728.32,
-    "spy_change_pct": 1.62,
-    "vix": 23.44,
-    "hy_oas": 3.77,
-    "yield_curve": 0.25,
-    "credit_status": "Yellow Flag",
-    "s5fi": 57.7,
-    "mmth": 57.7,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {}
   }
 ]
