@@ -2,42 +2,54 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 2,
+  "count": 3,
   "stocks": [
-    {
-      "ticker": "XERS",
-      "company": "Xeris Biopharma Holdings, Inc.",
-      "industry": "Biotechnology",
-      "price": 20.93,
-      "change_pct": 0.92,
-      "adr_pct": 3.3,
-      "dollar_volume": "$57.9M",
-      "market_cap_b": 3.789,
-      "rs_ibd": 97,
-      "atr_ext_val": 11.02
-    },
     {
       "ticker": "LFTO",
       "company": "Liftoff Mobile, Inc.",
       "industry": "Packaged Software",
-      "price": 34.2,
-      "change_pct": -1.33,
-      "adr_pct": 5.2,
-      "dollar_volume": "$88.4M",
-      "market_cap_b": 5.873,
+      "price": 33.91,
+      "change_pct": -0.85,
+      "adr_pct": 5.0,
+      "dollar_volume": "$82.1M",
+      "market_cap_b": 5.795,
       "rs_ibd": 94,
-      "atr_ext_val": 10.75
+      "atr_ext_val": 10.44
+    },
+    {
+      "ticker": "ATEN",
+      "company": "A10 Networks, Inc.",
+      "industry": "Information Technology Services",
+      "price": 46.48,
+      "change_pct": 2.58,
+      "adr_pct": 4.6,
+      "dollar_volume": "$106.5M",
+      "market_cap_b": 3.494,
+      "rs_ibd": 97,
+      "atr_ext_val": 10.44
+    },
+    {
+      "ticker": "XERS",
+      "company": "Xeris Biopharma Holdings, Inc.",
+      "industry": "Biotechnology",
+      "price": 20.84,
+      "change_pct": -0.43,
+      "adr_pct": 3.2,
+      "dollar_volume": "$54.5M",
+      "market_cap_b": 3.824,
+      "rs_ibd": 97,
+      "atr_ext_val": 10.39
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": -0.42,
-    "spx_1m": 1.12,
-    "spx_3m": -5.01,
-    "spx_34d": -4.82,
-    "spx_qtd": -4.54,
-    "spx_mtd": -1.16
+    "spx_1d": 0.4,
+    "spx_1m": 1.95,
+    "spx_3m": -4.23,
+    "spx_34d": -4.03,
+    "spx_qtd": -3.76,
+    "spx_mtd": -0.35
   },
-  "fetched_at_utc": "2026-12-23T03:20:06+00:00",
+  "fetched_at_utc": "2026-12-23T23:15:01+00:00",
   "pending_deals_hidden": [
     "ADT",
     "INSM",
