@@ -205,6 +205,15 @@ def test_the_buyer_of_a_cash_deal_is_not_flagged_as_the_target():
     assert definitive_cash_deal(["Insmed to be acquired by Sanofi for $140 per share in cash", "Insmed agrees to be acquired by Sanofi in $41B all-cash deal"], [], "insmed") is True
 
 
+def test_the_first_check_also_ignores_the_buyers_headlines():
+    """BIIB was auto-flagged on 2026-12-08 after a trial-result jump: "Biogen's Apellis buyout ..." matched the takeover wording."""
+    assert cash_deal_from_headlines(["'Numbers speak for themselves': Biogen's Apellis buyout fuels best quarter since 2020 - Fierce Pharma"], [], "biogen") is False
+    assert cash_deal_from_headlines(["Biogen to acquire Apellis for $41 per share in cash"], [], "biogen") is False
+    assert cash_deal_from_headlines(["Apellis to be acquired by Biogen for $41 per share in cash"], [], "apellis") is True
+    assert cash_deal_from_headlines(["Insmed's All-Cash Buyout wins FTC clearance"], [], "insmed") is True
+    assert cash_deal_from_headlines(["Insmed's Pending Acquisition by Sanofi: $175 per share in cash"], [], "insmed") is True
+
+
 def test_an_unsolicited_bid_is_not_an_agreed_cash_deal():
     """TU (Telus) was auto-flagged on 2026-12-03 after Quebecor's unsolicited C$31B offer; the board has concerns and a bidding war is expected."""
     titles = ["Quebecor offers $19.45 per share to buy Telus in a $31B deal but the board flags major concerns",

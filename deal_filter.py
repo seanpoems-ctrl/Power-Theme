@@ -83,7 +83,8 @@ def cash_deal_from_headlines(deal_titles: list[str], stock_titles: list[str], co
     w = company_word.lower()
     plain = lambda t: re.sub("[‐-―]", "-", t)          # headlines often use non-breaking / en dashes ("all‑stock")
     deal_titles, stock_titles = [plain(t) for t in deal_titles], [plain(t) for t in stock_titles]
-    mine = [t for t in deal_titles if w in t.lower()]
+    buyer = _as_buyer_re(w)
+    mine = [t for t in deal_titles if w in t.lower() and not buyer.search(t)]        # a buyer's headlines carry the TARGET's cash wording
     if not any(_DEAL_RE.search(t) or _as_target_re(w).search(t) for t in mine):
         return False
     everything = mine + [t for t in stock_titles if w in t.lower()]
@@ -164,7 +165,10 @@ def _as_buyer_re(company_word: str) -> "re.Pattern":
     TARGET's deal, so they must not count for the buyer (SNY was flagged as a pending cash deal on 2026-12-01 because of the Insmed headlines)."""
     word = re.escape(company_word.lower())
     return re.compile(rf"\b{word}\b(?:(?!\bto be\b|\bbe\b|\bbeing\b|\bby\b)[^|]){{0,45}}?\b(?:acquires?|acquiring|to acquire|agrees? to (?:acquire|buy)|buys?|to buy|buying|bid for)\b|"
-                      rf"\b(?:acquired|bought|purchased|taken private)\s+by\s+(?:\w+ ){{0,2}}{word}\b",      # "Insmed to Be Acquired by Sanofi ..." names the BUYER too
+                      rf"\b(?:acquired|bought|purchased|taken private)\s+by\s+(?:\w+ ){{0,2}}{word}\b|"       # "Insmed to Be Acquired by Sanofi ..." names the BUYER too
+                      # "Biogen's Apellis buyout": the possessive owns a deal for another, named company (not "Insmed's All-Cash Buyout" / "... Acquisition by X")
+                      rf"\b{word}['\u2019]s\s+(?:(?!(?:pending|proposed|planned|all|cash|take|go|sale|billion|million)\b)(?-i:[A-Z])[\w\-]*\s+){{1,2}}"
+                      rf"(?:buyout|acquisition|takeover|purchase)\b(?!\s+by\b)",
                       re.IGNORECASE)
 
 
