@@ -274,6 +274,21 @@ def make_row(ticker: str, src: dict, info: dict, q: dict | None, extra: dict | N
     return row
 
 
+def with_kept(kept: dict, watch: dict, build) -> list:
+    """Rows for one rebuilt session. A row already on file keeps its values and only gains catches the rebuild found;
+    the other stocks on `watch` are built. Nothing on file drops off."""
+    rows = []
+    for t in sorted(set(kept) | set(watch)):
+        if t not in kept:
+            rows.append(build(t))
+            continue
+        src = {t: dict(kept[t].get("src") or {})}
+        for name, day in watch.get(t, {}).items():
+            add_hits(src, name, [t], day)
+        rows.append({**kept[t], "src": dict(sorted(src[t].items()))})
+    return rows
+
+
 # ── data sources ───────────────────────────────────────────────────────────
 def industry_names() -> dict:
     """The dashboard's own (Yahoo-style) industry names, so this page matches the others; TradingView's is the fallback."""
@@ -478,7 +493,8 @@ def run_premarket() -> int:
 
 
 def run_backfill(n: int) -> int:
-    """One-off: rebuild the last `n` sessions from price history (potent + leader scans; pre-market gaps cannot be rebuilt)."""
+    """One-off: rebuild the last `n` sessions from price history (potent + leader scans; pre-market gaps cannot be rebuilt).
+    Sessions already on file keep their rows: the rebuild only adds to them."""
     quotes_now, info, session = tradingview_quotes()
     universe = sorted(t for t, i in info.items() if (i.get("cap") or 0) > 300e6 and (quotes_now[t].get("avg_vol") or 0) > 200_000)
     logger.info("Backfill: %d candidates", len(universe))
@@ -508,22 +524,29 @@ def run_backfill(n: int) -> int:
     members = sorted(watch)
     full = {t: with_session_bar(f, quotes_now.get(t) or {}, session) for t, f in download_bars(members, "max").items()}
     series = {t: extension_series(f["High"], f["Low"], f["Close"]) for t, f in full.items()}
-    for path in HIST.glob("????-??-??.json"):
-        path.unlink()
+    on_file = {p.stem: _read(p) for p in HIST.glob("????-??-??.json")}
+    current = _read(OUT) or {}
+    if current.get("session"):
+        on_file[current["session"]] = current      # it also holds any pre-market adds made since that close
+
+    def build(t: str) -> dict:
+        frame = full.get(t)
+        q, extra = None, {}
+        if frame is not None:
+            upto = int(frame.index.searchsorted(stamp, side="right"))
+            if upto and frame.index[upto - 1] == stamp:
+                q = quote_from_bars(frame.iloc[:upto])
+                extra = metrics_at(frame, series[t], stamp.date().isoformat())
+        return make_row(t, watch_on[stamp][t], info.get(t, {}), q, extra)
+
     for stamp in days:
         day = stamp.date().isoformat()
-        rows = []
-        for t in sorted(watch_on[stamp]):
-            frame = full.get(t)
-            q, extra = None, {}
-            if frame is not None:
-                upto = int(frame.index.searchsorted(stamp, side="right"))
-                if upto and frame.index[upto - 1] == stamp:
-                    q = quote_from_bars(frame.iloc[:upto])
-                    extra = metrics_at(frame, series[t], day)
-            rows.append(make_row(t, watch_on[stamp][t], info.get(t, {}), q, extra))
+        kept = {r["t"]: r for r in (on_file.get(day) or {}).get("rows", [])}
+        rows = with_kept(kept, watch_on[stamp], build)
         save_session(day, rows)
-    logger.info("Backfilled %d sessions, %d stocks on %s", len(days), len(watch), days[-1].date())
+    if current.get("premarket"):
+        _write(OUT, {**_read(OUT), "premarket": current["premarket"]})
+    logger.info("Backfilled %d sessions, %d stocks on %s", len(days), len(rows), days[-1].date())
     return 0
 
 

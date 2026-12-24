@@ -91,3 +91,13 @@ def test_session_bar_is_added_only_when_yahoo_is_behind():
     q = {"open": 2, "high": 3, "low": 1.5, "price": 2.5}
     assert len(sw.with_session_bar(bars, q, "2026-12-22")) == 2
     assert len(sw.with_session_bar(bars, q, "2026-12-21")) == 1
+
+
+def test_a_rebuild_only_adds_to_what_is_on_file():
+    kept = {"A": {"t": "A", "p": 1.0, "src": {"potent": "2026-12-01", "premarket": "2026-12-02"}},
+            "B": {"t": "B", "p": 2.0, "src": {"leader": "2026-12-04"}}}
+    watch = {"A": {"potent": "2026-10-05", "leader": "2026-10-09"}, "C": {"potent": "2026-10-05"}}
+    rows = sw.with_kept(kept, watch, lambda t: {"t": t, "src": watch[t]})
+    assert [r["t"] for r in rows] == ["A", "B", "C"]
+    assert rows[0] == {"t": "A", "p": 1.0, "src": {"leader": "2026-10-09", "potent": "2026-12-01", "premarket": "2026-12-02"}}
+    assert rows[1] == kept["B"]
