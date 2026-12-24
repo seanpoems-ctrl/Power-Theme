@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-24 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Cautious Holiday Optimism",
+    "spy_price": 734.44,
+    "spy_change_pct": 0.79,
+    "vix": 15.58,
+    "hy_oas": 3.58,
+    "yield_curve": 0.17,
+    "credit_status": "Yellow Flag",
+    "s5fi": 48.9,
+    "mmth": 53.1,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "Nvidia Corporation",
+          "reason": "Nvidia continues to anchor Wall Street's upward momentum, providing reliable high-liquidity leadership amid ongoing tech sector resilience."
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "reason": "Alphabet benefits from buoyant sentiment across mega-cap artificial intelligence plays and stable institutional inflows heading into the holiday session."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global Inc.",
+          "reason": "Trading entirely on recycled crypto-sector volatility and negative premium headlines without a fresh fundamental catalyst today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-23 15:45 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "NVIDIA benefited from general tech sector strength and continued positive sentiment around AI, though no fresh catalyst emerged today."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-11-30 15:46 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Risk-On / Growth Optimism",
-    "spy_price": 734.74,
-    "spy_change_pct": 0.88,
-    "vix": 22.05,
-    "hy_oas": 3.68,
-    "yield_curve": 0.25,
-    "credit_status": "Yellow Flag",
-    "s5fi": 59.6,
-    "mmth": 57.4,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "New reports of significant advancements in AI chip manufacturing efficiency are driving increased analyst price targets and volume today."
-        },
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Tesla's announcement of a new software update for full self-driving capabilities, with expanded beta access, is fueling a fresh wave of investor excitement."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "AMC",
-          "company": "AMC Entertainment Holdings, Inc.",
-          "reason": "Today's price action is a continuation of retail-driven meme stock volatility, lacking any fresh fundamental news or significant institutional catalyst."
         }
       ]
     }
