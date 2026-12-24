@@ -2,90 +2,66 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 6,
+  "count": 4,
   "stocks": [
     {
       "ticker": "MAAS",
       "company": "Maase Inc.",
       "industry": "Packaged Software",
-      "price": 20.43,
-      "change_pct": 5.26,
+      "price": 24.3,
+      "change_pct": 18.94,
       "adr_pct": 9.1,
-      "dollar_volume": "$2.7M",
-      "market_cap_b": 8.583,
+      "dollar_volume": "$3.5M",
+      "market_cap_b": 9.035,
       "rs_ibd": 98,
-      "above50dma_pct": 58.2
-    },
-    {
-      "ticker": "FRVO",
-      "company": "Fervo Energy Company",
-      "industry": "Alternative Power Generation",
-      "price": 17.64,
-      "change_pct": 5.38,
-      "adr_pct": 7.4,
-      "dollar_volume": "$197.2M",
-      "market_cap_b": 4.939,
-      "rs_ibd": 15,
-      "above50dma_pct": 56.3
-    },
-    {
-      "ticker": "LFTO",
-      "company": "Liftoff Mobile, Inc.",
-      "industry": "Packaged Software",
-      "price": 33.91,
-      "change_pct": -0.85,
-      "adr_pct": 5.0,
-      "dollar_volume": "$82.1M",
-      "market_cap_b": 5.795,
-      "rs_ibd": 94,
-      "above50dma_pct": 52.4
+      "above50dma_pct": 84.6
     },
     {
       "ticker": "AGLT",
       "company": "Agility Robotics, Inc.",
       "industry": "Industrial Machinery",
-      "price": 14.54,
-      "change_pct": -8.09,
-      "adr_pct": 10.4,
-      "dollar_volume": "$107.3M",
-      "market_cap_b": 3.83,
-      "rs_ibd": 82,
-      "above50dma_pct": 51.4
+      "price": 17.86,
+      "change_pct": 22.83,
+      "adr_pct": 9.4,
+      "dollar_volume": "$149.5M",
+      "market_cap_b": 3.52,
+      "rs_ibd": 90,
+      "above50dma_pct": 83.3
     },
     {
       "ticker": "QNT",
       "company": "Quantinuum Inc.",
       "industry": "Computer Processing Hardware",
-      "price": 62.59,
-      "change_pct": -0.59,
-      "adr_pct": 8.8,
-      "dollar_volume": "$213.1M",
-      "market_cap_b": 16.736,
-      "rs_ibd": 61,
-      "above50dma_pct": 50.5
+      "price": 64.02,
+      "change_pct": 2.28,
+      "adr_pct": 8.4,
+      "dollar_volume": "$208.4M",
+      "market_cap_b": 16.637,
+      "rs_ibd": 63,
+      "above50dma_pct": 51.6
     },
     {
-      "ticker": "IQMX",
-      "company": "IQM Quantum Computers Oyj",
-      "industry": "Computer Processing Hardware",
-      "price": 13.62,
-      "change_pct": -4.95,
-      "adr_pct": 8.7,
-      "dollar_volume": "$32.0M",
-      "market_cap_b": 3.78,
-      "rs_ibd": 80,
-      "above50dma_pct": 50.3
+      "ticker": "FRVO",
+      "company": "Fervo Energy Company",
+      "industry": "Alternative Power Generation",
+      "price": 17.28,
+      "change_pct": -2.04,
+      "adr_pct": 7.4,
+      "dollar_volume": "$188.6M",
+      "market_cap_b": 5.204,
+      "rs_ibd": 15,
+      "above50dma_pct": 51.4
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": 0.82,
-    "spx_1m": 2.46,
-    "spx_3m": -4.71,
-    "spx_34d": 0.34,
-    "spx_qtd": -3.76,
-    "spx_mtd": -0.35
+    "spx_1d": 0.71,
+    "spx_1m": 3.45,
+    "spx_3m": -3.29,
+    "spx_34d": 0.73,
+    "spx_qtd": -3.07,
+    "spx_mtd": 0.36
   },
-  "fetched_at_utc": "2026-12-24T03:22:14+00:00",
+  "fetched_at_utc": "2026-12-24T23:08:09+00:00",
   "pending_deals_hidden": [
     "MOD"
   ]

@@ -2,56 +2,20 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 3,
-  "stocks": [
-    {
-      "ticker": "LFTO",
-      "company": "Liftoff Mobile, Inc.",
-      "industry": "Packaged Software",
-      "price": 33.91,
-      "change_pct": -0.85,
-      "adr_pct": 5.0,
-      "dollar_volume": "$82.1M",
-      "market_cap_b": 5.795,
-      "rs_ibd": 94,
-      "atr_ext_val": 10.44
-    },
-    {
-      "ticker": "ATEN",
-      "company": "A10 Networks, Inc.",
-      "industry": "Information Technology Services",
-      "price": 46.48,
-      "change_pct": 2.58,
-      "adr_pct": 4.6,
-      "dollar_volume": "$106.5M",
-      "market_cap_b": 3.494,
-      "rs_ibd": 97,
-      "atr_ext_val": 10.44
-    },
-    {
-      "ticker": "XERS",
-      "company": "Xeris Biopharma Holdings, Inc.",
-      "industry": "Biotechnology",
-      "price": 20.84,
-      "change_pct": -0.43,
-      "adr_pct": 3.2,
-      "dollar_volume": "$54.5M",
-      "market_cap_b": 3.824,
-      "rs_ibd": 97,
-      "atr_ext_val": 10.39
-    }
-  ],
+  "count": 0,
+  "stocks": [],
   "spx_benchmarks": {
-    "spx_1d": 0.82,
-    "spx_1m": 2.46,
-    "spx_3m": -4.71,
-    "spx_34d": 0.34,
-    "spx_qtd": -3.76,
-    "spx_mtd": -0.35
+    "spx_1d": 0.71,
+    "spx_1m": 3.45,
+    "spx_3m": -3.29,
+    "spx_34d": 0.73,
+    "spx_qtd": -3.07,
+    "spx_mtd": 0.36
   },
-  "fetched_at_utc": "2026-12-24T03:22:14+00:00",
+  "fetched_at_utc": "2026-12-24T23:08:09+00:00",
   "pending_deals_hidden": [
     "ADT",
+    "CRTO",
     "INSM",
     "MOD"
   ]
