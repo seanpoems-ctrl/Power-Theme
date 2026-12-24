@@ -1,212 +1,22 @@
 {
-  "scan_time": "2026-12-23 07:55 ET",
+  "scan_time": "2026-12-24 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "CRML",
-      "price": 2.89,
-      "gap_pct": 14.68,
-      "pm_volume": 2528317,
-      "avg_vol_10d": 10020601,
-      "avg_dollar_vol": 28959537,
-      "mkt_cap": 606882871,
-      "rvol": 4.15,
-      "adr_pct": 11.02,
+      "ticker": "XNDU",
+      "price": 3.31,
+      "gap_pct": 5.41,
+      "pm_volume": 118564,
+      "avg_vol_10d": 11895523,
+      "avg_dollar_vol": 39374181,
+      "mkt_cap": 990164119,
+      "rvol": 0.55,
+      "adr_pct": 11.23,
       "category": "Others",
       "theme": "Technical / Flow",
       "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 66,
-      "grade": "C",
-      "finviz_theme": "Materials - Metals & Mining",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
-      },
-      "analysis_details": "• **What Happened**\nReviewing the latest available data, there are **no fundamental news catalysts** or corporate press releases reported for CRML in the last **24 hours**, with only standard options activity noted for the **Jan 2027 1.000 call**. The stock is currently exhibiting a high **RVOL of 4.2x** against an average dollar volume of **$29M** and a **11.0%** 20-day ADR.\n\n• **Key Consideration**\nGiven the absence of underlying catalysts, this aggressive price and volume action is driven entirely by **technical flows**, speculative options positioning, or low-float dynamics. Traders should exercise extreme caution regarding potential **gap-and-trap setups** until fundamental news substantiates the momentum.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "CRML Jan 2027 1.000 call (CRML270129C00001000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE90MDJfNFQtc2JKNlhhM19UcDc2TGNuakZuQlhUM3Blc096c3EyckFKTDRFbVc2YXdmRjhIbjVUTGtxQnBWc2hjaDMtMEYtT2V2eFVvbDVlMEpUSzRHd1ItUkVvWjZZUjB0RU45X253?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "145.34M",
-      "short_float": "16.70%",
-      "daily_pct": 6.78,
-      "prev_close": 2.52,
-      "industry": "Materials - Metals & Mining",
-      "technical_status": "Fail (Avg $Vol $29M < $100M)",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 85,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-        "discrepancy_note": "Initial analysis assumed no fundamental catalyst, but Google News sources (Benzinga, TradingView, Stocktwits) explicitly attribute the stock move to geopolitical catalysts regarding China's potential rare-earth curbs and Greenland project updates."
-      },
-      "gates_passed": 2,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "USAR",
-      "price": 6.04,
-      "gap_pct": 8.25,
-      "pm_volume": 3826114,
-      "avg_vol_10d": 31445044,
-      "avg_dollar_vol": 189928066,
-      "mkt_cap": 2094285272,
-      "rvol": 2.44,
-      "adr_pct": 9.72,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
-      "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
-      "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
-      },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [],
-      "edgar_filing": null,
-      "float_shares": "215.36M",
-      "short_float": "18.64%",
-      "daily_pct": 7.31,
-      "prev_close": 5.58,
-      "industry": "—",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 4,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "MP",
-      "price": 43.65,
-      "gap_pct": 6.91,
-      "pm_volume": 941704,
-      "avg_vol_10d": 10296039,
-      "avg_dollar_vol": 449422102,
-      "mkt_cap": 7278681740,
-      "rvol": 5.22,
-      "adr_pct": 6.65,
-      "category": "Government Policy",
-      "theme": "Export Controls Modernization Act",
-      "reasoning": "MP Materials surged after China vowed retaliation following the House passage of the Export Controls Modernization Act targeting advanced chips.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 69,
-      "grade": "B",
-      "finviz_theme": "Materials - Metals & Mining",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Rare earth stocks including **MP Materials (MP)** surged after China vowed to **retaliate resolutely** to the U.S. Export Controls Modernization Act that cleared the **House on a 331-0 vote**. The bill restricts advanced chips and chipmaking equipment from reaching China.",
-        "impact": "Heightened geopolitical friction creates supply chain urgency for domestic rare earth producers, driving significant speculative and institutional momentum into primary Western miners like MP."
-      },
-      "analysis_details": "• **The Policy**\nRare earth stocks including **MP Materials (MP)** surged following China's vow to **retaliate resolutely** if the U.S. moves forward with the **Export Controls Modernization Act**. The legislative measure successfully cleared the **House on a 331-0 vote** after previously sailing through the Senate, aiming to keep advanced chips and chipmaking equipment out of Chinese hands.\n\n• **Direct Impact**\nEscalating trade tensions directly benefit domestic critical material producers by reinforcing strategic supply chain independence. This macroeconomic tailwind drives strong near-term price momentum and positions MP Materials favorably amid ongoing global trade fragmentation.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Rare Earth Stocks Jump As China Vows Payback For Chip Controls",
-          "source": "Finviz",
-          "url": "https://www.investors.com/news/rare-earth-stocks-jump-china-vows-payback-congress-chip-controls?mod=IBD_FV"
-        },
-        {
-          "title": "How Congress's Chip Bill Is Moving Rare Earth Stocks",
-          "source": "Finviz",
-          "url": "https://www.barrons.com/articles/rare-earth-stocks-mp-materials-usa-rare-earth-chip-exports-874d6104?mod=bar_FV"
-        },
-        {
-          "title": "2 Rare Earth Mining Stocks Rallying Today",
-          "source": "Finviz",
-          "url": "/news/436003/2-rare-earth-mining-stocks-rallying-today"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "144.96M",
-      "short_float": "22.16%",
-      "daily_pct": 13.95,
-      "prev_close": 40.83,
-      "industry": "Materials - Metals & Mining",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 70,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "MP Materials surged after China vowed retaliation following the House passage of the Export Controls Modernization Act targeting advanced chips.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 5,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
-      "ticker": "ALM",
-      "price": 8.83,
-      "gap_pct": 5.73,
-      "pm_volume": 93541,
-      "avg_vol_10d": 8426206,
-      "avg_dollar_vol": 74403399,
-      "mkt_cap": 2379489936,
-      "rvol": 2.09,
-      "adr_pct": 6.72,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 60,
+      "conviction": 55,
       "grade": "C",
       "finviz_theme": "Others",
       "analysis_source": "gemini",
@@ -214,34 +24,34 @@
         "catalyst": "Unknown",
         "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
       },
-      "analysis_details": "• **What Happened**\nRecent news flow is strictly limited to **routine option pricing data** for **Jan 2029 12.500 calls** and a **weekly report on share buybacks** by **Alm. Brand A/S**. There are no fundamental catalysts, earnings reports, or corporate announcements to justify a major directional move.\n\n• **Key Consideration**\nGiven the lack of fresh fundamental drivers, the current price action is likely driven by **technical positioning** or **institutional flow**. Traders should treat this move with caution as a potential **low-conviction drift** with heightened risk of mean reversion.",
+      "analysis_details": "• **What Happened**\nRecent news flow is strictly limited to **option pricing and historical data queries** for specific strikes such as the **Dec 2026 1.500 call** and **Jan 2028 2.000 put**. There are **no fundamental company press releases**, earnings reports, or regulatory filings to justify the recent price action.\n\n• **Key Consideration**\nWith an **average dollar volume of $39M** and an **RVOL of 0.6x**, the lack of institutional sponsorship points toward retail-driven options activity or algorithmic noise. Traders should treat this movement with caution, as it carries a **high risk of a gap and trap** absent a confirmed fundamental driver.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "ALM Jan 2029 12.500 call (ALM290119C00012500) interactive stock chart - Yahoo Finance UK",
+          "title": "XNDU Dec 2026 1.500 call (XNDU261224C00001500) interactive stock chart - Yahoo Finance UK",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBuUHRSQjYzY3NaVTJUdWtoNGFOSWZrS0pkSlV2U1c4MGc1TlpJZlVrVmoxNGxMM053MUNyNXRBTnV1S3FCRXRVZVFRajlhYnpVV2RxTTB0azlBdEdMRm5WN3dNcnNjbjFvU01ONg?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyaFdqU1BDQnFOM2RUQmxlbmVkMmNIdFdTazR0SEV0REtzenpremZqMVVOMU1CY1dDSk1GaGNEMUtya3ZNazFtd1BPWDlQby1xT3lDNzZid3piak83WHBnczlPUUlDWEpZQ0tKakZR?oc=5"
         },
         {
-          "title": "ALM Jan 2029 12.500 call (ALM290119C00012500) stock historical prices and data - Yahoo Finance UK",
+          "title": "XNDU Dec 2026 1.500 call (XNDU261224C00001500) stock historical prices and data - Yahoo Finance Australia",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EQzBoXzR4eHptdDF6TGdQRUVrd0NkamYteENQSHpQOGk5NDhNdENYWUZPVklwX3dvWHhlZGc2YkxGSjBQcUIxUk9HREFWRVJOdE5KVTJiSElHcHl5REZLeU9sbDVJaDVra3Z1czBpQQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93UXZNNVBfbEdrRHNCTUIyLVhFcXFrQURCSjk2ZmFXcno3UkI3RDNZNVp4TmZwakQ5Sng2TGNQa1hhS3IwNlhwNUZQaWJTTTFXMXVDLXFkNlBwNlNBSXc4LXVncGl1S3BjdEFsbXcyV2U?oc=5"
         },
         {
-          "title": "Alm. Brand A/S – Weekly report on share buybacks - www.marketscreener.com",
+          "title": "XNDU Jan 2028 2.000 put (XNDU280121P00002000) stock historical prices and data - Yahoo Finance UK",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQMjByaXJCczlLa3ZpZFYwT1pNUDVVQlFHOHhhS3ZmZDZqMHJ6NGgwMVJvUUtEcVVEY1dESHNXb2tBQkRWVjVqLVg5NDZJUlpMdkkxaHhfbWhuX0pFcVhsT2F1dDJ5cE1DVW1CVl9NcXdGTW1Tc2czSm8xSFJHei10MF9VNlhLNHVvaVg1OXM3YmpYS0hRWVBmMEJKN2IxbFF3ejVQeDd1UElxWjFOaUMyNFVXZmtxTjZzRjVhbVhFeGphVFVzSllwMGVEMUd2d3VMbGF0X2dCVVpIR1RxRTREM05xZWhJN2poMDdvd25ZZUZxNXp0NGNaemdWUEFjeUxKeDhnZ0hmYWEwQTVaZmxTMQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAxRXlINHNvOTlUWktTUTNyLU9NUnExT1ZwaFlzVnRhT0lEa0lwM09SZzlCZGk0bWRXaTI2YWNTWVc2ejlJVnZwd2w4bVBTV1pOUjVuLTI4Um9peTd5THBPWVFlRTB2YWdFZHhRQW9Kcng?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "212.91M",
-      "short_float": null,
-      "daily_pct": 0.6,
-      "prev_close": 8.35,
+      "float_shares": "161.85M",
+      "short_float": "5.41%",
+      "daily_pct": -6.82,
+      "prev_close": 3.14,
       "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $74M < $100M)",
+      "technical_status": "Fail (Avg $Vol $39M < $100M)",
       "verification": {
         "status": "Unconfirmed",
         "confidence_score": 90,
@@ -251,68 +61,6 @@
         ],
         "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
         "discrepancy_note": ""
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": true,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "CMPS",
-      "price": 11.75,
-      "gap_pct": 5.19,
-      "pm_volume": 130012,
-      "avg_vol_10d": 2893525,
-      "avg_dollar_vol": 33998919,
-      "mkt_cap": 1582614234,
-      "rvol": 0.6,
-      "adr_pct": 6.85,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; options activity and volume suggest technical positioning rather than company-specific news.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 55,
-      "grade": "C",
-      "finviz_theme": "Biotech - Rare Disease",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown fundamental news; options flow indicates interest in **Jan 2029 12.000 calls** (CMPS290119C00012000)",
-        "impact": "Speculative. Significant move on no news suggests low float or options-driven activity, carrying a high risk of gap and trap."
-      },
-      "analysis_details": "• **What Happened**\nNo fundamental news or press releases were reported in the last **24 hours**, with market activity limited to options volume on the **Jan 2029 12.000 call** contracts. Average dollar volume remains subdued at **$34M** with an **RVOL of 0.6x**, indicating a lack of broad institutional participation.\n\n• **Key Consideration**\nGiven the absence of a primary catalyst, price action is driven by technical positioning or derivative flows rather than underlying business developments. Investors should exercise caution as low-volume moves without fundamental backing often lack sustainability.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "CMPS Jan 2029 12.000 call (CMPS290119C00012000) interactive stock chart - Yahoo Finance UK",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZaVR1R3VaU1gtQVVUbjRKLU9xcTJfcVJOa3owWmMwV0RGUjUxWnhXbGw1WVFuMldFV20xelJZYlplOXh5eGY4YU5xMUJpelctOHh1RjhYU0lhclNwUVA0TW5seXI4STUzRjlmUlhR?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "140.12M",
-      "short_float": "12.27%",
-      "daily_pct": 0.27,
-      "prev_close": 11.17,
-      "industry": "Biotech - Rare Disease",
-      "technical_status": "Fail (Avg $Vol $34M < $100M)",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; options activity and volume suggest technical positioning rather than company-specific news.",
-        "discrepancy_note": "Initial analysis claimed no fundamental catalyst and purely technical positioning, but Google News (Source B) explicitly reports a fundamental catalyst: Compass Pathways gains as psychedelic therapy is granted FDA review."
       },
       "gates_passed": 2,
       "gates_detail": {
@@ -331,9 +79,9 @@
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 5,
+    "small_gaps": 1,
     "large_gaps": 0,
-    "total_headlines": 8,
+    "total_headlines": 3,
     "monthly_cost_usd": 0.01
   }
 }
