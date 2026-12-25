@@ -26,6 +26,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PUBLIC = Path(__file__).parent / "public"
+MIN_THEME_STOCKS = 40          # 5 themes with one sub-theme each is 50
+MIN_SUBTHEME_FILL = 0.7        # average share of each sub-theme's 10 places that is filled
 NOW = datetime.now(timezone.utc)
 
 # ── Each check: file, internal-date field(s), max age (h), content rules ──────
@@ -82,6 +84,22 @@ def _parse_dt(s):
     return None
 
 
+def theme_stock_issue(data):
+    """themes[] can be non-empty yet under-populated (per-stock detail step degraded), which silently blanks
+    Leading/Laggard Themes + Clean Bases. Each sub-theme holds up to 10 stocks and a theme has 1-5 sub-themes,
+    so the total swings widely from day to day (90 is complete when the top themes are narrow): judge how full
+    the sub-themes are, with a floor for sub-themes that dropped out altogether."""
+    themes = data.get("themes") or []
+    if not themes:
+        return None                      # the INCOMPLETE check already reports this
+    subs = [s for t in themes for s in t.get("subthemes", [])]
+    n = sum(len(s.get("stocks", [])) for s in subs)
+    if n >= MIN_THEME_STOCKS and n >= MIN_SUBTHEME_FILL * 10 * len(subs):
+        return None
+    return (f"UNDER-POPULATED: thematic_data.json has only {n} stocks in {len(subs)} sub-themes "
+            "- per-stock detail step degraded")
+
+
 def main():
     issues, warnings = [], []
     weekend = NOW.weekday() >= 5  # Sat/Sun UTC — builders may legitimately lag
@@ -120,20 +138,13 @@ def main():
             if age_h > max_h:
                 issues.append(f"STALE {age_h:.0f}h: {fn} — internal date {raw} (max {max_h}h)")
 
-    # ── Thematic stock-count floor ───────────────────────────────────────────
-    # themes[] can be non-empty yet under-populated (per-stock detail step
-    # degraded), which silently blanks Leading/Laggard Themes + Clean Bases.
-    # A healthy scrape has ~250 theme stocks; alert below 100.
+    # ── Thematic stock detail ────────────────────────────────────────────────
     tp = PUBLIC / "thematic_data.json"
     if tp.exists():
         try:
-            td = json.loads(tp.read_text(encoding="utf-8"))
-            n_stocks = sum(len(s.get("stocks", []))
-                           for t in td.get("themes", [])
-                           for s in t.get("subthemes", []))
-            if td.get("themes") and n_stocks < 100:
-                issues.append(f"UNDER-POPULATED: thematic_data.json has only {n_stocks} theme "
-                              "stocks (need ≥100) — per-stock detail step degraded")
+            issue = theme_stock_issue(json.loads(tp.read_text(encoding="utf-8")))
+            if issue:
+                issues.append(issue)
         except Exception:
             pass
 

@@ -618,6 +618,12 @@ Check the "Daily scrape & deploy" run's steps before assuming the scrape failed.
 
 ---
 
+## Data health check alerts (2026-12-25)
+
+`data_health_check.py` (workflow `data-health-check.yml`, Telegram + GitHub issue). The theme-stock rule judges how full the sub-themes are (`theme_stock_issue`: below 70 % of 10 per sub-theme, or under 40 stocks), not a fixed total: narrow top themes legitimately give 80-90 stocks, which the old 100 floor reported as a failure. The message was also garbled (`tr '%0A'` replaces every %, 0 and A, so "90" read "9"); it now uses bash substitution. The workflow creates the `data-stale` label first - without it no issue had ever been opened. Tests: `test_data_health_check.py`.
+
+---
+
 ## Dead code removed from App.js (2026-12-04, dashboard consolidation step 1)
 
 A scan of every top-level component / constant in `App.js` that nothing else references found 21 leftovers from earlier cleanups, ~920 lines, all deleted: `MacroRiskCard`, `MomentumCockpit`, `MarketCondition` (the old Scanner banner component; the Market Pulse card is separate), `PerfCell`, `RSBadge`, `Dist52wCell`, `RVolCell`, `EliteBadge`, `GradeBadge`, `ConvictionBar`, `Sparkline` + `sparklineSeries`, `getRSTrend`, `vixToRiskPct`, `BADGE_CONFIG` / `GRADE_*`, `MOCK_DATA`, `PERF_KEYS`, `THEME_INDUSTRY_MAP`, the unused `@tanstack/react-table` import. Lint shows no new `no-undef`, build and the 143 tests pass. The IPOs page was retired the same day (see "IPOs data"), and so was the parked **Group ETF + Daily Universe** page (mode `universe`: `EtfRsTable` = all ~210 ETFs with RS% / 1-month chart / RS histogram / Nasdaq %, and `UniverseTab` = sector heatmap + ETF rotation + Daily Stock Universe with its RS Δ), on the user's say-so ("I don't use the hidden tab") — ~740 lines plus `SignalBadge` / `TrendSparkline`. **Lost with it:** the Nasdaq % column on the full ETF list (it is still in the Theme Leaders ETF NEL tables and the theme top-10 tables, `src/nasdaq.js`) and the Daily Stock Universe view. **`universe_builder.py` was removed 2026-12-04** (nightly step, `git add -f public/universe_history`, the `data_health_check.py` entry, the script and `public/universe.json` / `universe_history/` / `etf_rs_trend.json`): a repo-wide search found no reader in `src/` or any other builder. The generic "▸ Hidden (n)" parked-menu mechanism (`hidden: true` on a `NAV` item) is still in place, currently with no parked items. `ThemeStocksModal` and `TVPopup` are still used.

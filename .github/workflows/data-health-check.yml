@@ -37,17 +37,18 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          ISSUE_BODY: ${{ steps.check.outputs.issue_body }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "Telegram secrets not set — skipping"; exit 0
           fi
-          BODY=$(echo '${{ steps.check.outputs.issue_body }}' | tr '%0A' '\n')
+          BODY="${ISSUE_BODY//%0A/$'\n'}"   # not tr: it swaps every %, 0 and A for a new line
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Power-Theme dashboard data is STALE:
+            --data-urlencode "text=⚠️ Power-Theme data check found a problem:
           ${BODY}
 
-          The Daily scrape may be jammed — check GitHub Actions." >/dev/null || echo "telegram send failed"
+          Check the Daily scrape run in GitHub Actions." >/dev/null || echo "telegram send failed"
 
       - name: Create/refresh GitHub Issue alert (deduped)
         # Reuse a single open issue instead of opening one per day (the old
@@ -56,9 +57,11 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_BODY: ${{ steps.check.outputs.issue_body }}
         run: |
-          BODY="$(echo '${{ steps.check.outputs.issue_body }}' | tr '%0A' '\n')
+          BODY="${ISSUE_BODY//%0A/$'\n'}
           Last checked: $(date -u +%Y-%m-%dT%H:%M)Z"
+          gh label create data-stale --color B60205 --force   # creating an issue fails if the label is missing
           EXISTING=$(gh issue list --label data-stale --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --body "$BODY"
