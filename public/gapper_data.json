@@ -1,87 +1,211 @@
 {
-  "scan_time": "2026-12-24 07:55 ET",
+  "scan_time": "2026-12-25 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "XNDU",
-      "price": 3.31,
-      "gap_pct": 5.41,
-      "pm_volume": 118564,
-      "avg_vol_10d": 11895523,
-      "avg_dollar_vol": 39374181,
-      "mkt_cap": 990164119,
-      "rvol": 0.55,
-      "adr_pct": 11.23,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 55,
+      "ticker": "XIFR",
+      "price": 10.86,
+      "gap_pct": 97.1,
+      "pm_volume": 8263600,
+      "avg_vol_10d": 5751550,
+      "avg_dollar_vol": 62461833,
+      "mkt_cap": 2081128834,
+      "rvol": 23.75,
+      "adr_pct": 4.07,
+      "category": "Thematic Narratives",
+      "theme": "Christmas Win Momentum",
+      "reasoning": "XPLR Infrastructure surged as shares nearly doubled, scoring a massive holiday win driven by heavy retail and momentum participation.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 99,
       "grade": "C",
-      "finviz_theme": "Others",
+      "finviz_theme": "Infrastructure",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "XPLR Infrastructure (XIFR) scored a **huge Christmas win**, causing shares to **nearly double** in heavy trading volume.",
+        "impact": "Extreme momentum and high RVOL of **23.8x** indicate speculative retail-driven squeezes, carrying a severe risk of a gap and trap."
       },
-      "analysis_details": "• **What Happened**\nRecent news flow is strictly limited to **option pricing and historical data queries** for specific strikes such as the **Dec 2026 1.500 call** and **Jan 2028 2.000 put**. There are **no fundamental company press releases**, earnings reports, or regulatory filings to justify the recent price action.\n\n• **Key Consideration**\nWith an **average dollar volume of $39M** and an **RVOL of 0.6x**, the lack of institutional sponsorship points toward retail-driven options activity or algorithmic noise. Traders should treat this movement with caution, as it carries a **high risk of a gap and trap** absent a confirmed fundamental driver.",
+      "analysis_details": "• **What Happened**\nXPLR Infrastructure (XIFR) experienced a **massive retail-driven surge**, with shares **nearly doubling** on **23.8x RVOL** following a holiday session headline. The stock achieved an average dollar volume of **$62M** alongside an ADR% of **4.1%**, pointing to exceptional speculative interest.\n\n• **Key Consideration**\nGiven the lack of fundamental filings or corporate disclosures, this move exhibits classic characteristics of a low-float momentum squeeze. Traders should exercise extreme caution regarding potential intraday reversals and gap-and-trap setups.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "XNDU Dec 2026 1.500 call (XNDU261224C00001500) interactive stock chart - Yahoo Finance UK",
+          "title": "XPLR Infrastructure (XIFR) Scores a Huge Christmas Win as Shares Nearly Double - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyaFdqU1BDQnFOM2RUQmxlbmVkMmNIdFdTazR0SEV0REtzenpremZqMVVOMU1CY1dDSk1GaGNEMUtya3ZNazFtd1BPWDlQby1xT3lDNzZid3piak83WHBnczlPUUlDWEpZQ0tKakZR?oc=5"
-        },
-        {
-          "title": "XNDU Dec 2026 1.500 call (XNDU261224C00001500) stock historical prices and data - Yahoo Finance Australia",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93UXZNNVBfbEdrRHNCTUIyLVhFcXFrQURCSjk2ZmFXcno3UkI3RDNZNVp4TmZwakQ5Sng2TGNQa1hhS3IwNlhwNUZQaWJTTTFXMXVDLXFkNlBwNlNBSXc4LXVncGl1S3BjdEFsbXcyV2U?oc=5"
-        },
-        {
-          "title": "XNDU Jan 2028 2.000 put (XNDU280121P00002000) stock historical prices and data - Yahoo Finance UK",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAxRXlINHNvOTlUWktTUTNyLU9NUnExT1ZwaFlzVnRhT0lEa0lwM09SZzlCZGk0bWRXaTI2YWNTWVc2ejlJVnZwd2w4bVBTV1pOUjVuLTI4Um9peTd5THBPWVFlRTB2YWdFZHhRQW9Kcng?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNUJ3TE9TMXRXam5JU3FKcGJEYlMwX2VBSHJ2U0NRcXNPWDV0MTg1VWt1UmRIMmttbzVDTHFRUVRRemJfWEhoMmNtUVdzck8zWjc5VFhHaS1HdC14cFNQaWxmUDBvSVVfNlVhMmFKLWVhU3p5Q3RKMjJTOVpIWWJDLTg3cHZQSTE0Zkk4NEpFYlFROWpxMDY2V3lkV3ZzUmZsTU80?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "161.85M",
-      "short_float": "5.41%",
-      "daily_pct": -6.82,
-      "prev_close": 3.14,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $39M < $100M)",
+      "float_shares": "91.16M",
+      "short_float": "7.21%",
+      "daily_pct": 95.64,
+      "prev_close": 10.78,
+      "industry": "Infrastructure",
+      "technical_status": "Fail (Avg $Vol $62M < $100M)",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
+        "status": "Verified",
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+        "primary_claim": "XPLR Infrastructure shares nearly doubled, surging approximately 95.6% on Thursday in a massive holiday win driven by retail and momentum participation.",
         "discrepancy_note": ""
       },
-      "gates_passed": 2,
+      "gates_passed": 3,
       "gates_detail": {
         "gate_rs": true,
         "gate_price": false,
         "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
+        "gate_mkt_cap": true,
         "gate_adr": true
       },
       "meets_all_gates": false,
       "tier": "Fail",
       "tier_label": "Excluded"
+    },
+    {
+      "ticker": "AGLT",
+      "price": 15.37,
+      "gap_pct": 5.71,
+      "pm_volume": 133132,
+      "avg_vol_10d": 8372738,
+      "avg_dollar_vol": 128688983,
+      "mkt_cap": 4323725302,
+      "rvol": 3.28,
+      "adr_pct": 13.97,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "Agility Robotics surged on holiday-themed speculative retail interest with no fundamental company-specific catalyst or reported earnings to support the momentum move.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 63,
+      "grade": "C",
+      "finviz_theme": "AI Robotics",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests low float momentum or holiday trading dynamics. High risk of gap and trap."
+      },
+      "analysis_details": "• **What Happened**\nAgility Robotics (AGLT) saw shares climb on **heavy holiday trading volume**, driven by **speculative retail momentum** as highlighted by market headlines mentioning **Santa delivers big gains**. With an **average dollar volume of $129M** and an **ADR% of 14.0%**, the stock exhibited extreme volatility in the absence of any fundamental corporate press release, earnings report, or strategic announcement.\n\n• **Key Consideration**\nTrading heavily on festive retail headlines without underlying fundamental catalysts presents a **high risk of a gap-and-trap reversal**. Momentum players should monitor the **3.3x RVOL** closely, as lack of institutional backing or structural news often leads to sharp mean reversion once holiday liquidity fades.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Santa Delivers Big Gains for Agility Robotics (AGLT) Investors - Yahoo Finance",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONFNjb2FKODZWd0NfRHJ2Vjh0ZDBIalJiTlB4RTctRndsWTRuYXRXMkk1aEs5WjRZNHd4cUtSWEFJY0NkbUFCSmZ5NVFFUjZWdllZeVR3cnhfdW9wR1poaXB2MXEzdE1vTENpSGZydnZQaDdGdkw0TXJMdHZiWUJNNmRKSXhuakk2ZmpCWTF1eHJIZkxPa3psdXVZdFNUZw?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "151.28M",
+      "short_float": null,
+      "daily_pct": 22.83,
+      "prev_close": 17.86,
+      "industry": "AI Robotics",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Agility Robotics surged on holiday-themed speculative retail interest with no fundamental company-specific catalyst",
+        "discrepancy_note": "Initial summary claims no fundamental catalyst, but Source B (GuruFocus) reports a specific fundamental catalyst: $300M Digit 5 Robot Orders."
+      },
+      "gates_passed": 5,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": true
+      },
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
+    },
+    {
+      "ticker": "ASST",
+      "price": 11.9,
+      "gap_pct": 5.12,
+      "pm_volume": 487159,
+      "avg_vol_10d": 12481933,
+      "avg_dollar_vol": 148535003,
+      "mkt_cap": 1585344430,
+      "rvol": 1.97,
+      "adr_pct": 8.73,
+      "category": "Thematic Narratives",
+      "theme": "Bitcoin Treasury Expansion",
+      "reasoning": "Strive climbed 7% on Christmas Eve after adding 40 Bitcoin to its treasury, bringing total holdings to 44,350 coins.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 59,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Strive climbed **7%** on Christmas Eve after purchasing **40 Bitcoin**, bringing its total treasury holdings to **44,350 coins** in tandem with sector peer Strategy.",
+        "impact": "Amplifies corporate treasury crypto-linkage, driving heightened correlation with Bitcoin price action and speculative momentum flows."
+      },
+      "analysis_details": "• **The Narrative**\nStrive (NASDAQ:ASST) shares climbed **7%** on Christmas Eve, closing higher after announcing the addition of **40 Bitcoin** to its corporate treasury. This latest acquisition brings the company's total Bitcoin holdings to an impressive **44,350 coins**, aligning with broader weekly coin buy announcements alongside sector peer Strategy (NASDAQ:MSTR).\n\n• **Explosiveness**\nAs corporate treasury crypto accumulation strategies continue to capture market attention, crypto-linked equities like ASST exhibit high beta to underlying digital asset movements. This dynamic creates sharp intraday momentum and elevated relative volume (RVOL **2.0x**), making these names acute vehicles for short-term sentiment-driven trading.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Strive (NASDAQ:ASST) Climbs 7% on Christmas Eve After Adding 40 Bitcoin to Its Treasury - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSzZaMWNBSlBLc2IydTNURFFfVzBfNlFpNzh0ZHFIa2VNVnIwQmx0c2E5akthYUktNWFkMEtuV3VHRElWNFNuNmhySi1SbnhHQ2pSeVR4U19ZZ0M3ZGI2S0FkUnNLX2Vtb2FDaWZIYTVXaWlqVkVLRnlqNkd6MG1wN1lkbUFOU0lDWnJWcjFyOE9qMmFaOEV1NFZ1dUVJZ1Qwd0xQMERRcE5hU3Jxb3JMQ2x5VkFmWXFQ?oc=5"
+        },
+        {
+          "title": "Bitcoin-Linked Shares Climb as Strive (NASDAQ:ASST) and Strategy (NASDAQ:MSTR) Report Fresh Weekly Coin Buys - kalkine.ca",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPX1cxVTFzaHVxdnNReDZ3a1d4RWtaNHZ3QmRHMGRibG1TUTQ4RXZrbkhwOXJnaFVSMkYyMWNoRUY3bUR1UURzZXhaenZOZzZ5Mkp5QkdpenhPdm8tZGpSU3FqVFh3NWxCUS1fdVlwZ0g5YzZNZDlvRUxyN0YwSEZTWmZqeFJLdGNTc3lCSHZCSEhMUXRmVnpkdjYxU1RsWW9xMTRCYWpVTzdhdUZOZ21TRmZxX3hsMUZXMFFjV1RDOUdfYnNrby1sdi1wMGcweklyRGljRjZ3?oc=5"
+        },
+        {
+          "title": "Strive (NASDAQ:ASST) Shares Close 7% Higher as Bitcoin Holdings Reach 44,350 Coins - kalkine.com",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNamNkQ3BScEstNWhyVlBsbEtCaUwwaGFOeG1FSVc1eE5kX3BNbTRLQ2JOalJQZWlkTjZ1SHFPT1dLTjJZaW56NlVLR1hUQzQ0VmE0N3huazg3cFZrNVU0UXFLcFBDVVlEdVBhLVlBV1JHM3BWUl8zLWY3alZjNUZodnB1VDRPOEw0TEtCQmhXazA1bWYzejltUU9LSmdtajNKemRlTF80TF9NbVZ6bEhHZDZn?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "119.38M",
+      "short_float": "10.09%",
+      "daily_pct": 7.33,
+      "prev_close": 12.15,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 95,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "Strive climbed 7% on Christmas Eve after adding 40 Bitcoin to its treasury, bringing total holdings to 44,350 coins.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": false,
+        "gate_adr": true
+      },
+      "meets_all_gates": false,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 1,
-    "large_gaps": 0,
-    "total_headlines": 3,
+    "small_gaps": 2,
+    "large_gaps": 1,
+    "total_headlines": 5,
     "monthly_cost_usd": 0.01
   }
 }
