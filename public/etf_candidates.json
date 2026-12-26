@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T17:29:50.645721+00:00",
+  "generated_at": "2026-12-26T17:57:39.367236+00:00",
   "note": "Review these, then paste accepted entries into etf_master.json and run build_etf_metadata.py.",
   "candidates": [
     {
       "ticker": "EWT",
       "name": "iShares MSCI Taiwan ETF",
-      "avg_dollar_vol": 699058013,
+      "avg_dollar_vol": 585542001,
       "category": "Geographic / Country Specific",
       "label": "Taiwan",
       "type": "pure_sector",
@@ -14,124 +14,151 @@
     {
       "ticker": "VGT",
       "name": "Vanguard Information Tech ETF",
-      "avg_dollar_vol": 607160304,
+      "avg_dollar_vol": 582326370,
       "category": "Technology & Digital Disruption",
-      "label": "Information Technology",
+      "label": "Technology",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "IYR",
       "name": "iShares U.S. Real Estate ETF",
-      "avg_dollar_vol": 498299484,
+      "avg_dollar_vol": 393510445,
       "category": "Real Estate & Utilities",
-      "label": "U.S. Real Estate",
+      "label": "US Real Estate",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "KBWB",
       "name": "Invesco KBW Bank ETF",
-      "avg_dollar_vol": 442856271,
+      "avg_dollar_vol": 346841715,
       "category": "Finance & Capital Markets",
-      "label": "Banks",
+      "label": "US Banks",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "IAU",
       "name": "iShares Gold Trust Shares",
-      "avg_dollar_vol": 429776638,
+      "avg_dollar_vol": 342002250,
       "category": "Energy, Metals & Commodities",
-      "label": "Gold",
-      "type": "pure_sector",
-      "liquid": true
-    },
-    {
-      "ticker": "FBTC",
-      "name": "Fidelity Wise Origin Bitcoin Fund",
-      "avg_dollar_vol": 374372209,
-      "category": "Crypto & Digital Assets",
-      "label": "Bitcoin Spot",
-      "type": "beta_booster",
-      "liquid": true
-    },
-    {
-      "ticker": "GLDM",
-      "name": "SPDR Gold MiniShares Trust",
-      "avg_dollar_vol": 361930715,
-      "category": "Energy, Metals & Commodities",
-      "label": "Gold",
-      "type": "pure_sector",
-      "liquid": true
-    },
-    {
-      "ticker": "EWJ",
-      "name": "iShares MSCI Japan Index Fund",
-      "avg_dollar_vol": 340732026,
-      "category": "Geographic / Country Specific",
-      "label": "Japan",
-      "type": "pure_sector",
-      "liquid": true
-    },
-    {
-      "ticker": "VNQ",
-      "name": "Vanguard Real Estate ETF",
-      "avg_dollar_vol": 339077078,
-      "category": "Real Estate & Utilities",
-      "label": "U.S. Real Estate",
+      "label": "Physical Gold",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "INDA",
       "name": "iShares MSCI India ETF",
-      "avg_dollar_vol": 328374860,
+      "avg_dollar_vol": 326403452,
       "category": "Geographic / Country Specific",
       "label": "India",
       "type": "pure_sector",
       "liquid": true
     },
     {
-      "ticker": "QUAL",
-      "name": "iShares MSCI USA Quality Factor ETF",
-      "avg_dollar_vol": 300604927,
-      "category": "Quantitative Factors & Volatility",
-      "label": "Quality Factor",
+      "ticker": "FBTC",
+      "name": "Fidelity Wise Origin Bitcoin Fund",
+      "avg_dollar_vol": 307707093,
+      "category": "Crypto & Digital Assets",
+      "label": "Spot Bitcoin",
       "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "GLDM",
+      "name": "SPDR Gold MiniShares Trust",
+      "avg_dollar_vol": 304723567,
+      "category": "Energy, Metals & Commodities",
+      "label": "Physical Gold",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "VNQ",
+      "name": "Vanguard Real Estate ETF",
+      "avg_dollar_vol": 303432182,
+      "category": "Real Estate & Utilities",
+      "label": "Vanguard Real Estate",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EWJ",
+      "name": "iShares MSCI Japan Index Fund",
+      "avg_dollar_vol": 296531197,
+      "category": "Geographic / Country Specific",
+      "label": "Japan",
+      "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "PSQ",
       "name": "ProShares Short QQQ",
-      "avg_dollar_vol": 298370528,
+      "avg_dollar_vol": 280453180,
       "category": "Quantitative Factors & Volatility",
-      "label": "Short Nasdaq",
+      "label": "Inverse Nasdaq 100",
       "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "QUAL",
+      "name": "iShares MSCI USA Quality Factor ETF",
+      "avg_dollar_vol": 261357913,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Quality Factor",
+      "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "SH",
       "name": "ProShares Short S&P500",
-      "avg_dollar_vol": 257106972,
+      "avg_dollar_vol": 220102508,
       "category": "Quantitative Factors & Volatility",
-      "label": "Short S&P 500",
+      "label": "Inverse S&P 500",
+      "type": "beta_booster",
+      "liquid": true
+    },
+    {
+      "ticker": "DYNF",
+      "name": "iShares U.S. Equity Factor Rotation Active ETF",
+      "avg_dollar_vol": 189268440,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Factor Rotation",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "USMV",
+      "name": "iShares MSCI USA Min Vol Factor ETF",
+      "avg_dollar_vol": 182395386,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Minimum Volatility",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "BITO",
+      "name": "ProShares Bitcoin ETF",
+      "avg_dollar_vol": 164816188,
+      "category": "Crypto & Digital Assets",
+      "label": "Bitcoin Futures",
       "type": "beta_booster",
       "liquid": true
     },
     {
       "ticker": "DOG",
       "name": "ProShares Short Dow30",
-      "avg_dollar_vol": 212746050,
+      "avg_dollar_vol": 151063545,
       "category": "Quantitative Factors & Volatility",
-      "label": "Short Dow",
+      "label": "Inverse Dow 30",
       "type": "beta_booster",
       "liquid": true
     },
     {
       "ticker": "SOXQ",
       "name": "Invesco PHLX Semiconductor ETF",
-      "avg_dollar_vol": 179662960,
+      "avg_dollar_vol": 143580378,
       "category": "Technology & Digital Disruption",
       "label": "Semiconductors",
       "type": "pure_sector",
@@ -140,288 +167,279 @@
     {
       "ticker": "VFLO",
       "name": "VictoryShares Free Cash Flow ETF",
-      "avg_dollar_vol": 148723045,
+      "avg_dollar_vol": 142368732,
       "category": "Quantitative Factors & Volatility",
       "label": "Free Cash Flow",
-      "type": "beta_booster",
-      "liquid": true
-    },
-    {
-      "ticker": "BITO",
-      "name": "ProShares Bitcoin ETF",
-      "avg_dollar_vol": 135600950,
-      "category": "Crypto & Digital Assets",
-      "label": "Bitcoin Futures",
-      "type": "beta_booster",
-      "liquid": true
-    },
-    {
-      "ticker": "EWC",
-      "name": "iShares MSCI Canada Index Fund",
-      "avg_dollar_vol": 123635407,
-      "category": "Geographic / Country Specific",
-      "label": "Canada",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "PDBC",
       "name": "Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF",
-      "avg_dollar_vol": 119395075,
+      "avg_dollar_vol": 138805573,
       "category": "Energy, Metals & Commodities",
       "label": "Broad Commodities",
+      "type": "pure_sector",
+      "liquid": true
+    },
+    {
+      "ticker": "EWC",
+      "name": "iShares MSCI Canada Index Fund",
+      "avg_dollar_vol": 114839933,
+      "category": "Geographic / Country Specific",
+      "label": "Canada",
       "type": "pure_sector",
       "liquid": true
     },
     {
       "ticker": "MCHI",
       "name": "iShares MSCI China ETF",
-      "avg_dollar_vol": 117953363,
+      "avg_dollar_vol": 111724497,
       "category": "Geographic / Country Specific",
       "label": "China",
       "type": "pure_sector",
       "liquid": true
     },
     {
-      "ticker": "IAUM",
-      "name": "iShares Gold Trust Micro Shares",
-      "avg_dollar_vol": 105118952,
+      "ticker": "HGER",
+      "name": "Harbor All-Weather Inflation Focus ETF",
+      "avg_dollar_vol": 101622144,
       "category": "Energy, Metals & Commodities",
-      "label": "Gold",
-      "type": "pure_sector",
+      "label": "Inflation Hedge",
+      "type": "beta_booster",
       "liquid": true
     },
     {
-      "ticker": "PHYS",
-      "name": "Sprott Physical Gold Trust ETV",
-      "avg_dollar_vol": 94353567,
-      "category": "Energy, Metals & Commodities",
-      "label": "Gold",
-      "type": "pure_sector",
-      "liquid": false
-    },
-    {
-      "ticker": "PSLV",
-      "name": "Sprott Physical Silver Trust ETV",
-      "avg_dollar_vol": 93767580,
-      "category": "Energy, Metals & Commodities",
-      "label": "Silver",
-      "type": "pure_sector",
-      "liquid": false
-    },
-    {
-      "ticker": "BTC",
-      "name": "Grayscale Bitcoin Mini Trust (BTC)",
-      "avg_dollar_vol": 89994837,
+      "ticker": "ETH",
+      "name": "Grayscale Ethereum Staking Mini ETF Shares",
+      "avg_dollar_vol": 99615717,
       "category": "Crypto & Digital Assets",
-      "label": "Bitcoin",
+      "label": "Spot Ethereum",
       "type": "beta_booster",
       "liquid": false
     },
     {
-      "ticker": "EWU",
-      "name": "iShares MSCI United Kingdom ETF",
-      "avg_dollar_vol": 87779136,
-      "category": "Geographic / Country Specific",
-      "label": "United Kingdom",
-      "type": "pure_sector",
+      "ticker": "DBMF",
+      "name": "iMGP DBi Managed Futures Strategy ETF",
+      "avg_dollar_vol": 92164159,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Managed Futures",
+      "type": "beta_booster",
       "liquid": false
     },
     {
       "ticker": "EWH",
       "name": "iShares MSCI Hong Kong Index Fund",
-      "avg_dollar_vol": 87609564,
+      "avg_dollar_vol": 91168610,
       "category": "Geographic / Country Specific",
       "label": "Hong Kong",
       "type": "pure_sector",
       "liquid": false
     },
     {
-      "ticker": "BITB",
-      "name": "Bitwise Bitcoin ETF",
-      "avg_dollar_vol": 84948791,
-      "category": "Crypto & Digital Assets",
-      "label": "Bitcoin",
-      "type": "beta_booster",
-      "liquid": false
-    },
-    {
-      "ticker": "SGOL",
-      "name": "abrdn Physical Gold Shares ETF",
-      "avg_dollar_vol": 83411624,
+      "ticker": "IAUM",
+      "name": "iShares Gold Trust Micro Shares",
+      "avg_dollar_vol": 91086929,
       "category": "Energy, Metals & Commodities",
-      "label": "Gold",
-      "type": "pure_sector",
-      "liquid": false
-    },
-    {
-      "ticker": "ETH",
-      "name": "Grayscale Ethereum Staking Mini ETF Shares",
-      "avg_dollar_vol": 81569922,
-      "category": "Crypto & Digital Assets",
-      "label": "Ethereum",
-      "type": "beta_booster",
-      "liquid": false
-    },
-    {
-      "ticker": "RWM",
-      "name": "ProShares Short Russell2000",
-      "avg_dollar_vol": 80244321,
-      "category": "Quantitative Factors & Volatility",
-      "label": "Short Small Cap",
-      "type": "beta_booster",
-      "liquid": false
-    },
-    {
-      "ticker": "BCI",
-      "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
-      "avg_dollar_vol": 78924329,
-      "category": "Energy, Metals & Commodities",
-      "label": "Broad Commodities",
+      "label": "Physical Gold Micro",
       "type": "pure_sector",
       "liquid": false
     },
     {
       "ticker": "EWA",
       "name": "iShares MSCI Australia Index Fund",
-      "avg_dollar_vol": 77819311,
+      "avg_dollar_vol": 84985496,
       "category": "Geographic / Country Specific",
       "label": "Australia",
       "type": "pure_sector",
       "liquid": false
     },
     {
-      "ticker": "REET",
-      "name": "iShares Global REIT ETF",
-      "avg_dollar_vol": 71980762,
-      "category": "Real Estate & Utilities",
-      "label": "Global Real Estate",
+      "ticker": "IVLU",
+      "name": "iShares MSCI Intl Value Factor ETF",
+      "avg_dollar_vol": 83504315,
+      "category": "Quantitative Factors & Volatility",
+      "label": "International Value Factor",
       "type": "pure_sector",
       "liquid": false
     },
     {
-      "ticker": "EUFN",
-      "name": "iShares MSCI Europe Financials ETF",
-      "avg_dollar_vol": 71646060,
-      "category": "Finance & Capital Markets",
-      "label": "Europe Financials",
+      "ticker": "PSLV",
+      "name": "Sprott Physical Silver Trust ETV",
+      "avg_dollar_vol": 81876578,
+      "category": "Energy, Metals & Commodities",
+      "label": "Physical Silver",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "BCI",
+      "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
+      "avg_dollar_vol": 78602059,
+      "category": "Energy, Metals & Commodities",
+      "label": "Bloomberg Commodities",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "IMTM",
+      "name": "iShares MSCI Intl Momentum Factor ETF",
+      "avg_dollar_vol": 78517302,
+      "category": "Quantitative Factors & Volatility",
+      "label": "International Momentum",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "PHYS",
+      "name": "Sprott Physical Gold Trust ETV",
+      "avg_dollar_vol": 78349422,
+      "category": "Energy, Metals & Commodities",
+      "label": "Physical Gold",
       "type": "pure_sector",
       "liquid": false
     },
     {
       "ticker": "FTGC",
       "name": "First Trust Global Tactical Commodity Strategy Fund",
-      "avg_dollar_vol": 69472801,
+      "avg_dollar_vol": 77280075,
       "category": "Energy, Metals & Commodities",
       "label": "Tactical Commodities",
       "type": "beta_booster",
       "liquid": false
     },
     {
-      "ticker": "FETH",
-      "name": "Fidelity Ethereum Fund",
-      "avg_dollar_vol": 66369400,
-      "category": "Crypto & Digital Assets",
-      "label": "Ethereum",
+      "ticker": "IALT",
+      "name": "iShares Systematic Alternatives Active ETF",
+      "avg_dollar_vol": 76750127,
+      "category": "Quantitative Factors & Volatility",
+      "label": "Systematic Alternatives",
       "type": "beta_booster",
       "liquid": false
     },
     {
-      "ticker": "VIXY",
-      "name": "VIX Short-Term Futures ETF",
-      "avg_dollar_vol": 57875923,
+      "ticker": "BITB",
+      "name": "Bitwise Bitcoin ETF",
+      "avg_dollar_vol": 72554932,
+      "category": "Crypto & Digital Assets",
+      "label": "Spot Bitcoin",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "REET",
+      "name": "iShares Global REIT ETF",
+      "avg_dollar_vol": 69855041,
+      "category": "Real Estate & Utilities",
+      "label": "Global REITs",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "EUFN",
+      "name": "iShares MSCI Europe Financials ETF",
+      "avg_dollar_vol": 66533126,
+      "category": "Finance & Capital Markets",
+      "label": "Europe Financials",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "BTC",
+      "name": "Grayscale Bitcoin Mini Trust (BTC)",
+      "avg_dollar_vol": 64941932,
+      "category": "Crypto & Digital Assets",
+      "label": "Spot Bitcoin",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "RWM",
+      "name": "ProShares Short Russell2000",
+      "avg_dollar_vol": 64189735,
       "category": "Quantitative Factors & Volatility",
-      "label": "VIX Futures",
+      "label": "Inverse Russell 2000",
+      "type": "beta_booster",
+      "liquid": false
+    },
+    {
+      "ticker": "SGOL",
+      "name": "abrdn Physical Gold Shares ETF",
+      "avg_dollar_vol": 62580304,
+      "category": "Energy, Metals & Commodities",
+      "label": "Physical Gold",
+      "type": "pure_sector",
+      "liquid": false
+    },
+    {
+      "ticker": "UUP",
+      "name": "Invesco DB USD Index Bullish Fund ETF",
+      "avg_dollar_vol": 60241900,
+      "category": "Quantitative Factors & Volatility",
+      "label": "US Dollar Bullish",
       "type": "beta_booster",
       "liquid": false
     },
     {
       "ticker": "EWS",
       "name": "iShares MSCI Singapore ETF",
-      "avg_dollar_vol": 55625151,
+      "avg_dollar_vol": 57348635,
       "category": "Geographic / Country Specific",
       "label": "Singapore",
       "type": "pure_sector",
       "liquid": false
     },
     {
-      "ticker": "DFAR",
-      "name": "Dimensional US Real Estate ETF",
-      "avg_dollar_vol": 48493020,
-      "category": "Real Estate & Utilities",
-      "label": "U.S. Real Estate",
-      "type": "pure_sector",
-      "liquid": false
-    },
-    {
       "ticker": "SIX",
       "name": "Global X Magnificent Six ETF",
-      "avg_dollar_vol": 46863063,
+      "avg_dollar_vol": 47989101,
       "category": "Technology & Digital Disruption",
       "label": "Magnificent Six",
       "type": "beta_booster",
       "liquid": false
     },
     {
-      "ticker": "IEZ",
-      "name": "iShares U.S. Oil Equipment & Services ETF",
-      "avg_dollar_vol": 45139237,
-      "category": "Energy, Metals & Commodities",
-      "label": "Oil Equipment & Services",
-      "type": "pure_sector",
+      "ticker": "VIXY",
+      "name": "VIX Short-Term Futures ETF",
+      "avg_dollar_vol": 43654722,
+      "category": "Quantitative Factors & Volatility",
+      "label": "VIX Short-Term Futures",
+      "type": "beta_booster",
       "liquid": false
     },
     {
-      "ticker": "TBIT",
-      "name": "21shares Bitcoin ETF",
-      "avg_dollar_vol": 39335976,
+      "ticker": "FETH",
+      "name": "Fidelity Ethereum Fund",
+      "avg_dollar_vol": 37377455,
       "category": "Crypto & Digital Assets",
-      "label": "Bitcoin",
+      "label": "Spot Ethereum",
       "type": "beta_booster",
       "liquid": false
     },
     {
       "ticker": "ETHE",
       "name": "Grayscale Ethereum Staking ETF Shares",
-      "avg_dollar_vol": 34777545,
+      "avg_dollar_vol": 34312628,
       "category": "Crypto & Digital Assets",
-      "label": "Ethereum",
+      "label": "Spot Ethereum",
       "type": "beta_booster",
       "liquid": false
     },
     {
       "ticker": "PPLT",
       "name": "abrdn Physical Platinum Shares ETF",
-      "avg_dollar_vol": 32068361,
+      "avg_dollar_vol": 29101863,
       "category": "Energy, Metals & Commodities",
-      "label": "Platinum",
+      "label": "Physical Platinum",
       "type": "pure_sector",
       "liquid": false
     },
     {
       "ticker": "BTAL",
       "name": "AGF U.S. Market Neutral Anti-Beta Fund",
-      "avg_dollar_vol": 28308664,
+      "avg_dollar_vol": 26372869,
       "category": "Quantitative Factors & Volatility",
-      "label": "Anti-Beta",
-      "type": "beta_booster",
-      "liquid": false
-    },
-    {
-      "ticker": "MSBT",
-      "name": "Common",
-      "avg_dollar_vol": 28274049,
-      "category": "Crypto & Digital Assets",
-      "label": "Bitcoin Strategy",
-      "type": "beta_booster",
-      "liquid": false
-    },
-    {
-      "ticker": "BSOL",
-      "name": "Bitwise Solana Staking ETF",
-      "avg_dollar_vol": 26483760,
-      "category": "Crypto & Digital Assets",
-      "label": "Solana",
+      "label": "Market Neutral Anti-Beta",
       "type": "beta_booster",
       "liquid": false
     }
