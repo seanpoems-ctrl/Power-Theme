@@ -2,17 +2,30 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 0,
-  "stocks": [],
+  "count": 1,
+  "stocks": [
+    {
+      "ticker": "LFTO",
+      "company": "Liftoff Mobile, Inc.",
+      "industry": "Packaged Software",
+      "price": 33.97,
+      "change_pct": 0.77,
+      "adr_pct": 4.8,
+      "dollar_volume": "$72.5M",
+      "market_cap_b": 5.712,
+      "rs_ibd": 94,
+      "atr_ext_val": 10.04
+    }
+  ],
   "spx_benchmarks": {
-    "spx_1d": 0.71,
-    "spx_1m": 3.45,
-    "spx_3m": -3.29,
-    "spx_34d": 0.73,
-    "spx_qtd": -3.07,
-    "spx_mtd": 0.36
+    "spx_1d": -0.16,
+    "spx_1m": 1.66,
+    "spx_3m": -3.28,
+    "spx_34d": -1.73,
+    "spx_qtd": -3.23,
+    "spx_mtd": 0.2
   },
-  "fetched_at_utc": "2026-12-28T02:45:33+00:00",
+  "fetched_at_utc": "2026-12-28T23:05:31+00:00",
   "pending_deals_hidden": [
     "ADT",
     "CRTO",
