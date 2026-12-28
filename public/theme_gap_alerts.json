@@ -1,18 +1,5 @@
 {
  "sent": {
-  "2026-12-17": {
-   "pre": {
-    "MRNA": 23.71,
-    "ASST": 9.27,
-    "KMX": 9.0,
-    "TEM": 8.82,
-    "SLS": 8.17,
-    "BMNR": 8.07
-   },
-   "post": {
-    "PRGS": -17.74
-   }
-  },
   "2026-12-18": {
    "post": {
     "DSGN": -11.1
@@ -54,135 +41,14 @@
    "pre": {
     "USAR": -8.59
    }
+  },
+  "2026-12-28": {
+   "pre": {
+    "USAR": 8.74
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "MRNA",
-   "name": "Moderna, Inc.",
-   "change": 23.71,
-   "price": 220.83,
-   "volume": 1988329,
-   "etfs": [
-    "IBB",
-    "MEME",
-    "PBE",
-    "SHE",
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech",
-    "Quantitative Factors & Volatility"
-   ],
-   "reason": "Moderna shares surged after a cancer vaccine developed with Merck showed encouraging results and advanced in bladder cancer."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "ASST",
-   "name": "Strive, Inc.",
-   "change": 9.27,
-   "price": 8.15,
-   "volume": 342290,
-   "etfs": [
-    "XHE"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "KMX",
-   "name": "CarMax Inc",
-   "change": 9.0,
-   "price": 49.42,
-   "volume": 28298,
-   "etfs": [
-    "XRT"
-   ],
-   "themes": [
-    "Consumer Goods"
-   ],
-   "reason": "CarMax shares rose after beating Q3 estimates with an adjusted EPS of $0.76, 13.4% unit sales growth, and 15.3% revenue growth to $6.7 billion."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "TEM",
-   "name": "Tempus AI, Inc.",
-   "change": 8.82,
-   "price": 58.37,
-   "volume": 244347,
-   "etfs": [
-    "ARKG",
-    "ARKK"
-   ],
-   "themes": [
-    "Healthcare & Biotech",
-    "Software"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "SLS",
-   "name": "SELLAS Life Sciences Group, Inc.",
-   "change": 8.17,
-   "price": 10.72,
-   "volume": 167368,
-   "etfs": [
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "pre",
-   "time": "2026-12-17 07:58 ET",
-   "ticker": "BMNR",
-   "name": "BitMine Immersion Technologies, Inc.",
-   "change": 8.07,
-   "price": 10.66,
-   "volume": 1017841,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-17",
-   "session": "post",
-   "time": "2026-12-17 20:08 ET",
-   "ticker": "PRGS",
-   "name": "Progress Software Corporation",
-   "change": -17.74,
-   "price": 37.26,
-   "volume": 256670,
-   "etfs": [
-    "XSW"
-   ],
-   "themes": [
-    "Software"
-   ],
-   "reason": "PRGS stock fell after reporting a Q4 revenue miss and a preliminary revenue shortfall below guidance."
-  },
   {
    "day": "2026-12-18",
    "session": "post",
@@ -432,8 +298,25 @@
     "Materials & Mining"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2026-12-28",
+   "session": "pre",
+   "time": "2026-12-28 07:56 ET",
+   "ticker": "USAR",
+   "name": "USA Rare Earth, Inc.",
+   "change": 8.74,
+   "price": 6.095,
+   "volume": 4616641,
+   "etfs": [
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining"
+   ],
+   "reason": "USAR shares gained as rare earth and chip-related stocks reacted to Trump's China chip move and policy developments."
   }
  ],
- "updated": "2026-12-25 07:56 ET",
+ "updated": "2026-12-28 07:56 ET",
  "gemini_error": ""
 }
