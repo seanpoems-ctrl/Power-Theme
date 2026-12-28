@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-28 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Cautious Risk-On Amid Crypto Stress",
+    "spy_price": 740.23,
+    "spy_change_pct": 0.79,
+    "vix": 17.14,
+    "hy_oas": 3.55,
+    "yield_curve": 0.19,
+    "credit_status": "Yellow Flag",
+    "s5fi": 52.5,
+    "mmth": 54.0,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "MSTR",
+          "company": "MicroStrategy Incorporated",
+          "reason": "High-beta equity exposure is facing direct pressure as Bitcoin slips below the critical $50,000 threshold amid widespread crypto liquidations."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Semiconductor liquidity leader reacting to ongoing headlines regarding China chip curbs and evolving quantum computing developments."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Pure technical and flow-driven volatility tracking the broader digital asset drawdown without fresh corporate fundamental catalysts today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-25 15:45 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "TSLA",
           "company": "Tesla, Inc.",
           "reason": "Recycled headline name carrying exhausted momentum and elevated sensitivity to broader growth-sector de-risking flows."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-01 15:46 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Broad Risk Appetite",
-    "spy_price": 739.83,
-    "spy_change_pct": 0.94,
-    "vix": 19.33,
-    "hy_oas": 3.6,
-    "yield_curve": 0.19,
-    "credit_status": "Yellow Flag",
-    "s5fi": 59.4,
-    "mmth": 56.9,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "BE",
-          "company": "Beam Enterprises",
-          "reason": "Beam Enterprises surged on news of securing a multi-year contract with SpaceX to develop advanced AI data center infrastructure, signaling significant revenue growth potential."
-        },
-        {
-          "ticker": "MARA",
-          "company": "Marathon Digital Holdings",
-          "reason": "Marathon Digital Holdings soared following the successful completion of its strategic asset acquisition, significantly expanding its digital asset mining capacity."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Tesla, Inc. saw continued algorithmic interest as traders reacted to ongoing discussions about EV market share and technical price levels, without new fundamental catalysts."
         }
       ]
     }
