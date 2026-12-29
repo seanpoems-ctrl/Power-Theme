@@ -1,193 +1,90 @@
 {
-  "scan_time": "2026-12-28 07:55 ET",
+  "scan_time": "2026-12-29 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "CRML",
-      "price": 3.32,
-      "gap_pct": 12.93,
-      "pm_volume": 1819206,
-      "avg_vol_10d": 19358524,
-      "avg_dollar_vol": 64270300,
-      "mkt_cap": 708030036,
-      "rvol": 2.52,
-      "adr_pct": 12.56,
+      "ticker": "IONQ",
+      "price": 31.25,
+      "gap_pct": 5.68,
+      "pm_volume": 936793,
+      "avg_vol_10d": 24350016,
+      "avg_dollar_vol": 760938000,
+      "mkt_cap": 13687417552,
+      "rvol": 0.88,
+      "adr_pct": 8.58,
       "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+      "theme": "S&P MidCap 400 Index Inclusion",
+      "reasoning": "IonQ entered the S&P MidCap 400 index as part of a sweeping S&P Dow Jones Indices reshuffle announced on Monday.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 61,
-      "grade": "C",
-      "finviz_theme": "Others",
+      "conviction": 56,
+      "grade": "B",
+      "finviz_theme": "AI Compute",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
+        "catalyst": "IonQ was added to the **S&P MidCap 400** as part of a sweeping equity benchmark reshuffle announced by **S&P Dow Jones Indices** on Monday, alongside **Axiom Solutions** joining the S&P 500.",
+        "impact": "Index inclusion typically forces passive institutional buying and ETF rebalancing flows, providing structural demand for shares."
       },
-      "analysis_details": "• **What Happened**\nCRML experienced heavy options and trading activity highlighted by the **Feb 2027 20.000 call (CRML270219C00020000)** historical pricing data, with **no accompanying fundamental news** or press releases issued in the last **24 hours**.\n\n• **Key Consideration**\nGiven the absence of a verified corporate catalyst, this price action reflects speculative positioning or technical flow rather than a fundamental re-rating. Market participants should monitor for potential mean reversion or heightened volatility associated with low-float dynamics.",
+      "analysis_details": "• **What Happened**\nS&P Dow Jones Indices announced a sweeping equity benchmark reshuffle on Monday, highlighting the addition of **IonQ** to the **S&P MidCap 400**. This inclusion follows recent market performance and places the quantum computing stock alongside other mid-cap growth constituents. Concurrently, broader market coverage highlights quantum computing heading into **2027** alongside artificial intelligence tailwinds.\n\n• **Key Consideration**\nInclusion in the MidCap 400 triggers mandatory passive buying from index funds, ETFs, and institutional portfolios tracking the benchmark. While this technical catalyst provides short-term price support and increased liquidity, sustainment of momentum will rely on fundamental execution on quantum hardware roadmaps and commercial partnerships.",
       "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
+      "leverage_etfs": [
+        {
+          "ticker": "IONX",
+          "mult": "2x"
+        }
+      ],
+      "inverse_etfs": [
+        {
+          "ticker": "IONZ",
+          "mult": "1x"
+        }
+      ],
       "headlines": [
         {
-          "title": "CRML Feb 2027 20.000 call (CRML270219C00020000) stock historical prices and data - Yahoo Finance UK",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8tYU1YbFNrWlBYbXlvdi1rSFdsMWpmU3hSRndJek9UN0Y5aUVndklUR0pGU2oyZjEtQnZMcU9qclIyZEYtdC1TSHFGa2RHaEF5RkxvckdNQ2pxTlBlM25WUVhKcHpBTkZIdk50NHJkU1E?oc=5"
+          "title": "Axiom Solutions to join S&P 500 as IonQ enters MidCap 400 in index reshuffle",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/axiom-solutions-join-p-500-230232144.html"
+        },
+        {
+          "title": "Quantum Heads Into 2027 Hand in Hand With AI",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/technology/ai/articles/quantum-heads-2027-hand-hand-050100599.html"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "145.34M",
-      "short_float": "23.32%",
-      "daily_pct": 2.08,
-      "prev_close": 2.94,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $64M < $100M)",
-      "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 2,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "USAR",
-      "price": 6.63,
-      "gap_pct": 8.74,
-      "pm_volume": 4616641,
-      "avg_vol_10d": 49871628,
-      "avg_dollar_vol": 330648894,
-      "mkt_cap": 2624936432,
-      "rvol": 1.7,
-      "adr_pct": 10.86,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
-      "conviction": 25,
-      "grade": "C",
-      "finviz_theme": "—",
-      "analysis_source": "no_news",
-      "analysis_detail": {
-        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
-        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
-      },
-      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [],
-      "edgar_filing": null,
-      "float_shares": "247.12M",
-      "short_float": "27.07%",
-      "daily_pct": 4.73,
-      "prev_close": 6.09,
-      "industry": "—",
+      "float_shares": "455.92M",
+      "short_float": "11.89%",
+      "daily_pct": -4.67,
+      "prev_close": 29.57,
+      "industry": "AI Compute",
       "technical_status": "Pass",
       "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 90,
+        "status": "Verified",
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
-        "discrepancy_note": "Initial analysis claimed no fundamental catalyst, but new sources explicitly attribute the stock movement to Trump's stance on the China chip bill and related supply chain speculation."
+        "primary_claim": "IonQ entered the S&P MidCap 400 index as part of an S&P Dow Jones Indices reshuffle.",
+        "discrepancy_note": ""
       },
-      "gates_passed": 4,
+      "gates_passed": 5,
       "gates_detail": {
         "gate_rs": true,
-        "gate_price": false,
+        "gate_price": true,
         "gate_dollar_vol": true,
         "gate_mkt_cap": true,
         "gate_adr": true
       },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "UUUU",
-      "price": 7.18,
-      "gap_pct": 6.34,
-      "pm_volume": 367314,
-      "avg_vol_10d": 17977942,
-      "avg_dollar_vol": 129081624,
-      "mkt_cap": 1787588608,
-      "rvol": 1.56,
-      "adr_pct": 7.51,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; options flow and technical activity indicate speculative positioning without underlying company news.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 58,
-      "grade": "C",
-      "finviz_theme": "Clean Energy - Nuclear",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant options activity like the **Jan 2029 12.000 call** on no news suggests speculative positioning or low float dynamics. High risk of volatility without fundamental backing."
-      },
-      "analysis_details": "• **What Happened**\nRecent news flow is limited to **options market activity**, specifically involving the **Jan 2029 12.000 call** options contract, with **no underlying fundamental company announcements** or press releases in the past **24 hours**.\n\n• **Key Consideration**\nTrading activity driven purely by derivative positioning without corporate catalysts often leads to **heightened short-term volatility** and speculative price swings. Market participants should monitor for follow-through in underlying equity volume or broader sector momentum before committing capital.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "UUUU Jan 2029 12.000 call (UUUU290119C00012000) stock historical prices and data - Yahoo Finance UK",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrR25aRWZLZnNUanhtVjZVSVctd0pLRWFNZ2g1Rlhta3dRVlZoTXVlMnpCMGdVWjhxemxQRmhTWHg5dEh3OEJsRWZYZGx0ZEZQRjluYnVySGlqV016dDc3MXVXbXNJY0ZvODktMUl4VWI?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "260.79M",
-      "short_float": "24.81%",
-      "daily_pct": 3.05,
-      "prev_close": 6.75,
-      "industry": "Clean Energy - Nuclear",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 90,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "UUUU shares gain/rally following Trump's comments/action on the China chip bill alongside other rare earth/mining stocks like USAR and MP.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
+      "meets_all_gates": true,
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
     }
   ],
   "ibkr_scanner": [],
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 3,
+    "small_gaps": 1,
     "large_gaps": 0,
     "total_headlines": 2,
     "monthly_cost_usd": 0.01
