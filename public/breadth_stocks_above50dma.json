@@ -2,42 +2,17 @@
   "ok": true,
   "filter": "above50dma",
   "label": ">50 DMA",
-  "count": 2,
-  "stocks": [
-    {
-      "ticker": "AGLT",
-      "company": "Agility Robotics, Inc.",
-      "industry": "Industrial Machinery",
-      "price": 15.86,
-      "change_pct": -11.2,
-      "adr_pct": 10.9,
-      "dollar_volume": "$135.9M",
-      "market_cap_b": 4.324,
-      "rs_ibd": 94,
-      "above50dma_pct": 61.3
-    },
-    {
-      "ticker": "MAAS",
-      "company": "Maase Inc.",
-      "industry": "Packaged Software",
-      "price": 20.33,
-      "change_pct": -16.34,
-      "adr_pct": 11.6,
-      "dollar_volume": "$3.2M",
-      "market_cap_b": 10.746,
-      "rs_ibd": 97,
-      "above50dma_pct": 52.6
-    }
-  ],
+  "count": 0,
+  "stocks": [],
   "spx_benchmarks": {
-    "spx_1d": -0.16,
-    "spx_1m": 1.66,
-    "spx_3m": -3.28,
-    "spx_34d": -1.73,
-    "spx_qtd": -3.23,
-    "spx_mtd": 0.2
+    "spx_1d": -0.34,
+    "spx_1m": 0.66,
+    "spx_3m": -3.37,
+    "spx_34d": -1.7,
+    "spx_qtd": -3.56,
+    "spx_mtd": -0.15
   },
-  "fetched_at_utc": "2026-12-29T04:46:01+00:00",
+  "fetched_at_utc": "2026-12-29T23:11:45+00:00",
   "pending_deals_hidden": [
     "MOD"
   ]

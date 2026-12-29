@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-28 23:47 ET",
+  "generated_at": "2026-12-29 18:13 ET",
   "etfs": [
     {
       "ticker": "SOXL",
       "description": "Direxion Daily Semiconductor Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 17.12,
-      "avg_dollar_volume": 8999335451,
-      "avg_volume": 227026625,
+      "adr_pct": 17.51,
+      "avg_dollar_volume": 7942764145,
+      "avg_volume": 213515165,
+      "underlying": null,
+      "tracks": [
+        "SOXX",
+        "SMH",
+        "XSD"
+      ]
+    },
+    {
+      "ticker": "SOXS",
+      "description": "Direxion Daily Semiconductor Bear 3X ETF",
+      "direction": "inverse",
+      "ratio": 3.0,
+      "adr_pct": 18.84,
+      "avg_dollar_volume": 3945678541,
+      "avg_volume": 103669956,
       "underlying": null,
       "tracks": [
         "SOXX",
@@ -21,28 +36,13 @@
       "description": "ProShares UltraPro QQQ",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 6.5,
-      "avg_dollar_volume": 4124150249,
-      "avg_volume": 76359012,
+      "adr_pct": 6.34,
+      "avg_dollar_volume": 3814284079,
+      "avg_volume": 71954047,
       "underlying": null,
       "tracks": [
         "QQQ",
         "QQQM"
-      ]
-    },
-    {
-      "ticker": "SOXS",
-      "description": "Direxion Daily Semiconductor Bear 3X ETF",
-      "direction": "inverse",
-      "ratio": 3.0,
-      "adr_pct": 20.84,
-      "avg_dollar_volume": 3866263709,
-      "avg_volume": 106950586,
-      "underlying": null,
-      "tracks": [
-        "SOXX",
-        "SMH",
-        "XSD"
       ]
     },
     {
@@ -50,9 +50,9 @@
       "description": "ProShares UltraPro Short QQQ",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 8.15,
-      "avg_dollar_volume": 1803868835,
-      "avg_volume": 46902465,
+      "adr_pct": 7.62,
+      "avg_dollar_volume": 1697085261,
+      "avg_volume": 43337213,
       "underlying": null,
       "tracks": [
         "QQQ",
@@ -60,13 +60,24 @@
       ]
     },
     {
+      "ticker": "NVDL",
+      "description": "GraniteShares 2x Long NVDA Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 13.04,
+      "avg_dollar_volume": 589924053,
+      "avg_volume": 53290339,
+      "underlying": "NVDA",
+      "tracks": []
+    },
+    {
       "ticker": "SPDN",
       "description": "Direxion Daily S&P 500 Bear 1X ETF",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 1.63,
-      "avg_dollar_volume": 667119211,
-      "avg_volume": 75895245,
+      "adr_pct": 1.57,
+      "avg_dollar_volume": 553043016,
+      "avg_volume": 63060777,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -76,24 +87,13 @@
       ]
     },
     {
-      "ticker": "NVDL",
-      "description": "GraniteShares 2x Long NVDA Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 12.46,
-      "avg_dollar_volume": 577238374,
-      "avg_volume": 50832478,
-      "underlying": "NVDA",
-      "tracks": []
-    },
-    {
       "ticker": "SPXL",
       "description": "Direxion Daily S&P 500 Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 4.69,
-      "avg_dollar_volume": 563195885,
-      "avg_volume": 2439873,
+      "adr_pct": 4.55,
+      "avg_dollar_volume": 536176902,
+      "avg_volume": 2352375,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -107,9 +107,9 @@
       "description": "Direxion Daily MU Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 15.25,
-      "avg_dollar_volume": 497113960,
-      "avg_volume": 38777438,
+      "adr_pct": 17.55,
+      "avg_dollar_volume": 484315308,
+      "avg_volume": 41572129,
       "underlying": "MU",
       "tracks": []
     },
@@ -118,9 +118,9 @@
       "description": "ProShares Ultra QQQ",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.39,
-      "avg_dollar_volume": 454038513,
-      "avg_volume": 5874479,
+      "adr_pct": 4.25,
+      "avg_dollar_volume": 430044384,
+      "avg_volume": 5628853,
       "underlying": null,
       "tracks": [
         "QQQ",
@@ -132,53 +132,28 @@
       "description": "Direxion Daily South Korea Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 12.99,
-      "avg_dollar_volume": 312297254,
-      "avg_volume": 49258241,
+      "adr_pct": 13.29,
+      "avg_dollar_volume": 293126961,
+      "avg_volume": 49099993,
       "underlying": null,
       "tracks": [
         "EWY"
       ]
     },
     {
-      "ticker": "SNXX",
-      "description": "Tradr 2X Long SNDK Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 25.77,
-      "avg_dollar_volume": 297617542,
-      "avg_volume": 19867659,
-      "underlying": "SNDK",
-      "tracks": []
-    },
-    {
       "ticker": "UPRO",
       "description": "ProShares UltraPro S&P 500",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 4.45,
-      "avg_dollar_volume": 293333290,
-      "avg_volume": 2326564,
+      "adr_pct": 4.3,
+      "avg_dollar_volume": 287552350,
+      "avg_volume": 2304844,
       "underlying": null,
       "tracks": [
         "SPY",
         "VOO",
         "IVV",
         "SPLG"
-      ]
-    },
-    {
-      "ticker": "PSQ",
-      "description": "ProShares Short QQQ",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 2.48,
-      "avg_dollar_volume": 274425442,
-      "avg_volume": 10402784,
-      "underlying": null,
-      "tracks": [
-        "QQQ",
-        "QQQM"
       ]
     },
     {
@@ -186,47 +161,56 @@
       "description": "Direxion Daily TSLA Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 8.01,
-      "avg_dollar_volume": 266425629,
-      "avg_volume": 28165589,
+      "adr_pct": 8.26,
+      "avg_dollar_volume": 281721409,
+      "avg_volume": 30066319,
       "underlying": "TSLA",
       "tracks": []
     },
     {
-      "ticker": "SNDQ",
-      "description": "Tradr 2X Short SNDK Daily ETF",
-      "direction": "inverse",
+      "ticker": "SNXX",
+      "description": "Tradr 2X Long SNDK Daily ETF",
+      "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 20.64,
-      "avg_dollar_volume": 209368798,
-      "avg_volume": 8210541,
+      "adr_pct": 25.21,
+      "avg_dollar_volume": 269990351,
+      "avg_volume": 18594376,
       "underlying": "SNDK",
       "tracks": []
     },
     {
-      "ticker": "SSO",
-      "description": "ProShares Ultra S&P500",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 3.02,
-      "avg_dollar_volume": 206751123,
-      "avg_volume": 3253361,
+      "ticker": "PSQ",
+      "description": "ProShares Short QQQ",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 2.35,
+      "avg_dollar_volume": 266707778,
+      "avg_volume": 10041708,
       "underlying": null,
       "tracks": [
-        "SPY",
-        "VOO",
-        "IVV",
-        "SPLG"
+        "QQQ",
+        "QQQM"
       ]
+    },
+    {
+      "ticker": "ANTD",
+      "description": "Direxion Daily Anthropic Bear 2X ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 38.47,
+      "avg_dollar_volume": 202725769,
+      "avg_volume": 53489648,
+      "underlying": null,
+      "tracks": []
     },
     {
       "ticker": "SH",
       "description": "ProShares Short S&P500",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 1.66,
-      "avg_dollar_volume": 206629150,
-      "avg_volume": 6221895,
+      "adr_pct": 1.58,
+      "avg_dollar_volume": 199367109,
+      "avg_volume": 5979817,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -240,9 +224,25 @@
       "description": "Direxion Daily S&P 500 Bear 3X ETF",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 5.19,
-      "avg_dollar_volume": 204004937,
-      "avg_volume": 7816281,
+      "adr_pct": 4.89,
+      "avg_dollar_volume": 198658748,
+      "avg_volume": 7533513,
+      "underlying": null,
+      "tracks": [
+        "SPY",
+        "VOO",
+        "IVV",
+        "SPLG"
+      ]
+    },
+    {
+      "ticker": "SSO",
+      "description": "ProShares Ultra S&P500",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 2.9,
+      "avg_dollar_volume": 198385182,
+      "avg_volume": 3142984,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -256,10 +256,21 @@
       "description": "Direxion Daily Anthropic Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.68,
-      "avg_dollar_volume": 188837127,
-      "avg_volume": 4652610,
+      "adr_pct": 13.28,
+      "avg_dollar_volume": 194558306,
+      "avg_volume": 5053462,
       "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "SNDQ",
+      "description": "Tradr 2X Short SNDK Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 19.2,
+      "avg_dollar_volume": 185798216,
+      "avg_volume": 7107812,
+      "underlying": "SNDK",
       "tracks": []
     },
     {
@@ -267,9 +278,9 @@
       "description": "ProShares UltraShort QQQ",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 5.11,
-      "avg_dollar_volume": 183098039,
-      "avg_volume": 3135240,
+      "adr_pct": 4.81,
+      "avg_dollar_volume": 176759714,
+      "avg_volume": 2990858,
       "underlying": null,
       "tracks": [
         "QQQ",
@@ -277,14 +288,14 @@
       ]
     },
     {
-      "ticker": "ANTD",
-      "description": "Direxion Daily Anthropic Bear 2X ETF",
+      "ticker": "NVD",
+      "description": "GraniteShares 2x Short NVDA Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 39.53,
-      "avg_dollar_volume": 172043185,
-      "avg_volume": 47738057,
-      "underlying": null,
+      "adr_pct": 16.42,
+      "avg_dollar_volume": 173623639,
+      "avg_volume": 41437622,
+      "underlying": "NVDA",
       "tracks": []
     },
     {
@@ -292,9 +303,9 @@
       "description": "ProShares UltraPro Short S&P500",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 5.31,
-      "avg_dollar_volume": 159607395,
-      "avg_volume": 4427389,
+      "adr_pct": 5.01,
+      "avg_dollar_volume": 150978702,
+      "avg_volume": 4145488,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -302,66 +313,26 @@
         "IVV",
         "SPLG"
       ]
-    },
-    {
-      "ticker": "NVD",
-      "description": "GraniteShares 2x Short NVDA Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 16.7,
-      "avg_dollar_volume": 152912215,
-      "avg_volume": 37389409,
-      "underlying": "NVDA",
-      "tracks": []
     },
     {
       "ticker": "MUZ",
       "description": "Defiance Daily Target 2X Short MU ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 17.88,
-      "avg_dollar_volume": 143278701,
-      "avg_volume": 21321235,
+      "adr_pct": 15.95,
+      "avg_dollar_volume": 147086274,
+      "avg_volume": 20148804,
       "underlying": "MU",
       "tracks": []
-    },
-    {
-      "ticker": "SDS",
-      "description": "ProShares UltraShort S&P500",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 3.41,
-      "avg_dollar_volume": 142418460,
-      "avg_volume": 2521573,
-      "underlying": null,
-      "tracks": [
-        "SPY",
-        "VOO",
-        "IVV",
-        "SPLG"
-      ]
-    },
-    {
-      "ticker": "DOG",
-      "description": "ProShares Short Dow30",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 1.39,
-      "avg_dollar_volume": 139024558,
-      "avg_volume": 6211999,
-      "underlying": null,
-      "tracks": [
-        "DIA"
-      ]
     },
     {
       "ticker": "ERY",
       "description": "Direxion Daily Energy Bear 2X ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 4.08,
-      "avg_dollar_volume": 138485737,
-      "avg_volume": 15542731,
+      "adr_pct": 4.17,
+      "avg_dollar_volume": 131102011,
+      "avg_volume": 15209050,
       "underlying": null,
       "tracks": [
         "XLE",
@@ -369,13 +340,40 @@
       ]
     },
     {
+      "ticker": "SDS",
+      "description": "ProShares UltraShort S&P500",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 3.23,
+      "avg_dollar_volume": 130843354,
+      "avg_volume": 2299531,
+      "underlying": null,
+      "tracks": [
+        "SPY",
+        "VOO",
+        "IVV",
+        "SPLG"
+      ]
+    },
+    {
+      "ticker": "MSTZ",
+      "description": "T-Rex 2X Inverse MSTR Daily Target ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 14.32,
+      "avg_dollar_volume": 129965801,
+      "avg_volume": 13944828,
+      "underlying": "MSTR",
+      "tracks": []
+    },
+    {
       "ticker": "TECL",
       "description": "Direxion Daily Technology Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 10.41,
-      "avg_dollar_volume": 134784887,
-      "avg_volume": 1372974,
+      "adr_pct": 10.09,
+      "avg_dollar_volume": 127438555,
+      "avg_volume": 1323074,
       "underlying": null,
       "tracks": [
         "XLK",
@@ -384,60 +382,48 @@
       ]
     },
     {
-      "ticker": "MSTZ",
-      "description": "T-Rex 2X Inverse MSTR Daily Target ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 14.86,
-      "avg_dollar_volume": 132193693,
-      "avg_volume": 14623196,
-      "underlying": "MSTR",
-      "tracks": []
-    },
-    {
       "ticker": "SPCH",
       "description": "Leverage Shares 2X Long SPCX Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 8.07,
-      "avg_dollar_volume": 125522593,
-      "avg_volume": 13636349,
+      "adr_pct": 8.04,
+      "avg_dollar_volume": 125616694,
+      "avg_volume": 13631762,
       "underlying": "SPCX",
       "tracks": []
+    },
+    {
+      "ticker": "DOG",
+      "description": "ProShares Short Dow30",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 1.32,
+      "avg_dollar_volume": 125004935,
+      "avg_volume": 5583069,
+      "underlying": null,
+      "tracks": [
+        "DIA"
+      ]
     },
     {
       "ticker": "MSTU",
       "description": "T-Rex 2X Long MSTR Daily Target ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 25.86,
-      "avg_dollar_volume": 122725337,
-      "avg_volume": 23376254,
+      "adr_pct": 25.82,
+      "avg_dollar_volume": 122360072,
+      "avg_volume": 24086628,
       "underlying": "MSTR",
       "tracks": []
-    },
-    {
-      "ticker": "AGQ",
-      "description": "ProShares Ultra Silver",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 8.07,
-      "avg_dollar_volume": 119741647,
-      "avg_volume": 4024929,
-      "underlying": null,
-      "tracks": [
-        "SLV",
-        "SIVR"
-      ]
     },
     {
       "ticker": "BITX",
       "description": "2x Bitcoin ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.73,
-      "avg_dollar_volume": 116036654,
-      "avg_volume": 19371728,
+      "adr_pct": 11.54,
+      "avg_dollar_volume": 115190700,
+      "avg_volume": 19843359,
       "underlying": null,
       "tracks": [
         "IBIT",
@@ -449,16 +435,17 @@
       ]
     },
     {
-      "ticker": "GDXU",
-      "description": "MicroSectors Gold Miners 3x Leveraged ETN",
+      "ticker": "AGQ",
+      "description": "ProShares Ultra Silver",
       "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 11.76,
-      "avg_dollar_volume": 115963961,
-      "avg_volume": 2173645,
+      "ratio": 2.0,
+      "adr_pct": 8.21,
+      "avg_dollar_volume": 113568568,
+      "avg_volume": 3947465,
       "underlying": null,
       "tracks": [
-        "GDX"
+        "SLV",
+        "SIVR"
       ]
     },
     {
@@ -466,20 +453,9 @@
       "description": "ProShares Ultra VIX Short Term Futures ETF",
       "direction": "bull",
       "ratio": 1.5,
-      "adr_pct": 13.99,
-      "avg_dollar_volume": 115351565,
-      "avg_volume": 7380138,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "SVIX",
-      "description": "-1x Short VIX Futures ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 6.29,
-      "avg_dollar_volume": 109714651,
-      "avg_volume": 5136453,
+      "adr_pct": 13.19,
+      "avg_dollar_volume": 109428570,
+      "avg_volume": 6934636,
       "underlying": null,
       "tracks": []
     },
@@ -488,37 +464,12 @@
       "description": "Direxion Daily 20-Yr Treasury Bull 3x Shrs",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 2.42,
-      "avg_dollar_volume": 108653877,
-      "avg_volume": 3891614,
+      "adr_pct": 2.5,
+      "avg_dollar_volume": 107911128,
+      "avg_volume": 3951341,
       "underlying": null,
       "tracks": [
         "TLT"
-      ]
-    },
-    {
-      "ticker": "NVDX",
-      "description": "T-Rex 2X Long NVIDIA Daily Target ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 13.23,
-      "avg_dollar_volume": 108450867,
-      "avg_volume": 17078876,
-      "underlying": "NVDA",
-      "tracks": []
-    },
-    {
-      "ticker": "TNA",
-      "description": "Direxion Small Cap Bull 3X ETF",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 4.76,
-      "avg_dollar_volume": 106401886,
-      "avg_volume": 2176798,
-      "underlying": null,
-      "tracks": [
-        "IWM",
-        "VTWO"
       ]
     },
     {
@@ -526,34 +477,33 @@
       "description": "Direxion Daily AAPL Bear 1X ETF",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 1.79,
-      "avg_dollar_volume": 102594660,
-      "avg_volume": 10294766,
+      "adr_pct": 1.81,
+      "avg_dollar_volume": 107851446,
+      "avg_volume": 10801346,
       "underlying": "AAPL",
       "tracks": []
     },
     {
-      "ticker": "LABD",
-      "description": "Direxion Daily S&P Biotech Bear 3X ETF",
-      "direction": "inverse",
+      "ticker": "GDXU",
+      "description": "MicroSectors Gold Miners 3x Leveraged ETN",
+      "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 7.35,
-      "avg_dollar_volume": 101135918,
-      "avg_volume": 15952037,
+      "adr_pct": 12.13,
+      "avg_dollar_volume": 105522280,
+      "avg_volume": 2101618,
       "underlying": null,
       "tracks": [
-        "XBI",
-        "IBB"
+        "GDX"
       ]
     },
     {
-      "ticker": "TZA",
-      "description": "Direxion Small Cap Bear 3X ETF",
-      "direction": "inverse",
+      "ticker": "TNA",
+      "description": "Direxion Small Cap Bull 3X ETF",
+      "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 4.7,
-      "avg_dollar_volume": 96558187,
-      "avg_volume": 1889592,
+      "adr_pct": 4.62,
+      "avg_dollar_volume": 101630872,
+      "avg_volume": 2099811,
       "underlying": null,
       "tracks": [
         "IWM",
@@ -561,13 +511,109 @@
       ]
     },
     {
+      "ticker": "NVDX",
+      "description": "T-Rex 2X Long NVIDIA Daily Target ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 12.99,
+      "avg_dollar_volume": 100117475,
+      "avg_volume": 16174067,
+      "underlying": "NVDA",
+      "tracks": []
+    },
+    {
+      "ticker": "SVIX",
+      "description": "-1x Short VIX Futures ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 6.1,
+      "avg_dollar_volume": 99690484,
+      "avg_volume": 4702381,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "LABD",
+      "description": "Direxion Daily S&P Biotech Bear 3X ETF",
+      "direction": "inverse",
+      "ratio": 3.0,
+      "adr_pct": 7.09,
+      "avg_dollar_volume": 93529532,
+      "avg_volume": 14613989,
+      "underlying": null,
+      "tracks": [
+        "XBI",
+        "IBB"
+      ]
+    },
+    {
+      "ticker": "ANDD",
+      "description": "Leverage Shares 2X Short Anthropic Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 39.34,
+      "avg_dollar_volume": 92947846,
+      "avg_volume": 24654601,
+      "underlying": "ANT",
+      "tracks": []
+    },
+    {
+      "ticker": "MUD",
+      "description": "Direxion Daily MU Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 7.22,
+      "avg_dollar_volume": 92273152,
+      "avg_volume": 8449922,
+      "underlying": "MU",
+      "tracks": []
+    },
+    {
+      "ticker": "TZA",
+      "description": "Direxion Small Cap Bear 3X ETF",
+      "direction": "inverse",
+      "ratio": 3.0,
+      "adr_pct": 4.49,
+      "avg_dollar_volume": 91811666,
+      "avg_volume": 1782404,
+      "underlying": null,
+      "tracks": [
+        "IWM",
+        "VTWO"
+      ]
+    },
+    {
+      "ticker": "BOIL",
+      "description": "ProShares Ultra Bloomberg Natural Gas",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 8.46,
+      "avg_dollar_volume": 88589005,
+      "avg_volume": 5824392,
+      "underlying": null,
+      "tracks": [
+        "UNG"
+      ]
+    },
+    {
+      "ticker": "GGLL",
+      "description": "Direxion Daily GOOGL Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 6.11,
+      "avg_dollar_volume": 88121407,
+      "avg_volume": 1392343,
+      "underlying": "GOOGL",
+      "tracks": []
+    },
+    {
       "ticker": "AMDL",
       "description": "GraniteShares 2x Long AMD Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 13.91,
-      "avg_dollar_volume": 96041047,
-      "avg_volume": 2579668,
+      "adr_pct": 13.6,
+      "avg_dollar_volume": 88001457,
+      "avg_volume": 2437038,
       "underlying": "AMD",
       "tracks": []
     },
@@ -576,69 +622,23 @@
       "description": "ProShares UltraPro Dow30",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 3.89,
-      "avg_dollar_volume": 91179911,
-      "avg_volume": 1559164,
+      "adr_pct": 3.72,
+      "avg_dollar_volume": 86266828,
+      "avg_volume": 1477424,
       "underlying": null,
       "tracks": [
         "DIA"
       ]
     },
     {
-      "ticker": "ANDD",
-      "description": "Leverage Shares 2X Short Anthropic Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 43.51,
-      "avg_dollar_volume": 90473391,
-      "avg_volume": 25201501,
-      "underlying": "ANT",
-      "tracks": []
-    },
-    {
-      "ticker": "MULL",
-      "description": "GraniteShares 2x Long MU Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 15.82,
-      "avg_dollar_volume": 90169978,
-      "avg_volume": 9685282,
-      "underlying": "MU",
-      "tracks": []
-    },
-    {
-      "ticker": "BOIL",
-      "description": "ProShares Ultra Bloomberg Natural Gas",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 8.48,
-      "avg_dollar_volume": 86672522,
-      "avg_volume": 5517028,
-      "underlying": null,
-      "tracks": [
-        "UNG"
-      ]
-    },
-    {
-      "ticker": "MUD",
-      "description": "Direxion Daily MU Bear 1X ETF",
+      "ticker": "PLTD",
+      "description": "Direxion Daily PLTR Bear 1X ETF",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 7.25,
-      "avg_dollar_volume": 85174391,
-      "avg_volume": 8160342,
-      "underlying": "MU",
-      "tracks": []
-    },
-    {
-      "ticker": "GGLL",
-      "description": "Direxion Daily GOOGL Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 5.65,
-      "avg_dollar_volume": 84010116,
-      "avg_volume": 1285456,
-      "underlying": "GOOGL",
+      "adr_pct": 4.78,
+      "avg_dollar_volume": 83687490,
+      "avg_volume": 20766126,
+      "underlying": "PLTR",
       "tracks": []
     },
     {
@@ -646,9 +646,9 @@
       "description": "2x Ether ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.05,
-      "avg_dollar_volume": 82462237,
-      "avg_volume": 9022126,
+      "adr_pct": 10.93,
+      "avg_dollar_volume": 80985699,
+      "avg_volume": 9120011,
       "underlying": null,
       "tracks": [
         "ETHA",
@@ -657,14 +657,14 @@
       ]
     },
     {
-      "ticker": "PLTD",
-      "description": "Direxion Daily PLTR Bear 1X ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 4.66,
-      "avg_dollar_volume": 77282110,
-      "avg_volume": 19064162,
-      "underlying": "PLTR",
+      "ticker": "MULL",
+      "description": "GraniteShares 2x Long MU Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 16.9,
+      "avg_dollar_volume": 76614547,
+      "avg_volume": 9024092,
+      "underlying": "MU",
       "tracks": []
     },
     {
@@ -672,9 +672,9 @@
       "description": "2x Long VIX Futures ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 21.43,
-      "avg_dollar_volume": 74270479,
-      "avg_volume": 2672561,
+      "adr_pct": 20.04,
+      "avg_dollar_volume": 74867464,
+      "avg_volume": 2654874,
       "underlying": null,
       "tracks": []
     },
@@ -683,20 +683,49 @@
       "description": "T-REX 2X Long SNDK Daily Target ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 26.09,
-      "avg_dollar_volume": 70968357,
-      "avg_volume": 25528186,
+      "adr_pct": 25.43,
+      "avg_dollar_volume": 66175941,
+      "avg_volume": 24464303,
       "underlying": "SNDK",
       "tracks": []
+    },
+    {
+      "ticker": "AMZD",
+      "description": "Direxion Daily AMZN Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 2.71,
+      "avg_dollar_volume": 62524637,
+      "avg_volume": 8078118,
+      "underlying": "AMZN",
+      "tracks": []
+    },
+    {
+      "ticker": "SBIT",
+      "description": "ProShares UltraShort Bitcoin ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 8.31,
+      "avg_dollar_volume": 62154780,
+      "avg_volume": 793701,
+      "underlying": null,
+      "tracks": [
+        "IBIT",
+        "FBTC",
+        "BITO",
+        "ARKB",
+        "GBTC",
+        "BITB"
+      ]
     },
     {
       "ticker": "INTW",
       "description": "GraniteShares 2x Long INTC Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 14.44,
-      "avg_dollar_volume": 65054102,
-      "avg_volume": 12558707,
+      "adr_pct": 14.14,
+      "avg_dollar_volume": 62007960,
+      "avg_volume": 12376838,
       "underlying": "INTC",
       "tracks": []
     },
@@ -705,50 +734,10 @@
       "description": "Roundhill T-REX 2X Long DRAM Daily Target ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 13.77,
-      "avg_dollar_volume": 65003242,
-      "avg_volume": 14239483,
+      "adr_pct": 13.95,
+      "avg_dollar_volume": 60970377,
+      "avg_volume": 14048473,
       "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "FNGU",
-      "description": "MicroSectors FANG+ 3X Leveraged ETNs",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 6.84,
-      "avg_dollar_volume": 64937696,
-      "avg_volume": 2644043,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "SBIT",
-      "description": "ProShares UltraShort Bitcoin ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 8.92,
-      "avg_dollar_volume": 63337005,
-      "avg_volume": 833820,
-      "underlying": null,
-      "tracks": [
-        "IBIT",
-        "FBTC",
-        "BITO",
-        "ARKB",
-        "GBTC",
-        "BITB"
-      ]
-    },
-    {
-      "ticker": "TSLG",
-      "description": "Leverage Shares 2X Long TSLA Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 8.37,
-      "avg_dollar_volume": 62695435,
-      "avg_volume": 13116199,
-      "underlying": "TSLA",
       "tracks": []
     },
     {
@@ -756,58 +745,22 @@
       "description": "UltraPro Short Dow30",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 4.24,
-      "avg_dollar_volume": 61765861,
-      "avg_volume": 2389395,
+      "adr_pct": 4.04,
+      "avg_dollar_volume": 59101674,
+      "avg_volume": 2281917,
       "underlying": null,
       "tracks": [
         "DIA"
       ]
     },
     {
-      "ticker": "RWM",
-      "description": "ProShares Short Russell2000",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 1.6,
-      "avg_dollar_volume": 61063656,
-      "avg_volume": 2057400,
-      "underlying": null,
-      "tracks": [
-        "IWM",
-        "VTWO"
-      ]
-    },
-    {
-      "ticker": "AMZD",
-      "description": "Direxion Daily AMZN Bear 1X ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 2.68,
-      "avg_dollar_volume": 59430404,
-      "avg_volume": 7665165,
-      "underlying": "AMZN",
-      "tracks": []
-    },
-    {
-      "ticker": "CRWG",
-      "description": "Leverage Shares 2X Long CRWV Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 16.32,
-      "avg_dollar_volume": 59402111,
-      "avg_volume": 11336280,
-      "underlying": "CRWV",
-      "tracks": []
-    },
-    {
       "ticker": "UGL",
       "description": "ProShares Ultra Gold",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.02,
-      "avg_dollar_volume": 58119435,
-      "avg_volume": 1759062,
+      "adr_pct": 4.07,
+      "avg_dollar_volume": 58739115,
+      "avg_volume": 1830449,
       "underlying": null,
       "tracks": [
         "GLD",
@@ -816,37 +769,46 @@
       ]
     },
     {
-      "ticker": "METU",
-      "description": "Direxion Daily META Bull 2X ETF",
+      "ticker": "FNGU",
+      "description": "MicroSectors FANG+ 3X Leveraged ETNs",
       "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 5.7,
-      "avg_dollar_volume": 57462450,
-      "avg_volume": 1983515,
-      "underlying": "META",
+      "ratio": 3.0,
+      "adr_pct": 6.88,
+      "avg_dollar_volume": 58714588,
+      "avg_volume": 2476363,
+      "underlying": null,
       "tracks": []
     },
     {
-      "ticker": "NUGT",
-      "description": "Direxion Daily Gold Miners Index Bull 2X ETF",
+      "ticker": "TSLG",
+      "description": "Leverage Shares 2X Long TSLA Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.05,
-      "avg_dollar_volume": 57342668,
-      "avg_volume": 539695,
-      "underlying": null,
-      "tracks": [
-        "GDX"
-      ]
+      "adr_pct": 8.08,
+      "avg_dollar_volume": 57962186,
+      "avg_volume": 12228309,
+      "underlying": "TSLA",
+      "tracks": []
+    },
+    {
+      "ticker": "NVDU",
+      "description": "Direxion Daily NVDA Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 12.61,
+      "avg_dollar_volume": 54771984,
+      "avg_volume": 1214456,
+      "underlying": "NVDA",
+      "tracks": []
     },
     {
       "ticker": "LABU",
       "description": "Direxion Daily S&P Biotech Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 7.33,
-      "avg_dollar_volume": 56759032,
-      "avg_volume": 252161,
+      "adr_pct": 7.23,
+      "avg_dollar_volume": 54753533,
+      "avg_volume": 246005,
       "underlying": null,
       "tracks": [
         "XBI",
@@ -854,16 +816,17 @@
       ]
     },
     {
-      "ticker": "KOLD",
-      "description": "ProShares UltraShort Bloomberg Natural Gas",
+      "ticker": "RWM",
+      "description": "ProShares Short Russell2000",
       "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 6.65,
-      "avg_dollar_volume": 55761849,
-      "avg_volume": 1839111,
+      "ratio": 1.0,
+      "adr_pct": 1.53,
+      "avg_dollar_volume": 54612200,
+      "avg_volume": 1835704,
       "underlying": null,
       "tracks": [
-        "UNG"
+        "IWM",
+        "VTWO"
       ]
     },
     {
@@ -871,9 +834,9 @@
       "description": "ProShares Ultra Bitcoin ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.7,
-      "avg_dollar_volume": 55318204,
-      "avg_volume": 12078210,
+      "adr_pct": 11.49,
+      "avg_dollar_volume": 53955928,
+      "avg_volume": 12152236,
       "underlying": null,
       "tracks": [
         "IBIT",
@@ -885,25 +848,38 @@
       ]
     },
     {
-      "ticker": "TSLQ",
-      "description": "Tradr 2X Short TSLA Daily ETF",
+      "ticker": "CORD",
+      "description": "T-REX 2X Inverse CRWV Daily Target ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 11.19,
-      "avg_dollar_volume": 54246988,
-      "avg_volume": 4729467,
-      "underlying": "TSLA",
+      "adr_pct": 35.17,
+      "avg_dollar_volume": 53511631,
+      "avg_volume": 26425496,
+      "underlying": "CRWV",
       "tracks": []
     },
     {
-      "ticker": "NVDU",
-      "description": "Direxion Daily NVDA Bull 2X ETF",
+      "ticker": "NUGT",
+      "description": "Direxion Daily Gold Miners Index Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.97,
-      "avg_dollar_volume": 53217447,
-      "avg_volume": 1151616,
-      "underlying": "NVDA",
+      "adr_pct": 7.17,
+      "avg_dollar_volume": 53110755,
+      "avg_volume": 521767,
+      "underlying": null,
+      "tracks": [
+        "GDX"
+      ]
+    },
+    {
+      "ticker": "CRWG",
+      "description": "Leverage Shares 2X Long CRWV Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 17.07,
+      "avg_dollar_volume": 52835457,
+      "avg_volume": 10609529,
+      "underlying": "CRWV",
       "tracks": []
     },
     {
@@ -911,10 +887,21 @@
       "description": "Defiance Daily Target 2x Long MSTR ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 26.0,
-      "avg_dollar_volume": 53097705,
-      "avg_volume": 22309959,
+      "adr_pct": 26.17,
+      "avg_dollar_volume": 51697925,
+      "avg_volume": 22674528,
       "underlying": "MSTR",
+      "tracks": []
+    },
+    {
+      "ticker": "TSLQ",
+      "description": "Tradr 2X Short TSLA Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 10.55,
+      "avg_dollar_volume": 50557002,
+      "avg_volume": 4373443,
+      "underlying": "TSLA",
       "tracks": []
     },
     {
@@ -922,9 +909,9 @@
       "description": "ProShares Ultra Semiconductors",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 10.05,
-      "avg_dollar_volume": 52945692,
-      "avg_volume": 1180242,
+      "adr_pct": 9.96,
+      "avg_dollar_volume": 48963907,
+      "avg_volume": 1129501,
       "underlying": null,
       "tracks": [
         "SOXX",
@@ -933,14 +920,14 @@
       ]
     },
     {
-      "ticker": "CORD",
-      "description": "T-REX 2X Inverse CRWV Daily Target ETF",
-      "direction": "inverse",
+      "ticker": "METU",
+      "description": "Direxion Daily META Bull 2X ETF",
+      "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 38.35,
-      "avg_dollar_volume": 51278986,
-      "avg_volume": 26432466,
-      "underlying": "CRWV",
+      "adr_pct": 5.65,
+      "avg_dollar_volume": 48678846,
+      "avg_volume": 1723145,
+      "underlying": "META",
       "tracks": []
     },
     {
@@ -948,24 +935,23 @@
       "description": "Leverage Shares 2X Long Anthropic Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 12.58,
-      "avg_dollar_volume": 50517867,
-      "avg_volume": 1245816,
+      "adr_pct": 13.2,
+      "avg_dollar_volume": 47185827,
+      "avg_volume": 1218013,
       "underlying": "ANT",
       "tracks": []
     },
     {
-      "ticker": "FAS",
-      "description": "Direxion Financial Bull 3X ETF",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 4.03,
-      "avg_dollar_volume": 45135383,
-      "avg_volume": 289440,
+      "ticker": "KOLD",
+      "description": "ProShares UltraShort Bloomberg Natural Gas",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 6.32,
+      "avg_dollar_volume": 47139735,
+      "avg_volume": 1507506,
       "underlying": null,
       "tracks": [
-        "XLF",
-        "VFH"
+        "UNG"
       ]
     },
     {
@@ -973,56 +959,70 @@
       "description": "Direxion Daily MSFT Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 5.63,
-      "avg_dollar_volume": 43724001,
-      "avg_volume": 1523005,
+      "adr_pct": 5.82,
+      "avg_dollar_volume": 44866130,
+      "avg_volume": 1575355,
       "underlying": "MSFT",
       "tracks": []
+    },
+    {
+      "ticker": "FAS",
+      "description": "Direxion Financial Bull 3X ETF",
+      "direction": "bull",
+      "ratio": 3.0,
+      "adr_pct": 3.86,
+      "avg_dollar_volume": 41799495,
+      "avg_volume": 269344,
+      "underlying": null,
+      "tracks": [
+        "XLF",
+        "VFH"
+      ]
     },
     {
       "ticker": "SSPC",
       "description": "Leverage Shares 2X Short SPCX Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 11.38,
-      "avg_dollar_volume": 41253601,
-      "avg_volume": 6400869,
+      "adr_pct": 11.13,
+      "avg_dollar_volume": 39666960,
+      "avg_volume": 6154687,
       "underlying": "SPCX",
       "tracks": []
     },
     {
-      "ticker": "SVXY",
-      "description": "ProShares Short VIX Short Term Futures ETF",
+      "ticker": "YANG",
+      "description": "Direxion Daily FTSE China Bear 3X ETF",
       "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 3.27,
-      "avg_dollar_volume": 39074371,
-      "avg_volume": 678728,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "ZSL",
-      "description": "ProShares UltraShort Silver",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 6.51,
-      "avg_dollar_volume": 38541778,
-      "avg_volume": 767611,
+      "ratio": 3.0,
+      "adr_pct": 3.87,
+      "avg_dollar_volume": 38633446,
+      "avg_volume": 999571,
       "underlying": null,
       "tracks": [
-        "SLV",
-        "SIVR"
+        "FXI",
+        "MCHI"
       ]
+    },
+    {
+      "ticker": "ANSS",
+      "description": "Leverage Shares 1X Short Anthropic Daily ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 12.38,
+      "avg_dollar_volume": 38168542,
+      "avg_volume": 4759169,
+      "underlying": "ANT",
+      "tracks": []
     },
     {
       "ticker": "SCO",
       "description": "ProShares UltraShort Bloomberg Crude Oil",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 4.23,
-      "avg_dollar_volume": 38119814,
-      "avg_volume": 1825661,
+      "adr_pct": 4.05,
+      "avg_dollar_volume": 37702033,
+      "avg_volume": 1763425,
       "underlying": null,
       "tracks": [
         "USO",
@@ -1034,9 +1034,9 @@
       "description": "ProShares UltraShort Gold",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 3.49,
-      "avg_dollar_volume": 38017084,
-      "avg_volume": 1160827,
+      "adr_pct": 3.36,
+      "avg_dollar_volume": 37603734,
+      "avg_volume": 1115506,
       "underlying": null,
       "tracks": [
         "GLD",
@@ -1045,130 +1045,39 @@
       ]
     },
     {
-      "ticker": "MVLL",
-      "description": "GraniteShares 2x Long MRVL Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 15.2,
-      "avg_dollar_volume": 38014529,
-      "avg_volume": 3875079,
-      "underlying": "MRVL",
-      "tracks": []
-    },
-    {
-      "ticker": "YANG",
-      "description": "Direxion Daily FTSE China Bear 3X ETF",
-      "direction": "inverse",
-      "ratio": 3.0,
-      "adr_pct": 4.03,
-      "avg_dollar_volume": 37935736,
-      "avg_volume": 999887,
-      "underlying": null,
-      "tracks": [
-        "FXI",
-        "MCHI"
-      ]
-    },
-    {
-      "ticker": "FAZ",
-      "description": "Direxion Financial Bear 3X ETF",
-      "direction": "inverse",
-      "ratio": 3.0,
-      "adr_pct": 4.29,
-      "avg_dollar_volume": 37893853,
-      "avg_volume": 1127457,
-      "underlying": null,
-      "tracks": [
-        "XLF",
-        "VFH"
-      ]
-    },
-    {
-      "ticker": "ORCX",
-      "description": "Defiance Daily Target 2X Long ORCL ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 10.18,
-      "avg_dollar_volume": 37795265,
-      "avg_volume": 3266660,
-      "underlying": "ORCL",
-      "tracks": []
-    },
-    {
-      "ticker": "BMNU",
-      "description": "T-REX 2X Long BMNR Daily Target ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 17.42,
-      "avg_dollar_volume": 37623829,
-      "avg_volume": 9221526,
-      "underlying": "BMNR",
-      "tracks": []
-    },
-    {
-      "ticker": "ANSS",
-      "description": "Leverage Shares 1X Short Anthropic Daily ETF",
+      "ticker": "SVXY",
+      "description": "ProShares Short VIX Short Term Futures ETF",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 13.18,
-      "avg_dollar_volume": 37263561,
-      "avg_volume": 4765161,
-      "underlying": "ANT",
+      "adr_pct": 3.15,
+      "avg_dollar_volume": 36939707,
+      "avg_volume": 643436,
+      "underlying": null,
       "tracks": []
+    },
+    {
+      "ticker": "ZSL",
+      "description": "ProShares UltraShort Silver",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 6.28,
+      "avg_dollar_volume": 36864936,
+      "avg_volume": 709623,
+      "underlying": null,
+      "tracks": [
+        "SLV",
+        "SIVR"
+      ]
     },
     {
       "ticker": "NBIZ",
       "description": "Tradr 2X Short NBIS Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 23.1,
-      "avg_dollar_volume": 37189222,
-      "avg_volume": 1018324,
+      "adr_pct": 21.17,
+      "avg_dollar_volume": 35340498,
+      "avg_volume": 916506,
       "underlying": "NBIS",
-      "tracks": []
-    },
-    {
-      "ticker": "ANTU",
-      "description": "ProShares Ultra Anthropic",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 12.39,
-      "avg_dollar_volume": 35707064,
-      "avg_volume": 529778,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "BEX",
-      "description": "Tradr 2X Long BE Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 14.58,
-      "avg_dollar_volume": 33942649,
-      "avg_volume": 2237485,
-      "underlying": "BE",
-      "tracks": []
-    },
-    {
-      "ticker": "CONL",
-      "description": "GraniteShares 2x Long COIN Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 15.82,
-      "avg_dollar_volume": 33221100,
-      "avg_volume": 24978270,
-      "underlying": "COIN",
-      "tracks": []
-    },
-    {
-      "ticker": "RKLX",
-      "description": "Defiance Daily Target 2X Long RKLB ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 17.07,
-      "avg_dollar_volume": 32456626,
-      "avg_volume": 4231633,
-      "underlying": "RKLB",
       "tracks": []
     },
     {
@@ -1176,10 +1085,101 @@
       "description": "GraniteShares 2x Long PLTR Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 6.62,
-      "avg_dollar_volume": 32065894,
-      "avg_volume": 1431648,
+      "adr_pct": 6.51,
+      "avg_dollar_volume": 34480457,
+      "avg_volume": 1515624,
       "underlying": "PLTR",
+      "tracks": []
+    },
+    {
+      "ticker": "BMNU",
+      "description": "T-REX 2X Long BMNR Daily Target ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 18.56,
+      "avg_dollar_volume": 34351279,
+      "avg_volume": 9135978,
+      "underlying": "BMNR",
+      "tracks": []
+    },
+    {
+      "ticker": "MVLL",
+      "description": "GraniteShares 2x Long MRVL Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 14.81,
+      "avg_dollar_volume": 33072290,
+      "avg_volume": 3470334,
+      "underlying": "MRVL",
+      "tracks": []
+    },
+    {
+      "ticker": "FAZ",
+      "description": "Direxion Financial Bear 3X ETF",
+      "direction": "inverse",
+      "ratio": 3.0,
+      "adr_pct": 4.08,
+      "avg_dollar_volume": 32983160,
+      "avg_volume": 981933,
+      "underlying": null,
+      "tracks": [
+        "XLF",
+        "VFH"
+      ]
+    },
+    {
+      "ticker": "ANTU",
+      "description": "ProShares Ultra Anthropic",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 13.06,
+      "avg_dollar_volume": 32250285,
+      "avg_volume": 502810,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "AVS",
+      "description": "Direxion Daily AVGO Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 5.47,
+      "avg_dollar_volume": 32029637,
+      "avg_volume": 4820110,
+      "underlying": "AVGO",
+      "tracks": []
+    },
+    {
+      "ticker": "IONX",
+      "description": "Defiance Daily Target 2X Long IONQ ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 18.64,
+      "avg_dollar_volume": 31888278,
+      "avg_volume": 3151015,
+      "underlying": "IONQ",
+      "tracks": []
+    },
+    {
+      "ticker": "AVL",
+      "description": "Direxion Daily AVGO Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 7.5,
+      "avg_dollar_volume": 31813961,
+      "avg_volume": 793959,
+      "underlying": "AVGO",
+      "tracks": []
+    },
+    {
+      "ticker": "RKLX",
+      "description": "Defiance Daily Target 2X Long RKLB ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 17.14,
+      "avg_dollar_volume": 31688014,
+      "avg_volume": 4225068,
+      "underlying": "RKLB",
       "tracks": []
     },
     {
@@ -1187,49 +1187,55 @@
       "description": "Defiance Daily Target 2X Short AMD ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 17.9,
-      "avg_dollar_volume": 31948508,
-      "avg_volume": 4376508,
+      "adr_pct": 16.4,
+      "avg_dollar_volume": 31618256,
+      "avg_volume": 4204555,
       "underlying": "AMD",
       "tracks": []
     },
     {
-      "ticker": "TECS",
-      "description": "Direxion Technology Bear 3X ETF",
+      "ticker": "CONL",
+      "description": "GraniteShares 2x Long COIN Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 15.91,
+      "avg_dollar_volume": 31028583,
+      "avg_volume": 24241080,
+      "underlying": "COIN",
+      "tracks": []
+    },
+    {
+      "ticker": "TMV",
+      "description": "Direxion Daily 20-Year Treasury Bear 3X",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 10.37,
-      "avg_dollar_volume": 31892123,
-      "avg_volume": 487274,
+      "adr_pct": 2.13,
+      "avg_dollar_volume": 30603037,
+      "avg_volume": 670972,
       "underlying": null,
       "tracks": [
-        "XLK",
-        "VGT",
-        "IYW"
+        "TLT"
       ]
     },
     {
-      "ticker": "YINN",
-      "description": "Direxion Daily FTSE China Bull 3X ETF",
+      "ticker": "BEX",
+      "description": "Tradr 2X Long BE Daily ETF",
       "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 3.94,
-      "avg_dollar_volume": 31690649,
-      "avg_volume": 1607846,
-      "underlying": null,
-      "tracks": [
-        "FXI",
-        "MCHI"
-      ]
+      "ratio": 2.0,
+      "adr_pct": 15.1,
+      "avg_dollar_volume": 29945853,
+      "avg_volume": 2085365,
+      "underlying": "BE",
+      "tracks": []
     },
     {
       "ticker": "SPYU",
       "description": "MAX S&P 500 4X Leveraged ETNs due October 30, 2043",
       "direction": "bull",
       "ratio": 1.0,
-      "adr_pct": 5.84,
-      "avg_dollar_volume": 31302978,
-      "avg_volume": 1203960,
+      "adr_pct": 5.67,
+      "avg_dollar_volume": 29873963,
+      "avg_volume": 1166040,
       "underlying": null,
       "tracks": [
         "SPY",
@@ -1239,77 +1245,17 @@
       ]
     },
     {
-      "ticker": "AVL",
-      "description": "Direxion Daily AVGO Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 7.05,
-      "avg_dollar_volume": 30980638,
-      "avg_volume": 750412,
-      "underlying": "AVGO",
-      "tracks": []
-    },
-    {
-      "ticker": "AVS",
-      "description": "Direxion Daily AVGO Bear 1X ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 5.47,
-      "avg_dollar_volume": 30436952,
-      "avg_volume": 4644735,
-      "underlying": "AVGO",
-      "tracks": []
-    },
-    {
-      "ticker": "DPST",
-      "description": "Direxion Daily Regional Banks Bull 3X ETF",
+      "ticker": "YINN",
+      "description": "Direxion Daily FTSE China Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 6.15,
-      "avg_dollar_volume": 30212879,
-      "avg_volume": 409388,
+      "adr_pct": 4.02,
+      "avg_dollar_volume": 29471717,
+      "avg_volume": 1542214,
       "underlying": null,
       "tracks": [
-        "KRE",
-        "KBE"
-      ]
-    },
-    {
-      "ticker": "NBIL",
-      "description": "GraniteShares 2x Long NBIS Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 29.16,
-      "avg_dollar_volume": 29600132,
-      "avg_volume": 11472919,
-      "underlying": "NBIS",
-      "tracks": []
-    },
-    {
-      "ticker": "TMV",
-      "description": "Direxion Daily 20-Year Treasury Bear 3X",
-      "direction": "inverse",
-      "ratio": 3.0,
-      "adr_pct": 2.22,
-      "avg_dollar_volume": 29435347,
-      "avg_volume": 649643,
-      "underlying": null,
-      "tracks": [
-        "TLT"
-      ]
-    },
-    {
-      "ticker": "NAIL",
-      "description": "Direxion Daily Homebuilders & Supplies Bull 3X ETF",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 8.72,
-      "avg_dollar_volume": 28994894,
-      "avg_volume": 1243348,
-      "underlying": null,
-      "tracks": [
-        "ITB",
-        "XHB"
+        "FXI",
+        "MCHI"
       ]
     },
     {
@@ -1317,10 +1263,75 @@
       "description": "T-REX 2X Long SPCX Daily Target ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.99,
-      "avg_dollar_volume": 27785546,
-      "avg_volume": 2952767,
+      "adr_pct": 7.96,
+      "avg_dollar_volume": 29112792,
+      "avg_volume": 3093814,
       "underlying": "SPCX",
+      "tracks": []
+    },
+    {
+      "ticker": "ORCX",
+      "description": "Defiance Daily Target 2X Long ORCL ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 10.4,
+      "avg_dollar_volume": 28849788,
+      "avg_volume": 2603771,
+      "underlying": "ORCL",
+      "tracks": []
+    },
+    {
+      "ticker": "TECS",
+      "description": "Direxion Technology Bear 3X ETF",
+      "direction": "inverse",
+      "ratio": 3.0,
+      "adr_pct": 9.75,
+      "avg_dollar_volume": 28413297,
+      "avg_volume": 429658,
+      "underlying": null,
+      "tracks": [
+        "XLK",
+        "VGT",
+        "IYW"
+      ]
+    },
+    {
+      "ticker": "DPST",
+      "description": "Direxion Daily Regional Banks Bull 3X ETF",
+      "direction": "bull",
+      "ratio": 3.0,
+      "adr_pct": 6.05,
+      "avg_dollar_volume": 28110052,
+      "avg_volume": 388797,
+      "underlying": null,
+      "tracks": [
+        "KRE",
+        "KBE"
+      ]
+    },
+    {
+      "ticker": "NAIL",
+      "description": "Direxion Daily Homebuilders & Supplies Bull 3X ETF",
+      "direction": "bull",
+      "ratio": 3.0,
+      "adr_pct": 8.56,
+      "avg_dollar_volume": 27601238,
+      "avg_volume": 1208460,
+      "underlying": null,
+      "tracks": [
+        "ITB",
+        "XHB"
+      ]
+    },
+    {
+      "ticker": "AMZU",
+      "description": "Direxion Daily AMZN Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 4.55,
+      "avg_dollar_volume": 27362984,
+      "avg_volume": 712700,
+      "underlying": "AMZN",
       "tracks": []
     },
     {
@@ -1328,32 +1339,32 @@
       "description": "Virtus InfraCap U.S. Preferred Stock ETF",
       "direction": "bull",
       "ratio": 1.0,
-      "adr_pct": 1.48,
-      "avg_dollar_volume": 26273009,
-      "avg_volume": 1490244,
+      "adr_pct": 1.43,
+      "avg_dollar_volume": 27326930,
+      "avg_volume": 1553549,
       "underlying": null,
       "tracks": []
     },
     {
-      "ticker": "AMZU",
-      "description": "Direxion Daily AMZN Bull 2X ETF",
+      "ticker": "NBIL",
+      "description": "GraniteShares 2x Long NBIS Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.48,
-      "avg_dollar_volume": 26155669,
-      "avg_volume": 682138,
-      "underlying": "AMZN",
+      "adr_pct": 29.61,
+      "avg_dollar_volume": 26328903,
+      "avg_volume": 10790533,
+      "underlying": "NBIS",
       "tracks": []
     },
     {
-      "ticker": "ANTT",
-      "description": "Tradr 2X Long Anthropic Daily ETF",
+      "ticker": "TSMX",
+      "description": "Direxion Daily TSM Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 12.44,
-      "avg_dollar_volume": 25949051,
-      "avg_volume": 381323,
-      "underlying": "ANT",
+      "adr_pct": 10.55,
+      "avg_dollar_volume": 24446248,
+      "avg_volume": 666473,
+      "underlying": "TSM",
       "tracks": []
     },
     {
@@ -1361,9 +1372,9 @@
       "description": "Direxion Daily SpaceX Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.95,
-      "avg_dollar_volume": 25890180,
-      "avg_volume": 1653268,
+      "adr_pct": 8.0,
+      "avg_dollar_volume": 24205092,
+      "avg_volume": 1560612,
       "underlying": null,
       "tracks": []
     },
@@ -1372,56 +1383,10 @@
       "description": "T-Rex 2X Inverse NVIDIA Daily Target ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 14.72,
-      "avg_dollar_volume": 25712199,
-      "avg_volume": 2486673,
+      "adr_pct": 13.7,
+      "avg_dollar_volume": 23884459,
+      "avg_volume": 2255378,
       "underlying": "NVDA",
-      "tracks": []
-    },
-    {
-      "ticker": "DUST",
-      "description": "Direxion Daily Gold Miners Index Bear 2X ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 6.74,
-      "avg_dollar_volume": 23984339,
-      "avg_volume": 547837,
-      "underlying": null,
-      "tracks": [
-        "GDX"
-      ]
-    },
-    {
-      "ticker": "TSMX",
-      "description": "Direxion Daily TSM Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 9.99,
-      "avg_dollar_volume": 23975897,
-      "avg_volume": 633064,
-      "underlying": "TSM",
-      "tracks": []
-    },
-    {
-      "ticker": "AXTX",
-      "description": "Tradr 2X Long AXTI Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 35.26,
-      "avg_dollar_volume": 23094759,
-      "avg_volume": 6250273,
-      "underlying": "AXTI",
-      "tracks": []
-    },
-    {
-      "ticker": "ORCU",
-      "description": "Direxion Daily ORCL Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 9.62,
-      "avg_dollar_volume": 22767407,
-      "avg_volume": 5549696,
-      "underlying": "ORCL",
       "tracks": []
     },
     {
@@ -1429,43 +1394,67 @@
       "description": "Tradr 2X Short Anthropic Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 42.86,
-      "avg_dollar_volume": 22685103,
-      "avg_volume": 3790326,
+      "adr_pct": 38.72,
+      "avg_dollar_volume": 23811920,
+      "avg_volume": 3782671,
       "underlying": "ANT",
       "tracks": []
     },
     {
-      "ticker": "NEBX",
-      "description": "Tradr 2X Long NBIS Daily ETF",
-      "direction": "bull",
+      "ticker": "DUST",
+      "description": "Direxion Daily Gold Miners Index Bear 2X ETF",
+      "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 29.08,
-      "avg_dollar_volume": 22244146,
-      "avg_volume": 2102471,
-      "underlying": "NBIS",
-      "tracks": []
-    },
-    {
-      "ticker": "IONX",
-      "description": "Defiance Daily Target 2X Long IONQ ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 21.01,
-      "avg_dollar_volume": 21572955,
-      "avg_volume": 2502663,
-      "underlying": "IONQ",
-      "tracks": []
-    },
-    {
-      "ticker": "BULZ",
-      "description": "MicroSectors FANG & Innovation 3x Leveraged ETN",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 9.39,
-      "avg_dollar_volume": 21247453,
-      "avg_volume": 975996,
+      "adr_pct": 6.33,
+      "avg_dollar_volume": 23371040,
+      "avg_volume": 513875,
       "underlying": null,
+      "tracks": [
+        "GDX"
+      ]
+    },
+    {
+      "ticker": "ORCU",
+      "description": "Direxion Daily ORCL Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 10.51,
+      "avg_dollar_volume": 22712603,
+      "avg_volume": 5779288,
+      "underlying": "ORCL",
+      "tracks": []
+    },
+    {
+      "ticker": "ANTT",
+      "description": "Tradr 2X Long Anthropic Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 13.12,
+      "avg_dollar_volume": 22420875,
+      "avg_volume": 347287,
+      "underlying": "ANT",
+      "tracks": []
+    },
+    {
+      "ticker": "AXTX",
+      "description": "Tradr 2X Long AXTI Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 36.05,
+      "avg_dollar_volume": 21314875,
+      "avg_volume": 6196184,
+      "underlying": "AXTI",
+      "tracks": []
+    },
+    {
+      "ticker": "PLTU",
+      "description": "Direxion Daily PLTR Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 6.25,
+      "avg_dollar_volume": 21053350,
+      "avg_volume": 335137,
+      "underlying": "PLTR",
       "tracks": []
     },
     {
@@ -1473,9 +1462,9 @@
       "description": "ProShares UltraPro Short Russell2000",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 4.72,
-      "avg_dollar_volume": 21137995,
-      "avg_volume": 743510,
+      "adr_pct": 4.49,
+      "avg_dollar_volume": 20531435,
+      "avg_volume": 716629,
       "underlying": null,
       "tracks": [
         "IWM",
@@ -1483,14 +1472,93 @@
       ]
     },
     {
-      "ticker": "LITX",
-      "description": "Tradr 2X Long LITE Daily ETF",
+      "ticker": "MRNX",
+      "description": "Defiance Daily Target 2X Long MRNA ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 19.07,
-      "avg_dollar_volume": 20290759,
-      "avg_volume": 2418445,
-      "underlying": "LITE",
+      "adr_pct": 14.08,
+      "avg_dollar_volume": 20422574,
+      "avg_volume": 112465,
+      "underlying": "MRNA",
+      "tracks": []
+    },
+    {
+      "ticker": "NEBX",
+      "description": "Tradr 2X Long NBIS Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 29.59,
+      "avg_dollar_volume": 20381177,
+      "avg_volume": 2042202,
+      "underlying": "NBIS",
+      "tracks": []
+    },
+    {
+      "ticker": "BULZ",
+      "description": "MicroSectors FANG & Innovation 3x Leveraged ETN",
+      "direction": "bull",
+      "ratio": 3.0,
+      "adr_pct": 9.34,
+      "avg_dollar_volume": 20173651,
+      "avg_volume": 959736,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "MSFD",
+      "description": "Direxion Daily MSFT Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 2.63,
+      "avg_dollar_volume": 19997773,
+      "avg_volume": 1841415,
+      "underlying": "MSFT",
+      "tracks": []
+    },
+    {
+      "ticker": "CBRZ",
+      "description": "Tradr 2X Short CBRS Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 32.37,
+      "avg_dollar_volume": 18570532,
+      "avg_volume": 2421190,
+      "underlying": "CBRS",
+      "tracks": []
+    },
+    {
+      "ticker": "SNDG",
+      "description": "Leverage Shares 2X Long SNDK Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 25.42,
+      "avg_dollar_volume": 18190715,
+      "avg_volume": 1665816,
+      "underlying": "SNDK",
+      "tracks": []
+    },
+    {
+      "ticker": "JNUG",
+      "description": "Direxion Daily Junior Gold Miners Index Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 8.25,
+      "avg_dollar_volume": 18021536,
+      "avg_volume": 210065,
+      "underlying": null,
+      "tracks": [
+        "GDXJ"
+      ]
+    },
+    {
+      "ticker": "SPCF",
+      "description": "ProShares Ultra SpaceX",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 7.94,
+      "avg_dollar_volume": 18021039,
+      "avg_volume": 1182482,
+      "underlying": null,
       "tracks": []
     },
     {
@@ -1498,10 +1566,21 @@
       "description": "Defiance Daily Target 2X Long SMCI ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 13.25,
-      "avg_dollar_volume": 19706867,
-      "avg_volume": 4398854,
+      "adr_pct": 13.17,
+      "avg_dollar_volume": 17988494,
+      "avg_volume": 4144814,
       "underlying": "SMCI",
+      "tracks": []
+    },
+    {
+      "ticker": "LITX",
+      "description": "Tradr 2X Long LITE Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 18.41,
+      "avg_dollar_volume": 17898149,
+      "avg_volume": 2174744,
+      "underlying": "LITE",
       "tracks": []
     },
     {
@@ -1509,9 +1588,9 @@
       "description": "T-Rex 2X Inverse Bitcoin Daily Target ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 8.95,
-      "avg_dollar_volume": 19683342,
-      "avg_volume": 2718693,
+      "adr_pct": 8.35,
+      "avg_dollar_volume": 17600781,
+      "avg_volume": 2360936,
       "underlying": null,
       "tracks": [
         "IBIT",
@@ -1523,72 +1602,13 @@
       ]
     },
     {
-      "ticker": "SNDG",
-      "description": "Leverage Shares 2X Long SNDK Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 26.08,
-      "avg_dollar_volume": 19414756,
-      "avg_volume": 1728829,
-      "underlying": "SNDK",
-      "tracks": []
-    },
-    {
-      "ticker": "DRIP",
-      "description": "Direxion Daily S&P Oil & Gas Exp. & Prod. Bear 2X ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 4.49,
-      "avg_dollar_volume": 19352502,
-      "avg_volume": 459134,
-      "underlying": null,
-      "tracks": [
-        "XOP"
-      ]
-    },
-    {
-      "ticker": "JNUG",
-      "description": "Direxion Daily Junior Gold Miners Index Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 8.07,
-      "avg_dollar_volume": 19193521,
-      "avg_volume": 212906,
-      "underlying": null,
-      "tracks": [
-        "GDXJ"
-      ]
-    },
-    {
-      "ticker": "SPCF",
-      "description": "ProShares Ultra SpaceX",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 7.99,
-      "avg_dollar_volume": 19071193,
-      "avg_volume": 1253035,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "PLTU",
-      "description": "Direxion Daily PLTR Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 6.17,
-      "avg_dollar_volume": 18804991,
-      "avg_volume": 304495,
-      "underlying": "PLTR",
-      "tracks": []
-    },
-    {
       "ticker": "URTY",
       "description": "ProShares UltraPro Russell2000",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 4.71,
-      "avg_dollar_volume": 18685653,
-      "avg_volume": 331071,
+      "adr_pct": 4.55,
+      "avg_dollar_volume": 17280215,
+      "avg_volume": 308465,
       "underlying": null,
       "tracks": [
         "IWM",
@@ -1596,14 +1616,14 @@
       ]
     },
     {
-      "ticker": "MSFD",
-      "description": "Direxion Daily MSFT Bear 1X ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 2.62,
-      "avg_dollar_volume": 18423494,
-      "avg_volume": 1705271,
-      "underlying": "MSFT",
+      "ticker": "SPCU",
+      "description": "Defiance Daily Target 2X Long SPCX ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 7.97,
+      "avg_dollar_volume": 17065880,
+      "avg_volume": 1406915,
+      "underlying": "SPCX",
       "tracks": []
     },
     {
@@ -1611,67 +1631,47 @@
       "description": "MicroSectors Gold Miners 3x Leveraged Inverse ETN",
       "direction": "inverse",
       "ratio": 3.0,
-      "adr_pct": 10.72,
-      "avg_dollar_volume": 17977009,
-      "avg_volume": 766610,
+      "adr_pct": 9.85,
+      "avg_dollar_volume": 17001819,
+      "avg_volume": 685004,
       "underlying": null,
       "tracks": [
         "GDX"
       ]
     },
     {
-      "ticker": "MRNX",
-      "description": "Defiance Daily Target 2X Long MRNA ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 15.85,
-      "avg_dollar_volume": 17631433,
-      "avg_volume": 109017,
-      "underlying": "MRNA",
-      "tracks": []
-    },
-    {
-      "ticker": "COHX",
-      "description": "Tradr 2X Long COHR Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 17.79,
-      "avg_dollar_volume": 17541472,
-      "avg_volume": 361978,
-      "underlying": "COHR",
-      "tracks": []
-    },
-    {
-      "ticker": "SPCU",
-      "description": "Defiance Daily Target 2X Long SPCX ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 7.99,
-      "avg_dollar_volume": 17343580,
-      "avg_volume": 1429808,
-      "underlying": "SPCX",
-      "tracks": []
-    },
-    {
-      "ticker": "TSLZ",
-      "description": "T-Rex 2X Inverse Tesla Daily Target ETF",
+      "ticker": "SKDD",
+      "description": "GraniteShares 2x Short SK Hynix Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 9.22,
-      "avg_dollar_volume": 17267321,
-      "avg_volume": 2085425,
+      "adr_pct": 13.06,
+      "avg_dollar_volume": 16928426,
+      "avg_volume": 2049446,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "DRIP",
+      "description": "Direxion Daily S&P Oil & Gas Exp. & Prod. Bear 2X ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 4.55,
+      "avg_dollar_volume": 16863182,
+      "avg_volume": 412807,
+      "underlying": null,
+      "tracks": [
+        "XOP"
+      ]
+    },
+    {
+      "ticker": "TSDD",
+      "description": "GraniteShares 2x Short TSLA Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 12.18,
+      "avg_dollar_volume": 16554357,
+      "avg_volume": 3654383,
       "underlying": "TSLA",
-      "tracks": []
-    },
-    {
-      "ticker": "CBRZ",
-      "description": "Tradr 2X Short CBRS Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 36.38,
-      "avg_dollar_volume": 16856126,
-      "avg_volume": 2357500,
-      "underlying": "CBRS",
       "tracks": []
     },
     {
@@ -1679,9 +1679,9 @@
       "description": "ProShares Ultra Bloomberg Crude Oil",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.62,
-      "avg_dollar_volume": 16852494,
-      "avg_volume": 360867,
+      "adr_pct": 4.61,
+      "avg_dollar_volume": 15754734,
+      "avg_volume": 344969,
       "underlying": null,
       "tracks": [
         "USO",
@@ -1689,69 +1689,14 @@
       ]
     },
     {
-      "ticker": "AVGX",
-      "description": "Defiance Daily Target 2X Long AVGO ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 7.44,
-      "avg_dollar_volume": 16152402,
-      "avg_volume": 368776,
-      "underlying": "AVGO",
-      "tracks": []
-    },
-    {
-      "ticker": "SKDD",
-      "description": "GraniteShares 2x Short SK Hynix Daily ETF",
+      "ticker": "TSLZ",
+      "description": "T-Rex 2X Inverse Tesla Daily Target ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 14.38,
-      "avg_dollar_volume": 15969770,
-      "avg_volume": 2067819,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "NVDG",
-      "description": "Leverage Shares 2X Long NVDA Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 12.67,
-      "avg_dollar_volume": 15831353,
-      "avg_volume": 2409642,
-      "underlying": "NVDA",
-      "tracks": []
-    },
-    {
-      "ticker": "TSDD",
-      "description": "GraniteShares 2x Short TSLA Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 12.14,
-      "avg_dollar_volume": 15693196,
-      "avg_volume": 3496592,
+      "adr_pct": 8.73,
+      "avg_dollar_volume": 15660172,
+      "avg_volume": 1877718,
       "underlying": "TSLA",
-      "tracks": []
-    },
-    {
-      "ticker": "DLLL",
-      "description": "GraniteShares 2x Long DELL Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 14.41,
-      "avg_dollar_volume": 15158510,
-      "avg_volume": 1383075,
-      "underlying": "DELL",
-      "tracks": []
-    },
-    {
-      "ticker": "PLTZ",
-      "description": "Defiance Daily Target 2x Short PLTR ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 12.07,
-      "avg_dollar_volume": 15029572,
-      "avg_volume": 2970271,
-      "underlying": "PLTR",
       "tracks": []
     },
     {
@@ -1759,21 +1704,56 @@
       "description": "Tradr 2X Short IREN Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 29.42,
-      "avg_dollar_volume": 14924062,
-      "avg_volume": 726585,
+      "adr_pct": 29.41,
+      "avg_dollar_volume": 15375437,
+      "avg_volume": 767620,
       "underlying": "IREN",
       "tracks": []
     },
     {
-      "ticker": "TSLT",
-      "description": "T-REX 2X Long Tesla Daily Target ETF",
+      "ticker": "COHX",
+      "description": "Tradr 2X Long COHR Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 8.37,
-      "avg_dollar_volume": 14921407,
-      "avg_volume": 1121067,
-      "underlying": "TSLA",
+      "adr_pct": 17.69,
+      "avg_dollar_volume": 15355688,
+      "avg_volume": 327204,
+      "underlying": "COHR",
+      "tracks": []
+    },
+    {
+      "ticker": "DDM",
+      "description": "ProShares Ultra Dow30",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 2.42,
+      "avg_dollar_volume": 15352531,
+      "avg_volume": 260787,
+      "underlying": null,
+      "tracks": [
+        "DIA"
+      ]
+    },
+    {
+      "ticker": "NVDG",
+      "description": "Leverage Shares 2X Long NVDA Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 12.42,
+      "avg_dollar_volume": 15077941,
+      "avg_volume": 2348589,
+      "underlying": "NVDA",
+      "tracks": []
+    },
+    {
+      "ticker": "PLTZ",
+      "description": "Defiance Daily Target 2x Short PLTR ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 11.6,
+      "avg_dollar_volume": 14817723,
+      "avg_volume": 2975446,
+      "underlying": "PLTR",
       "tracks": []
     },
     {
@@ -1781,9 +1761,9 @@
       "description": "ProShares UltraShort Ether ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 11.39,
-      "avg_dollar_volume": 14909604,
-      "avg_volume": 298311,
+      "adr_pct": 10.63,
+      "avg_dollar_volume": 14730897,
+      "avg_volume": 286760,
       "underlying": null,
       "tracks": [
         "ETHA",
@@ -1792,36 +1772,14 @@
       ]
     },
     {
-      "ticker": "SKUU",
-      "description": "GraniteShares 2x Long SK Hynix Daily ETF",
+      "ticker": "AVGX",
+      "description": "Defiance Daily Target 2X Long AVGO ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 15.32,
-      "avg_dollar_volume": 14890834,
-      "avg_volume": 1538309,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "NBIG",
-      "description": "Leverage Shares 2X Long NBIS Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 29.07,
-      "avg_dollar_volume": 14809118,
-      "avg_volume": 8273250,
-      "underlying": "NBIS",
-      "tracks": []
-    },
-    {
-      "ticker": "AIL",
-      "description": "GraniteShares 2x Long Anthropic Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 12.18,
-      "avg_dollar_volume": 14560796,
-      "avg_volume": 213803,
-      "underlying": "ANT",
+      "adr_pct": 7.4,
+      "avg_dollar_volume": 14577787,
+      "avg_volume": 342764,
+      "underlying": "AVGO",
       "tracks": []
     },
     {
@@ -1829,9 +1787,9 @@
       "description": "Direxion Daily AAPL Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.35,
-      "avg_dollar_volume": 13729803,
-      "avg_volume": 357619,
+      "adr_pct": 4.46,
+      "avg_dollar_volume": 14426148,
+      "avg_volume": 376760,
       "underlying": "AAPL",
       "tracks": []
     },
@@ -1840,9 +1798,9 @@
       "description": "Direxion Energy Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 3.69,
-      "avg_dollar_volume": 13470312,
-      "avg_volume": 134353,
+      "adr_pct": 3.53,
+      "avg_dollar_volume": 13793189,
+      "avg_volume": 134567,
       "underlying": null,
       "tracks": [
         "XLE",
@@ -1850,14 +1808,124 @@
       ]
     },
     {
-      "ticker": "AAOX",
-      "description": "Tradr 2X Long AAOI Daily ETF",
+      "ticker": "BEZ",
+      "description": "Tradr 2X Short BE Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 26.8,
+      "avg_dollar_volume": 13725445,
+      "avg_volume": 4676471,
+      "underlying": "BE",
+      "tracks": []
+    },
+    {
+      "ticker": "DLLL",
+      "description": "GraniteShares 2x Long DELL Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 42.03,
-      "avg_dollar_volume": 13349529,
-      "avg_volume": 1436978,
-      "underlying": "AAOI",
+      "adr_pct": 13.71,
+      "avg_dollar_volume": 13614172,
+      "avg_volume": 1245578,
+      "underlying": "DELL",
+      "tracks": []
+    },
+    {
+      "ticker": "IONL",
+      "description": "GraniteShares 2x Long IONQ Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 18.43,
+      "avg_dollar_volume": 13555552,
+      "avg_volume": 2321156,
+      "underlying": "IONQ",
+      "tracks": []
+    },
+    {
+      "ticker": "SKUU",
+      "description": "GraniteShares 2x Long SK Hynix Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 15.91,
+      "avg_dollar_volume": 13542361,
+      "avg_volume": 1499707,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "NBIG",
+      "description": "Leverage Shares 2X Long NBIS Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 29.78,
+      "avg_dollar_volume": 13230790,
+      "avg_volume": 7875470,
+      "underlying": "NBIS",
+      "tracks": []
+    },
+    {
+      "ticker": "ANTQ",
+      "description": "Defiance 2X ANT Short Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 38.5,
+      "avg_dollar_volume": 13028657,
+      "avg_volume": 2610953,
+      "underlying": "ANT",
+      "tracks": []
+    },
+    {
+      "ticker": "BMNZ",
+      "description": "Defiance Daily Target 2X Short BMNR ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 16.23,
+      "avg_dollar_volume": 13000246,
+      "avg_volume": 1293556,
+      "underlying": "BMNR",
+      "tracks": []
+    },
+    {
+      "ticker": "NFXL",
+      "description": "Direxion Daily NFLX Bull 2X ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 5.8,
+      "avg_dollar_volume": 12604037,
+      "avg_volume": 1184589,
+      "underlying": "NFLX",
+      "tracks": []
+    },
+    {
+      "ticker": "IONZ",
+      "description": "Defiance Daily Target 2x Short IONQ ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 30.5,
+      "avg_dollar_volume": 12535667,
+      "avg_volume": 994105,
+      "underlying": "IONQ",
+      "tracks": []
+    },
+    {
+      "ticker": "AIL",
+      "description": "GraniteShares 2x Long Anthropic Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 12.85,
+      "avg_dollar_volume": 12494285,
+      "avg_volume": 193663,
+      "underlying": "ANT",
+      "tracks": []
+    },
+    {
+      "ticker": "ANTY",
+      "description": "ProShares UltraShort Anthropic",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 38.46,
+      "avg_dollar_volume": 12394298,
+      "avg_volume": 1973614,
+      "underlying": "ANT",
       "tracks": []
     },
     {
@@ -1865,9 +1933,9 @@
       "description": "ProShares Ultra Ether ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.0,
-      "avg_dollar_volume": 12764130,
-      "avg_volume": 2219848,
+      "adr_pct": 10.87,
+      "avg_dollar_volume": 12356431,
+      "avg_volume": 2210452,
       "underlying": null,
       "tracks": [
         "ETHA",
@@ -1876,14 +1944,14 @@
       ]
     },
     {
-      "ticker": "BEZ",
-      "description": "Tradr 2X Short BE Daily ETF",
+      "ticker": "SMST",
+      "description": "Defiance Daily Target 2x Short MSTR ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 29.57,
-      "avg_dollar_volume": 12533609,
-      "avg_volume": 4492332,
-      "underlying": "BE",
+      "adr_pct": 14.41,
+      "avg_dollar_volume": 12223541,
+      "avg_volume": 278123,
+      "underlying": "MSTR",
       "tracks": []
     },
     {
@@ -1891,76 +1959,21 @@
       "description": "GraniteShares 2x Long SpaceX Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.91,
-      "avg_dollar_volume": 12460665,
-      "avg_volume": 777819,
+      "adr_pct": 7.86,
+      "avg_dollar_volume": 12142396,
+      "avg_volume": 757479,
       "underlying": "SPCX",
       "tracks": []
     },
     {
-      "ticker": "NFXL",
-      "description": "Direxion Daily NFLX Bull 2X ETF",
+      "ticker": "AAOX",
+      "description": "Tradr 2X Long AAOI Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 5.16,
-      "avg_dollar_volume": 12343457,
-      "avg_volume": 1103281,
-      "underlying": "NFLX",
-      "tracks": []
-    },
-    {
-      "ticker": "SOLT",
-      "description": "2x Solana ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 13.47,
-      "avg_dollar_volume": 12244001,
-      "avg_volume": 730549,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "SMST",
-      "description": "Defiance Daily Target 2x Short MSTR ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 14.96,
-      "avg_dollar_volume": 12240575,
-      "avg_volume": 287202,
-      "underlying": "MSTR",
-      "tracks": []
-    },
-    {
-      "ticker": "ANTQ",
-      "description": "Defiance 2X ANT Short Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 42.57,
-      "avg_dollar_volume": 12178316,
-      "avg_volume": 2563856,
-      "underlying": "ANT",
-      "tracks": []
-    },
-    {
-      "ticker": "NOWL",
-      "description": "GraniteShares 2x Long NOW Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 10.93,
-      "avg_dollar_volume": 11777549,
-      "avg_volume": 6039768,
-      "underlying": "NOW",
-      "tracks": []
-    },
-    {
-      "ticker": "ANTY",
-      "description": "ProShares UltraShort Anthropic",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 42.51,
-      "avg_dollar_volume": 11735919,
-      "avg_volume": 1962528,
-      "underlying": "ANT",
+      "adr_pct": 42.65,
+      "avg_dollar_volume": 12116423,
+      "avg_volume": 1394294,
+      "underlying": "AAOI",
       "tracks": []
     },
     {
@@ -1968,94 +1981,21 @@
       "description": "Direxion Daily AMD Bear 1X ETF",
       "direction": "inverse",
       "ratio": 1.0,
-      "adr_pct": 7.09,
-      "avg_dollar_volume": 11436568,
-      "avg_volume": 500831,
+      "adr_pct": 7.02,
+      "avg_dollar_volume": 12094471,
+      "avg_volume": 521313,
       "underlying": "AMD",
       "tracks": []
     },
     {
-      "ticker": "IREX",
-      "description": "Tradr 2X Long IREN Daily ETF",
+      "ticker": "TSLT",
+      "description": "T-REX 2X Long Tesla Daily Target ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 32.08,
-      "avg_dollar_volume": 11362647,
-      "avg_volume": 998475,
-      "underlying": "IREN",
-      "tracks": []
-    },
-    {
-      "ticker": "GUSH",
-      "description": "Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 4.75,
-      "avg_dollar_volume": 11357561,
-      "avg_volume": 343336,
-      "underlying": null,
-      "tracks": [
-        "XOP"
-      ]
-    },
-    {
-      "ticker": "ORCZ",
-      "description": "Tradr 2X Short ORCL Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 13.35,
-      "avg_dollar_volume": 11292185,
-      "avg_volume": 692772,
-      "underlying": "ORCL",
-      "tracks": []
-    },
-    {
-      "ticker": "DDM",
-      "description": "ProShares Ultra Dow30",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 2.54,
-      "avg_dollar_volume": 11240210,
-      "avg_volume": 190770,
-      "underlying": null,
-      "tracks": [
-        "DIA"
-      ]
-    },
-    {
-      "ticker": "TWM",
-      "description": "ProShares UltraShort Russell2000",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 3.15,
-      "avg_dollar_volume": 10782676,
-      "avg_volume": 425184,
-      "underlying": null,
-      "tracks": [
-        "IWM",
-        "VTWO"
-      ]
-    },
-    {
-      "ticker": "CRCG",
-      "description": "Leverage Shares 2X Long CRCL Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 16.76,
-      "avg_dollar_volume": 10752559,
-      "avg_volume": 3424381,
-      "underlying": "CRCL",
-      "tracks": []
-    },
-    {
-      "ticker": "BMNZ",
-      "description": "Defiance Daily Target 2X Short BMNR ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 17.93,
-      "avg_dollar_volume": 10697980,
-      "avg_volume": 1151558,
-      "underlying": "BMNR",
+      "adr_pct": 8.07,
+      "avg_dollar_volume": 12030822,
+      "avg_volume": 911425,
+      "underlying": "TSLA",
       "tracks": []
     },
     {
@@ -2063,135 +2003,53 @@
       "description": "Defiance Daily Target 2X Long IREN ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 33.29,
-      "avg_dollar_volume": 10678778,
-      "avg_volume": 575055,
+      "adr_pct": 31.48,
+      "avg_dollar_volume": 11893452,
+      "avg_volume": 625312,
       "underlying": "IREN",
       "tracks": []
     },
     {
-      "ticker": "ANTC",
-      "description": "Defiance 2X ANT Long Daily ETF",
+      "ticker": "SOLT",
+      "description": "2x Solana ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 12.2,
-      "avg_dollar_volume": 10542604,
-      "avg_volume": 194391,
-      "underlying": "ANT",
-      "tracks": []
-    },
-    {
-      "ticker": "XQQI",
-      "description": "NEOS Boosted Nasdaq-100 High Income ETF",
-      "direction": "bull",
-      "ratio": 1.5,
-      "adr_pct": 3.11,
-      "avg_dollar_volume": 10542110,
-      "avg_volume": 242570,
-      "underlying": null,
-      "tracks": [
-        "QQQ",
-        "QQQM"
-      ]
-    },
-    {
-      "ticker": "SKHX",
-      "description": "Leverage Shares 2X Long SK Hynix Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 15.45,
-      "avg_dollar_volume": 10407764,
-      "avg_volume": 1865190,
+      "adr_pct": 12.95,
+      "avg_dollar_volume": 11885898,
+      "avg_volume": 715586,
       "underlying": null,
       "tracks": []
     },
     {
-      "ticker": "JDST",
-      "description": "Direxion Daily Junior Gold Miners Index Bear 2X ETF",
-      "direction": "inverse",
+      "ticker": "NOWL",
+      "description": "GraniteShares 2x Long NOW Daily ETF",
+      "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.5,
-      "avg_dollar_volume": 10231497,
-      "avg_volume": 330048,
-      "underlying": null,
-      "tracks": [
-        "GDXJ"
-      ]
+      "adr_pct": 10.22,
+      "avg_dollar_volume": 11596638,
+      "avg_volume": 5842134,
+      "underlying": "NOW",
+      "tracks": []
     },
     {
       "ticker": "ANS",
       "description": "GraniteShares 2x Short Anthropic Daily ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 39.26,
-      "avg_dollar_volume": 10209416,
-      "avg_volume": 1703477,
+      "adr_pct": 38.2,
+      "avg_dollar_volume": 11426339,
+      "avg_volume": 1813503,
       "underlying": "ANT",
       "tracks": []
     },
     {
-      "ticker": "ROBN",
-      "description": "T-Rex 2X Long HOOD Daily Target ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 11.07,
-      "avg_dollar_volume": 10182929,
-      "avg_volume": 859318,
-      "underlying": "HOOD",
-      "tracks": []
-    },
-    {
-      "ticker": "ASTX",
-      "description": "Tradr 2X Long ASTS Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 26.79,
-      "avg_dollar_volume": 10139028,
-      "avg_volume": 618233,
-      "underlying": "ASTS",
-      "tracks": []
-    },
-    {
-      "ticker": "IONZ",
-      "description": "Defiance Daily Target 2x Short IONQ ETF",
+      "ticker": "TWM",
+      "description": "ProShares UltraShort Russell2000",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 24.57,
-      "avg_dollar_volume": 10096887,
-      "avg_volume": 661223,
-      "underlying": "IONQ",
-      "tracks": []
-    },
-    {
-      "ticker": "IONL",
-      "description": "GraniteShares 2x Long IONQ Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 20.73,
-      "avg_dollar_volume": 10010247,
-      "avg_volume": 2010089,
-      "underlying": "IONQ",
-      "tracks": []
-    },
-    {
-      "ticker": "RGTZ",
-      "description": "Defiance Daily Target 2x Short RGTI ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 26.8,
-      "avg_dollar_volume": 9964612,
-      "avg_volume": 820132,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "UWM",
-      "description": "ProShares Ultra Russell2000",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 3.15,
-      "avg_dollar_volume": 9580275,
-      "avg_volume": 187151,
+      "adr_pct": 3.02,
+      "avg_dollar_volume": 11077715,
+      "avg_volume": 434761,
       "underlying": null,
       "tracks": [
         "IWM",
@@ -2199,58 +2057,38 @@
       ]
     },
     {
-      "ticker": "APPX",
-      "description": "Tradr 2X Long APP Daily ETF",
+      "ticker": "GUSH",
+      "description": "Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 7.79,
-      "avg_dollar_volume": 9381213,
-      "avg_volume": 358746,
-      "underlying": "APP",
-      "tracks": []
+      "adr_pct": 4.52,
+      "avg_dollar_volume": 11053629,
+      "avg_volume": 325298,
+      "underlying": null,
+      "tracks": [
+        "XOP"
+      ]
     },
     {
-      "ticker": "SNK",
-      "description": "GraniteShares 2x Short SpaceX Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 11.34,
-      "avg_dollar_volume": 9188724,
-      "avg_volume": 869732,
-      "underlying": "SPCX",
-      "tracks": []
-    },
-    {
-      "ticker": "AAOZ",
-      "description": "Tradr 2X Short AAOI Daily ETF",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 16.13,
-      "avg_dollar_volume": 9132086,
-      "avg_volume": 214468,
-      "underlying": "AAOI",
-      "tracks": []
-    },
-    {
-      "ticker": "WDCX",
-      "description": "Tradr 2X Long WDC Daily ETF",
+      "ticker": "IREX",
+      "description": "Tradr 2X Long IREN Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 11.66,
-      "avg_dollar_volume": 8979523,
-      "avg_volume": 269979,
-      "underlying": "WDC",
+      "adr_pct": 30.29,
+      "avg_dollar_volume": 10899886,
+      "avg_volume": 931614,
+      "underlying": "IREN",
       "tracks": []
     },
     {
-      "ticker": "CWVX",
-      "description": "Tradr 2X Long CRWV Daily ETF",
+      "ticker": "ASTX",
+      "description": "Tradr 2X Long ASTS Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 16.12,
-      "avg_dollar_volume": 8919520,
-      "avg_volume": 251112,
-      "underlying": "CRWV",
+      "adr_pct": 26.22,
+      "avg_dollar_volume": 10708564,
+      "avg_volume": 657370,
+      "underlying": "ASTS",
       "tracks": []
     },
     {
@@ -2258,65 +2096,128 @@
       "description": "Direxion Daily PANW Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 6.98,
-      "avg_dollar_volume": 8803707,
-      "avg_volume": 104847,
+      "adr_pct": 7.08,
+      "avg_dollar_volume": 10699528,
+      "avg_volume": 123124,
       "underlying": "PANW",
       "tracks": []
     },
     {
-      "ticker": "DRN",
-      "description": "Direxion Daily Real Estate Bull 3X ETF",
-      "direction": "bull",
-      "ratio": 3.0,
-      "adr_pct": 3.38,
-      "avg_dollar_volume": 8436633,
-      "avg_volume": 766270,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "RSSB",
-      "description": "Return Stacked Global Stocks & Bonds ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 1.22,
-      "avg_dollar_volume": 7838560,
-      "avg_volume": 271371,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "CBRG",
-      "description": "Leverage Shares 2X Long CBRS Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 18.66,
-      "avg_dollar_volume": 7823167,
-      "avg_volume": 227682,
-      "underlying": "CBRS",
-      "tracks": []
-    },
-    {
-      "ticker": "AXTQ",
-      "description": "Tradr 2X Short AXTI Daily ETF",
+      "ticker": "JDST",
+      "description": "Direxion Daily Junior Gold Miners Index Bear 2X ETF",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 25.99,
-      "avg_dollar_volume": 7638547,
-      "avg_volume": 277866,
-      "underlying": "AXTI",
+      "adr_pct": 6.98,
+      "avg_dollar_volume": 10472246,
+      "avg_volume": 322024,
+      "underlying": null,
+      "tracks": [
+        "GDXJ"
+      ]
+    },
+    {
+      "ticker": "ORCZ",
+      "description": "Tradr 2X Short ORCL Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 12.34,
+      "avg_dollar_volume": 10467877,
+      "avg_volume": 617209,
+      "underlying": "ORCL",
       "tracks": []
     },
     {
-      "ticker": "CRWU",
-      "description": "T-REX 2X Long CRWV Daily Target ETF",
+      "ticker": "XQQI",
+      "description": "NEOS Boosted Nasdaq-100 High Income ETF",
+      "direction": "bull",
+      "ratio": 1.5,
+      "adr_pct": 2.99,
+      "avg_dollar_volume": 10401739,
+      "avg_volume": 240976,
+      "underlying": null,
+      "tracks": [
+        "QQQ",
+        "QQQM"
+      ]
+    },
+    {
+      "ticker": "CRCG",
+      "description": "Leverage Shares 2X Long CRCL Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 16.21,
-      "avg_dollar_volume": 7573258,
-      "avg_volume": 741023,
-      "underlying": "CRWV",
+      "adr_pct": 17.29,
+      "avg_dollar_volume": 10077642,
+      "avg_volume": 3393145,
+      "underlying": "CRCL",
+      "tracks": []
+    },
+    {
+      "ticker": "UWM",
+      "description": "ProShares Ultra Russell2000",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 3.04,
+      "avg_dollar_volume": 9889420,
+      "avg_volume": 194062,
+      "underlying": null,
+      "tracks": [
+        "IWM",
+        "VTWO"
+      ]
+    },
+    {
+      "ticker": "ANTC",
+      "description": "Defiance 2X ANT Long Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 12.88,
+      "avg_dollar_volume": 9763633,
+      "avg_volume": 189981,
+      "underlying": "ANT",
+      "tracks": []
+    },
+    {
+      "ticker": "SKHX",
+      "description": "Leverage Shares 2X Long SK Hynix Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 16.12,
+      "avg_dollar_volume": 9635706,
+      "avg_volume": 1858381,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "RGTZ",
+      "description": "Defiance Daily Target 2x Short RGTI ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 28.29,
+      "avg_dollar_volume": 9520099,
+      "avg_volume": 836564,
+      "underlying": "RGTI",
+      "tracks": []
+    },
+    {
+      "ticker": "AAOZ",
+      "description": "Tradr 2X Short AAOI Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 14.81,
+      "avg_dollar_volume": 9381615,
+      "avg_volume": 206643,
+      "underlying": "AAOI",
+      "tracks": []
+    },
+    {
+      "ticker": "ROBN",
+      "description": "T-Rex 2X Long HOOD Daily Target ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 11.39,
+      "avg_dollar_volume": 9029272,
+      "avg_volume": 801177,
+      "underlying": "HOOD",
       "tracks": []
     },
     {
@@ -2324,9 +2225,42 @@
       "description": "Defiance Daily Target 2X Long RGTI ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 23.96,
-      "avg_dollar_volume": 7389355,
-      "avg_volume": 2809640,
+      "adr_pct": 22.44,
+      "avg_dollar_volume": 8829108,
+      "avg_volume": 3153252,
+      "underlying": "RGTI",
+      "tracks": []
+    },
+    {
+      "ticker": "SNK",
+      "description": "GraniteShares 2x Short SpaceX Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 11.09,
+      "avg_dollar_volume": 8775972,
+      "avg_volume": 831845,
+      "underlying": "SPCX",
+      "tracks": []
+    },
+    {
+      "ticker": "APPX",
+      "description": "Tradr 2X Long APP Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 7.62,
+      "avg_dollar_volume": 8469015,
+      "avg_volume": 331468,
+      "underlying": "APP",
+      "tracks": []
+    },
+    {
+      "ticker": "HCMT",
+      "description": "Direxion HCM Tactical Enhanced US ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 2.95,
+      "avg_dollar_volume": 8129520,
+      "avg_volume": 257752,
       "underlying": null,
       "tracks": []
     },
@@ -2335,9 +2269,9 @@
       "description": "Direxion Daily CSI China Internet Index Bull 2X ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 4.2,
-      "avg_dollar_volume": 7340144,
-      "avg_volume": 512579,
+      "adr_pct": 4.29,
+      "avg_dollar_volume": 8002764,
+      "avg_volume": 577400,
       "underlying": null,
       "tracks": [
         "FXI",
@@ -2345,13 +2279,57 @@
       ]
     },
     {
+      "ticker": "RSSB",
+      "description": "Return Stacked Global Stocks & Bonds ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 1.3,
+      "avg_dollar_volume": 7734566,
+      "avg_volume": 272728,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "CWVX",
+      "description": "Tradr 2X Long CRWV Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 16.77,
+      "avg_dollar_volume": 7661875,
+      "avg_volume": 226080,
+      "underlying": "CRWV",
+      "tracks": []
+    },
+    {
+      "ticker": "PALD",
+      "description": "Direxion Daily PANW Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 5.97,
+      "avg_dollar_volume": 7528418,
+      "avg_volume": 1136365,
+      "underlying": "PANW",
+      "tracks": []
+    },
+    {
+      "ticker": "AXTQ",
+      "description": "Tradr 2X Short AXTI Daily ETF",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 24.01,
+      "avg_dollar_volume": 7511756,
+      "avg_volume": 262832,
+      "underlying": "AXTI",
+      "tracks": []
+    },
+    {
       "ticker": "SSG",
       "description": "ProShares UltraShort Semiconductors",
       "direction": "inverse",
       "ratio": 2.0,
-      "adr_pct": 12.1,
-      "avg_dollar_volume": 7236761,
-      "avg_volume": 271854,
+      "adr_pct": 11.15,
+      "avg_dollar_volume": 7473340,
+      "avg_volume": 271757,
       "underlying": null,
       "tracks": [
         "SOXX",
@@ -2360,73 +2338,14 @@
       ]
     },
     {
-      "ticker": "TBT",
-      "description": "ProShares UltraShort Lehman 20 Year Treasury",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 1.55,
-      "avg_dollar_volume": 7190898,
-      "avg_volume": 181909,
-      "underlying": null,
-      "tracks": [
-        "TLT"
-      ]
-    },
-    {
-      "ticker": "HCMT",
-      "description": "Direxion HCM Tactical Enhanced US ETF",
+      "ticker": "DRN",
+      "description": "Direxion Daily Real Estate Bull 3X ETF",
       "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 3.05,
-      "avg_dollar_volume": 7142294,
-      "avg_volume": 224029,
+      "ratio": 3.0,
+      "adr_pct": 3.45,
+      "avg_dollar_volume": 7357137,
+      "avg_volume": 685660,
       "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "PALD",
-      "description": "Direxion Daily PANW Bear 1X ETF",
-      "direction": "inverse",
-      "ratio": 1.0,
-      "adr_pct": 5.69,
-      "avg_dollar_volume": 7061554,
-      "avg_volume": 1049575,
-      "underlying": "PANW",
-      "tracks": []
-    },
-    {
-      "ticker": "DXD",
-      "description": "ProShares UltraShort Dow30",
-      "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 2.75,
-      "avg_dollar_volume": 6924880,
-      "avg_volume": 190663,
-      "underlying": null,
-      "tracks": [
-        "DIA"
-      ]
-    },
-    {
-      "ticker": "AMDW",
-      "description": "Roundhill AMD WeeklyPay ETF",
-      "direction": "bull",
-      "ratio": 1.0,
-      "adr_pct": 8.34,
-      "avg_dollar_volume": 6828710,
-      "avg_volume": 106449,
-      "underlying": "AMD",
-      "tracks": []
-    },
-    {
-      "ticker": "CLAU",
-      "description": "T-REX 2X Long Anthropic Daily Target ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 12.05,
-      "avg_dollar_volume": 6809168,
-      "avg_volume": 100273,
-      "underlying": "ANT",
       "tracks": []
     },
     {
@@ -2434,32 +2353,102 @@
       "description": "GraniteShares 2x Long TSLA Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 9.31,
-      "avg_dollar_volume": 6760514,
-      "avg_volume": 450037,
+      "adr_pct": 9.49,
+      "avg_dollar_volume": 7163981,
+      "avg_volume": 481097,
       "underlying": "TSLA",
       "tracks": []
     },
     {
-      "ticker": "BEG",
-      "description": "Leverage Shares 2x Long BE Daily ETF",
+      "ticker": "USGG",
+      "description": "Leverage Shares 2X Long USAR Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 14.41,
-      "avg_dollar_volume": 6727485,
-      "avg_volume": 325628,
-      "underlying": "BE",
+      "adr_pct": 22.83,
+      "avg_dollar_volume": 7147014,
+      "avg_volume": 486853,
+      "underlying": "USAR",
       "tracks": []
     },
     {
-      "ticker": "NTSX",
-      "description": "WisdomTree U.S. Efficient Core Fund",
+      "ticker": "CRWU",
+      "description": "T-REX 2X Long CRWV Daily Target ETF",
       "direction": "bull",
-      "ratio": 1.5,
-      "adr_pct": 1.32,
-      "avg_dollar_volume": 6633577,
-      "avg_volume": 115126,
+      "ratio": 2.0,
+      "adr_pct": 16.86,
+      "avg_dollar_volume": 7091979,
+      "avg_volume": 726637,
+      "underlying": "CRWV",
+      "tracks": []
+    },
+    {
+      "ticker": "CRMX",
+      "description": "Tradr 2X Long CRML Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 23.24,
+      "avg_dollar_volume": 7027072,
+      "avg_volume": 1844375,
       "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "WDCX",
+      "description": "Tradr 2X Long WDC Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 11.82,
+      "avg_dollar_volume": 6841505,
+      "avg_volume": 214938,
+      "underlying": "WDC",
+      "tracks": []
+    },
+    {
+      "ticker": "CBRG",
+      "description": "Leverage Shares 2X Long CBRS Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 19.73,
+      "avg_dollar_volume": 6797131,
+      "avg_volume": 213813,
+      "underlying": "CBRS",
+      "tracks": []
+    },
+    {
+      "ticker": "TBT",
+      "description": "ProShares UltraShort Lehman 20 Year Treasury",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 1.5,
+      "avg_dollar_volume": 6778715,
+      "avg_volume": 170791,
+      "underlying": null,
+      "tracks": [
+        "TLT"
+      ]
+    },
+    {
+      "ticker": "DXD",
+      "description": "ProShares UltraShort Dow30",
+      "direction": "inverse",
+      "ratio": 2.0,
+      "adr_pct": 2.62,
+      "avg_dollar_volume": 6747010,
+      "avg_volume": 185510,
+      "underlying": null,
+      "tracks": [
+        "DIA"
+      ]
+    },
+    {
+      "ticker": "NVDD",
+      "description": "Direxion Daily NVDA Bear 1X ETF",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 5.74,
+      "avg_dollar_volume": 6624534,
+      "avg_volume": 169990,
+      "underlying": "NVDA",
       "tracks": []
     },
     {
@@ -2467,31 +2456,9 @@
       "description": "Direxion Daily Aerospace & Defense Bull 3X ETF",
       "direction": "bull",
       "ratio": 3.0,
-      "adr_pct": 5.11,
-      "avg_dollar_volume": 6622489,
-      "avg_volume": 115595,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "NVDS",
-      "description": "Tradr 1.5X Short NVDA Daily ETF",
-      "direction": "inverse",
-      "ratio": 1.5,
-      "adr_pct": 11.29,
-      "avg_dollar_volume": 6600306,
-      "avg_volume": 295592,
-      "underlying": "NVDA",
-      "tracks": []
-    },
-    {
-      "ticker": "OKLL",
-      "description": "Defiance Daily Target 2x Long OKLO ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 18.67,
-      "avg_dollar_volume": 6570955,
-      "avg_volume": 3014199,
+      "adr_pct": 5.1,
+      "avg_dollar_volume": 6585280,
+      "avg_volume": 117175,
       "underlying": null,
       "tracks": []
     },
@@ -2500,21 +2467,65 @@
       "description": "ProShares Ultra SK hynix",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 15.55,
-      "avg_dollar_volume": 6488458,
-      "avg_volume": 894342,
+      "adr_pct": 16.21,
+      "avg_dollar_volume": 6551516,
+      "avg_volume": 971314,
       "underlying": null,
       "tracks": []
     },
     {
-      "ticker": "NVDD",
-      "description": "Direxion Daily NVDA Bear 1X ETF",
-      "direction": "inverse",
+      "ticker": "OKLL",
+      "description": "Defiance Daily Target 2x Long OKLO ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 18.95,
+      "avg_dollar_volume": 6526370,
+      "avg_volume": 3078476,
+      "underlying": null,
+      "tracks": []
+    },
+    {
+      "ticker": "AMDW",
+      "description": "Roundhill AMD WeeklyPay ETF",
+      "direction": "bull",
       "ratio": 1.0,
-      "adr_pct": 5.67,
-      "avg_dollar_volume": 6371209,
-      "avg_volume": 165384,
+      "adr_pct": 8.03,
+      "avg_dollar_volume": 6459655,
+      "avg_volume": 102452,
+      "underlying": "AMD",
+      "tracks": []
+    },
+    {
+      "ticker": "NVDS",
+      "description": "Tradr 1.5X Short NVDA Daily ETF",
+      "direction": "inverse",
+      "ratio": 1.5,
+      "adr_pct": 10.5,
+      "avg_dollar_volume": 6413798,
+      "avg_volume": 281685,
       "underlying": "NVDA",
+      "tracks": []
+    },
+    {
+      "ticker": "BEG",
+      "description": "Leverage Shares 2x Long BE Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 14.85,
+      "avg_dollar_volume": 6032305,
+      "avg_volume": 306831,
+      "underlying": "BE",
+      "tracks": []
+    },
+    {
+      "ticker": "NTSX",
+      "description": "WisdomTree U.S. Efficient Core Fund",
+      "direction": "bull",
+      "ratio": 1.5,
+      "adr_pct": 1.27,
+      "avg_dollar_volume": 5918950,
+      "avg_volume": 103243,
+      "underlying": null,
       "tracks": []
     },
     {
@@ -2522,65 +2533,21 @@
       "description": "GraniteShares 2x Long BABA Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 6.22,
-      "avg_dollar_volume": 6084938,
-      "avg_volume": 663570,
+      "adr_pct": 6.32,
+      "avg_dollar_volume": 5802978,
+      "avg_volume": 658210,
       "underlying": "BABA",
       "tracks": []
     },
     {
-      "ticker": "ARMG",
-      "description": "Leverage Shares 2X Long ARM Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 13.33,
-      "avg_dollar_volume": 6027340,
-      "avg_volume": 899603,
-      "underlying": "ARM",
-      "tracks": []
-    },
-    {
-      "ticker": "FBL",
-      "description": "GraniteShares 2x Long META Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 5.56,
-      "avg_dollar_volume": 5967739,
-      "avg_volume": 198197,
-      "underlying": "META",
-      "tracks": []
-    },
-    {
-      "ticker": "RSST",
-      "description": "Return Stacked U.S. Stocks & Managed Futures ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 1.73,
-      "avg_dollar_volume": 5956317,
-      "avg_volume": 177800,
+      "ticker": "TBF",
+      "description": "ProShares Short 20+ Year Treasury",
+      "direction": "inverse",
+      "ratio": 1.0,
+      "adr_pct": 0.82,
+      "avg_dollar_volume": 5794743,
+      "avg_volume": 224168,
       "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "CRCA",
-      "description": "ProShares Ultra CRCL",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 16.9,
-      "avg_dollar_volume": 5921918,
-      "avg_volume": 1301520,
-      "underlying": "CRCL",
-      "tracks": []
-    },
-    {
-      "ticker": "UNHG",
-      "description": "Leverage Shares 2X Long UNH Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 5.54,
-      "avg_dollar_volume": 5880342,
-      "avg_volume": 391240,
-      "underlying": "UNH",
       "tracks": []
     },
     {
@@ -2588,9 +2555,9 @@
       "description": "ProShares Ultra Technology",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 5.49,
-      "avg_dollar_volume": 5835807,
-      "avg_volume": 159710,
+      "adr_pct": 5.31,
+      "avg_dollar_volume": 5761318,
+      "avg_volume": 159549,
       "underlying": null,
       "tracks": [
         "XLK",
@@ -2599,14 +2566,58 @@
       ]
     },
     {
-      "ticker": "CRDU",
-      "description": "Tradr 2X Long CRDO Daily ETF",
+      "ticker": "ARMG",
+      "description": "Leverage Shares 2X Long ARM Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 27.74,
-      "avg_dollar_volume": 5724534,
-      "avg_volume": 513411,
-      "underlying": "CRDO",
+      "adr_pct": 14.07,
+      "avg_dollar_volume": 5575202,
+      "avg_volume": 901173,
+      "underlying": "ARM",
+      "tracks": []
+    },
+    {
+      "ticker": "CRCA",
+      "description": "ProShares Ultra CRCL",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 17.45,
+      "avg_dollar_volume": 5396019,
+      "avg_volume": 1257813,
+      "underlying": "CRCL",
+      "tracks": []
+    },
+    {
+      "ticker": "FBL",
+      "description": "GraniteShares 2x Long META Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 5.45,
+      "avg_dollar_volume": 5314535,
+      "avg_volume": 179970,
+      "underlying": "META",
+      "tracks": []
+    },
+    {
+      "ticker": "UNHG",
+      "description": "Leverage Shares 2X Long UNH Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 5.29,
+      "avg_dollar_volume": 5269481,
+      "avg_volume": 352945,
+      "underlying": "UNH",
+      "tracks": []
+    },
+    {
+      "ticker": "RSST",
+      "description": "Return Stacked U.S. Stocks & Managed Futures ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 2.16,
+      "avg_dollar_volume": 5230203,
+      "avg_volume": 165042,
+      "underlying": null,
       "tracks": []
     },
     {
@@ -2614,54 +2625,32 @@
       "description": "Tradr 2X Long APLD Daily ETF",
       "direction": "bull",
       "ratio": 2.0,
-      "adr_pct": 27.57,
-      "avg_dollar_volume": 5524844,
-      "avg_volume": 424563,
+      "adr_pct": 27.86,
+      "avg_dollar_volume": 5061096,
+      "avg_volume": 404240,
       "underlying": "APLD",
       "tracks": []
     },
     {
-      "ticker": "SPCG",
-      "description": "Tradr 2X Short SpaceX Daily ETF",
+      "ticker": "CRDU",
+      "description": "Tradr 2X Long CRDO Daily ETF",
+      "direction": "bull",
+      "ratio": 2.0,
+      "adr_pct": 28.7,
+      "avg_dollar_volume": 5060241,
+      "avg_volume": 492720,
+      "underlying": "CRDO",
+      "tracks": []
+    },
+    {
+      "ticker": "SVOL",
+      "description": "Simplify Volatility Premium ETF",
       "direction": "inverse",
-      "ratio": 2.0,
-      "adr_pct": 12.65,
-      "avg_dollar_volume": 5454970,
-      "avg_volume": 531673,
-      "underlying": "SPCX",
-      "tracks": []
-    },
-    {
-      "ticker": "GMEU",
-      "description": "T-REX 2X Long GME Daily Target ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 11.09,
-      "avg_dollar_volume": 5447855,
-      "avg_volume": 915605,
+      "ratio": 1.0,
+      "adr_pct": 2.65,
+      "avg_dollar_volume": 5037593,
+      "avg_volume": 370683,
       "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "SKHL",
-      "description": "Direxion Daily SK Hynix Bull 2X ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 16.34,
-      "avg_dollar_volume": 5139119,
-      "avg_volume": 1547927,
-      "underlying": null,
-      "tracks": []
-    },
-    {
-      "ticker": "USGG",
-      "description": "Leverage Shares 2X Long USAR Daily ETF",
-      "direction": "bull",
-      "ratio": 2.0,
-      "adr_pct": 25.0,
-      "avg_dollar_volume": 5065910,
-      "avg_volume": 381469,
-      "underlying": "USAR",
       "tracks": []
     }
   ]
