@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-30 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Cautious Distribution and Risk-Off",
+    "spy_price": 736.27,
+    "spy_change_pct": -0.31,
+    "vix": 15.71,
+    "hy_oas": 3.52,
+    "yield_curve": 0.22,
+    "credit_status": "Yellow Flag",
+    "s5fi": 50.4,
+    "mmth": 54.3,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "High liquidity name heavily impacted by ongoing artificial intelligence sector valuation scrutiny and broader tech distribution."
+        },
+        {
+          "ticker": "TSLA",
+          "company": "Tesla, Inc.",
+          "reason": "Active high-beta leader experiencing heightened intraday volatility as growth sectors adjust to rising yield pressures."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto proxy facing persistent headwinds from Bitcoin exhaustion and lingering digital asset vulnerability fears."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-29 15:45 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "NVDA",
           "company": "NVIDIA Corporation",
           "reason": "Recycled headline leader caught in broader semiconductor rotation without any fresh fundamental catalysts today."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-03 15:45 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Tech-Led Divergence in Flat Regime",
-    "spy_price": 738.58,
-    "spy_change_pct": -0.04,
-    "vix": 18.72,
-    "hy_oas": 3.48,
-    "yield_curve": 0.21,
-    "credit_status": "Complacent",
-    "s5fi": 56.8,
-    "mmth": 55.6,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "NTSK",
-          "company": "NTSK Corporation",
-          "reason": "Exceptional post-earnings momentum supported by an aggressive beat-and-raise fundamental catalyst and heavy institutional volume."
-        },
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Leading the Nasdaq 100 higher with robust relative strength and sustained liquidity driving large-cap tech inflows."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Recycled technical name drifting without a fresh fundamental headline, offering low-conviction directional setups."
         }
       ]
     }
