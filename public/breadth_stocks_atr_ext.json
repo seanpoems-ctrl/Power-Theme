@@ -2,30 +2,42 @@
   "ok": true,
   "filter": "atr_ext",
   "label": "10x ATR Extended",
-  "count": 1,
+  "count": 2,
   "stocks": [
     {
       "ticker": "ATEN",
       "company": "A10 Networks, Inc.",
       "industry": "Information Technology Services",
-      "price": 47.29,
-      "change_pct": 2.14,
-      "adr_pct": 4.3,
-      "dollar_volume": "$104.4M",
-      "market_cap_b": 3.57,
+      "price": 49.16,
+      "change_pct": 3.95,
+      "adr_pct": 4.2,
+      "dollar_volume": "$107.7M",
+      "market_cap_b": 3.647,
       "rs_ibd": 97,
-      "atr_ext_val": 10.49
+      "atr_ext_val": 11.43
+    },
+    {
+      "ticker": "NTSK",
+      "company": "Netskope, Inc.",
+      "industry": "Packaged Software",
+      "price": 44.88,
+      "change_pct": 8.17,
+      "adr_pct": 5.4,
+      "dollar_volume": "$507.4M",
+      "market_cap_b": 17.284,
+      "rs_ibd": 96,
+      "atr_ext_val": 10.08
     }
   ],
   "spx_benchmarks": {
-    "spx_1d": -0.34,
-    "spx_1m": 0.66,
-    "spx_3m": -3.37,
-    "spx_34d": -1.7,
-    "spx_qtd": -3.56,
-    "spx_mtd": -0.15
+    "spx_1d": -0.84,
+    "spx_1m": -0.98,
+    "spx_3m": -4.37,
+    "spx_34d": -3.78,
+    "spx_qtd": -4.37,
+    "spx_mtd": -0.98
   },
-  "fetched_at_utc": "2026-12-30T03:23:31+00:00",
+  "fetched_at_utc": "2026-12-30T23:08:51+00:00",
   "pending_deals_hidden": [
     "ADT",
     "CRTO",
