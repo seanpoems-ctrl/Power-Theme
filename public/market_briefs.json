@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-30 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Risk-Off Santa Rally Fades",
+    "spy_price": 729.53,
+    "spy_change_pct": -0.92,
+    "vix": 17.06,
+    "hy_oas": 3.51,
+    "yield_curve": 0.22,
+    "credit_status": "Yellow Flag",
+    "s5fi": 44.4,
+    "mmth": 49.7,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "High-liquidity bellwether facing direct pressure as artificial intelligence uncertainty weighs heavily on mega-cap technology sentiment."
+        },
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft Corporation",
+          "reason": "Heavyweight technology leader absorbing institutional distribution amid the broader Wall Street slump ahead of the upcoming Federal Reserve minutes."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Recycled AI leader continuing to reflect broader sector exhaustion and lingering artificial intelligence uncertainty without any fresh fundamental catalysts today."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-30 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "TSLA",
           "company": "Tesla Inc.",
           "reason": "Recycled name trading purely on retail momentum flows without any fresh fundamental catalyst supporting today's tape."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-04 05:25 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "Fraying Resilience Amid Global Divergence",
-    "spy_price": 739.18,
-    "spy_change_pct": 0.04,
-    "vix": 20.82,
-    "hy_oas": 3.48,
-    "yield_curve": 0.22,
-    "credit_status": "Complacent",
-    "s5fi": 60.8,
-    "mmth": 58.6,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "AMZN",
-          "company": "Amazon.com, Inc.",
-          "reason": "High liquidity e-commerce leader seeing aggressive institutional accumulation ahead of holiday retail volume reports."
-        },
-        {
-          "ticker": "GOOGL",
-          "company": "Alphabet Inc.",
-          "reason": "Heavy options flow and persistent institutional sponsorship position this mega-cap digital advertising giant for relative strength."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Recycled headline leader caught in broader semiconductor rotation without any fresh fundamental catalysts today."
         }
       ]
     }

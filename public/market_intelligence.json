@@ -1,114 +1,114 @@
 {
-  "generated_at": "2026-12-30 06:05 ET",
-  "phase": "PRE",
-  "session": "Pre-Market",
+  "generated_at": "2026-12-30 15:45 ET",
+  "phase": "POST",
+  "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 736.27,
-      "open": 737.67,
-      "high": 738.67,
-      "low": 734.55,
-      "close": 736.27,
-      "prev_open": 736.55,
-      "prev_close": 738.58,
-      "volume": 32702900,
-      "change_pct": -0.31
+      "price": 729.53,
+      "open": 736.42,
+      "high": 736.98,
+      "low": 726.93,
+      "close": 729.53,
+      "prev_open": 737.67,
+      "prev_close": 736.27,
+      "volume": 30144055,
+      "change_pct": -0.92
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 674.72,
-      "open": 676.47,
-      "high": 679.33,
-      "low": 673.3,
-      "close": 674.72,
-      "prev_open": 676.19,
-      "prev_close": 678.67,
-      "volume": 24928400,
-      "change_pct": -0.58
+      "price": 669.04,
+      "open": 676.36,
+      "high": 677.92,
+      "low": 665.42,
+      "close": 669.04,
+      "prev_open": 676.47,
+      "prev_close": 674.72,
+      "volume": 23084975,
+      "change_pct": -0.84
     },
     "^VIX": {
       "label": "VIX",
-      "price": 15.71,
+      "price": 17.06,
       "open": 15.78,
-      "high": 15.85,
-      "low": 15.62,
-      "close": 15.71,
+      "high": 17.51,
+      "low": 15.34,
+      "close": 17.06,
       "prev_open": 15.55,
       "prev_close": 15.55,
       "volume": 0,
-      "change_pct": 1.03
+      "change_pct": 9.71
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 77.1,
-      "open": 78.77,
-      "high": 78.85,
-      "low": 77.03,
-      "close": 77.1,
+      "price": 76.35,
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 76.35,
       "prev_open": 80.12,
       "prev_close": 78.93,
-      "volume": 38654,
-      "change_pct": -2.32
+      "volume": 0,
+      "change_pct": -3.27
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 48768.95,
+      "price": 48227.03,
       "open": 48033.72,
-      "high": 48844.4,
+      "high": 49124.6,
       "low": 47681.39,
-      "close": 48768.95,
+      "close": 48227.03,
       "prev_open": 48965.03,
       "prev_close": 48033.08,
-      "volume": 20068802560,
-      "change_pct": 1.53
+      "volume": 20274161664,
+      "change_pct": 0.4
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 106.91,
+      "price": 106.98,
       "open": 106.77,
-      "high": 106.93,
+      "high": 107.02,
       "low": 106.7,
-      "close": 106.91,
+      "close": 106.98,
       "prev_open": 106.36,
       "prev_close": 106.81,
       "volume": 0,
-      "change_pct": 0.09
+      "change_pct": 0.16
     },
     "^N225": {
       "label": "Nikkei 225",
-      "price": 61060.46,
-      "open": 60564.52,
-      "high": 61155.06,
-      "low": 60507.19,
-      "close": 61060.46,
-      "prev_open": 60295.21,
-      "prev_close": 60755.81,
-      "volume": 0,
-      "change_pct": 0.5
+      "price": 60755.81,
+      "open": 60295.21,
+      "high": 60755.81,
+      "low": 60290.57,
+      "close": 60755.81,
+      "prev_open": 60102.01,
+      "prev_close": 59947.27,
+      "volume": 118900000,
+      "change_pct": 1.35
     },
     "^GDAXI": {
       "label": "DAX",
-      "price": 26580.58,
+      "price": 26585.06,
       "open": 26541.19,
       "high": 26648.7,
-      "low": 26540.49,
-      "close": 26580.58,
+      "low": 26536.95,
+      "close": 26585.06,
       "prev_open": 26485.78,
       "prev_close": 26493.64,
       "volume": 0,
-      "change_pct": 0.33
+      "change_pct": 0.35
     }
   },
   "fred": {
-    "hy_oas": 3.52,
+    "hy_oas": 3.51,
     "yield_curve": 0.22,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 50.4,
-    "mmth": 54.3
+    "s5fi": 44.4,
+    "mmth": 49.7
   },
   "regime": {
     "credit_status": "Yellow Flag",
@@ -149,34 +149,34 @@
     }
   },
   "analysis": {
-    "title": "Pre-Market Brief: December 30, 2026",
+    "title": "Post-Market Brief: December 30, 2026",
     "mood_emoji": "📉",
-    "mood": "Cautious Distribution and Risk-Off",
-    "narrative": "Global equities retreat as lingering concerns over artificial intelligence valuations and rising yields weigh on risk sentiment. Meanwhile, defensive positioning dominates the tape with selective entries warranted as breadth continues to deteriorate.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|-------|------|----------|-----------|\n| S&P 500 ETF | 736.27 | -0.31% | ➡️ |\n| Nasdaq 100 ETF | 674.72 | -0.58% | 📉 |\n| VIX | 15.71 | +1.03% | 📈 |\n| Crude Oil | 77.10 | -2.32% | 📉 |\n| Bitcoin | 48768.95 | +1.53% | 📈 |\n| US Dollar (DXY) | 106.91 | +0.09% | ➡️ |\n| Nikkei 225 | 61060.46 | +0.50% | 📈 |\n| DAX | 26580.58 | +0.33% | ➡️ |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.52%, signaling a Yellow Flag condition that urges close monitoring of credit health. Simultaneously, the 10-year to 2-year yield curve is flat at +0.220, reflecting a constrained macro backdrop that limits aggressive institutional risk appetite.",
-    "analysis_para1": "The global tape displays mixed regional tendencies with the Nikkei 225 advancing 0.50% and the DAX holding a 0.33% gain, contrasting with domestic pressure as crude oil slides 2.32% to $77.10. Bitcoin is attempting a stabilization bounce up 1.53% to $48,768.95, though it continues to navigate heavy technical resistance following recent quantum computing anxiety and sell-offs. The US Dollar measured by the DXY index edges higher by 0.09% to 106.91, maintaining modest pressure on broader commodities and risk assets while credit spreads whisper caution across institutional desks.",
-    "analysis_para2": "The primary catalyst driving today's domestic equity pullback centers on persistent worries regarding artificial intelligence valuations and rising yields stirring institutional caution, as highlighted in recent Reuters coverage. While the US Dollar did not move enough to be a standalone driver today, crypto-led selling and broader tech fatigue continue to weigh on investor psychology. Furthermore, lingering structural anxiety regarding cryptographic security risks in digital assets has created a persistent overhang that spills over into wider risk sentiment. Headlines covering tech pullbacks and crypto exhaustion accurately capture the broader hesitation moving into the session.",
-    "analysis_para3": "With short-term conditions registering as neutral and mixed signals prevailing, traders should maintain a defensive posture focused strictly on selective entries. The broader quarterly condition remains in a Stage 4 Downtrend where 31.4% of all NASDAQ and NYSE stocks sit above their 200-day average, emphasizing cash preservation over aggressive exposure. Traders should monitor key S&P 500 ETF support levels closely and enforce strict risk-off thresholds if breadth continues its multi-session decline.",
-    "technical_signal": "No reversal pattern confirmed yet. Current technical context reveals a fragile distribution phase where S&P 500 stocks above SMA50 stand at 50.4% and stocks above SMA200 sit at 54.3%, while only 37.2% of all NASDAQ and NYSE stocks are above their 50-day average. Watch for a sustained reclaim of short-term moving averages before deploying long capital.",
+    "mood": "Risk-Off Santa Rally Fades",
+    "narrative": "Wall Street slid for the third consecutive session as artificial intelligence uncertainty flared and investors braced for upcoming Federal Reserve minutes. The fading Santa Claus rally pulled major equity indices lower while volatility spiked.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 729.53 | -0.92% | 📉 |\n| Nasdaq 100 ETF | 669.04 | -0.84% | 📉 |\n| VIX | 17.06 | +9.71% | 📈 |\n| Crude Oil | 76.35 | -3.27% | 📉 |\n| Bitcoin | 48227.03 | +0.40% | ➡️ |\n| US Dollar (DXY) | 106.98 | +0.16% | ➡️ |\n| Nikkei 225 | 60755.81 | +1.35% | 📈 |\n| DAX | 26585.06 | +0.35% | ➡️ |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.51%, registering a Yellow Flag regime that warrants careful credit monitoring. Meanwhile, the 10-year minus 2-year yield curve rests at a flat +0.220 reading, pointing to a restrained institutional risk appetite. Together, these metrics signal underlying credit caution even as broader asset classes churn.",
+    "analysis_para1": "Global equity performance diverged as the Nikkei 225 advanced 1.35% and the DAX edged up 0.35%, while crude oil dropped 3.27% to 76.35. Bitcoin held relatively steady near 48,227.03, up 0.40%, diverging slightly from the risk-off equity tape despite heading toward its worst year since 2022 amid encryption and quantum security fears. The US Dollar Index ticked up 0.16% to 106.98, maintaining steady pressure on commodities while high yield credit spreads at 3.51% reflect a cautious stance among institutional lenders.",
+    "analysis_para2": "The primary mechanical catalyst driving today's US equity slump was an intensification of artificial intelligence uncertainty coupled with pre-Federal Reserve minutes positioning as the year-end Santa rally faded. Reuters and other outlets reported that Wall Street slipped ahead of the minutes release, extending the three-day slide into the final trading stretch of 2026. The US Dollar Index rose a modest 0.16%, which did not meet the heavy threshold for a major FX-driven squeeze, meaning the downside flow was predominantly domestic risk aversion and profit-taking in high-beta growth sectors.",
+    "analysis_para3": "With the short-term market condition categorized as Neutral with mixed signals and the quarterly market condition reflecting a Stage 4 Downtrend where 31.4% of all NASDAQ and NYSE stocks sit above their 200-day average, traders should maintain a defensive posture. Use selective entries only while monitoring S&P 500 ETF support levels near 725, treating any rallies as potential selling opportunities until breadth metrics recover from their current distribution phase. Keep risk-off thresholds tight and prioritize cash preservation as the market navigates these final sessions of 2026.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth cycle readings remain in a distribution phase with a strength score of 49 out of 100, while only 44.4% of S&P 500 stocks trade above their 50-day moving average. Traders should watch for a decisive reclaim of short-term moving averages before attempting aggressive long positions.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "High liquidity name heavily impacted by ongoing artificial intelligence sector valuation scrutiny and broader tech distribution."
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "reason": "High-liquidity bellwether facing direct pressure as artificial intelligence uncertainty weighs heavily on mega-cap technology sentiment."
         },
         {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Active high-beta leader experiencing heightened intraday volatility as growth sectors adjust to rising yield pressures."
+          "ticker": "MSFT",
+          "company": "Microsoft Corporation",
+          "reason": "Heavyweight technology leader absorbing institutional distribution amid the broader Wall Street slump ahead of the upcoming Federal Reserve minutes."
         }
       ],
       "c_grade": [
         {
-          "ticker": "COIN",
-          "company": "Coinbase Global, Inc.",
-          "reason": "Recycled crypto proxy facing persistent headwinds from Bitcoin exhaustion and lingering digital asset vulnerability fears."
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Recycled AI leader continuing to reflect broader sector exhaustion and lingering artificial intelligence uncertainty without any fresh fundamental catalysts today."
         }
       ]
     }
