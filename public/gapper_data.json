@@ -1,62 +1,72 @@
 {
-  "scan_time": "2026-12-29 07:55 ET",
+  "scan_time": "2026-12-30 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "IONQ",
-      "price": 31.25,
-      "gap_pct": 5.68,
-      "pm_volume": 936793,
-      "avg_vol_10d": 24350016,
-      "avg_dollar_vol": 760938000,
-      "mkt_cap": 13687417552,
-      "rvol": 0.88,
-      "adr_pct": 8.58,
-      "category": "Others",
-      "theme": "S&P MidCap 400 Index Inclusion",
-      "reasoning": "IonQ entered the S&P MidCap 400 index as part of a sweeping S&P Dow Jones Indices reshuffle announced on Monday.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "B",
-      "finviz_theme": "AI Compute",
-      "analysis_source": "gemini",
+      "ticker": "SHAZ",
+      "price": 33.41,
+      "gap_pct": 9.52,
+      "pm_volume": 181579,
+      "avg_vol_10d": 2474037,
+      "avg_dollar_vol": 82657576,
+      "mkt_cap": 1173973815,
+      "rvol": 0.65,
+      "adr_pct": 11.31,
+      "category": "New Contract/Partnership",
+      "theme": "Albury Financing Deal",
+      "reasoning": "SharonAI signed a massive US$330 Million Albury Financing Deal, boosting institutional confidence and fueling explosive momentum for the AI cloud infrastructure provider.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 75,
+      "grade": "C",
+      "finviz_theme": "AI Cloud",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "IonQ was added to the **S&P MidCap 400** as part of a sweeping equity benchmark reshuffle announced by **S&P Dow Jones Indices** on Monday, alongside **Axiom Solutions** joining the S&P 500.",
-        "impact": "Index inclusion typically forces passive institutional buying and ETF rebalancing flows, providing structural demand for shares."
+        "catalyst": "SharonAI Holdings Inc. announced a **US$330 million financing deal** with Albury, alongside filing an SEC Form 8-K regarding **Regulation FD disclosure** and financial exhibits.",
+        "impact": "This massive capital injection significantly strengthens the company's balance sheet, accelerating its AI cloud infrastructure deployment and driving aggressive momentum re-ratings."
       },
-      "analysis_details": "• **What Happened**\nS&P Dow Jones Indices announced a sweeping equity benchmark reshuffle on Monday, highlighting the addition of **IonQ** to the **S&P MidCap 400**. This inclusion follows recent market performance and places the quantum computing stock alongside other mid-cap growth constituents. Concurrently, broader market coverage highlights quantum computing heading into **2027** alongside artificial intelligence tailwinds.\n\n• **Key Consideration**\nInclusion in the MidCap 400 triggers mandatory passive buying from index funds, ETFs, and institutional portfolios tracking the benchmark. While this technical catalyst provides short-term price support and increased liquidity, sustainment of momentum will rely on fundamental execution on quantum hardware roadmaps and commercial partnerships.",
+      "analysis_details": "• **Impact**\nSharonAI announced that it has signed a **US$330 million Albury financing deal**, providing the company with substantial capital to expand its operations. Alongside this major funding agreement, the company filed an **SEC Form 8-K** detailing financial statements and exhibits.\n\n• **Strategic Value**\nThis substantial cash infusion will significantly accelerate SharonAI's infrastructure buildout within the **AI Cloud** sector, enabling aggressive scaling of its compute capacity. The major financing event signals strong institutional backing, which should heavily support near-term price momentum and liquidity expansion.",
       "peer_tickers": [],
-      "leverage_etfs": [
-        {
-          "ticker": "IONX",
-          "mult": "2x"
-        }
-      ],
-      "inverse_etfs": [
-        {
-          "ticker": "IONZ",
-          "mult": "1x"
-        }
-      ],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Axiom Solutions to join S&P 500 as IonQ enters MidCap 400 in index reshuffle",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/axiom-solutions-join-p-500-230232144.html"
+          "title": "SHAZ: SharonAI Holdings Inc. filed SEC Form 8-K: Regulation FD Disclosure, Financial Statements and Exhibits - Quantisnow",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOLVF2YU9ZSzdiVDlFUmE1dDRmNm1NcGRYcllJdlJKdV9zR2hzZTdlWkRpY1FRUjZ6Vlk0NDNQWFhUY21YTWQxdXpyTWRleFZYOGF4bllqYlRNdHpfNWNPMEIzT2l2OEdKM2FlSXVwU3lWLTFTbkRhZ0pDM3pKYWYyZ2ZaajFPMld2ZW00VFNtMWJMM0ZyUlRYZHAwdnBNMkhZU0JybjNEbUN5SjZt?oc=5"
         },
         {
-          "title": "Quantum Heads Into 2027 Hand in Hand With AI",
-          "source": "Finviz",
-          "url": "https://finance.yahoo.com/technology/ai/articles/quantum-heads-2027-hand-hand-050100599.html"
+          "title": "SHAZ: SharonAI Holdings Inc. filed SEC Form 8-K: Entry into a... - Quantisnow",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSVdiTldEaXdfOEtPc3NZZHRNc2xGNlIzemhHOW1iX2tSYlR3S2JJNUJuS3FIalVSQm1EM19XYXhuZXMtTWYxdEZlcTBRam4zb3lsSm9YLXBKeTctM3BTQkMzdDRnWHdsNEtZZGNyOHZTM1N2bXJFc1FSdVlLSVNLNGdjRWVieUl2dzg0aG9iRTFiYnBHcTVxWlNhY0g?oc=5"
+        },
+        {
+          "title": "SHAZ Dec 2026 25.000 put (SHAZ261231P00025000) Interactive Stock Chart - Yahoo! Finance Canada",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QUWlxQ1FIMUNlY09MTmMzdjltUEI4TzBuN2psbTVoa0t0TmJiQ3E3SEVLM1lLMlBsODdkSHNNaUctbk4zWEY4MnF2aURvUzdmWExJaWtVeENPSE0yelVmTlhVb1g3dmRTY2phWEF3?oc=5"
+        },
+        {
+          "title": "Sharon AI Signs US$330 Million Albury Financing Deal - StockTitan",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPV0hNNnprSDFfTkJSbms4cnFtNnlxX1owRE04dmp0TU4tdzdqdHBKcWRTaDdfSGw2TXFha0JURnZUa2pkb1dFTlpiQXdXVlJXSFN0enl3czVENVRhNUhjMXhvck0zTU9xQjdTUlRtdkF6S0NfMFpjSFNXQWxyMmFFMjdFcE9FMXAyUU8zZmNjR2tkeFRnM1g4LTNrbXdwbE9VTGNiNFByZVJZX0c1SmFXekpRWUc?oc=5"
         }
       ],
-      "edgar_filing": null,
-      "float_shares": "455.92M",
-      "short_float": "11.89%",
-      "daily_pct": -4.67,
-      "prev_close": 29.57,
-      "industry": "AI Compute",
-      "technical_status": "Pass",
+      "edgar_filing": {
+        "filing_date": "2026-12-30",
+        "form": "8-K",
+        "items": [
+          "7.01",
+          "9.01"
+        ],
+        "category": "Others",
+        "label": "Item 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226058705/form8-k.htm"
+      },
+      "float_shares": "33.79M",
+      "short_float": "30.75%",
+      "daily_pct": -3.36,
+      "prev_close": 30.51,
+      "industry": "AI Cloud",
+      "technical_status": "Fail (Avg $Vol $83M < $100M)",
       "verification": {
         "status": "Verified",
         "confidence_score": 95,
@@ -64,20 +74,20 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "IonQ entered the S&P MidCap 400 index as part of an S&P Dow Jones Indices reshuffle.",
+        "primary_claim": "SharonAI signed a massive US$330 Million Albury Financing Deal",
         "discrepancy_note": ""
       },
-      "gates_passed": 5,
+      "gates_passed": 3,
       "gates_detail": {
         "gate_rs": true,
         "gate_price": true,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": false,
         "gate_adr": true
       },
-      "meets_all_gates": true,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
     }
   ],
   "ibkr_scanner": [],
@@ -86,7 +96,7 @@
     "approach": "hybrid",
     "small_gaps": 1,
     "large_gaps": 0,
-    "total_headlines": 2,
+    "total_headlines": 4,
     "monthly_cost_usd": 0.01
   }
 }
