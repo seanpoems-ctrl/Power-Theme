@@ -1,79 +1,79 @@
 {
-  "generated_at": "2026-12-31 06:05 ET",
-  "phase": "PRE",
-  "session": "Pre-Market",
+  "generated_at": "2026-12-31 15:45 ET",
+  "phase": "POST",
+  "session": "Post-Market",
   "assets": {
     "SPY": {
       "label": "S&P 500 ETF",
-      "price": 729.61,
-      "open": 736.42,
-      "high": 736.98,
-      "low": 726.93,
-      "close": 729.61,
-      "prev_open": 737.67,
-      "prev_close": 736.27,
-      "volume": 50372100,
-      "change_pct": -0.9
+      "price": 722.66,
+      "open": 728.3,
+      "high": 729.18,
+      "low": 718.71,
+      "close": 722.66,
+      "prev_open": 736.42,
+      "prev_close": 729.61,
+      "volume": 34080414,
+      "change_pct": -0.95
     },
     "QQQ": {
       "label": "Nasdaq 100 ETF",
-      "price": 669.63,
-      "open": 676.37,
-      "high": 677.92,
-      "low": 665.42,
-      "close": 669.63,
-      "prev_open": 676.47,
-      "prev_close": 674.72,
-      "volume": 29927100,
-      "change_pct": -0.75
+      "price": 661.95,
+      "open": 668.35,
+      "high": 669.53,
+      "low": 656.97,
+      "close": 661.95,
+      "prev_open": 676.37,
+      "prev_close": 669.63,
+      "volume": 27607197,
+      "change_pct": -1.15
     },
     "^VIX": {
       "label": "VIX",
-      "price": 17.7,
+      "price": 17.97,
       "open": 17.62,
-      "high": 17.86,
-      "low": 17.54,
-      "close": 17.7,
+      "high": 19.47,
+      "low": 17.36,
+      "close": 17.97,
       "prev_open": 15.78,
       "prev_close": 16.82,
       "volume": 0,
-      "change_pct": 5.23
+      "change_pct": 6.84
     },
     "CL=F": {
       "label": "Crude Oil",
-      "price": 80.55,
+      "price": 80.7,
       "open": 0.0,
       "high": 0.0,
       "low": 0.0,
-      "close": 80.55,
+      "close": 80.7,
       "prev_open": 78.77,
       "prev_close": 76.36,
       "volume": 0,
-      "change_pct": 5.49
+      "change_pct": 5.68
     },
     "BTC-USD": {
       "label": "Bitcoin",
-      "price": 50822.47,
+      "price": 49168.92,
       "open": 49941.16,
       "high": 51566.57,
-      "low": 49927.26,
-      "close": 50822.47,
+      "low": 49022.46,
+      "close": 49168.92,
       "prev_open": 48033.08,
       "prev_close": 49938.2,
-      "volume": 28250417152,
-      "change_pct": 1.77
+      "volume": 31126401024,
+      "change_pct": -1.54
     },
     "DX-Y.NYB": {
       "label": "US Dollar (DXY)",
-      "price": 107.02,
+      "price": 107.46,
       "open": 106.95,
-      "high": 107.32,
-      "low": 106.89,
-      "close": 107.02,
+      "high": 107.48,
+      "low": 106.71,
+      "close": 107.46,
       "prev_open": 106.77,
       "prev_close": 107.0,
       "volume": 0,
-      "change_pct": 0.02
+      "change_pct": 0.43
     },
     "^N225": {
       "label": "Nikkei 225",
@@ -101,14 +101,14 @@
     }
   },
   "fred": {
-    "hy_oas": 3.51,
+    "hy_oas": 3.56,
     "yield_curve": 0.23,
     "hy_oas_stale": false,
     "yield_curve_stale": false
   },
   "breadth": {
-    "s5fi": 45.4,
-    "mmth": 51.5
+    "s5fi": 36.5,
+    "mmth": 43.9
   },
   "regime": {
     "credit_status": "Yellow Flag",
@@ -149,34 +149,34 @@
     }
   },
   "analysis": {
-    "title": "Pre-Market Brief: December 31, 2026",
+    "title": "Post-Market Brief: December 31, 2026",
     "mood_emoji": "📉",
-    "mood": "Risk-Off Year-End Distribution",
-    "narrative": "U.S. stock index futures are sliding as Wall Street heads into the final session of the year amid mounting artificial intelligence uncertainty. Risk appetite remains compressed as equities retreat while crude oil and volatility bid higher.",
-    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 729.61 | -0.90% | 📉 |\n| Nasdaq 100 ETF | 669.63 | -0.75% | 📉 |\n| VIX | 17.70 | +5.23% | 📈 |\n| Crude Oil | 80.55 | +5.49% | 📈 |\n| Bitcoin | 50822.47 | +1.77% | 📈 |\n| US Dollar (DXY) | 107.02 | +0.02% | ➡️ |\n| Nikkei 225 | 61060.46 | +0.50% | 📈 |\n| DAX | 26585.06 | +0.35% | ➡️ |",
-    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.51%, flagged as a Yellow Flag regime that warrants defensive positioning. Meanwhile, the 10-year minus 2-year Treasury yield curve reading sits flat at +0.230. This combination signals muted institutional risk appetite and underlying credit sensitivity as the year draws to a close.",
-    "analysis_para1": "Global equity indices displayed mild resilience overnight with the Nikkei 225 gaining 0.50% and the DAX rising 0.35%, while crude oil surged 5.49% to $80.55 and the US Dollar index hovered flat at 107.02. Interestingly, Bitcoin climbed 1.77% to trade around $50,822.47, decoupling from the equities sell-off as market participants digested fresh year-end crypto headlines. Despite the positive divergence in Bitcoin and select international bourses, domestic risk appetite remains pressured by lingering credit spread cautions and defensive institutional positioning.",
-    "analysis_para2": "The primary catalyst driving today's pre-market pressure is mounting uncertainty surrounding artificial intelligence valuations and tech sector momentum, compounded by year-end profit-taking and distribution. Reuters reported that stocks are dropping as AI uncertainty mounts, feeding into a broader narrative regarding whether the market is facing a valuation reckoning. The U.S. Dollar index moved a negligible 0.02%, meaning currency-driven financial tightening was absent as a primary driver, while Bitcoin's resilience was fueled by narrative shifts around quantum-security compromises and year-end positioning.",
-    "analysis_para3": "With breadth in a contraction phase showing only 33.2% of all NASDAQ and NYSE stocks above their 50-day moving average and a Stage 4 downtrend reflected by just 29.5% above their 200-day average, traders must prioritize cash preservation and avoid new long entries. Watch the S&P 500 ETF support levels closely and treat any intraday rallies as counter-trend selling opportunities. Risk-off thresholds remain strict today, requiring patience and capital protection rather than aggressive exposure heading into the new year.",
-    "technical_signal": "No reversal pattern confirmed yet. Breadth cycle readings remain deeply compressed with the S&P 500 stocks above SMA50 at 45.4% and stocks above SMA200 at 51.5%, confirming a persistent contraction phase. Traders should wait for a structural expansion in market breadth before attempting any meaningful long exposure.",
+    "mood": "Risk-Off Year-End Capitulation",
+    "narrative": "Global markets closed out the year on a defensive note as geopolitical tensions and energy shocks triggered aggressive risk-off positioning. Safe-haven flows dominated while equities, cryptocurrencies, and high-beta assets retreated sharply.",
+    "snapshot_md": "| Asset | Last | % Change | Sentiment |\n|---|---|---|---|\n| S&P 500 ETF | 722.66 | -0.95% | 📉 |\n| Nasdaq 100 ETF | 661.95 | -1.15% | 📉 |\n| VIX | 17.97 | +6.84% | 📈 |\n| Crude Oil | 80.70 | +5.68% | 📈 |\n| Bitcoin | 49168.92 | -1.54% | 📉 |\n| US Dollar (DXY) | 107.46 | +0.43% | ➡️ |\n| Nikkei 225 | 61060.46 | +0.50% | 📈 |\n| DAX | 26585.06 | +0.35% | 📈 |",
+    "macro_section": "The ICE BofA US High Yield Index Option-Adjusted Spread stands at 3.56%, placing the credit regime in a Yellow Flag status. Meanwhile, the 10-year minus 2-year yield curve rests flat at +0.230 points, signaling ongoing compression in term premiums. These readings imply a cautious institutional risk appetite as credit markets begin to price in macroeconomic stress and rising volatility.",
+    "analysis_para1": "The global tape showed stark divergences as European and Asian indices managed modest gains with the DAX up 0.35% and the Nikkei 225 advancing 0.50%, while commodities and safe havens rallied aggressively. Crude oil surged 5.68% to $80.70 per barrel, and the US Dollar Index climbed 0.43% to 107.46, putting severe pressure on risk assets. Bitcoin retreated 1.54% to $49,168.92, largely confirming the broader equity downside as the S&P 500 ETF dropped 0.95% and the Nasdaq 100 ETF slid 1.15%. These cross-asset moves, coupled with a 6.84% spike in the VIX to 17.97, reflect a tightening of global liquidity and a decisive flight from high-beta holdings.",
+    "analysis_para2": "The primary catalyst behind today's risk-off flow was the mounting geopolitical threat of a potential military strike on Iran, which sent crude oil soaring and triggered widespread defensive positioning across Wall Street. According to reports from the Wall Street Journal and PrimeXBT, bonds sold off aggressively alongside equities and cryptocurrencies as traders reacted to the escalating Middle East tensions and fresh trade policy announcements. This macroeconomic shock was further amplified by a rising US Dollar Index at 107.46, which aggressively tightened financial conditions and exacerbated year-end liquidations. Bitcoin also faced additional weight from ongoing debates surrounding the long-term viability of cryptographic security against quantum threats, dragging digital asset sentiment down alongside traditional tech stocks.",
+    "analysis_para3": "With breadth severely depressed—demonstrated by only 33.2% of all NASDAQ and NYSE stocks trading above their 50-day average and 29.5% above their 200-day average—market conditions remain firmly in a Stage 4 Downtrend and a Short-Term Bearish phase. Traders should maintain a strict cash-preservation stance and avoid initiating new long positions while the S&P 500 ETF holds below its near-term resistance zones. Risk-off thresholds dictate immediate capital protection, requiring sidelined capital and zero aggressive long exposure until internal market breadth stabilizes above contraction levels.",
+    "technical_signal": "No reversal pattern confirmed yet. Breadth cycle readings sit at a weak 43 out of 100 in a contraction phase, while only 36.5% of S&P 500 stocks reside above their 50-day moving average and 43.9% above their 200-day moving average. Traders should monitor these internal breadth metrics closely for any signs of stabilization before anticipating a durable market floor.",
     "ticker_intel": {
       "a_grade": [
         {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Facing direct selling pressure as fresh market reports highlight mounting artificial intelligence sector uncertainty and year-end valuation concerns."
+          "ticker": "XOM",
+          "company": "Exxon Mobil Corporation",
+          "reason": "Benefiting directly from the 5.68% surge in crude oil prices driven by escalating Middle East geopolitical tensions."
         },
         {
-          "ticker": "COIN",
-          "company": "Coinbase Global Inc.",
-          "reason": "High-beta exposure experiencing active volume flows as Bitcoin pushes past $50,000 amid heavy year-end cryptographic and quantum-security headlines."
+          "ticker": "CVX",
+          "company": "Chevron Corporation",
+          "reason": "High-liquidity energy major capturing substantial upside flow as oil markets reprice immediate supply risks."
         }
       ],
       "c_grade": [
         {
           "ticker": "TSLA",
-          "company": "Tesla Inc.",
-          "reason": "Recycled large-cap momentum candidate tracking broader market distribution and ongoing tech sector weakness without a fresh proprietary fundamental catalyst."
+          "company": "Tesla, Inc.",
+          "reason": "Recycled high-beta technology name suffering broad year-end distribution without any fresh fundamental corporate catalyst."
         }
       ]
     }
