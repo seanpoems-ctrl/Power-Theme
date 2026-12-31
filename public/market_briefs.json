@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2026-12-31 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Risk-Off Year-End Distribution",
+    "spy_price": 729.61,
+    "spy_change_pct": -0.9,
+    "vix": 17.7,
+    "hy_oas": 3.51,
+    "yield_curve": 0.23,
+    "credit_status": "Yellow Flag",
+    "s5fi": 45.4,
+    "mmth": 51.5,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Facing direct selling pressure as fresh market reports highlight mounting artificial intelligence sector uncertainty and year-end valuation concerns."
+        },
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global Inc.",
+          "reason": "High-beta exposure experiencing active volume flows as Bitcoin pushes past $50,000 amid heavy year-end cryptographic and quantum-security headlines."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla Inc.",
+          "reason": "Recycled large-cap momentum candidate tracking broader market distribution and ongoing tech sector weakness without a fresh proprietary fundamental catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-30 15:45 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "AAPL",
           "company": "Apple Inc.",
           "reason": "Recycled large-cap momentum name drifting lower in sympathy with the broader technology sector without any fresh fundamental catalysts."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-04 06:05 ET",
-    "phase": "PRE",
-    "session": "Pre-Market",
-    "mood": "Friction Beneath the Surface",
-    "spy_price": 739.18,
-    "spy_change_pct": 0.04,
-    "vix": 20.47,
-    "hy_oas": 3.48,
-    "yield_curve": 0.22,
-    "credit_status": "Complacent",
-    "s5fi": 60.8,
-    "mmth": 58.6,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "AMD",
-          "company": "Advanced Micro Devices Inc.",
-          "reason": "Strong relative volume and institutional accumulation ahead of upcoming semiconductor sector rotation catalysts."
-        },
-        {
-          "ticker": "META",
-          "company": "Meta Platforms Inc.",
-          "reason": "High liquidity and persistent options market buying pressure position this stock to lead any tech-driven upside squeeze."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla Inc.",
-          "reason": "Recycled name trading purely on retail momentum flows without any fresh fundamental catalyst supporting today's tape."
         }
       ]
     }
