@@ -1,15 +1,5 @@
 {
  "sent": {
-  "2026-12-21": {
-   "pre": {
-    "VKTX": -14.96,
-    "MLYS": 10.05,
-    "TWST": 8.91
-   },
-   "post": {
-    "CGEM": 15.12
-   }
-  },
   "2026-12-22": {
    "pre": {
     "LEGN": -15.51,
@@ -46,82 +36,17 @@
    "post": {
     "XXI": 9.15
    }
+  },
+  "2026-12-31": {
+   "pre": {
+    "IE": 15.72,
+    "FCX": 10.73,
+    "SCCO": 8.87,
+    "PURR": 8.07
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-21",
-   "session": "pre",
-   "time": "2026-12-21 07:56 ET",
-   "ticker": "VKTX",
-   "name": "Viking Therapeutics, Inc.",
-   "change": -14.96,
-   "price": 38.78,
-   "volume": 233000,
-   "etfs": [
-    "OZEM",
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-21",
-   "session": "pre",
-   "time": "2026-12-21 07:56 ET",
-   "ticker": "MLYS",
-   "name": "Mineralys Therapeutics, Inc.",
-   "change": 10.05,
-   "price": 12.64,
-   "volume": 497082,
-   "etfs": [
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "The FDA approved Mineralys Therapeutics' Lohypto (lorundrostat) for uncontrolled hypertension, with a U.S. launch expected in early January 2027."
-  },
-  {
-   "day": "2026-12-21",
-   "session": "pre",
-   "time": "2026-12-21 07:56 ET",
-   "ticker": "TWST",
-   "name": "Twist Bioscience Corporation",
-   "change": 8.91,
-   "price": 130.38,
-   "volume": 20199,
-   "etfs": [
-    "ARKG",
-    "ARKK",
-    "HELX",
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech",
-    "Software"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-21",
-   "session": "post",
-   "time": "2026-12-21 21:58 ET",
-   "ticker": "CGEM",
-   "name": "Cullinan Therapeutics, Inc.",
-   "change": 15.12,
-   "price": 8.86,
-   "volume": 242101,
-   "etfs": [
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "No clear news found."
-  },
   {
    "day": "2026-12-22",
    "session": "pre",
@@ -315,8 +240,79 @@
     "Fintech"
    ],
    "reason": "Twenty One Capital shares edged higher as crypto stocks rebounded following Tuesday's decline."
+  },
+  {
+   "day": "2026-12-31",
+   "session": "pre",
+   "time": "2026-12-31 07:57 ET",
+   "ticker": "IE",
+   "name": "Ivanhoe Electric Inc.",
+   "change": 15.72,
+   "price": 5.28,
+   "volume": 131582,
+   "etfs": [
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining"
+   ],
+   "reason": "Ivanhoe Electric stock jumped pre-market due to surprise copper tariffs."
+  },
+  {
+   "day": "2026-12-31",
+   "session": "pre",
+   "time": "2026-12-31 07:57 ET",
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan, Inc.",
+   "change": 10.73,
+   "price": 50.03,
+   "volume": 520494,
+   "etfs": [
+    "GNR",
+    "SHE",
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining",
+    "Quantitative Factors & Volatility"
+   ],
+   "reason": "Freeport-McMoRan stock rose pre-market following Trump's new copper tariff."
+  },
+  {
+   "day": "2026-12-31",
+   "session": "pre",
+   "time": "2026-12-31 07:57 ET",
+   "ticker": "SCCO",
+   "name": "Southern Copper Corporation",
+   "change": 8.87,
+   "price": 139.6,
+   "volume": 28208,
+   "etfs": [
+    "GNR"
+   ],
+   "themes": [
+    "Materials & Mining"
+   ],
+   "reason": "Southern Copper Corporation stock increased pre-market due to Trump's copper tariff."
+  },
+  {
+   "day": "2026-12-31",
+   "session": "pre",
+   "time": "2026-12-31 07:57 ET",
+   "ticker": "PURR",
+   "name": "Hyperliquid Strategies Inc",
+   "change": 8.07,
+   "price": 7.65,
+   "volume": 195857,
+   "etfs": [
+    "KCE"
+   ],
+   "themes": [
+    "Fintech"
+   ],
+   "reason": "No clear news found."
   }
  ],
- "updated": "2026-12-30 21:05 ET",
+ "updated": "2026-12-31 07:57 ET",
  "gemini_error": ""
 }
