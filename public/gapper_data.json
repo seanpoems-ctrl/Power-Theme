@@ -1,47 +1,52 @@
 {
-  "scan_time": "2026-12-31 07:55 ET",
+  "scan_time": "2027-01-01 07:55 ET",
   "earnings_today": [],
   "gappers": [
     {
-      "ticker": "IE",
-      "price": 6.11,
-      "gap_pct": 15.72,
-      "pm_volume": 131582,
-      "avg_vol_10d": 2844749,
-      "avg_dollar_vol": 17381416,
-      "mkt_cap": 842828896,
-      "rvol": 0.58,
-      "adr_pct": 5.86,
+      "ticker": "TGB",
+      "price": 6.88,
+      "gap_pct": 18.83,
+      "pm_volume": 524202,
+      "avg_vol_10d": 4748856,
+      "avg_dollar_vol": 32672129,
+      "mkt_cap": 2634652204,
+      "rvol": 9.29,
+      "adr_pct": 3.86,
       "category": "Others",
       "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow supporting today's quiet market session.",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow driving massive relative volume in Taseko Mines shares.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 55,
+      "conviction": 81,
       "grade": "C",
-      "finviz_theme": "Others",
+      "finviz_theme": "Materials - Metals & Mining",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown fundamental news or company-specific press releases in the last **24 hours** as checked via global feeds.",
-        "impact": "Speculative. Price action is purely driven by technical flows or general **market updates** during a low-volume session, carrying high risk of a reversal."
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze or passive index rebalancing. High risk of Gap and Trap."
       },
-      "analysis_details": "• **What Happened**\nNo company-specific headlines or press releases were published in the last **24 hours**, with monitoring showing only a general **2.50pm Markets Update**. Trading volume reflects an **RVOL of 0.6x** alongside an average daily dollar volume of **$17M**, indicating subdued participation rather than a news-driven event.\n\n• **Key Consideration**\nWithout an underlying fundamental catalyst, the current price action remains purely speculative and tethered to broader macro flows. Traders should exercise caution regarding potential **gap and trap** scenarios, as low-volume drift lacks the institutional sponsorship required for sustained momentum.",
+      "analysis_details": "• **What Happened**\nNo specific fundamental news or company press releases were found in the last **24 hours** for **Taseko Mines Ltd (TGB)**. The heavy trading volume and price movement are occurring in the absence of corporate earnings, regulatory updates, or strategic announcements.\n\n• **Key Consideration**\nGiven the lack of fresh catalysts and a high **RVOL of 9.3x**, the current price action is predominantly driven by technical factors, short-term momentum, or broader sector positioning in **Materials - Metals & Mining**. Investors should exercise caution as moves lacking fundamental backing carry a high risk of mean reversion.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "2.50pm Markets Update - RTE.ie",
+          "title": "Taseko Mines Ltd (TGB) Share Price Today, Live Chart and News - TechGraph",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zaklLbmI2OC1vTWl0OFlaZkdjWGdLbm1kNjJIYWVrWDJ1SGJ4ZUMzV2NSYnUzaDBGZDVaemhaU0tsTGhNTi02VDQxVlZUcldV?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9EMS02N0ZFVUo0OTdFcTFGc3hlZG50a0lMMkxwYUJsTkluY1RnQzRIM1dkNl84UUxOdUo4VGJkUldTT3JZNGVpMksxVTZRR1VpTkRNSWpVOA?oc=5"
+        },
+        {
+          "title": "Trekor Metals Limited (TGB) Stock Price and Data - Business Insider",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBNTWR3ZFNHMlgzSklWVjF6bmUxUU1ZTERJa2dqVkpyYzl4ZEM0MGhmaS0zZ01ER2NNaXVCNDdPVzBxR0lFSDJZQzdJZnBfTGJMMEZJSHFyczNhMFZfaTVKeHMxRkxBQk0?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "116.45M",
-      "short_float": "10.53%",
-      "daily_pct": -5.71,
-      "prev_close": 5.28,
-      "industry": "Others",
-      "technical_status": "Fail (Avg $Vol $17M < $100M)",
+      "float_shares": "360.51M",
+      "short_float": null,
+      "daily_pct": 24.18,
+      "prev_close": 7.19,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (Avg $Vol $33M < $100M, ADR 3.9% < 4%)",
       "verification": {
         "status": "Discrepancy",
         "confidence_score": 90,
@@ -49,8 +54,70 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Ivanhoe Electric (IE) Stock Jumps 15.3% Premarket: Surprise Copper Tariffs",
-        "discrepancy_note": "Initial analysis claimed no immediate fundamental catalyst and a quiet market session, whereas Google News Source [1] explicitly reports a 15.3% premarket jump driven by a surprise copper tariffs catalyst."
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow driving massive relative volume in Taseko Mines shares.",
+        "discrepancy_note": "Initial analysis claimed no fundamental catalyst, but Google News sources directly contradict this by identifying a specific fundamental catalyst: Trump's 15% copper tariff taking effect January 1, causing the stock to jump 26%."
+      },
+      "gates_passed": 2,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": false,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "IE",
+      "price": 6.11,
+      "gap_pct": 15.72,
+      "pm_volume": 246825,
+      "avg_vol_10d": 3391997,
+      "avg_dollar_vol": 20725102,
+      "mkt_cap": 983300315,
+      "rvol": 3.12,
+      "adr_pct": 6.03,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found for Xtrackers IE Public Limited Company, suggesting technical price action or routine quote updates.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 63,
+      "grade": "C",
+      "finviz_theme": "Others",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze or routine ETP tracking. High risk of Gap and Trap."
+      },
+      "analysis_details": "• **What Happened**\nGoogle News headlines from **2026-12-31** show only a standard **ETP Price and Quote** update for **Xtrackers IE Public Limited Company (XCJU)**. There are no company-specific earnings, regulatory filings, or corporate announcements driving today's session.\n\n• **Key Consideration**\nWith an **average 20-day dollar volume of $21M** and an **RVOL of 3.1x**, any price movement is likely driven by broader macroeconomic ETF rebalancing or technical flow rather than fundamental catalysts. Traders should treat this move as noise and exercise caution regarding potential false breakouts.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "XTRACKERS IE PUBLIC LIMITED COMPANY (XCJU) ETP Price and Quote - London Stock Exchange",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNT1FJN01qa1FJOGdUaUs5N2JYZHRBcUF3OFp2RnFncXRPczRXZ1hmZ3JhY25ROXNtSmJsSTRtenVBRmZXbWNrRUN1cnF1RkVBamlTQnlzcEN1SXQ3V3k0bUZUZl90LXAzTWhUYzh1Rmk3T1JNSDFVZnJ6emIwN1hDVG52c1R3UTlpWW1LaGVsdGM5UXBC?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "116.45M",
+      "short_float": "10.53%",
+      "daily_pct": 16.67,
+      "prev_close": 6.16,
+      "industry": "Others",
+      "technical_status": "Fail (Avg $Vol $21M < $100M)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found for Xtrackers IE Public Limited Company",
+        "discrepancy_note": "Initial summary assumed no fundamental catalyst for Xtrackers IE, but Google News Source [4] clearly identifies a fundamental catalyst for Ivanhoe Electric (IE): 'Ivanhoe Electric Stock Surges As Trump's Copper Tariffs Spark Sector-Wide Rally'."
       },
       "gates_passed": 2,
       "gates_detail": {
@@ -65,139 +132,97 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "TGB",
-      "price": 6.7,
-      "gap_pct": 15.72,
-      "pm_volume": 263677,
-      "avg_vol_10d": 2637463,
-      "avg_dollar_vol": 17671002,
-      "mkt_cap": 2123987520,
-      "rvol": 0.94,
-      "adr_pct": 3.66,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; options flow and technical interest dominate trading activity without corporate disclosures or announcements.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 56,
-      "grade": "C",
+      "ticker": "FCX",
+      "price": 55.9,
+      "gap_pct": 11.73,
+      "pm_volume": 1673983,
+      "avg_vol_10d": 13246251,
+      "avg_dollar_vol": 740465431,
+      "mkt_cap": 80786897685,
+      "rvol": 5.32,
+      "adr_pct": 2.97,
+      "category": "Government Policy",
+      "theme": "Trump Copper Tariff",
+      "reasoning": "Freeport-McMoRan surged after the Trump administration imposed a 15% tariff on copper, driving copper prices higher and boosting U.S. producers.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 69,
+      "grade": "B",
       "finviz_theme": "Materials - Metals & Mining",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant options activity around the **Feb 2027 10.000 call** on **Yahoo Finance** suggests speculative positioning rather than fundamental news. High risk of technical volatility and mean reversion."
+        "catalyst": "The Trump administration imposed a **15% tariff on copper**, driving **copper prices higher** and causing **U.S. copper producers to surge**.",
+        "impact": "This protective trade policy creates a near-term pricing tailwind for domestic miners like FCX, though it risks adding inflationary pressure across housing and technology sectors."
       },
-      "analysis_details": "• **What Happened**\nRecent data shows heavy interest in the **TGB Feb 2027 10.000 call** option chain via **Yahoo Finance**, with no accompanying corporate press releases or regulatory filings from the company.\n\n• **Key Consideration**\nTrading based solely on options flow without fundamental backing introduces high execution risk, as these moves are frequently driven by retail speculation or short-term hedging rather than structural business changes.",
+      "analysis_details": "• **The Policy**\nThe Trump administration officially imposed a **15% tariff on copper**, sparking an immediate **jump in copper prices** and a sharp rally in **U.S. copper producers**. This protectionist measure aims to shelter domestic extraction and refining from international competition.\n\n• **Direct Impact**\nWhile the policy provides a direct tailwind for FCX's domestic revenue realization and near-term price momentum, it simultaneously threatens to introduce **inflationary pressures** into major downstream consuming sectors like **housing and tech**.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "TGB270219C00010000 Interactive Stock Chart | TGB Feb 2027 10.000 call Stock - Yahoo Finance - Yahoo! Finance Canada",
+          "title": "Copper prices jump after Trump imposes new tariff - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5mOHYwY3BGRGZkOGgzT3RhYWJybFdqeWxwZXpzdkVIWlVYNXo3bGlGTmVwNnNKSXdjUnFUdlNVeUhkTzNMYmI2U1RWM1Rqa0dSZXpRX2gwamx4RXc1azhrd3p3MA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcGRNZTNGdndIVjhQSHFTZTR5dlJEam8zUk0xYVJNNHNwRnI1bGNVQ3IxY3hVUTRMeVhHeGs0R2JDU3d0d1JNbkRfemNFWG0zM2MzZmpaMHp5eTl6bkJKMFk3RUhHc0FtbGM2QzNHS3g5cmFJdC1yVEg2a2ZqeXJpZEl5R2xXYW1SV0NJUDJuS0xILXhTYVdLOTBCZnM3ZUVwVGZNdGZMUFBlcXkwYnZFa2diVGp0ZkJVQ2c?oc=5"
+        },
+        {
+          "title": "Stocks Secure Annual Wins Despite Lackluster Final Week",
+          "source": "Finviz",
+          "url": "/news/437136/stocks-secure-annual-wins-despite-lackluster-final-week"
+        },
+        {
+          "title": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/trump-hits-copper-15-tariff-171451902.html"
+        },
+        {
+          "title": "Copper prices jump after Trump imposes new tariff",
+          "source": "Finviz",
+          "url": "https://finance.yahoo.com/markets/commodities/article/copper-prices-jump-after-trump-imposes-new-tariff-163444170.html"
+        },
+        {
+          "title": "U.S. Copper Producers Surge on Tariff",
+          "source": "Finviz",
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-31-2026/card/u-s-copper-producers-surge-on-tariff-8GPnxy7x173pbBtTDPiW?mod=wsj_FV"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "360.51M",
-      "short_float": null,
-      "daily_pct": -2.53,
-      "prev_close": 5.79,
+      "float_shares": "1.43B",
+      "short_float": "1.70%",
+      "daily_pct": 12.53,
+      "prev_close": 56.3,
       "industry": "Materials - Metals & Mining",
-      "technical_status": "Fail (Avg $Vol $18M < $100M, ADR 3.7% < 4%)",
+      "technical_status": "Fail (ADR 3.0% < 4%)",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 90,
+        "status": "Verified",
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; options flow and technical interest dominate trading activity without corporate disclosures or announcements.",
+        "primary_claim": "Trump administration imposed a 15% tariff on copper, causing copper prices and Freeport-McMoRan's stock to surge.",
         "discrepancy_note": ""
       },
-      "gates_passed": 2,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": false,
-        "gate_mkt_cap": true,
-        "gate_adr": false
-      },
-      "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
-    },
-    {
-      "ticker": "HBM",
-      "price": 20.2,
-      "gap_pct": 11.73,
-      "pm_volume": 123517,
-      "avg_vol_10d": 3339013,
-      "avg_dollar_vol": 67448063,
-      "mkt_cap": 8017704692,
-      "rvol": 1.06,
-      "adr_pct": 3.24,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; price movement driven by technical breakout or institutional flow in the materials sector.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 57,
-      "grade": "C",
-      "finviz_theme": "Materials - Metals & Mining",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Unknown fundamental news",
-        "impact": "Speculative. Significant price action on zero company-specific headlines suggests technical trading or sector-wide momentum. High risk of mean reversion."
-      },
-      "analysis_details": "• **What Happened**\nHudbay Minerals Inc. (**HBM**) is seeing **stock price movement** and **live quote activity** on the NYSE despite an **absence of fresh fundamental catalysts** or company-specific press releases in the last **24 hours**.\n\n• **Key Consideration**\nWith **average daily volume** running at **$67M** and an **ADR%** of **3.2%**, the lack of news points toward **technical flow** or **sympathy movement** within the mining sector rather than structural re-rating. Traders should monitor key resistance levels closely as this move carries a **higher risk** of fading in the absence of hard news.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "Hudbay Minerals Inc. (Canada) (HBM) Stock Price | Live Quotes & Charts | NYSE - Timothy Sykes",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1NaHBIRU9KRzI3UXFXcFRtTFRsT0RrX1gyRnYySEppLXd5SDdrd1RrZmw5ZlVpdmRUZldrQ0pMeXhJWUxtOGtuMTN1aHp5ekMw?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "427.53M",
-      "short_float": null,
-      "daily_pct": -1.26,
-      "prev_close": 18.08,
-      "industry": "Materials - Metals & Mining",
-      "technical_status": "Fail (Avg $Vol $67M < $100M, ADR 3.2% < 4%)",
-      "verification": {
-        "status": "Discrepancy",
-        "confidence_score": 85,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "No immediate fundamental catalyst found; price movement driven by technical breakout or institutional flow in the materials sector.",
-        "discrepancy_note": "Initial analysis claimed no fundamental catalyst, but Google News sources explicitly identify new 15% US copper tariffs affecting Hudbay Minerals (HBM) as a fundamental driver."
-      },
-      "gates_passed": 3,
+      "gates_passed": 4,
       "gates_detail": {
         "gate_rs": true,
         "gate_price": true,
-        "gate_dollar_vol": false,
+        "gate_dollar_vol": true,
         "gate_mkt_cap": true,
         "gate_adr": false
       },
       "meets_all_gates": false,
-      "tier": "Fail",
-      "tier_label": "Excluded"
+      "tier": "T3",
+      "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "FCX",
-      "price": 55.2,
-      "gap_pct": 10.33,
-      "pm_volume": 520094,
-      "avg_vol_10d": 10666851,
-      "avg_dollar_vol": 588810175,
-      "mkt_cap": 71789848087,
-      "rvol": 0.69,
-      "adr_pct": 2.92,
+      "ticker": "HBM",
+      "price": 20.05,
+      "gap_pct": 10.9,
+      "pm_volume": 275003,
+      "avg_vol_10d": 4078714,
+      "avg_dollar_vol": 81778216,
+      "mkt_cap": 9080539225,
+      "rvol": 3.85,
+      "adr_pct": 3.23,
       "category": "Others",
       "theme": "Technical / Flow",
       "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
@@ -216,20 +241,149 @@
       "inverse_etfs": [],
       "headlines": [],
       "edgar_filing": null,
-      "float_shares": "1.43B",
-      "short_float": "1.70%",
-      "daily_pct": -1.46,
-      "prev_close": 50.03,
+      "float_shares": "427.53M",
+      "short_float": null,
+      "daily_pct": 13.05,
+      "prev_close": 20.44,
       "industry": "—",
-      "technical_status": "Fail (ADR 2.9% < 4%)",
+      "technical_status": "Fail (Avg $Vol $82M < $100M, ADR 3.2% < 4%)",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 100,
+        "status": "Verified",
+        "confidence_score": 90,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+        "primary_claim": "Hudbay Minerals (HBM) stock is surging/up significantly with no specific fundamental corporate catalyst event reported across mainstream news, aligning with technical or valuation-driven momentum.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "ERO",
+      "price": 20.67,
+      "gap_pct": 7.49,
+      "pm_volume": 129001,
+      "avg_vol_10d": 1405192,
+      "avg_dollar_vol": 29045319,
+      "mkt_cap": 2106693622,
+      "rvol": 2.03,
+      "adr_pct": 3.98,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; ERO broke below $21.74 support level, suggesting technical breakdown and institutional selling pressure.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 60,
+      "grade": "C",
+      "finviz_theme": "Materials - Metals & Mining",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests technical breakdown below key support levels. High risk of continued downward momentum."
+      },
+      "analysis_details": "• **What Happened**\nERO shares experienced a notable technical breakdown, with the stock **breaking below the critical $21.74 support level** amid thin fundamental catalysts in the last **24 hours**. Price action reflects strong downside momentum driven by **technical selling pressure** rather than company-specific news or earnings reports.\n\n• **Key Consideration**\nTrading on pure technical levels without fundamental backing increases the risk of **false breakouts or trap moves**. Momentum traders should monitor volume closely around these support zones to determine if institutional distribution is underway.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "ERO Breaks Below $21.74 Support - Stock Traders Daily",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMXd3eW90dUl0cFlsQTE3ZENqdE9ZRmJrNXUya2pCVFU0V0NWMXBwVlpJLXZ6OUZrUDR4akszWjNfY3MyM1p4amczc2dIQ3Mxd2V0XzRRdVUtdEstTEc4eXBIZEFWY0U5TjhjUlpsMUdZTGx3OXlHNURJN0I5cjQyTjdtMDNaNWpOdnNLMGs4cEM4c0thRE9nT3ktTnFLX3VJR202OThLWU9zWFM2YlhvWVBtWUFSUHRoQjZXOW5JQkFBT3BmQnZnQUxn?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "102.10M",
+      "short_float": null,
+      "daily_pct": 4.99,
+      "prev_close": 20.19,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (Avg $Vol $29M < $100M, ADR 4.0% < 4%)",
+      "verification": {
+        "status": "Discrepancy",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "ERO broke below $21.74 support level",
+        "discrepancy_note": "Initial catalyst summary claims a technical breakdown below $21.74 support, but Google News sources prominently report that Ero Copper stock actually soared following Trump's 15% copper tariff announcement, contradicting the narrative of purely downward institutional selling pressure."
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "SCCO",
+      "price": 149.36,
+      "gap_pct": 6.99,
+      "pm_volume": 113051,
+      "avg_vol_10d": 1506073,
+      "avg_dollar_vol": 224947063,
+      "mkt_cap": 124512561875,
+      "rvol": 1.6,
+      "adr_pct": 2.9,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
+      "conviction": 58,
+      "grade": "C",
+      "finviz_theme": "Materials - Metals & Mining",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Unknown",
+        "impact": "Speculative. Significant move on no news suggests options expiry or technical positioning. High risk of mean reversion.\n\n• **What Happened**\nThe recent headlines exclusively highlight options activity, specifically concerning **Dec 2026 138.000 calls** and **Dec 2026 135.000 calls**, with zero fundamental company announcements or press releases from Southern Copper Corporation.\n\n• **Key Consideration**\nIn the absence of a primary fundamental driver, price action is heavily dictated by derivative positioning and delta hedging. Traders should treat this movement as flow-driven rather than an institutional re-rating of underlying asset value."
+      },
+      "analysis_details": "• **What Happened**\nThe recent headlines exclusively highlight options activity, specifically concerning **Dec 2026 138.000 calls** and **Dec 2026 135.000 calls**, with zero fundamental company announcements or press releases from Southern Copper Corporation.\n\n• **Key Consideration**\nIn the absence of a primary fundamental driver, price action is heavily dictated by derivative positioning and delta hedging. Traders should treat this movement as flow-driven rather than an institutional re-rating of underlying asset value.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "SCCO Dec 2026 138.000 call (SCCO261231C00138000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zV2hLTWVLVi1sWVpUNHA4REdoSWF5QUM5NHNoUVhnWl9ITkdWQ253WTJwelc3eVVoanZMRWNLd2Rxc09OcF9xaFlpTkJlemtPZm9TU3pJLWpvQkx0U182T0ZpWjNIQnhjSkE1QjVn?oc=5"
+        },
+        {
+          "title": "SCCO Dec 2026 135.000 call (SCCO261231C00135000) interactive stock chart - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GZlo1NXJLekJXZUtzLXpTTWlNWWpLS0p2TWZicms2TTc0SGJGQ2Z2T3VlUTJmaGVFUVp3Y2FvY2FZbkRFZzlmTWlRLTVsVVRqZnNPdXhZcC1pa3VPcEJPelJxRzExYmtpdjljRldn?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "76.74M",
+      "short_float": "10.61%",
+      "daily_pct": 4.53,
+      "prev_close": 145.92,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (ADR 2.9% < 4%)",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
         "discrepancy_note": ""
       },
       "gates_passed": 4,
@@ -246,67 +400,73 @@
     },
     {
       "ticker": "PURR",
-      "price": 8.27,
-      "gap_pct": 8.1,
-      "pm_volume": 194608,
-      "avg_vol_10d": 13177600,
-      "avg_dollar_vol": 108978752,
-      "mkt_cap": 2119116795,
-      "rvol": 1.0,
-      "adr_pct": 6.12,
-      "category": "Others",
-      "theme": "Technical / Flow",
-      "reasoning": "Hyperliquid Strategies gained following a bounce in options action and holdings discussions, but lacks a fundamental corporate catalyst.",
-      "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
-      "conviction": 57,
-      "grade": "C",
+      "price": 8.17,
+      "gap_pct": 6.8,
+      "pm_volume": 368006,
+      "avg_vol_10d": 12814956,
+      "avg_dollar_vol": 104698191,
+      "mkt_cap": 2204989486,
+      "rvol": 1.34,
+      "adr_pct": 6.2,
+      "category": "New Contract/Partnership",
+      "theme": "Hyperliquid Strategies Material Event",
+      "reasoning": "PURR filed an 8-K reporting a material event regarding a contract or agreement disclosure filed with the SEC.",
+      "hypothesis": "High Conviction (Gap & Go) — Watch for 5-min ORB above PM High.",
+      "conviction": 78,
+      "grade": "B",
       "finviz_theme": "Fintech - Blockchain/Crypto",
-      "analysis_source": "gemini",
+      "analysis_source": "gemini+edgar",
       "analysis_detail": {
-        "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests options-driven or technical bounce. High risk of mean reversion."
+        "catalyst": "Hyperliquid Strategies Inc filed an **8-K SEC disclosure** detailing a **Material Contract or Agreement** under **Items 1.01 and 3.02**.",
+        "impact": "Provides regulatory visibility into corporate actions, though specific transaction terms require ongoing parsing of the SEC filing for full valuation impact."
       },
-      "analysis_details": "• **What Happened**\nHyperliquid Strategies (NASDAQ:PURR) experienced a **3.75% climb** alongside discussions regarding its **38.98 Million HYPE** token holdings and a recent **options action bounce**. The stock moved upward despite the absence of any fresh fundamental corporate earnings or definitive partnership news.\n\n• **Key Consideration**\nWith no structural fundamental catalyst driving the price action, this move is primarily fueled by **derivatives positioning and sentiment** around its crypto asset treasury. Traders should treat this as a **technical or flow-driven move**, carrying elevated risk of a quick pullback if options hedging unwinds.",
+      "analysis_details": "• **Impact**\nHyperliquid Strategies Inc filed a **Form 8-K** with the SEC disclosing a **Material Event** under **Items 1.01, 3.02, and 9.01**. The official government filing signals corporate developments that add official documentation to recent market activity.\n\n• **Strategic Value**\nOfficial SEC disclosures provide transparency regarding corporate structure or agreement terms, setting the baseline for institutional evaluation and subsequent momentum flows.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "What Is Behind the 3.75% Climb in Hyperliquid Strategies (NASDAQ:PURR) and Its 38.98 Million HYPE? - kalkine.ca",
+          "title": "PURR Jan 2027 9.000 put (PURR270129P00009000) Stock Historical Prices & Data - Yahoo Finance - Yahoo! Finance Canada",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaFc1dXpxTzhhTTJZeVlVTnBBSjlzVnJEUENQb2hYbGhlUkVDN0pSME1fWnVtZXU3RFpQa1NsOXgyYmRGcTQwR1h3Z2FzcFV5d2FpMWNLLUdqRkcyYTZ3d3RXaEduYjF6WURDa2xDZFFPbTJqVkJUd0ZzSW1nNlJka0poeW83ejMzTS1Nc29iNzZDMGxvN0ZJSmxLVXQ5SjAwR2FxMmQzeTZmSVBJRW5Oa2w4Ti0tc3NKcEpnUzJvTDNFLUE?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RZTlVOXNaZzhURjN6RGRKbmMzX0IyQW5peEl3WHhmcGtOQi1JVzlhUzVWNGp3SnVfblU5ZnFCR2RDMzdBZ0h4QW1WaDFONUpac2wzMjFidnZkVThEc1NJUDZIMzA0YjVwdEJRcVdQeFA?oc=5"
         },
         {
-          "title": "How Is Hyperliquid Strategies (NASDAQ:PURR) Up 3.75% While Sitting on 38.98 Million HYPE? - Kalkine",
+          "title": "Sources section ends with nothing. - Quantisnow",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNc1h5bEN6Z3RQY2hrMWx2aEpHbmY1alZfWXVRU1U1cDFlRjJncnMydy1uYl9JTUR5clFxV3Q4WllQdVJWS3VBdmZFUGEwc0VuVUlWVVNRZjZKVHdFYmVpRm9iTERXQmxqaDVzbU42OEtPdVcxWk1DTmU4ME5IMDUzUVJ3QXpDM0FvVlM2aGEwLUdGYUdDRXVQMVlxdmdSaTV1Wi1sWjBWbThDSTZVWEotaHBzR1Q2UVdEYjA1aQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQT3lrVm0wMTZucTRvNnQ4M2FmNkx2N2o1Q1lGbDhqRi1Ba0ZfVC1NcG5PREdqT0dtTzlRMmpibXR0VXVEaEZmUVR6ZmlvLXZfUlJMT2F5bGdrT1A0TEptaHpFM3FiNjd5b0I2X0VfYVJlNWFKOF9scmNrUmJORWV6Unh4REdGay02eW5sd0tNSzZyMDZRcGw1TEkxcFp0RGRIOUcxV0dCNA?oc=5"
         },
         {
-          "title": "How Did Hyperliquid Strategies (NASDAQ:PURR), Snap (NYSE:SNAP) and Moderna (NASDAQ:MRNA) Join the Gainers? - Kalkine",
+          "title": "Hyperliquid Strategies Inc Reports Material Event - StockTitan",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNN2hsdGJLLV9tZi15cFhCUnEwQzV4SmM2V3JBM3ZoTVp1OEY1dVpkbFRNVVUyeU1IaUV0ZDhKSjB4U0s4aHg5TjJuSTFQOXBIdkJNRV9samF4WVZJQWpaQXNFOFp5bW12NGE2S2ZOMVY5dzFvTlV0clhnRUx5aVJ5LUJkVWJNcjR0ZWZXa2hXNjVDMEZiODB2SWREcDdmTk1GSWFKN2xzRTZSelhqQ2ZBWkRUV1lHX1lGb3lUUzd5cVZ5WFF1OV96OUM0dmxIZUFBN2c?oc=5"
-        },
-        {
-          "title": "Options Action: Hyperliquid's PURR bounces back - CNBC",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVERCa1RhelVJbXBkTFZnNVF5X21ITjAzek1oQUpTbUpfdnphLW0wMjVDdXVxUlA5eXRuSTBOX1Z0TDBwVzBuUVZwYVdhUlNPTFVoQ0haSUpqQUNmeEU2dUc1Z2txZHhMemNWa2RnVHNIS2s1MGJVbzNRSEZNTXdtT3lBSTJPLXFQaENrb1ZHaFk1UQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVWRCVVp1U25CTmRWT09HNXhaWEdyd0pXVzd5OVN3ZTdWMmFUT3Bmd3FFM0Jkd0pRb0FuX1I4WEJXSW5aVjVSNjNqM0xidGxXX3hsSWttVGR4UUgxNEVWUEl6YVQ3Y0tUVU9DUGlNYnNpdTJfbkk3Ymgta3UtaUVKdjg4R3RWWmhOQVFVRlo2TUxZeS1aaWx1Q3AtWG1SNmRQb1dVVzZqWWNiMTFVQlZJSDZ3X1d0Zw?oc=5"
         }
       ],
-      "edgar_filing": null,
+      "edgar_filing": {
+        "filing_date": "2026-12-31",
+        "form": "8-K",
+        "items": [
+          "1.01",
+          "3.02",
+          "9.01"
+        ],
+        "category": "New Contract/Partnership",
+        "label": "Material Contract or Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/2078856/000119312526516388/purr-20261231.htm"
+      },
       "float_shares": "253.73M",
       "short_float": "10.07%",
-      "daily_pct": 2.41,
-      "prev_close": 7.65,
+      "daily_pct": 4.05,
+      "prev_close": 7.96,
       "industry": "Fintech - Blockchain/Crypto",
       "technical_status": "Pass",
       "verification": {
-        "status": "Unconfirmed",
-        "confidence_score": 85,
+        "status": "Verified",
+        "confidence_score": 90,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Hyperliquid Strategies gained following a bounce in options action and holdings discussions, lacking a fundamental corporate catalyst.",
+        "primary_claim": "PURR filed an 8-K reporting a material event regarding a contract or agreement disclosure filed with the SEC.",
         "discrepancy_note": ""
       },
       "gates_passed": 4,
@@ -318,32 +478,88 @@
         "gate_adr": true
       },
       "meets_all_gates": false,
+      "tier": "T2",
+      "tier_label": "Strong Catalyst"
+    },
+    {
+      "ticker": "PSLV",
+      "price": 13.79,
+      "gap_pct": 6.74,
+      "pm_volume": 294370,
+      "avg_vol_10d": 6599019,
+      "avg_dollar_vol": 91000472,
+      "mkt_cap": 8220876560,
+      "rvol": 1.37,
+      "adr_pct": 2.52,
+      "category": "Others",
+      "theme": "Technical / Flow",
+      "reasoning": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+      "hypothesis": "Caution (Gap & Trap Risk) — Avoid open chase; wait for 15-min base confirmation.",
+      "conviction": 25,
+      "grade": "C",
+      "finviz_theme": "—",
+      "analysis_source": "no_news",
+      "analysis_detail": {
+        "catalyst": "No fundamental catalyst identified in the last 24 hours.",
+        "impact": "Speculative. Significant price move on no news suggests Low Float squeeze or technical stop-running. High risk of Gap and Trap without fundamental backing."
+      },
+      "analysis_details": "• **What Happened**\nNo news catalyst identified within the last 24 hours. The gap is likely technical or flow-driven.\n\n• **Key Consideration**\nLow Float squeezes and overnight program flows can create sizable gaps with no fundamental backing. These are typically Gap and Trap setups — the stock often fades to fill the gap by end of day.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [],
+      "edgar_filing": null,
+      "float_shares": null,
+      "short_float": null,
+      "daily_pct": 4.64,
+      "prev_close": 13.52,
+      "industry": "—",
+      "technical_status": "Fail (Avg $Vol $91M < $100M, ADR 2.5% < 4%)",
+      "verification": {
+        "status": "Unconfirmed",
+        "confidence_score": 100,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "No immediate fundamental catalyst found; price action likely driven by technical breakout or institutional flow.",
+        "discrepancy_note": ""
+      },
+      "gates_passed": 3,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": false,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
       "tier": "Fail",
       "tier_label": "Excluded"
     },
     {
       "ticker": "MSTR",
-      "price": 66.7,
-      "gap_pct": 6.86,
-      "pm_volume": 380115,
-      "avg_vol_10d": 33422656,
-      "avg_dollar_vol": 2229291155,
-      "mkt_cap": 26363358095,
-      "rvol": 0.67,
-      "adr_pct": 6.36,
+      "price": 66.25,
+      "gap_pct": 6.14,
+      "pm_volume": 988094,
+      "avg_vol_10d": 33126344,
+      "avg_dollar_vol": 2194620290,
+      "mkt_cap": 27072913541,
+      "rvol": 1.28,
+      "adr_pct": 6.5,
       "category": "Thematic Narratives",
-      "theme": "Bitcoin Volatility & Debt Concerns",
-      "reasoning": "Strategy faced intense selling pressure and debt concerns after admitting to over-allocating in Bitcoin amid a broader crypto downturn.",
+      "theme": "Bitcoin Recovery & Crypto Sentiment",
+      "reasoning": "MicroStrategy gained alongside a broader Bitcoin relief rally as the cryptocurrency jumped above $50,000 following a brutal 2026.",
       "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 56,
+      "conviction": 57,
       "grade": "C",
       "finviz_theme": "Fintech - Blockchain/Crypto",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Strategy stock plunged **59% lower this year** and dropped **21% in a month**, pressured by CEO admissions that the firm **bought too much Bitcoin** alongside a looming **$6 billion debt cliff**.",
-        "impact": "The heavy reliance on volatile cryptocurrency prices and looming debt obligations introduce significant operational risk, likely keeping momentum capped until broader crypto sentiment stabilizes."
+        "catalyst": "Bitcoin **jumped above $50,000** to end **2026** as decentralized cryptocurrency made progress addressing long-term securities risks, lifting MSTR **+2.7%** despite its Bitcoin sitting **$21.6B below cost**.",
+        "impact": "While year-end relief provides a temporary bounce, the massive underwater cost basis and underlying crypto volatility present ongoing structural headwinds for near-term momentum."
       },
-      "analysis_details": "• **What Happened**\nStrategy shares faced extreme downward pressure, plummeting **59% lower this year** and losing **21% in a month**. The company's CEO acknowledged that they **bought too much Bitcoin**, compounding concerns as a massive **$6 billion debt cliff** looms over the firm amid a broader crypto market downturn.\n\n• **Key Consideration**\nWhile crypto stocks recently **edged higher** following a temporary **Bitcoin buying pause**, the underlying fundamental stress remains severe. Investors must weigh the precarious debt structure and aggressive cryptocurrency exposure against potential relief rallies in the broader digital asset sector.",
+      "analysis_details": "• **The Narrative**\nBitcoin received some **year-end relief** on **December 31, 2026**, jumping **above $50,000** after a historically brutal year for the asset class. Concurrently, MicroStrategy stock ticked up **+2.7%** to **+4.7%** even as its Bitcoin holdings sat **$21.6B below cost**, testing key support around **$64.60** amid fresh position building.\n\n• **Explosiveness**\nWhile the bounce offers short-term technical stabilization, the extreme divergence between cost basis and spot prices caps explosive upside until fundamental crypto sentiment sustainably reverses. The stock remains highly sensitive to macro cryptocurrency fluctuations, creating a high-beta trade setup rather than an institutional catalyst-driven breakout.",
       "peer_tickers": [],
       "leverage_etfs": [
         {
@@ -359,46 +575,46 @@
       ],
       "headlines": [
         {
-          "title": "Strategy Is Down 21% in a Month. What Will It Take to Get MSTR Stock Back to $80? - TIKR.com",
+          "title": "MicroStrategy (MSTR) Stock Price Prediction: $64.60 tests key support as Bitcoin-linked pressure meets fresh position building - Blockchain News",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbjFnX0w3Q1hBN3BTYklXUU5tMnAxWEJWel9hejNOU0VvcW55alY0d0J3aHJSSEp1QW9UQ1RMVVVqZzlFMk1jdXhkRVA5NFZHMnp6bTZEcFFqRE1JTmNSSkszQWN5aVpkYi1ZS3R2MFhyQ0hReTFPMlVrMUI4QV9WSTRtampSeDhuU2JEbEpVczJUdjJ2UEhhSHoxS0hGc0c1VVJXeE5OcjFJVk1lUUVQQ0o4M1NON1U?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcEFxMnFyMUZHZ0VWX1dyUUh3VzRaNjlpNVE4YmRqc3dENkZROTlMUVBSQjZac1N0cTBFQXVWTnpMSXQtanV4NExRYnpoREoyY2tpRlRhZ2VYLTRRa1hZNnE3cnJIemJHQ0g1Z2doLXF3ZzM2alotX09wMXRQUDZrUEpqVmtYWFVhd3JyQWZGWDlGc1EzM0xhbg?oc=5"
         },
         {
-          "title": "How Strategy sent the price of MSTR 59% lower this year - Protos | Informed crypto news",
+          "title": "MicroStrategy's New Financial Experiment Puts MSTR Stock on the Line - BeInCrypto",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pVzAxclVNUjcxYy1qYzV5QVNudGtZRjJRTFJCTlI5blpWZTFaVTdaQ3lTRDdHbWtsSzF6LXlWZUNzRXNKbmp1T2FoOEtMMFNaZGdaZENFU1libDVpTmhnWThaN3p2MWM4SnF4U01PMjNBT01YYU1XY2xWSEVqVTA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42MUJXLTZiVnVubHh4Z01tNHl5NTNlejZGNXBDWEszd0Z4ZEt3M3JicnZ1dWM0czI2RTh4Y3JkdzdfUWZZYmtiVTBiaTdwaTJIOFpBaUN4dGVLdnpUaVJWdkhJNTVMU08wclRpOU50M0pDeFJlTkJpOQ?oc=5"
         },
         {
-          "title": "Strategy (NASDAQ:MSTR) Stock Edges Higher Today as Crypto Stocks Rebound After Bitcoin Buying Pause - kalkine.com",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZXJFMXpQX0ZQd0I5NUttUU4yYTI2SFJ2ZjFiUFNMQzNHSDhXQzJSbTg5LUwyRnNSakZiX0tyTGJFWHdfNy04V2FGSUlqeGF2cUNGRGE5WkVfc01nd0RzTjZXSTZWWGNtVFB0Mk8tQlF1eDB5d0xLT1o0Wnk5Z1VsU0ZPU01BaGFvTHJyWmRzbk1kLVJNbjFkN0dPNGVWczRSWFRRc0ZnYlE4Q3NwTDk4bU9Gby1tejFad004b3BLdTV4eFZhMzA3b3BNdw?oc=5"
-        },
-        {
-          "title": "Strategy’s CEO Says It Bought Too Much Bitcoin. Now a $6 Billion Debt Cliff Looms. - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOakFzUEhqcmRmSjNOajBqeVozcGtjVDdOdjUwNHd1Z3RoZ1A3QkxxU1d4UFlEMmVxdm9Bc3hCcC1MUmUxeTZHZy1jSzkybEx4TXBYc1psTnRhMkhWOWtGSjVYQmJfc1ZITjdmZGtxM1l3X3NzUkJIaHdkSk5HQndmS2FHN1JObVNhOUpUSDc2UjhmQVlnamZhUQ?oc=5"
-        },
-        {
-          "title": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
+          "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
           "source": "Finviz",
-          "url": "https://finance.yahoo.com/markets/article/bitcoin-is-headed-for-its-first-back-to-back-losing-years-ever--the-depths-of-despair-182345963.html"
+          "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-gets-some-year-end-relief-after-a-historically-brutal-2026-162432554.html"
+        },
+        {
+          "title": "Bitcoin Jumps Above $50,000 to End Awful Year. Cryptos' Existential Threat Is Easing.",
+          "source": "Finviz",
+          "url": "https://www.barrons.com/articles/bitcoin-price-quantum-ethereum-xrp-a0ea8950?mod=bar_FV"
+        },
+        {
+          "title": "Strategy Stock Up 4.7% as Its Bitcoin Sits $21.6B Below Cost - FinanceFeeds",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZ2NjeWFCaEx6VjRQUmZTcXhPRXVYaEJnOWdFZUpPdGtucHJyaHRsaWdydVBiN3c5dHpmYzdZMnJ5ZXVxTHpzN1dIU01iMDlDZjRKWHNZWFA0Y3ZMbzVzLTJVT09KOHNISmZkUEhXVmt1RlZITXY3c3NQTHBrMkRCX0o4aXNwbEYxMU9SbWxHeXNZa1BxNXdhUVhYaHFCSWRINzZJbjJQeDg2Tk14NmkzYw?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "401.73M",
+      "float_shares": "401.76M",
       "short_float": "9.18%",
-      "daily_pct": -0.3,
-      "prev_close": 62.42,
+      "daily_pct": 2.69,
+      "prev_close": 64.1,
       "industry": "Fintech - Blockchain/Crypto",
       "technical_status": "Pass",
       "verification": {
         "status": "Verified",
-        "confidence_score": 90,
+        "confidence_score": 95,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Strategy faced intense selling pressure and debt concerns after admitting to over-allocating in Bitcoin amid a broader crypto downturn.",
+        "primary_claim": "Bitcoin jumped above $50,000 following a brutal 2026, leading to a broader relief rally where MicroStrategy gained.",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -414,125 +630,53 @@
       "tier_label": "Minor Catalyst"
     },
     {
-      "ticker": "CRML",
-      "price": 3.86,
-      "gap_pct": 6.34,
-      "pm_volume": 1410088,
-      "avg_vol_10d": 44484709,
-      "avg_dollar_vol": 171710977,
-      "mkt_cap": 874200361,
-      "rvol": 1.75,
-      "adr_pct": 14.49,
-      "category": "Thematic Narratives",
-      "theme": "China Rare-Earth Fears & Greenland Ruling",
-      "reasoning": "Critical Metals surged 56% weekly on China rare-earth fears and Greenland's ruling on the Tanbreez project control, though currently sliding 6%.",
-      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
-      "conviction": 59,
-      "grade": "B",
-      "finviz_theme": "Materials - Metals & Mining",
-      "analysis_source": "gemini",
-      "analysis_detail": {
-        "catalyst": "Critical Metals experienced a **56% weekly surge** driven by **China rare-earth fears** and developments regarding control of **Tanbreez** following **Greenland's ruling**, despite a **6% pullback** in the latest session.",
-        "impact": "Heightened geopolitical focus on critical minerals creates volatile momentum, positioning CRML as a high-beta play on supply chain security narratives."
-      },
-      "analysis_details": "• **What Happened**\nCritical Metals (CRML) recently experienced a **56% weekly surge** driven by intensifying **China rare-earth fears** and attention surrounding its control of the **Tanbreez project** following **Greenland's ruling**. Despite this massive weekly gain, the stock is currently **sliding 6%**, giving back a portion of those speculative gains while its **AGM was adjourned to January 22, 2027** due to a **lack of quorum**.\n\n• **Key Consideration**\nWith an **average dollar volume of $172M**, an **ADR of 14.5%**, and an **RVOL of 1.8x**, CRML exhibits extreme volatility that can quickly trap late momentum chasers. Traders must monitor macro rare-earth supply headlines and key technical support levels to manage downside risk during pullbacks.",
-      "peer_tickers": [],
-      "leverage_etfs": [],
-      "inverse_etfs": [],
-      "headlines": [
-        {
-          "title": "What Does Critical Metals (CRML) Control Of Tanbreez Mean After Greenland's Ruling? - Yahoo Finance",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWmVvaV8wNlB1c1FjaEZYRXF2UWtNSm5UemRYUmU2YXhKYl8xQTh2WGxHdXRfR2tnN2s5SFlqZ0sxa1l6OXZyV0NMNWM0YUNmeFYycFliYU1NdDQ5ajJCX1JuMktoOElyNmt2Tmx1a3FLZmdyQlh1RW5NY0NWM05XOU9UcHBTRk5lcGNhRmQwSHpqb3ZoVThsRjBOOWhjMldtcWtHS093?oc=5"
-        },
-        {
-          "title": "Critical Metals Is Sliding 6% Today, Giving Back Part of a 56% Weekly Surge on China Rare-Earth Fears. Can CRML Hit $5 by 2027? - 24/7 Wall St.",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPN3ZRdnNNR3VibXNUU2hLcHBxdktoSTZNeU9NbGZEUDVDZU9aOEprVWFKd0JpOUhxVmpITGZQRGItQ1dKWFJPeDkxVDBTNmk5UTRxWkRCeTVkN3pVNnlTN3k5bEEyOUo0S1ZjbGFtR2VfZFZUSlAtSVp0UWRYYlU0STgtRlJlNndqeWRVdzNBd05UdHZyVTVzMEt4LUFfLVpqLWNtbkxKaWtXaHBqNTdwM1N5VUdYLTF1SHRaRm5YNzhGbWM4ZlZWaWR3X1NUdmdBVlI5eU5rVUprSGF0SVlXcWN6MktUX0RtU2pxQ1l6QlFIbUdJUHpZRw?oc=5"
-        },
-        {
-          "title": "CRML: Critical Metals AGM adjourned to January 22, 2027 for lack of quorum - Quantisnow",
-          "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXhlU2NueWo1SGVROGI4MndKOXBoaXZGWHpYTkRTaE9nTGx6NGEzazJ0TTFjNDktQTZtMFN6VDNaa19YUEFlZV9RUVdoMTRSd0NTV0dNWkpxb0tBckpDdndiYk5XVkVqRU1qUmFad2pndU5GcjRfY3JFWEpiOUZnWTg2VVdMNEt0OVdCMUF3?oc=5"
-        }
-      ],
-      "edgar_filing": null,
-      "float_shares": "145.34M",
-      "short_float": "23.32%",
-      "daily_pct": -13.16,
-      "prev_close": 3.63,
-      "industry": "Materials - Metals & Mining",
-      "technical_status": "Pass",
-      "verification": {
-        "status": "Verified",
-        "confidence_score": 95,
-        "sources_consulted": [
-          "Finviz",
-          "Google News"
-        ],
-        "primary_claim": "Critical Metals surged 56% weekly on China rare-earth fears and Greenland's ruling on the Tanbreez project control, currently sliding 6%.",
-        "discrepancy_note": ""
-      },
-      "gates_passed": 3,
-      "gates_detail": {
-        "gate_rs": true,
-        "gate_price": false,
-        "gate_dollar_vol": true,
-        "gate_mkt_cap": false,
-        "gate_adr": true
-      },
-      "meets_all_gates": false,
-      "tier": "T3",
-      "tier_label": "Minor Catalyst"
-    },
-    {
       "ticker": "ASST",
-      "price": 12.58,
-      "gap_pct": 6.09,
-      "pm_volume": 186024,
-      "avg_vol_10d": 11949428,
-      "avg_dollar_vol": 150323804,
-      "mkt_cap": 1576116534,
-      "rvol": 0.88,
-      "adr_pct": 8.81,
+      "price": 12.54,
+      "gap_pct": 5.73,
+      "pm_volume": 263541,
+      "avg_vol_10d": 11579098,
+      "avg_dollar_vol": 145201889,
+      "mkt_cap": 1592063736,
+      "rvol": 0.83,
+      "adr_pct": 8.82,
       "category": "Thematic Narratives",
-      "theme": "Crypto Stocks Rebound",
-      "reasoning": "Strive edges higher as crypto stocks rebound following the latest Bitcoin purchase, aligning with broader sector momentum.",
+      "theme": "Bitcoin Rebound",
+      "reasoning": "Strive shares jumped following a Bitcoin rebound that lifted treasury names holding cryptocurrency assets on their balance sheets.",
       "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
       "conviction": 56,
       "grade": "C",
       "finviz_theme": "Fintech - Blockchain/Crypto",
       "analysis_source": "gemini",
       "analysis_detail": {
-        "catalyst": "Strive (**NASDAQ:ASST**) stock edged higher as crypto stocks rebounded following the latest **Bitcoin purchase**.",
-        "impact": "Speculative move tied to broader sector sentiment rather than company-specific fundamentals."
+        "catalyst": "Strive (**NASDAQ:ASST**) stock jumped **7% premarket** as a **Bitcoin rebound** lifted treasury names holding digital assets.",
+        "impact": "Secondary momentum driven by asset class correlation rather than fundamental business developments, carrying high mean-reversion risk."
       },
-      "analysis_details": "• **The Narrative**\nStrive (**NASDAQ:ASST**) shares edged higher alongside a broader rebound in crypto-related equities following the latest **Bitcoin purchase**. The movement reflects macro correlation with digital asset valuations rather than proprietary operational catalysts.\n\n• **Explosiveness**\nWhile crypto-linked equities can exhibit high volatility and sharp intraday momentum during sector rallies, the lack of a company-specific fundamental trigger limits sustained institutional follow-through. Traders should monitor overall **Bitcoin price action** for continued directional cues.",
+      "analysis_details": "• **The Narrative**\nStrive (**NASDAQ:ASST**) saw its stock jump **7% premarket** following a broader **Bitcoin rebound** that lifted treasury-focused equities holding digital assets on their balance sheets.\n\n• **Explosiveness**\nWhile the correlation with cryptocurrency provides an immediate sentiment lift, the lack of company-specific fundamental news limits sustained institutional follow-through. Traders should expect high volatility tied directly to intraday **Bitcoin price fluctuations** rather than core business execution.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "Strive (NASDAQ:ASST) Stock Edges Higher Today as Crypto Stocks Rebound After Latest Bitcoin Purchase - kalkine.com",
+          "title": "Strive (NASDAQ:ASST) Stock Jumps 7% Premarket as Bitcoin Rebound Lifts Treasury Names - kalkine.com",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaktPd1N0QzI2eTd4OXd0TThCYjdxMXFJNTJSQ1VTMUZJVWdKN2xPOWZrcGlJOHZWYTdFcUp3VTBqYnk3SWgxUXFQMEhpWXBmYUJhUjdma01sV2pieGJYUU5PdERlRS1rdXRteE5zNEZqamlJa2ZTUlBIOGRwbDdXU2dMc1Jnd1A2WVRVdFRCN2tGbFpobi1IY1dYSFFGMzJHOTZfU0VidjI3Szl0SkRSeVJtalpYMWlBMnVjVHpLcmtxUFlJcHkwb0g0VHM?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcWRDdW0tNjlJWHFxNGYwcHFPRVlScnYyUTdvWFFuSVI3MHNpUjNyMFNuQ1YwRmxpZ3R3MHVwenJFRzV5VTBUOWZxWGJzRmQ0NHEwYnBJVWpWV25vNC1FLWxHYUt0MVJBeWtvMWFIZU1jMjNXRlNYT3E1NzVrQmZQVEJRR3E0cmUybm8zZFFSbFNBU2k2MlotRUZGcWUzeVA5c1FYNXJPY3JNa21ya3ZWbEppLWR6R3M?oc=5"
         }
       ],
       "edgar_filing": null,
       "float_shares": "121.75M",
       "short_float": "19.12%",
-      "daily_pct": -0.92,
-      "prev_close": 11.86,
+      "daily_pct": 1.01,
+      "prev_close": 11.98,
       "industry": "Fintech - Blockchain/Crypto",
       "technical_status": "Pass",
       "verification": {
         "status": "Unconfirmed",
-        "confidence_score": 50,
+        "confidence_score": 60,
         "sources_consulted": [
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "Strive edges higher as crypto stocks rebound following the latest Bitcoin purchase",
+        "primary_claim": "Strive shares jumped following a Bitcoin rebound that lifted treasury names holding cryptocurrency assets on their balance sheets.",
         "discrepancy_note": ""
       },
       "gates_passed": 4,
@@ -548,50 +692,60 @@
       "tier_label": "Excluded"
     },
     {
-      "ticker": "BMNR",
-      "price": 13.24,
-      "gap_pct": 5.5,
-      "pm_volume": 386784,
-      "avg_vol_10d": 36716826,
-      "avg_dollar_vol": 486130776,
-      "mkt_cap": 7861960029,
-      "rvol": 0.96,
-      "adr_pct": 6.17,
+      "ticker": "TECK",
+      "price": 50.94,
+      "gap_pct": 5.4,
+      "pm_volume": 55695,
+      "avg_vol_10d": 2874057,
+      "avg_dollar_vol": 146404464,
+      "mkt_cap": 24750628148,
+      "rvol": 0.87,
+      "adr_pct": 2.6,
       "category": "Others",
       "theme": "Technical / Flow",
-      "reasoning": "No immediate fundamental catalyst found; options activity and technical flows dominate as the stock exhibits routine market movement.",
+      "reasoning": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
       "hypothesis": "Medium Conviction (RS Hold) — Monitor price action at open.",
       "conviction": 56,
       "grade": "C",
-      "finviz_theme": "Others",
+      "finviz_theme": "Materials - Metals & Mining",
       "analysis_source": "gemini",
       "analysis_detail": {
         "catalyst": "Unknown",
-        "impact": "Speculative. Significant move on no news suggests options-related positioning. High risk of mean reversion."
+        "impact": "Speculative. Significant move on no news suggests Low Float squeeze. High risk of Gap and Trap."
       },
-      "analysis_details": "• **What Happened**\nRecent market data shows activity centered around specific derivative contracts, including the **Dec 2026 13.000 call** and **Feb 2027 7.000 put** options. There are no fundamental corporate press releases, earnings reports, or regulatory filings issued within the last **24 hours** to justify directional momentum.\n\n• **Key Consideration**\nWithout an underlying fundamental catalyst, price action driven purely by options flow or technical positioning carries **elevated risk**. Traders should monitor broader market tape and key support levels to avoid getting trapped in localized volatility spikes.",
+      "analysis_details": "• **What Happened**\nTeck Resources stock **outperformed the market** on Thursday, accompanied by mentions of **Canadian exporter status** shielding against **tariff risks** and various options activity including **December 2026 call** and **January 2027 put options**.\n\n• **Key Consideration**\nWith no major fundamental catalyst or company-specific earnings release in the last 24 hours, the price action is primarily driven by technical positioning and broader macroeconomic themes regarding **Canadian exporters**. Traders should watch for potential mean reversion as the lack of fresh catalysts increases the risk of a gap and trap.",
       "peer_tickers": [],
       "leverage_etfs": [],
       "inverse_etfs": [],
       "headlines": [
         {
-          "title": "BMNR Dec 2026 13.000 call (BMNR261231C00013000) interactive stock chart - Yahoo Finance UK",
+          "title": "Teck Resources Ltd. Cl B stock rises Thursday, outperforms market - MarketWatch",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Dd01PTzhTckR4WWlsS2hxdUNFdld5a0t5Q3dQUVg5Mmxnc24teTZVYkhoQTRfTHg3ZTNuUFdvSGIzMUxVRzhKbGU4NzFqUjBlbEVOUlh6eGFxeW0xNERnUTYtS3kyYkU0dkdVbzRn?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPR0k3TlhwYlJJLVAxVHd2MEJiekxRZzBqZ2VfU0drdTRPYmF1N0NaZ0V3cHp2cHc5Ql9rQi03dWRSVGxlcjdySlhOSXk1MEMxRktYUklDWFZSTXpmR05zVm1XRlc3eHg4dmZRdXNmM2lNTHVjMk5qT3pJNmNiSmhaRXlpTjFVTEZGbzh2LU1TWXROdkd0clkxc2d0WmdEZUJ5ckNuXzhFWnNmWFl3SnFDRmZLenQ0YkJ1ZmhORGlkNlF0bUN2ZmRLcmcyNnl3MVFxYVZfZDMtc00?oc=5"
         },
         {
-          "title": "BMNR Feb 2027 7.000 put (BMNR270205P00007000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
+          "title": "3 Canadian Exporter Stocks Beyond Tariff Risk Including Teck Resources Stock - Yahoo Finance",
           "source": "Google News",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB2VEVVUkFVSjdabDNjMEtwS2c5eExYbDJiZVRIcHROaHJUSk9ESWF1QlhiaWhfNTN1dk5wZFphOW5zX2xiVkNTLW00TThhNkdzLWI1aG50aktTYlFyaUNkQUtjVlJScmVOQnhvWnR3?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaEFaQWhiNHRlQnpWeFdoV0VfeUc1UlQ5cHc4SHlrUlV0OVJmWnRDZVA2YmI3ZkM2cWdEZkduZDF1MW1Ua3RrMFM1UzFZRWQyYXZrb1B3STNmV1VSTEpkY2o0bkc4b1FZVnZZRE1KR2tFcEVoRWU5OXNlUG9fdm1sZ21KRlRqYXNzUm4wUExJRFU3VEY5cmJuMnZlUkZPUzA?oc=5"
+        },
+        {
+          "title": "TECK Dec 2026 68.000 call (TECK261231C00068000) stock historical prices and data - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE14eTlsTzRob0dVRGNRcnJiZHZydTBWdzRaWTdOREUzQWtHSHh0YjhWZk5ONTR4Y3NJZVVQYUdVbjYyZVZoSm81S2FBQ25vRkJTeGF0WjdZWlNsMm80RzQwV3hVV09OdGNkVFkxUlZKcjA?oc=5"
+        },
+        {
+          "title": "TECK Jan 2027 56.000 put (TECK270108P00056000) stock historical prices and data - Yahoo Finance UK",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjTUVsZi13N01Cb2hPMnJSVFdxT2FyYTZzanRDNVZUeVBra2JNNzNheGY1UUZoNUxITWNUX3lzSUM5am1tTDlaUmQ1QmhDX016UUtQZWlVQnllRmxHc29KQjktZDI5SENSdzEzdU1QeXI?oc=5"
         }
       ],
       "edgar_filing": null,
-      "float_shares": "623.46M",
-      "short_float": "7.81%",
-      "daily_pct": -1.57,
-      "prev_close": 12.55,
-      "industry": "Others",
-      "technical_status": "Pass",
+      "float_shares": "468.40M",
+      "short_float": null,
+      "daily_pct": 4.35,
+      "prev_close": 50.43,
+      "industry": "Materials - Metals & Mining",
+      "technical_status": "Fail (ADR 2.6% < 4%)",
       "verification": {
         "status": "Unconfirmed",
         "confidence_score": 90,
@@ -599,7 +753,74 @@
           "Finviz",
           "Google News"
         ],
-        "primary_claim": "No immediate fundamental catalyst found; options activity and technical flows dominate.",
+        "primary_claim": "No immediate fundamental catalyst found; likely technical breakout or institutional flow.",
+        "discrepancy_note": "Neither source provides fundamental catalyst details to confirm or refute the claim of a purely technical breakout, though Google News mentions general market outperformance and tariff-exemption discussions."
+      },
+      "gates_passed": 4,
+      "gates_detail": {
+        "gate_rs": true,
+        "gate_price": true,
+        "gate_dollar_vol": true,
+        "gate_mkt_cap": true,
+        "gate_adr": false
+      },
+      "meets_all_gates": false,
+      "tier": "Fail",
+      "tier_label": "Excluded"
+    },
+    {
+      "ticker": "BMNR",
+      "price": 13.2,
+      "gap_pct": 5.18,
+      "pm_volume": 929097,
+      "avg_vol_10d": 35846497,
+      "avg_dollar_vol": 473173760,
+      "mkt_cap": 7962192091,
+      "rvol": 1.1,
+      "adr_pct": 6.4,
+      "category": "Thematic Narratives",
+      "theme": "Ether Price Rally",
+      "reasoning": "BMNR shares rose following a broader crypto market rally as Ether topped $1,600, boosting the value of its massive treasury holdings.",
+      "hypothesis": "Medium Conviction (RS Hold) — Look for dip-buy at 9-EMA/VWAP.",
+      "conviction": 57,
+      "grade": "B",
+      "finviz_theme": "Fintech - Blockchain/Crypto",
+      "analysis_source": "gemini",
+      "analysis_detail": {
+        "catalyst": "Ether Tops **$1,600**",
+        "impact": "BMNR shares gained **2.2%** as the company holds **$9.95B** in ETH treasury assets, creating high-beta sensitivity to crypto market fluctuations."
+      },
+      "analysis_details": "• **The Narrative**\nBMNR stock moved higher by **2.2%** as Ether successfully topped **$1,600**, directly enhancing the valuation of the company's **$9.95B** in ETH holdings. This price action reflects the strong sensitivity of crypto-adjacent equities to underlying token momentum.\n\n• **Explosiveness**\nWhile the treasury valuation expands with the underlying asset, momentum remains strictly dependent on sustained crypto continuation rather than operational catalysts. Expect high beta trading tied to intraday cryptocurrency fluctuations rather than fundamental company developments.",
+      "peer_tickers": [],
+      "leverage_etfs": [],
+      "inverse_etfs": [],
+      "headlines": [
+        {
+          "title": "Bitmine Immersion Technologies (BMNR) Stock Price Today | Quotes & News - Moomoo",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxPQmU3WjVtOEpKdll0UHFxM3FpemxCWXFLT2w4LTRZaHlvLUgwaVJfcjNTc1FhWWVabFdaZ2I1b3RWUXE2am5EMnNrNExBZmJrWUR0dGlSQThIRTRacUxqR2Y2V0IwZ0hzUXJaVEdUck5veE9mRm5hSnh6MG5OTGNFa2hUcGo4ajFCS2IzZEg3SnVoZnFyQ2wwWGZ0U0lOZVlISUg5enN4QXJRTHg2Rkl3bEs4YUFRT0VlZmpnMXNSaFpfNUVQN2tpZklKd2NKSGRuQ2oxaGhKWWE1Y1R5M0FZaWdsZEplRi1jS2dIZzRIcjJreERDNVpNc3dvREJuWG5pMjlsb25ObmYxdUlBRkVFR2htcDVJMXB0OWZGX0lB?oc=5"
+        },
+        {
+          "title": "BMNR Stock Up 2.2% as Ether Tops $1,600: $9.95B in ETH - FinanceFeeds",
+          "source": "Google News",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNeDUyb253UUlzdU0wYS0xc1RLS05lR1NsNnNzUG1jYnFObUFkdExYM0JYYnVVTGJjNF9VTDN5cWxiZ19fWjFmTEtLUXdPT3FYVVBrVkZ2WnpvM1RMM0s2Y0IzdTEwUld0djRfN1BPOGpmemFjX2hjSEVaZDFxSEJWeWdtUG1vdC15al9VX0g1WEg3SE1FSWJELXVBVlNKUQ?oc=5"
+        }
+      ],
+      "edgar_filing": null,
+      "float_shares": "623.46M",
+      "short_float": "7.81%",
+      "daily_pct": 1.27,
+      "prev_close": 12.71,
+      "industry": "Fintech - Blockchain/Crypto",
+      "technical_status": "Pass",
+      "verification": {
+        "status": "Verified",
+        "confidence_score": 90,
+        "sources_consulted": [
+          "Finviz",
+          "Google News"
+        ],
+        "primary_claim": "BMNR Stock Up 2.2% as Ether Tops $1,600: $9.95B in ETH",
         "discrepancy_note": ""
       },
       "gates_passed": 5,
@@ -619,9 +840,9 @@
   "cost_analysis": {
     "model": "gemini-2.0-flash-lite",
     "approach": "hybrid",
-    "small_gaps": 7,
+    "small_gaps": 10,
     "large_gaps": 2,
-    "total_headlines": 18,
+    "total_headlines": 26,
     "monthly_cost_usd": 0.01
   }
 }

@@ -1,16 +1,5 @@
 {
  "sent": {
-  "2026-12-22": {
-   "pre": {
-    "LEGN": -15.51,
-    "CGEM": -12.98,
-    "COHR": -8.06
-   },
-   "post": {
-    "HUBG": -9.98,
-    "SPNT": -9.02
-   }
-  },
   "2026-12-23": {
    "pre": {
     "HUBG": -10.86,
@@ -44,101 +33,15 @@
     "SCCO": 8.87,
     "PURR": 8.07
    }
+  },
+  "2027-01-01": {
+   "pre": {
+    "IE": 15.72,
+    "FCX": 11.73
+   }
   }
  },
  "alerts": [
-  {
-   "day": "2026-12-22",
-   "session": "pre",
-   "time": "2026-12-22 07:56 ET",
-   "ticker": "LEGN",
-   "name": "Legend Biotech Corporation",
-   "change": -15.51,
-   "price": 19.53,
-   "volume": 165943,
-   "etfs": [
-    "GXC"
-   ],
-   "themes": [
-    "Geographic / Country Specific"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-22",
-   "session": "pre",
-   "time": "2026-12-22 07:56 ET",
-   "ticker": "CGEM",
-   "name": "Cullinan Therapeutics, Inc.",
-   "change": -12.98,
-   "price": 8.86,
-   "volume": 388841,
-   "etfs": [
-    "XBI"
-   ],
-   "themes": [
-    "Healthcare & Biotech"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-22",
-   "session": "pre",
-   "time": "2026-12-22 07:56 ET",
-   "ticker": "COHR",
-   "name": "Coherent Corp.",
-   "change": -8.06,
-   "price": 284.54,
-   "volume": 129022,
-   "etfs": [
-    "CHAT",
-    "EUV",
-    "FOTO",
-    "LYTE",
-    "MEME",
-    "SHE"
-   ],
-   "themes": [
-    "Artificial Intelligence",
-    "Quantitative Factors & Volatility",
-    "Semiconductors"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-22",
-   "session": "post",
-   "time": "2026-12-22 20:54 ET",
-   "ticker": "HUBG",
-   "name": "Hub Group, Inc.",
-   "change": -9.98,
-   "price": 20.54,
-   "volume": 166668,
-   "etfs": [
-    "XTN"
-   ],
-   "themes": [
-    "Transportation & Logistics"
-   ],
-   "reason": "No clear news found."
-  },
-  {
-   "day": "2026-12-22",
-   "session": "post",
-   "time": "2026-12-22 20:54 ET",
-   "ticker": "SPNT",
-   "name": "SiriusPoint Ltd.",
-   "change": -9.02,
-   "price": 25.5,
-   "volume": 254891,
-   "etfs": [
-    "KIE"
-   ],
-   "themes": [
-    "Insurance"
-   ],
-   "reason": "SiriusPoint was downgraded by Weiss Ratings to Buy (A-) and faces topline pressure according to RBC."
-  },
   {
    "day": "2026-12-23",
    "session": "pre",
@@ -311,8 +214,45 @@
     "Fintech"
    ],
    "reason": "No clear news found."
+  },
+  {
+   "day": "2027-01-01",
+   "session": "pre",
+   "time": "2027-01-01 07:57 ET",
+   "ticker": "IE",
+   "name": "Ivanhoe Electric Inc.",
+   "change": 15.72,
+   "price": 6.16,
+   "volume": 246825,
+   "etfs": [
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining"
+   ],
+   "reason": "Ivanhoe Electric stock jumped pre-market due to surprise copper tariffs imposed by Trump sparking a sector-wide rally."
+  },
+  {
+   "day": "2027-01-01",
+   "session": "pre",
+   "time": "2027-01-01 07:57 ET",
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan, Inc.",
+   "change": 11.73,
+   "price": 56.3,
+   "volume": 1673983,
+   "etfs": [
+    "GNR",
+    "SHE",
+    "XME"
+   ],
+   "themes": [
+    "Materials & Mining",
+    "Quantitative Factors & Volatility"
+   ],
+   "reason": "Freeport-McMoRan stock soared after President Trump imposed a new 15% tariff on refined copper imports."
   }
  ],
- "updated": "2026-12-31 07:57 ET",
+ "updated": "2027-01-01 07:57 ET",
  "gemini_error": ""
 }
