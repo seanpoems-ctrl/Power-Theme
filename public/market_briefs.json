@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2027-01-01 15:45 ET",
+    "phase": "POST",
+    "session": "Post-Market",
+    "mood": "Defensive Risk-Off Positioning",
+    "spy_price": 723.41,
+    "spy_change_pct": -0.85,
+    "vix": 17.69,
+    "hy_oas": 3.56,
+    "yield_curve": 0.23,
+    "credit_status": "Yellow Flag",
+    "s5fi": 38.7,
+    "mmth": 47.1,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "XOM",
+          "company": "Exxon Mobil Corporation",
+          "reason": "High liquidity energy leader benefiting directly from Crude Oil surging 5.91% to 80.87 amid tightening macro supplies."
+        },
+        {
+          "ticker": "CVX",
+          "company": "Chevron Corporation",
+          "reason": "Strong momentum play tracking the aggressive upward move in energy commodities while broader equities stumble."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto-linked ticker facing intense selling pressure as Bitcoin slides below $50,000 amid quantum fears and heavy liquidations."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2027-01-01 06:05 ET",
     "phase": "PRE",
     "session": "Pre-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "TSLA",
           "company": "Tesla, Inc.",
           "reason": "Recycled high-beta momentum name vulnerable to broader risk-off crypto and tech spillover effects without a unique fundamental catalyst today."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-04 19:53 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Tech Sell-Off And Crypto Rout",
-    "spy_price": 728.08,
-    "spy_change_pct": -1.5,
-    "vix": 21.67,
-    "hy_oas": 3.48,
-    "yield_curve": 0.22,
-    "credit_status": "Complacent",
-    "s5fi": 58.0,
-    "mmth": 57.2,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "S",
-          "company": "SentinelOne, Inc.",
-          "reason": "Featured as a high-conviction gapper following a strong beat-and-raise earnings report despite broader market headwinds."
-        },
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Under intense selling pressure and high liquidity following news regarding a regulatory filing delay that sparked tech-sector distribution."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "AAPL",
-          "company": "Apple Inc.",
-          "reason": "Recycled megacap name experiencing general sector drag alongside the broader Nasdaq 100 pullback without a fresh fundamental catalyst."
         }
       ]
     }
