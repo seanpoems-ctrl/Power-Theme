@@ -1,5 +1,43 @@
 [
   {
+    "generated_at": "2027-01-01 06:05 ET",
+    "phase": "PRE",
+    "session": "Pre-Market",
+    "mood": "Risk-Off / Credit Stress",
+    "spy_price": 723.41,
+    "spy_change_pct": -0.85,
+    "vix": 17.69,
+    "hy_oas": 3.56,
+    "yield_curve": 0.23,
+    "credit_status": "Yellow Flag",
+    "s5fi": 38.7,
+    "mmth": 47.1,
+    "generational_buy_zone": false,
+    "reversal": false,
+    "reversal_description": "",
+    "ticker_intel": {
+      "a_grade": [
+        {
+          "ticker": "XOM",
+          "company": "Exxon Mobil Corporation",
+          "reason": "Benefiting directly from a powerful 5.91% surge in crude oil prices on the final trading day of 2026."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA Corporation",
+          "reason": "Experiencing heavy institutional distribution amid sector-wide headwinds and concerns over artificial intelligence buildout policies."
+        }
+      ],
+      "c_grade": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase Global, Inc.",
+          "reason": "Recycled crypto-adjacent name tracking Bitcoin's volatility around the $50,000 threshold without any fresh fundamental corporate catalyst."
+        }
+      ]
+    }
+  },
+  {
     "generated_at": "2026-12-31 15:45 ET",
     "phase": "POST",
     "session": "Post-Market",
@@ -2243,44 +2281,6 @@
           "ticker": "AAPL",
           "company": "Apple Inc.",
           "reason": "Recycled megacap name experiencing general sector drag alongside the broader Nasdaq 100 pullback without a fresh fundamental catalyst."
-        }
-      ]
-    }
-  },
-  {
-    "generated_at": "2026-12-04 15:46 ET",
-    "phase": "POST",
-    "session": "Post-Market",
-    "mood": "Aggressive Risk-Off Flushing",
-    "spy_price": 727.9,
-    "spy_change_pct": -1.53,
-    "vix": 22.04,
-    "hy_oas": 3.48,
-    "yield_curve": 0.22,
-    "credit_status": "Complacent",
-    "s5fi": 56.1,
-    "mmth": 54.7,
-    "generational_buy_zone": false,
-    "reversal": false,
-    "reversal_description": "",
-    "ticker_intel": {
-      "a_grade": [
-        {
-          "ticker": "S",
-          "company": "SentinelOne, Inc.",
-          "reason": "Demonstrated exceptional relative strength and high liquidity following a robust beat-and-raise earnings report."
-        },
-        {
-          "ticker": "NVDA",
-          "company": "NVIDIA Corporation",
-          "reason": "Suffered heavy institutional distribution amid the broader tech rout, offering prime liquidity for momentum short strategies."
-        }
-      ],
-      "c_grade": [
-        {
-          "ticker": "TSLA",
-          "company": "Tesla, Inc.",
-          "reason": "Recycled flow name tracking general index weakness without any fresh fundamental catalysts driving today's tape."
         }
       ]
     }
